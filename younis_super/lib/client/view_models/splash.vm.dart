@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/ui_color.dart';
 import 'dart:convert';
 import 'package:adaptive_theme/adaptive_theme.dart';
 import 'package:fuodz/consulting/widgets/lawyer_bottom_navigationt.dart';
@@ -95,6 +96,7 @@ class SplashViewModel extends MyBaseViewModel {
       //choose language
       await showModalBottomSheet(
         context: viewContext,
+        backgroundColor: PaintColor.bgColor,
         builder: (context) {
           return AppLanguageSelector();
         },

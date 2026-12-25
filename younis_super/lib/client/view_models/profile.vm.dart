@@ -236,7 +236,8 @@ class ProfileViewModel extends PaymentViewModel {
   changeLanguage() async {
     final result = await showModalBottomSheet(
       context: viewContext,
-      builder: (context) {
+      backgroundColor: PaintColor.bgColor,
+        builder: (context) {
         return AppLanguageSelector();
       },
     );

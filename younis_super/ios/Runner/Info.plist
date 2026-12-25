@@ -13,9 +13,9 @@
 		<key>CFBundleInfoDictionaryVersion</key>
 		<string>6.0</string>
 		<key>CFBundleName</key>
-		<string>Glover</string>
+		<string>Super App</string>
 		<key>CFBundleDisplayName</key>
-		<string>Glover</string>
+		<string>Super App</string>
 		<key>CFBundlePackageType</key>
 		<string>APPL</string>
 		<key>CFBundleShortVersionString</key>
@@ -50,7 +50,7 @@
 		<key>FacebookClientToken</key>
 		<string>2c8423c28ff94421ac6a86a5956449af</string>
 		<key>FacebookDisplayName</key>
-		<string>Glover</string>
+		<string>Super App</string>
 		<key>LSApplicationQueriesSchemes</key>
 		<array>
 			<string>comgooglemaps</string>
