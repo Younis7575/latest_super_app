@@ -150,7 +150,7 @@ class SchoolSeeder extends Seeder
 
     private function student(User $user, SchoolClass $class, array $given, array $work, array $papers, array $quiz, $start): void
     {
-        $s = SchoolStudent::create(['user_id' => $user->id, 'class_id' => $class->id, 'admission_no' => 'DEMO-001', 'roll_number' => 1, 'first_name' => 'Demo', 'last_name' => 'Customer', 'image' => $this->art('person1', 'doc-'), 'dob' => today()->subYears(14)->subDays(100), 'mobile' => $user->phone,
+        $s = SchoolStudent::create(['user_id' => $user->id, 'class_id' => $class->id, 'admission_no' => 'DEMO-001', 'roll_number' => 1, 'first_name' => 'Demo', 'last_name' => 'Customer', 'dob' => today()->subYears(14)->subDays(100), 'mobile' => $user->phone,
             'current_address' => '12 Garden Road, Lahore', 'permanent_address' => '12 Garden Road, Lahore', 'category' => 'General', 'blood_group' => 'B+', 'height' => '158 cm', 'weight' => '47 kg', 'admission_date' => $start]);
         $this->dated($s, $start);
         $s->electives()->attach($given['Art']->id);

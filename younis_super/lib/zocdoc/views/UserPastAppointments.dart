@@ -113,11 +113,12 @@ class _UserPastAppointmentsState extends State<UserPastAppointments> {
     return Container(
       color: PaintColor.appBarColor,
       height: 60,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: [
           Text(
             ALL_APPOINTMENTS,
-            style:TextStyle(color: Theme.of(context).textTheme.bodyMedium!.color),
+            style:TextStyle(color: Theme.of(context).textTheme.bodyMedium!.color, fontSize: 18),
           )
         ],
       ),
