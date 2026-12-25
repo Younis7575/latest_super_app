@@ -1,11 +1,10 @@
 import 'package:fuodz/constants/keys.dart';
 class Api {
-  // Server address, without a slash at the end. For another one, build with
-  //   --dart-define=API_HOST=https://your-domain.com
-  // localhost works in the iOS simulator; the Android emulator needs http://10.0.2.2:8000
+  // Server address, without a slash at the end. For the backend on this computer, run with
+  //   --dart-define=API_HOST=http://localhost:8000   (Android emulator: http://10.0.2.2:8000)
   static const String host = String.fromEnvironment(
     'API_HOST',
-    defaultValue: 'http://localhost:8000',
+    defaultValue: 'https://superapp.creativeitpark.org',
   );
 
   static String get baseUrl {

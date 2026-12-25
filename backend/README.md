@@ -32,6 +32,8 @@ https://superapp.creativeitpark.org, admin panel at `/admin`. Every push to `mai
 GitHub and, when they pass, puts the new version live (`.github/workflows/deploy.yml`). If anything fails, the old version stays.
 
 The live settings are the GitHub secret `LIVE_ENV`. `deploy/setup-secrets.sh` makes all secrets once; run it again to change them.
+The hosting shows its own short browser check before the admin panel; the API used by the app is not affected.
+
 On the server: `releases/` (last three versions), `storage/` (uploads), `private/` (settings), `public_html/` (what visitors see).
 
 ## Connect the app
