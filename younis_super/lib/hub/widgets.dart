@@ -44,10 +44,27 @@ class Pic extends StatelessWidget {
       color: h.strong.withOpacity(.12),
       child: Icon(icon ?? kindIcon(h.kind), color: h.strong),
     );
+    // The backend's own line icons (hub-bills-0.png and so on) are shown whole, with air around them; photos fill the box.
+    final lineIcon = RegExp(r'/hub-[^/]*\.png$').hasMatch(url ?? '');
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius),
       child: (url ?? '').isEmpty
           ? empty
+          : lineIcon
+          ? Container(
+              width: w,
+              height: height,
+              color: h.strong.withOpacity(.08),
+              alignment: Alignment.center,
+              child: FractionallySizedBox(
+                widthFactor: .5,
+                heightFactor: .5,
+                child: CachedNetworkImage(
+                    imageUrl: url!,
+                    fit: BoxFit.contain,
+                    errorWidget: (_, __, ___) => empty),
+              ),
+            )
           : CachedNetworkImage(
               imageUrl: url!,
               width: w,
