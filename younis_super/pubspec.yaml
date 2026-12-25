@@ -1,0 +1,474 @@
+name: fuodz
+description: A new Flutter project.
+
+# The following line prevents the package from being accidentally published to
+# pub.dev using `pub publish`. This is preferred for private packages.
+publish_to: "none" # Remove this line if you wish to publish to pub.dev
+
+# The following defines the version and build number for your application.
+# A version number is three numbers separated by dots, like 1.2.43
+# followed by an optional build number separated by a +.
+# Both the version and the builder number may be overridden in flutter
+# build by specifying --build-name and --build-number, respectively.
+# In Android, build-name is used as versionName while build-number used as versionCode.
+# Read more about Android versioning at https://developer.android.com/studio/publish/versioning
+# In iOS, build-name is used as CFBundleShortVersionString while build-number used as CFBundleVersion.
+# Read more about iOS versioning at
+# https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
+version: 1.7.30+65
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  adaptive_theme: ">=3.6.0 <3.8.0"
+  dart_rss: ^3.0.2 
+  flutter_tts: ^4.0.2
+  animated_bottom_navigation_bar: ^1.2.0
+  awesome_notifications: "^0.10.1"
+  banner_carousel: ^1.2.1
+  modal_progress_hud_nsn: "^0.5.1"
+  basic_utils: ^3.9.0
+  cached_network_image: ^3.3.1
+  carousel_slider: "^5.1.2"
+  colorful_circular_progress_indicator: ^0.0.2
+  chewie: ^1.5.0
+  toast:
+  geocoding: "^3.0.0"
+  flutter_html: "^3.0.0"
+  connectycube_sdk: ^2.11.2
+  flutter_ringtone_player: ^4.0.0
+  photo_view: "^0.15.0"
+  syncfusion_flutter_datepicker: "any"
+  connectycube_flutter_call_kit: ^2.7.0
+  table_calendar: ^3.0.3
+  geocode: ^1.0.1
+  # connectycube_flutter_call_kit: ^2.0.1
+  contained_tab_bar_view: ^0.8.0
+  cool_alert: "^2.0.1"
+  country_picker: "^2.0.26"
+  cupertino_icons: ^1.0.5
+  currency_formatter: ^2.0.1
+  custom_clippers: ^2.0.0
+  custom_faqs:
+    git:
+      url: https://github.com/ambrosethebuild/custom_faqs
+      ref: main
+  custom_sliding_segmented_control: 1.7.5
+  dartx: ^1.1.0
+  dio: ^4.0.6
+  dio_http_cache_lts: ^0.4.0
+  dotted_border: ^2.0.0+2
+  dotted_line: ^3.1.0
+  double_back_to_close: ^2.0.0
+  dynamic_height_grid_view: ^0.0.3
+  equatable: ^2.0.3
+  expand_widget: ^2.1.0
+  firebase_core: ^2.14.0
+  firebase_crashlytics: ^3.3.3
+  firebase_messaging: ^14.9.4
+  dash_chat_2: ^0.0.21
+  fl_location: "^4.0.0"
+  flag: "^7.0.0"
+  flutter:
+    sdk: flutter
+  flutter_facebook_auth: "^6.2.0"
+  flutter_form_builder: "^10.0.0"
+  # flutter_icons:
+  # git:
+  #   url: https://github.com/imclerran/flutter-icons.git
+  #   ref: dart-3
+  flutter_image_compress: "^2.3.0"
+  flutter_inappwebview: "^6.1.5"
+  # flutter_localizations:
+  #   sdk: flutter
+  flutter_overboard: ^3.1.1
+  flutter_polyline_points: ^1.0.0
+  flutter_rating_bar: ^4.0.1
+  flutter_signin_button: ^2.0.0
+  flutter_staggered_animations: ^1.0.0
+  flutter_svg: "^2.0.10"
+  flutter_typeahead: "^4.8.0"
+  fluttercontactpicker: "^5.0.0"
+  fluttertoast: ^8.0.9
+  geolocator: ^9.0.2
+  glass: ^1.0.1+1
+  glass_kit: 3.0.0
+  google_fonts: "^6.3.3"
+  google_maps_flutter: ^2.3.1
+  google_maps_flutter_platform_interface: ^2.18.0
+  maplibre_gl: ^0.28.1
+  google_maps_place_picker_mb: "^3.1.2"
+  google_nav_bar: ^5.0.6
+  google_places_flutter: ^2.0.5
+  google_sign_in: "^6.3.0"
+  group_radio_button: 1.2.0
+  http: ^1.0.0
+  image_picker: "^1.1.0"
+  in_app_review: "^2.0.9"
+  inspection: ^0.0.13
+  jiffy: ^5.0.0
+  keyboard_dismisser: ^3.0.0
+  flutter_sim_country_code: ^0.1.2
+  swipebuttonflutter: ^1.0.0
+  circular_countdown_timer: ^0.2.0
+  fl_chart: ">=0.62.0 <0.67.0"
+  line_icons: ^2.0.1
+  swipe_button_widget: ^0.0.2
+  rolling_switch: ^0.0.2
+  localize_and_translate: ^4.1.1
+  georange: ^1.0.0
+  schedulers: "any"
+  flutter_background: ^1.1.0
+  flutter_fgbg: "^0.6.0"
+  permission_handler: "^11.4.0"
+  app_to_foreground: ^0.0.3
+  location: "^6.0.0"
+  flutter_overlay_window: "^0.4.5"
+  map_launcher: "^3.5.0"
+  maps_toolkit: ^2.0.1
+  assets_audio_player: ^3.1.1
+  quill_html_editor:
+    path: third_party/quill_html_editor
+  masonry_grid: ^1.0.0
+  file_picker: "^8.1.0"
+  package_info: ^2.0.2
+  awesome_drawer_bar: ^1.1.0
+  file_sizes: ^1.0.6
+  hand_signature: ^3.0.1
+  measure_size: ^3.0.1
+  package_info_plus: "^8.0.0"
+  pin_code_fields: "^8.0.1"
+  pinch_zoom: ^1.0.0
+  pretty_dio_logger: ^1.2.0-beta-1
+  pull_to_refresh_flutter3: ^2.0.1
+  qr_code_scanner_plus: ^2.0.10
+  qr_flutter: ^4.0.0
+  rx_shared_preferences: ^3.0.0
+  rxdart: ^0.27.0
+  share: ^2.0.4
+  shared_preferences: ^2.0.15
+  sign_in_with_apple: "^6.1.0"
+  singleton: ^0.0.3-nullsafety
+  slide_countdown: ^0.2.8
+  sliding_up_panel: ^2.0.0+1
+  smooth_page_indicator: ^1.0.0+2
+  spider: "any"
+  stacked: "^3.4.1"
+  sticky_headers: ^0.3.0+2
+  supercharged: ^2.1.1
+  synchronized: ^3.0.1
+  timelines_plus: ^1.0.7
+  upgrader: "^11.0.0"
+  url_launcher: ^6.1.4
+  velocity_x:
+    path: third_party/velocity_x
+  what3words: ^3.1.0
+  get:
+  logger:
+  percent_indicator:
+  # flutter_screenutil: ^5.9.0
+  http_mock_adapter:
+  hive:
+  hive_flutter:
+  nb_utils: "^7.0.0"
+  pinput:
+  flutter_launcher_icons:
+  change_app_package_name:
+  rename_app:
+  autoscale_tabbarview: ^1.0.2
+  date_time_format: ^2.0.1
+  flutter_stripe: "^11.0.0"
+  # flutter_paypal: ^0.2.0
+  # flutterwave_standard: ^1.0.3
+  onesignal_flutter: "^5.2.0"
+  volume_controller: ^2.0.7
+  flutter_branch_sdk: "^8.0.0"
+  shimmer: ^3.0.0
+  expandable_text: ^2.3.0
+  share_plus: "^10.0.0"
+  flutter_vlc_player: ^7.4.0
+  youtube_player_flutter: "^9.1.3"
+  agora_rtc_engine: ^6.2.6
+  socket_io_client: ^2.0.2
+  latlng: ^1.0.0
+  flutter_contacts:
+    path: third_party/flutter_contacts
+  audio_service: ^0.18.13
+  flutter_callkit_incoming: "^2.5.8"
+  dots_indicator: ^3.0.0
+  flutter_polls: ^0.1.2
+  focused_menu: ^1.0.5
+  scrollable_positioned_list: ^0.3.8
+  photo_manager: "^3.6.0"
+  ripple_wave: ^0.1.3
+  open_filex: ^4.3.2
+  path_provider: ^2.1.0
+  flutter_easyloading: ^3.0.5
+  google_static_maps_controller: ^1.0.0
+  flutter_linkify: ^6.0.0
+  flutter_drawing_board: ^0.4.4+2
+  progress_state_button: ^1.0.4
+  audio_video_progress_bar: ^1.0.1
+  detectable_text_field: "^3.0.2"
+  flutter_staggered_grid_view: ^0.6.2
+  extended_image: "^10.0.0"
+  overlay_support: ^2.1.0
+  record: "^5.2.0"
+  pip_view: ^0.9.7
+  camera: "^0.11.0"
+  any_link_preview: ^3.0.1
+  animate_do: "any"
+  animated_text_kit: ^4.2.2
+  # photo_editor_sdk: ^3.0.0
+  # video_editor_sdk: ^3.0.0
+  # background_downloader: ^8.2.1
+  video_thumbnail: ^0.5.3
+  aescryptojs: ^1.0.0
+  flutter_video_info: ^1.3.2
+  # video_compress_ds: ^3.1.6
+  visibility_detector: ^0.4.0+2
+  ffmpeg_kit_flutter_new: any
+  readmore: ^3.0.0
+  auto_orientation: ^2.3.1
+  flutter_switch: ^0.3.2
+  google_mlkit_smart_reply:
+    path: third_party/google_mlkit_smart_reply
+  profanity_filter: ^2.0.0
+  glassmorphism_widgets: ^0.2.2
+  glow_bottom_app_bar: ^1.4.0
+  neon_widgets: ^2.0.0
+  payu_checkoutpro_flutter: "any"
+  just_audio_background: ^0.0.1-beta.13
+  progress_dialog_null_safe: 
+  in_app_purchase_storekit: 
+  in_app_purchase: 
+  paytm_allinonesdk: 
+  # razorpay_web: 
+  responsive_grid_list: 
+  carousel_indicator: 
+  shimmer_animation: 
+  speech_to_text: 
+  scrollview_observer: 
+  intl_phone_field: 
+
+  miniplayer: 
+  social_share: 
+  youtube_player_iframe: 
+  screen_protector:
+  gradient_borders: ^1.0.1
+  flutter_share:
+  video_player:
+  external_path: 
+  flutter_animate:
+  # flutter_stripe:
+  timeago: 
+  showcaseview: 
+  flutter_tex: 
+
+  flutter_vector_icons:
+  autocomplete_textfield:
+  galleryimage:
+  otp_text_field:
+  get_storage:
+  unicons:
+  google_generative_ai:
+  syncfusion_flutter_charts: "any"
+  pedometer:
+  razorpay_flutter:
+  flutter_time_picker_spinner:
+  simple_pip_mode:   
+
+  # flutter_windowmanager: 
+
+  
+
+dependency_overrides:
+  # Only the web halves hold these back (package:web 1.x); the app is for phones. Without this,
+  # pub picks native and Dart halves that do not fit each other and push messages fail.
+  firebase_messaging_web: 3.5.18
+  # record 5.x pulls an outdated Linux implementation that no longer compiles
+  record_linux: ^1.0.0
+  # 5.9+ needs GoogleUtilities 8, which conflicts with Firebase iOS SDK 10
+  google_sign_in_ios: 5.8.1
+  # Abandoned upstream; patched locally for current Flutter
+  flare_flutter:
+    path: third_party/flare_flutter
+  # Message text was white on white in the dark theme
+  cool_alert:
+    path: third_party/cool_alert
+  # Their Android build files use jcenter(), which Gradle 9 removed
+  flutter_share:
+    path: third_party/flutter_share
+  flutter_sim_country_code:
+    path: third_party/flutter_sim_country_code
+  social_share:
+    path: third_party/social_share
+  video_thumbnail:
+    path: third_party/video_thumbnail
+  # Their Android code still had a method for Flutter 1 that no longer compiles; only that is removed
+  assets_audio_player_web:
+    path: third_party/assets_audio_player_web
+  maplibre_gl_web:
+    path: third_party/maplibre_gl_web
+  flutter_webrtc:
+    path: third_party/flutter_webrtc
+  fluttercontactpicker:
+    path: third_party/fluttercontactpicker
+  package_info:
+    path: third_party/package_info
+  share:
+    path: third_party/share
+  # Small fixes so that their Android code compiles with the current Kotlin and Android tools
+  assets_audio_player:
+    path: third_party/assets_audio_player
+  google_api_headers:
+    path: third_party/google_api_headers
+  # Paytm's Android library server refuses downloads (403); the app does not use Paytm at the moment
+  paytm_allinonesdk:
+    path: third_party/paytm_allinonesdk
+  # Controllers of different mini apps with the same class name overwrote each other
+  get:
+    path: third_party/get
+  html: 0.15.4
+  intl: ^0.20.0
+  http: ^1.2.0
+  win32: ^5.5.0
+  file_picker: ^8.1.0
+  js: ^0.7.1
+  geolocator: ^13.0.0
+  package_info_plus: ^8.0.0
+  uuid: ^4.4.0
+  # flutter_stripe: ^9.2.0
+  # stripe_android: ^9.2.0
+  # stripe_ios: ^9.2.0
+  # stripe_platform_interface: ^9.2.0
+
+dev_dependencies:
+  flutter_application_id: ^2.0.0-dev
+  flutter_native_splash: ^2.2.4
+  mockito:
+  # flutter_lints:
+  #   sdk: flutter
+  translator: "any"
+
+flutter_icons:
+  android: "launcher_icon"
+  ios: true
+  remove_alpha_ios: true
+  image_path: "assets/images/app_icon.png"
+  adaptive_icon_foreground: "assets/images/app_icon.png"
+  adaptive_icon_background: "#5e17eb"
+
+flutter:
+  # Several plugins do not build with Swift Package Manager yet; use CocoaPods.
+  config:
+    enable-swift-package-manager: false
+  uses-material-design: true
+  # To add assets to your application, add an assets section, like this:
+  assets:
+    - assets/
+    - assets/images/
+    - assets/icons/
+    - assets/gif/
+    - assets/icons/
+    - assets/json/
+    - assets/lang/
+    - assets/icon/menu.svg
+#    - /
+    - assets/background/my_image.png
+    - assets/icon/glowhome.png  
+    - assets/icon/icon_humidity.png
+    - assets/icon/icon_wind.png
+    - assets/icon/icon_direction.png
+    - assets/icon/icon_precipitation.png
+    - assets/icon/icon_eye.png
+    - assets/icon/icon_uv.png
+    - assets/icon/icon_sunrise.png
+    - assets/icon/icon_sunset.png
+    - assets/icon/icon_moonrise.png
+    # - assets/icon/icon_moonset.png
+    - assets/icon/icon_moon_phase.png
+    - assets/icon/icon_co2.png
+    - assets/icon/icon_so2.png 
+    - assets/icon/icon_no2.png
+    - assets/icon/icon_o3.png
+    - assets/icon/icon_aqi.png
+    - assets/icon/icon_rain.png
+    - assets/icon/icon_rainy.png
+    - assets/icon/icon_snow.png
+    - assets/icon/icon_snowy.png 
+    - assets/images/day_active.png
+    - assets/images/time_unactive.png
+    - assets/images/phone_button.png
+    - assets/images/email_btn.png
+    - assets/icon/icon_moonset.png
+    - assets/ic_home_outline.png
+    - assets/ic_home_fill.png
+    - assets/ic_diet_fill.png
+    - assets/ic_diet_outline.png
+    - assets/ic_store_fill.png
+    - assets/ic_store_outline.png
+    - assets/ic_report_fill.png
+    - assets/ic_report_outline.png
+    - assets/ic_bot.png
+    - assets/ic_search.png
+    - assets/ic_favorite.png
+    - assets/ic_step.png
+    - assets/ic_running.png
+    - assets/ic_calories.png
+    - assets/ic_notification.png
+    - assets/no_data_found.png
+    - assets/ic_placeholder.jpg
+    - assets/calendar1.png
+    - assets/timer.png
+    - assets/images/no_image_port.png
+    - assets/icon/pngbutton.png
+
+    - assets/lottie/
+    # Used by the Learning, Weather, Fitness and Fundraising mini apps, but never packed into the app before
+    - assets/Flag/
+    - assets/background/
+    - assets/colours/
+    - assets/explore/
+    - assets/fruitsVeges/
+    - assets/icon/
+    - assets/images/alphabet/
+    - assets/images/animal/
+    - assets/images/birds/
+    - assets/images/body/
+    - assets/images/flowers/
+    - assets/images/numbers/
+    - assets/images/solar/
+    - assets/numbers/
+    - assets/occupations/
+    - assets/quiz/
+    - assets/seasons/
+    - assets/sounds/
+    - assets/sounds/animals/
+    - assets/sounds/birds/
+    
+    
+    # - assets/ford_mustang.png
+    # - assets/mustang_shelby.png
+    # - assets/ford_escape.png
+    # - assets/ford_bronco.png
+    # - assets/mach_e.png
+    # # - assets/images/
+    # - assets/images/transfer/
+    # - assets/images/
+    # - assets/effects_shape/
+    # - assets/icon/
+    # - assets/normal_pictures/
+    # - assets/shape_pictures/
+
+  fonts:
+    - family: mainFont 
+      fonts:
+        - asset: assets/fonts/cryptoHeading.ttf
+          weight: 400 
+
+    - family: mainFont2 
+      fonts: 
+        - asset: assets/fonts/cryptoSubHeading.otf
+          weight: 200   

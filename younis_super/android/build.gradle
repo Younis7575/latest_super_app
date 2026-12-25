@@ -1,0 +1,57 @@
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url "https://jitpack.io" }
+    }
+}
+
+rootProject.buildDir = '../build'
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+
+// This plugin leaves Kotlin to the Android Gradle Plugin, but Flutter turns that off (android.builtInKotlin).
+subprojects { p ->
+    if (p.name == 'screen_protector') {
+        p.plugins.withId('com.android.library') { p.apply plugin: 'kotlin-android' }
+    }
+}
+
+// Older plugins predate the mandatory `namespace` setting and may target an old
+// compileSdk. Fill both in so they build with the current Android Gradle Plugin.
+subprojects {
+    afterEvaluate { p ->
+        if (p.name != 'app' && p.hasProperty('android')) {
+            if (p.android.namespace == null) {
+                def manifest = p.file('src/main/AndroidManifest.xml')
+                def pkg = manifest.exists() ? new groovy.xml.XmlSlurper().parse(manifest).@package.text() : ''
+                p.android.namespace = pkg ?: p.group.toString()
+            }
+            p.android.compileSdkVersion 36
+            // Google's current library list no longer names a version for Dynamic Links.
+            if (p.name == 'firebase_dynamic_links') {
+                p.dependencies.add('implementation', 'com.google.firebase:firebase-dynamic-links:22.1.0')
+            }
+            // Old plugins do not name a version for Kotlin, which then differs from the one for Java.
+            p.tasks.configureEach { t ->
+                if (t.name ==~ /compile.*Kotlin/ && t.hasProperty('compilerOptions')) {
+                    def jvm = t.class.classLoader.loadClass('org.jetbrains.kotlin.gradle.dsl.JvmTarget')
+                    t.compilerOptions.jvmTarget.set(jvm.fromTarget(p.android.compileOptions.targetCompatibility.toString()))
+                }
+            }
+            // One plugin insists on a Java 17 installation; build it with the Java that runs Gradle instead.
+            def java = p.extensions.findByName('java')
+            if (java?.toolchain?.languageVersion?.isPresent()) {
+                java.toolchain.languageVersion.set(JavaLanguageVersion.of(JavaVersion.current().majorVersion as int))
+            }
+        }
+    }
+}
+subprojects {
+    project.evaluationDependsOn(':app')
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}

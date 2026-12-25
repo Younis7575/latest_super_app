@@ -1,0 +1,112 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
+import 'package:flutter/material.dart';
+import 'package:fuodz/constants/app_colors.dart';
+import 'package:fuodz/constants/ui_data/custom_outline.dart';
+import 'package:fuodz/constants/ui_data/rectangle_card.dart';
+import 'package:fuodz/utils/ui_spacer.dart';
+import 'package:fuodz/vendor/view_models/order_details.vm.dart';
+import 'package:jiffy/jiffy.dart';
+import 'package:velocity_x/velocity_x.dart';
+import 'package:localize_and_translate/localize_and_translate.dart';
+
+class OrderStatusView extends StatelessWidget {
+  const OrderStatusView(this.vm, {Key? key}) : super(key: key);
+
+  final OrderDetailsViewModel vm;
+  @override
+  Widget build(BuildContext context) {
+    return CutCard(
+                  painter: RectangleCard(), 
+      child: Padding(
+        padding: const EdgeInsets.only(left: 40,top: 30,right: 40,bottom: 15),
+        child: VStack(
+          [
+            HStack(
+              [
+                VStack(
+                  [
+                    "Status".tr().text.gray500.medium.sm.make(),
+                    vm.order.status
+                        .allWordsCapitilize()
+                        .text
+                        .color(AppColor.getStausColor(vm.order.status))
+                        .medium
+                        .xl
+                        .make(),
+                  ],
+                ).expand(),
+                //Payment status
+                VStack(
+                  [
+                    //
+                    "Payment Status".tr().text.gray500.medium.sm.make(),
+                    //
+                    "${vm.order.paymentStatus}"
+                        .tr()
+                        .capitalized
+                        .text
+                        .color(AppColor.getStausColor(vm.order.paymentStatus))
+                        .medium
+                        .xl
+                        .make(),
+                    //
+                  ],
+                ),
+              ],
+            ),
+        
+            //payment method
+            Visibility(
+              visible: vm.order.paymentMethod != null,
+              child: Column(
+                children: [
+                  UiSpacer.verticalSpace(),
+                  "Payment Method".tr().text.gray500.medium.sm.make(),
+                  "${vm.order.paymentMethod?.name ?? ''}".text.medium.xl.make(),
+                ],
+              ),
+            ),
+        
+            UiSpacer.verticalSpace(),
+        
+            //scheduled order info
+            vm.order.isScheduled
+                ? HStack(
+                    [
+                      //date
+                      VStack(
+                        [
+                          //
+                          "Scheduled Date".tr().text.gray500.medium.sm.make(),
+                          "${vm.order.pickupDate}"
+                              .text
+                              .color(AppColor.getStausColor(vm.order.status))
+                              .medium
+                              .xl
+                              .make()
+                              .pOnly(bottom: Vx.dp20),
+                        ],
+                      ).expand(),
+                      //time
+                      VStack(
+                        [
+                          //
+                          "Scheduled Time".tr().text.gray500.medium.sm.make(),
+                          "${Jiffy(vm.order.pickupTime).format("hh:mm a")}"
+                              .text
+                              .color(AppColor.getStausColor(vm.order.status))
+                              .medium
+                              .xl
+                              .make()
+                              .pOnly(bottom: Vx.dp20),
+                        ],
+                      ),
+                    ],
+                  )
+                : UiSpacer.emptySpace(),
+          ],
+        ).color(Colors.transparent),
+      ),
+    );
+  }
+}

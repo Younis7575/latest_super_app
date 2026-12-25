@@ -1,0 +1,7 @@
+flutter_application_id:
+  android:
+    id: "com.superapp.creativeitpark"
+    name: "Glover"
+  ios:
+    id: "com.superapp.creativeitpark"
+    name: "Glover"

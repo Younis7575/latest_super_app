@@ -1,0 +1,7 @@
+analyzer:
+    exclude:
+      - build/**
+      - android/**
+      - ios/**
+enable-experiment:
+    - extension-methods

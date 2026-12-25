@@ -1,0 +1,39 @@
+import 'package:fuodz/client/models/category.dart';
+import 'package:fuodz/client/models/vendor.dart';
+
+class Banner {
+  int? id;
+  String? name;
+  String? link;
+  String? imageUrl;
+  Category? category;
+  Vendor? vendor;
+
+  Banner();
+
+  factory Banner.fromJSON(dynamic json) {
+    final banner = Banner();
+    banner.id = json["id"];
+    banner.name = json["name"];
+    banner.link = json["link"];
+    banner.imageUrl = json["photo"];
+
+    //load category if included
+    if (json["category"] != null) {
+      banner.category = Category.fromJson(json["category"]);
+    }
+    if (json["vendor"] != null) {
+      banner.vendor = Vendor.fromJson(json["vendor"]);
+    }
+    return banner;
+  }
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['id'] = id;
+    map['photo'] = imageUrl;
+    map['link'] = link;
+    map['name'] = name;
+
+    return map;
+  }
+}

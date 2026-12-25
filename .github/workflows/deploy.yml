@@ -1,0 +1,107 @@
+name: Backend
+
+# Every push to main that touches the backend: tests first, then the live site.
+on:
+  push:
+    branches: [main]
+    paths: ['backend/**', '.github/workflows/deploy.yml']
+  pull_request:
+    paths: ['backend/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SITE: https://superapp.creativeitpark.org
+  FTP_HOST: creativeitpark.org
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mariadb: # the same version as the live server
+        image: mariadb:10.6
+        env:
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: 'yes'
+          MARIADB_DATABASE: superapp_test
+        ports: ['3306:3306']
+        options: --health-cmd="healthcheck.sh --connect" --health-interval=5s --health-timeout=5s --health-retries=20
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: intl, gd, zip, pdo_mysql, bcmath
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: cp .env.example .env && php artisan key:generate
+      - run: php artisan test
+        env:
+          DB_HOST: 127.0.0.1
+          DB_USERNAME: root
+          DB_PASSWORD: ''
+
+  deploy:
+    needs: test
+    # LIVE is set by backend/deploy/setup-secrets.sh, once the server's logins are known.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.LIVE == '1'
+    runs-on: ubuntu-latest
+    concurrency: live-site
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: intl, gd, zip, pdo_mysql, bcmath
+          coverage: none
+      - run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist --no-progress
+      - name: Pack the release
+        run: |
+          rm -rf bootstrap/cache/*.php tests
+          zip -qr ../release.zip . -x '.env*' 'storage/*' 'public/storage*' '.git*'
+          ls -lh ../release.zip
+      - name: Upload
+        env:
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          LIVE_ENV: ${{ secrets.LIVE_ENV }}
+          FIREBASE_JSON: ${{ secrets.FIREBASE_JSON }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          t=$(mktemp -d)
+          printf 'machine %s login %s password %s\n' "$FTP_HOST" "$FTP_USERNAME" "$FTP_PASSWORD" > "$t/netrc"
+          printf '%s' "$LIVE_ENV" > "$t/env"
+          printf '%s' "$FIREBASE_JSON" > "$t/firebase.json"
+          printf '%s' "$DEPLOY_KEY" > "$t/deploy.key"
+          put() { curl -sS --fail --ssl-reqd --netrc-file "$t/netrc" --ftp-create-dirs --retry 3 --retry-all-errors -T "$1" "ftp://$FTP_HOST/$2"; echo "uploaded $2"; }
+          put "$t/env" private/.env
+          put "$t/deploy.key" private/deploy.key
+          if [ -s "$t/firebase.json" ]; then put "$t/firebase.json" private/firebase.json; fi
+          put deploy/deploy.php public_html/deploy.php
+          put ../release.zip incoming/release.zip
+          rm -rf "$t"
+      - name: Go live
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          sum=$(sha256sum ../release.zip | cut -d' ' -f1)
+          time=$(date +%s)
+          sign=$(printf '%s' "$time.$sum" | openssl dgst -sha256 -hmac "$DEPLOY_KEY" | sed 's/.* //')
+          code=$(curl -sS -m 600 -o out.txt -w '%{http_code}' --data-urlencode "time=$time" --data-urlencode "sum=$sum" --data-urlencode "sign=$sign" "$SITE/deploy.php")
+          cat out.txt
+          test "$code" = 200 && grep -q ' live$' out.txt
+      - name: Check the site
+        run: |
+          curl -sSf --retry 5 --retry-all-errors "$SITE/up" > /dev/null
+          curl -sSf "$SITE/api/app/settings" | head -c 100
+          curl -sSf "$SITE/admin/login" > /dev/null

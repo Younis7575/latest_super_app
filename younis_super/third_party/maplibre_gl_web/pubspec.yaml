@@ -1,0 +1,6 @@
+name: maplibre_gl_web
+description: Empty stand-in. This app is not built for the web, and the real package needs a newer `image`.
+version: 0.28.1
+publish_to: none
+environment:
+  sdk: ">=3.0.0 <4.0.0"

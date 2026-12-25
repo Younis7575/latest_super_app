@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "1022720486189",
+    "project_id": "superapp-4f02e",
+    "storage_bucket": "superapp-4f02e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1022720486189:android:7324d509259e32548a41a4",
+        "android_client_info": {
+          "package_name": "com.superapp.creativeitpark"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1022720486189-p4n86fs8v025itcd8cofr05dstfhep96.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.superapp.creativeitpark",
+            "certificate_hash": "f1b7cd37a8b743922d9ec25ce884c4fce67d3532"
+          }
+        },
+        {
+          "client_id": "1022720486189-4cqrm3j6kt8joc347lemrgm9aa0rb2t3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDEThF0KHAgZBVS4nBck5O8uEOlW_VTqRE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1022720486189-4cqrm3j6kt8joc347lemrgm9aa0rb2t3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1022720486189-rff3rrr2vsgudmck2punpkstq77lvhnt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.superapp.creativeitpark"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

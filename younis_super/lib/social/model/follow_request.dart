@@ -1,0 +1,19 @@
+import 'package:fuodz/social/helper/imports/common_import.dart';
+
+class FollowRequestModel {
+  int id;
+
+  User sender;
+
+  FollowRequestModel({
+    required this.id,
+    required this.sender,
+    // required this.subCategories,
+  });
+
+  factory FollowRequestModel.fromJson(Map<String, dynamic> json) =>
+      FollowRequestModel(
+        id: json["id"],
+        sender: User.fromJson(json["followerUserDetail"]),
+      );
+}

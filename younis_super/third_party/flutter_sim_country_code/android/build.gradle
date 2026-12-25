@@ -1,0 +1,16 @@
+group 'com.example.flutter_sim_country_code'
+version '1.0-SNAPSHOT'
+
+apply plugin: 'com.android.library'
+
+android {
+    compileSdkVersion 30
+
+    defaultConfig {
+        minSdkVersion 24
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    lint {
+        disable 'InvalidPackage'
+    }
+}

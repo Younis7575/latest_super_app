@@ -1,0 +1,46 @@
+import 'package:fuodz/E-School/ui/widgets/appSettingsBlocBuilder.dart';
+
+import 'package:fuodz/E-School/Controller/appSettingsCubit.dart';
+import 'package:fuodz/E-School/ui/widgets/customAppbar.dart';
+import 'package:fuodz/E-School/utils/labelKeys.dart';
+import 'package:fuodz/E-School/utils/uiUtils.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class AboutUsScreen extends StatefulWidget {
+  const AboutUsScreen({Key? key}) : super(key: key);
+
+  @override
+  State<AboutUsScreen> createState() => _AboutUsScreenState();
+
+  static Route route(RouteSettings routeSettings) {
+    return CupertinoPageRoute(
+      builder: (_) => AboutUsScreen(),
+    );
+  }
+}
+
+class _AboutUsScreenState extends State<AboutUsScreen> {
+  final String aboutUsType = "about_us";
+
+  @override
+  void initState() {
+    super.initState();
+    Future.delayed(Duration.zero, () {
+      Get.find<AppSettingsController>().fetchAppSettings(type: aboutUsType);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Stack(
+        children: [
+          AppSettingsBlocBuilder(appSettingsType: aboutUsType),
+          CustomAppBar(title: UiUtils.getTranslatedLabel(context, aboutUsKey)),
+        ],
+      ),
+    );
+  }
+}
