@@ -21,7 +21,7 @@ return new class extends Migration
             $t->foreignId('order_id')->unique()->constrained()->cascadeOnDelete();
             $t->foreignId('driver_id')->unique()->constrained('users')->cascadeOnDelete();
             $t->json('alert');
-            $t->timestamp('expires_at');
+            $t->dateTime('expires_at');
             $t->timestamps();
         });
         Schema::create('chat_messages', function (Blueprint $t) {

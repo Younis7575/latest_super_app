@@ -108,7 +108,7 @@ return new class extends Migration
         Schema::create('fitness_notice_reads', function (Blueprint $t) {
             $t->foreignId('user_id')->constrained()->cascadeOnDelete();
             $t->foreignId('fitness_notice_id')->constrained()->cascadeOnDelete();
-            $t->timestamp('read_at');
+            $t->dateTime('read_at');
             $t->primary(['user_id', 'fitness_notice_id']);
         });
     }

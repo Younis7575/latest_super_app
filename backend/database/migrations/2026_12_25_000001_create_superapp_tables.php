@@ -94,7 +94,7 @@ return new class extends Migration
             $t->string('verification_token')->nullable();
             $t->unsignedTinyInteger('attempts')->default(0);
             $t->timestamp('verified_at')->nullable();
-            $t->timestamp('expires_at');
+            $t->dateTime('expires_at');
             $t->timestamps();
         });
         Schema::create('partner_documents', function (Blueprint $t) {
@@ -250,7 +250,7 @@ return new class extends Migration
             $t->id();
             $t->string('name');
             $t->foreignId('vendor_type_id')->constrained()->cascadeOnDelete();
-            $t->timestamp('expires_at');
+            $t->dateTime('expires_at');
             $t->boolean('is_active')->default(true);
             $t->timestamps();
         });
