@@ -7,9 +7,12 @@ plugins {
 }
 
 android {
-    // Both video players bring the same C++ runtime.
+    // Both video players bring the same C++ runtime. Compressed libraries make the APK much smaller.
     packagingOptions {
-        jniLibs { pickFirsts += ['**/libc++_shared.so'] }
+        jniLibs {
+            pickFirsts += ['**/libc++_shared.so']
+            useLegacyPackaging true
+        }
     }
 
     namespace "online.edentech.fuodz"
@@ -22,6 +25,8 @@ android {
 
     lint {
         disable 'InvalidPackage'
+        // It would need a Google Pay library that is not on the public servers.
+        checkReleaseBuilds false
     }
 
     defaultConfig {
@@ -43,6 +48,9 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig signingConfigs.debug
+            // Shrinking removes code that plugins look up by name, and stops at classes Stripe does not ship.
+            minifyEnabled false
+            shrinkResources false
 
             // useProguard true
             // proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
