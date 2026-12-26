@@ -90,7 +90,7 @@ class NewTaxiOrderEntryCollapsed extends StatelessWidget {
                     ),
                   ),
                 ],
-              ),
+              ).scrollVertical(physics: NeverScrollableScrollPhysics()),
       )
           .p20
           .color(PaintColor.bgColor)

@@ -40,7 +40,7 @@ class ForYouProducts extends StatelessWidget {
                 //
                 return CommerceProductListItem(
                   model.products[index],
-                  height: imageHeight ?? 80,
+                  height: imageHeight ?? 130,
                   // onPressed: model.productSelected,
                   // qtyUpdated: model.addToCartDirectly,
                 );

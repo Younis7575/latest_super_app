@@ -37,7 +37,7 @@ class GridViewServiceListItem extends StatelessWidget {
                       : "",
                   boxFit: BoxFit.cover,
                   width: double.infinity,
-                  height: 80,
+                  height: 110,
                 ),
               ),
 
@@ -67,7 +67,7 @@ class GridViewServiceListItem extends StatelessWidget {
 
           UiSpacer.verticalSpace(space: 10),
           //name/title
-          service.name.text.sm.medium.make().px12(),
+          service.name.text.sm.medium.maxLines(2).ellipsis.make().px12(),
           //description and price
           HStack(
             [

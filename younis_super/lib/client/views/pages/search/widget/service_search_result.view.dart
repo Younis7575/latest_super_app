@@ -4,6 +4,7 @@ import 'package:fuodz/client/view_models/main_search.vm.dart';
 import 'package:fuodz/widgets/custom_grid_view.dart';
 import 'package:fuodz/widgets/custom_list_view.dart';
 import 'package:fuodz/widgets/list_items/service.list_item.dart';
+import 'package:fuodz/widgets/list_items/item_grid_card.dart';
 import 'package:fuodz/widgets/states/search.empty.dart';
 import 'package:velocity_x/velocity_x.dart';
 
@@ -31,19 +32,23 @@ class _ServiceSearchResultViewState extends State<ServiceSearchResultView> {
             onRefresh: widget.vm.searchProducts,
             onLoading: () => widget.vm.searchProducts(initial: false),
             dataSet: widget.vm.services,
-            mainAxisSpacing: 13,
-            crossAxisSpacing: 15,
+            crossAxisCount: 2,
+            mainAxisSpacing: 14,
+            crossAxisSpacing: 14,
             isLoading: widget.vm.busy(widget.vm.services),
-            childAspectRatio: (context.screenWidth / 2.5) / 80,
+            childAspectRatio: 0.9,
             separatorBuilder: (p0, p1) => UiSpacer.vSpace(10),
             emptyWidget: EmptySearch(type: "service"),
             itemBuilder: (ctx, index) {
               final service = widget.vm.services[index];
-              return ServiceListItem(
-                service: service,
-                onPressed: widget.vm.servicePressed,
-                height: 80,
-                imgW: 60,
+              return ItemGridCard(
+                photo: (service.photos ?? []).isEmpty ? "" : service.photos!.first,
+                name: service.name,
+                shop: service.vendor.name,
+                price: service.sellPrice,
+                unit: " ${service.durationText}",
+                discount: service.showDiscount ? service.discountPercentage : 0,
+                onTap: () => widget.vm.servicePressed(service),
               );
             },
           )

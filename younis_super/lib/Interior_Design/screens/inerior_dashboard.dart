@@ -378,30 +378,24 @@ class _InteriorDashboardScreenState extends State<InteriorDashboardScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Stack(
+              Expanded(child: Stack(
+                fit: StackFit.expand,
                 children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.zero,
-                    child: InteriorPicture(
-                      imageUrl,
-                      fit: BoxFit.cover,
-                      width: double.infinity,
-                      height: 65,
-                    ),
-                  ),
+                  InteriorPicture(imageUrl, fit: BoxFit.cover),
                   Positioned(
                     top: 5,
                     right: 5,
                     child: Icon(Icons.favorite_border, color: Colors.white),
                   ),
                 ],
-              ),
+              )),
               Padding(
-                padding: const EdgeInsets.all(8.0),
+                padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: TextStyle(color: Colors.white)),
+                    Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white)),
+                    Text(price, style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
                     // Text(price, style: TextStyle(color: Colors.yellow)),
                   ],
                 ),

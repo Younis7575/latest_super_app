@@ -59,7 +59,7 @@ class EventsWidget extends StatelessWidget {
               child: CutCard( 
                 painter: RectangleCard(),
                 child: Padding(
-                  padding: const EdgeInsets.all(40),
+                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -71,11 +71,23 @@ class EventsWidget extends StatelessWidget {
                       ),
                       Text(
                         title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(color: Theme.of(context).textTheme.bodyMedium!.color,)
                       ),
                       addVerticalSpace(Dimensions.heightSize * 0.6),
-                      Html(
-                        data: details,
+                      Flexible(
+                        child: Html(
+                          data: details,
+                          style: {
+                            'body': Style(
+                              margin: Margins.zero,
+                              textAlign: TextAlign.center,
+                              maxLines: 2,
+                              textOverflow: TextOverflow.ellipsis,
+                            ),
+                          },
+                        ),
                       ),
                     ],
                   ),

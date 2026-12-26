@@ -4,6 +4,7 @@ import 'package:fuodz/client/view_models/main_search.vm.dart';
 import 'package:fuodz/widgets/custom_grid_view.dart';
 import 'package:fuodz/widgets/custom_list_view.dart';
 import 'package:fuodz/widgets/list_items/dynamic_product.list_item.dart';
+import 'package:fuodz/widgets/list_items/item_grid_card.dart';
 import 'package:fuodz/widgets/states/search.empty.dart';
 import 'package:velocity_x/velocity_x.dart';
 
@@ -31,18 +32,22 @@ class _ProductSearchResultViewState extends State<ProductSearchResultView> {
             onRefresh: widget.vm.searchProducts,
             onLoading: () => widget.vm.searchProducts(initial: false),
             dataSet: widget.vm.products,
-            mainAxisSpacing: 0,
-            crossAxisSpacing: 0,
+            crossAxisCount: 2,
+            mainAxisSpacing: 14,
+            crossAxisSpacing: 14,
             isLoading: widget.vm.busy(widget.vm.products),
-            childAspectRatio: (context.screenWidth / 2.5) / 100,
+            childAspectRatio: 0.9,
             emptyWidget: EmptySearch(type: "product"),
             separatorBuilder: (p0, p1) => UiSpacer.vSpace(0),
             itemBuilder: (ctx, index) {
               final product = widget.vm.products[index];
-              return DynamicProductListItem(
-                product,
-                onPressed: widget.vm.productSelected,
-                h: 100,
+              return ItemGridCard(
+                photo: product.photo,
+                name: product.name,
+                shop: product.vendor.name,
+                price: product.sellPrice,
+                discount: product.showDiscount ? product.discountPercentage : 0,
+                onTap: () => widget.vm.productSelected(product),
               );
             },
           )

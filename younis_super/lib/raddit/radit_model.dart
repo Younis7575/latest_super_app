@@ -94,6 +94,8 @@ class RaditPostModel {
   bool isUpvoted;
   bool isDownvoted;
   final List<dynamic> comments;
+  final String authorPhoto;
+  final DateTime? createdAt;
 
   RaditPostModel({
     required this.id,
@@ -102,6 +104,8 @@ class RaditPostModel {
     required this.subreddit,
     required this.content,
     this.imageUrl,
+    this.authorPhoto = '',
+    this.createdAt,
     required this.category,
     this.upvotes = 0,
     this.downvotes = 0,
@@ -118,6 +122,8 @@ class RaditPostModel {
       subreddit: '',
       content: json['description'],
       imageUrl: json['imageURL'],
+      authorPhoto: json['userPhoto'] ?? '',
+      createdAt: DateTime.tryParse('${json['timeString']}'),
       category: '',
       upvotes: json['numLikes'],
       downvotes: json['numDownvotes'],

@@ -336,5 +336,9 @@ IconData iconOf(String? name) =>
       'desk': Icons.desk,
       'table_bar': Icons.table_bar,
       'yard': Icons.yard,
+      'light': Icons.light,
+      'kitchen': Icons.kitchen,
+      'crop_square': Icons.crop_square,
+      'local_laundry_service': Icons.local_laundry_service,
     }[name] ??
     Icons.auto_awesome;

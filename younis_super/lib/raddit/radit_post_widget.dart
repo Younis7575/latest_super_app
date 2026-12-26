@@ -125,6 +125,7 @@
 //   }
 // }
 
+import 'package:timeago/timeago.dart' as timeago;
 import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/constants/ui_data/custom_laywer_card.dart';
@@ -158,10 +159,10 @@ class RaditPostWidget extends StatelessWidget {
                   children: [
                     // Circular Avatar
                     CircleAvatar(
-                      backgroundImage: NetworkImage(
-                        'https://via.placeholder.com/150', // Placeholder image for author
-                      ),
+                      backgroundColor: Colors.grey.shade800,
+                      foregroundImage: post.authorPhoto.isEmpty ? null : NetworkImage(post.authorPhoto),
                       radius: 20,
+                      child: Icon(Icons.person, color: Colors.white),
                     ),
                     SizedBox(width: 8),
                     // Author Name and Time
@@ -176,7 +177,7 @@ class RaditPostWidget extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          '2 hours ago', // Replace with actual post time
+                          post.createdAt == null ? '' : timeago.format(post.createdAt!),
                           style: TextStyle(
                             color: Colors.grey,
                             fontSize: 12,

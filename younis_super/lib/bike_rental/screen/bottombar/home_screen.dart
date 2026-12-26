@@ -314,11 +314,11 @@ LocationController lController = Get.put(LocationController());
                               ),
                               Row(
                                 children: [
-                                  Text("Featured Bikes".tr, style: TextStyle(fontFamily: FontFamily.europaBold, color:   PaintColor.textColor, fontSize: 18)),
+                                  Text("Featured Vehicles".tr, style: TextStyle(fontFamily: FontFamily.europaBold, color:   PaintColor.textColor, fontSize: 18)),
                                   Spacer(),
                                   banner.featureCar.isEmpty ? SizedBox() : TextButton(
                                       onPressed: () {
-                                        Get.to(AvailableCarScreen(title: 'Featured Bikes'.tr));
+                                        Get.to(AvailableCarScreen(title: 'Featured Vehicles'.tr));
                                       },
                                       child: Text("View all".tr, style: TextStyle(fontFamily: FontFamily.europaWoff, color:PaintColor.textColor, fontSize: 15))),
                                 ],
@@ -326,7 +326,7 @@ LocationController lController = Get.put(LocationController());
                               SizedBox(
                                 height: 330,
                                 width: Get.size.width,
-                                child:  banner.featureCar.isEmpty ? ematyCar(title: 'Featured Bikes'.tr,colors:   PaintColor.textColor) :  ListView.builder(
+                                child:  banner.featureCar.isEmpty ? ematyCar(title: 'Featured Vehicles'.tr,colors:   PaintColor.textColor) :  ListView.builder(
                                   itemCount: banner.featureCar.length,
                                   scrollDirection: Axis.horizontal,
                                   physics: BouncingScrollPhysics(),
@@ -518,18 +518,18 @@ LocationController lController = Get.put(LocationController());
 
                               Row(
                                 children: [
-                                  Text("Bike recommendation".tr, style: TextStyle(fontFamily: FontFamily.europaBold, color:   PaintColor.textColor, fontSize: 18)),
+                                  Text("Vehicle recommendation".tr, style: TextStyle(fontFamily: FontFamily.europaBold, color:   PaintColor.textColor, fontSize: 18)),
                                   Spacer(),
                                   banner.recommendCar.isEmpty ? SizedBox() : TextButton(
                                     onPressed: () {
-                                      Get.to(recommendScreen(title: 'Bike recommendation'.tr));
+                                      Get.to(recommendScreen(title: 'Vehicle recommendation'.tr));
                                     },
                                     child: Text("View all".tr, style: TextStyle(fontFamily: FontFamily.europaWoff, color:PaintColor.textColor, fontSize: 15,),),),
                                 ],
                               ),
                               banner.recommendCar.isEmpty ? Padding(
                                 padding: const EdgeInsets.symmetric(vertical: 10),
-                                child: ematyCar(title: 'Bike recommendation'.tr,colors:   PaintColor.textColor),
+                                child: ematyCar(title: 'Vehicle recommendation'.tr,colors:   PaintColor.textColor),
                               ) : ListView.builder(
                                 itemCount: banner.recommendCar.length,
                                 shrinkWrap: true,
@@ -823,7 +823,7 @@ LocationController lController = Get.put(LocationController());
                 ),
               ),
             ),
-            Text("Featured Bikes".tr, style: TextStyle(fontFamily: FontFamily.europaBold, color:   PaintColor.textColor, fontSize: 18)),
+            Text("Featured Vehicles".tr, style: TextStyle(fontFamily: FontFamily.europaBold, color:   PaintColor.textColor, fontSize: 18)),
             Container(
               height: 330,
               width: Get.width,
@@ -1059,7 +1059,7 @@ LocationController lController = Get.put(LocationController());
                 },
               ),
             ),
-            Text("Bike recommendation".tr, style: TextStyle(fontFamily: FontFamily.europaBold, color:   PaintColor.textColor, fontSize: 18)),
+            Text("Vehicle recommendation".tr, style: TextStyle(fontFamily: FontFamily.europaBold, color:   PaintColor.textColor, fontSize: 18)),
             // carRecomendationShimmer( ),
           ],
         ),

@@ -55,9 +55,9 @@ class _GroceryProductListItemState extends State<GroceryProductListItem> {
                   tag: widget.product.heroTag ?? widget.product.id,
                   child: CustomImage(
                     imageUrl: widget.product.photo,
-                    boxFit: BoxFit.contain,
+                    boxFit: BoxFit.cover,
                     width: double.infinity,
-                    height: 50,
+                    height: 66,
                   ),
                 ),
                 //
@@ -72,16 +72,12 @@ class _GroceryProductListItemState extends State<GroceryProductListItem> {
 
             VStack(
               [
-                "${widget.product.name}"
-                    .text
-                    .light
-                    .size(14)
-                    .minFontSize(8)
-                    .maxFontSize(11)
-                    .maxLines(widget.product.showDiscount ? 1 : 2)
-                    .overflow(TextOverflow.ellipsis)
-                    .make()
-                    .expand(),
+                Text(
+                  widget.product.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 12),
+                ),
 
                 //discounted price
                 CustomVisibilty(
@@ -108,7 +104,7 @@ class _GroceryProductListItemState extends State<GroceryProductListItem> {
                   ).pOnly(top: Vx.dp4),
                 ),
               ],
-            ).p8().expand(),
+            ).pOnly(left: 8, right: 8, top: 5).expand(),
 
             VStack(
               [

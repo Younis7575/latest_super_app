@@ -48,8 +48,8 @@ class CommerceProductListItem extends StatelessWidget {
                 CustomImage(
                   imageUrl: "${product.photo}",
                   width: double.infinity,
-                  height: 50,
-                  boxFit: boxFit ?? BoxFit.contain,
+                  height: height ?? 80,
+                  boxFit: boxFit ?? BoxFit.cover,
                 ).box.slate100.color(PaintColor.tranColor).make(),
 
                 // Fav icon
@@ -64,22 +64,16 @@ class CommerceProductListItem extends StatelessWidget {
 
             VStack(
               [
-                // Name with horizontal scroll
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Container(
-                    child: "${product.name}"
-                        .text
-                        .medium
-                        .size(14)
-                        .maxLines(1) // Ensure it stays on one line
-                        .minFontSize(14)
-                        .maxFontSize(14)
-                        .overflow(
-                            TextOverflow.visible) // Allow text to overflow
-                        .make(),
-                  ),
-                ),
+                // Name on one line, "…" when it is longer than the card
+                "${product.name}"
+                    .text
+                    .medium
+                    .size(14)
+                    .maxLines(1)
+                    .minFontSize(14)
+                    .maxFontSize(14)
+                    .ellipsis
+                    .make(),
 
                 // Wrap with vendor name (if needed)
                 // "${product.vendor.name}".text.make(),

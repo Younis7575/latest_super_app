@@ -27,7 +27,10 @@ class RecentOrderViewModel extends OrdersViewModel {
     var user = await AuthServices.getCurrentUser();
     // try {
     orders = await orderRequest.getOrders(
-      params: {"user_id": user.id.toString()},
+      params: {
+        "user_id": user.id.toString(),
+        if (vendorType != null) "vendor_type_id": vendorType!.id,
+      },
     );
     clearErrors();
 

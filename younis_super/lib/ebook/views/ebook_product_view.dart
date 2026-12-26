@@ -66,21 +66,36 @@ class BooksByCategoryScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Image.network(
-                              '${Api.webURL}/assets/uploads/ebooks/poster/' +
-                                  '${book.poster}',
-                              width: 50,
-                              height: 50,
-                            ),
-                            SizedBox(height: 8),
-                            Text(
-                              book.name ?? 'No Name',
-                              style: TextStyle(
-                                color: Theme.of(context).textTheme.bodyMedium!.color,
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(6),
+                              child: Image.network(
+                                '${Api.webURL}/assets/uploads/ebooks/poster/${book.poster}',
+                                width: double.infinity,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, __, ___) => const Icon(Icons.menu_book_outlined, size: 40),
                               ),
                             ),
+                          ),
+                        ),
+                            SizedBox(height: 8),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 12),
+                              child: Text(
+                                book.name ?? 'No Name',
+                                textAlign: TextAlign.center,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: Theme.of(context).textTheme.bodyMedium!.color,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 12),
                           ],
                         ),
                       ),

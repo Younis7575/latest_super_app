@@ -25,5 +25,8 @@ class DatabaseSeeder extends Seeder
             }
         }
         $this->call(HubSeeder::class);
+        if (! app()->runningUnitTests()) {
+            $this->call(FillSeeder::class);
+        }
     }
 }

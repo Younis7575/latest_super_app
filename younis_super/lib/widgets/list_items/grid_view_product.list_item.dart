@@ -42,7 +42,7 @@ class GridViewProductListItem extends StatelessWidget {
                 tag: product.heroTag ?? product.id,
                 child: CustomImage(
                   imageUrl: product.photo,
-                  boxFit: BoxFit.contain,
+                  boxFit: BoxFit.cover,
                   width: double.infinity,
                   height: Vx.dp64 * 1.2,
                 ),
@@ -75,11 +75,11 @@ class GridViewProductListItem extends StatelessWidget {
                   .minFontSize(10)
                   .maxLines(1)
                   .overflow(TextOverflow.ellipsis)
-                  .color(PaintColor.bgColor)
+                  .color(PaintColor.textColor)
                   .make(),
               product.vendor.name.text.xs
                   .maxLines(1)
-                  .color(PaintColor.bgColor)
+                  .color(PaintColor.textColor)
                   .overflow(TextOverflow.ellipsis)
                   .make(),
 
@@ -95,7 +95,7 @@ class GridViewProductListItem extends StatelessWidget {
                           .currencyValueFormat()
                           .text
                           .sm
-                          .color(PaintColor.bgColor)
+                          .color(PaintColor.textColor)
                           .semiBold
                           .make(),
                     ],
@@ -109,7 +109,7 @@ class GridViewProductListItem extends StatelessWidget {
             ],
           ).p8(),
         ],
-      ).material().box.makeCentered().onInkTap(
+      ).material(color: Colors.transparent).box.make().onInkTap(
             () => this.onPressed(this.product),
           ),
     );

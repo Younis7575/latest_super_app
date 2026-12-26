@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/constants/ui_data/donate_card.dart';
@@ -37,9 +38,19 @@ class DonateCardWidget extends StatelessWidget {
         child: CutCard(
           painter: CustomDonateCard(), 
           child: Padding(
-            padding: const EdgeInsets.only(left: 40,right: 40,top: 35,bottom: 70),
+            padding: const EdgeInsets.only(left: 24, right: 24, top: 24, bottom: 36),
             child: Column(
               children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: CachedNetworkImage(
+                    imageUrl: img,
+                    height: 160,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    errorWidget: (_, __, ___) => const SizedBox.shrink(),
+                  ),
+                ),
                 Container( 
                   margin: const EdgeInsets.all(10),
                   child: Column(

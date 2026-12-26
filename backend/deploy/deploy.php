@@ -69,6 +69,11 @@ try {
         $run('db:seed', ['--force' => true]);
         touch("$home/private/seeded");
     }
+    // Also once: more sample entries for a site that was filled before FillSeeder existed.
+    if (! is_file("$home/private/seeded-2")) {
+        $run('db:seed', ['--class' => 'FillSeeder', '--force' => true]);
+        touch("$home/private/seeded-2");
+    }
     // A table for sessions and cache is in the migrations; settings are read once and kept.
     foreach (['config:cache', 'route:cache', 'view:cache', 'event:cache', 'filament:cache-components'] as $c) {
         $run($c);

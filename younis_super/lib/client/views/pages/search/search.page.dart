@@ -71,7 +71,7 @@ class SearchPage extends StatelessWidget {
                         } else if (searchResult.vendor.vendorType.isCommerce) {
                           return CommerceProductListItem(
                             searchResult,
-                            height: 80,
+                            height: 130,
                           );
                         } else {
                           //regular views
@@ -131,7 +131,7 @@ class SearchPage extends StatelessWidget {
                                   .vendor.vendorType.isCommerce) {
                                 return CommerceProductListItem(
                                   searchResult,
-                                  height: 80,
+                                  height: 130,
                                 );
                               } else {
                                 //regular views
@@ -181,7 +181,7 @@ class SearchPage extends StatelessWidget {
                               //regular views
                               return CommerceProductListItem(
                                 searchResult,
-                                height: 80,
+                                height: 130,
                               );
                             } else if (searchResult is Service) {
                               return GridViewServiceListItem(

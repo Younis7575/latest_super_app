@@ -67,21 +67,33 @@ class EbookHomeScreen extends StatelessWidget {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Image.network(
-                          controller.bookCategory.value.data![index].photo!,
-                          width: 40,
-                          height: 40,
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(6),
+                              child: Image.network(
+                                controller.bookCategory.value.data![index].photo ?? "",
+                                width: double.infinity,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, __, ___) => const Icon(Icons.menu_book_outlined, size: 40),
+                              ),
+                            ),
+                          ),
                         ),
                         SizedBox(height: 8),
                         Text(
                           controller.bookCategory.value.data![index].name.toString(),
                           textAlign: TextAlign.center,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             color: Theme.of(context).textTheme.bodyMedium!.color,
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
+                        const SizedBox(height: 12),
                       ],
                     ),
                   ),

@@ -123,7 +123,7 @@ class CustomGridView extends StatelessWidget {
       return GridView.count(
        crossAxisCount: crossAxisCount,
         children: this.items ?? [],
-        padding: this.padding,
+        padding: this.padding ?? (this.noScrollPhysics ? EdgeInsets.zero : null),
         physics: this.noScrollPhysics ? NeverScrollableScrollPhysics() : null,
         shrinkWrap: true,
         reverse: this.reversed,
@@ -137,7 +137,7 @@ class CustomGridView extends StatelessWidget {
         crossAxisSpacing: this.crossAxisSpacing,
         mainAxisSpacing: this.mainAxisSpacing,
       ),
-      padding: this.padding,
+      padding: this.padding ?? (this.noScrollPhysics ? EdgeInsets.zero : null),
       physics: this.noScrollPhysics ? NeverScrollableScrollPhysics() : null,
       shrinkWrap: true,
       itemBuilder: this.itemBuilder,

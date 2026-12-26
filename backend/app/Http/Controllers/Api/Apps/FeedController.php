@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Apps;
 use App\Http\Controllers\Controller;
 use App\Models\FeedMark;
 use App\Models\FeedPost;
+use App\Support\Present;
 use Illuminate\Http\Request;
 
 /** Twitter, Instagram and Reddit mini apps. Field names are the ones the app stored on the phone before. */
@@ -13,7 +14,7 @@ class FeedController extends Controller
     public function index(Request $r, string $app)
     {
         $me = $r->user('sanctum')?->id ?? 0;
-        $visible = fn () => FeedPost::where('app', $app)->where('is_active', true)
+        $visible = fn () => FeedPost::with('user:id,photo')->where('app', $app)->where('is_active', true)
             ->whereDoesntHave('marks', fn ($q) => $q->where('user_id', $me)->where('kind', 'hide'))
             ->withCount([
                 'replies as replies_count' => fn ($q) => $q->where('is_active', true),
@@ -29,6 +30,7 @@ class FeedController extends Controller
 
         return ['data' => $all->map(fn (FeedPost $p) => [
             'tweetId' => $p->id, 'linkedTweetId' => $p->parent_id, 'userShortName' => $p->short_name, 'userLongName' => $p->long_name,
+            'userPhoto' => $p->user?->photo ? Present::image($p->user->photo) : '',
             'timeString' => $p->created_at->utc()->toIso8601ZuluString(), 'description' => $p->body, 'imageURL' => $p->image_url === '' || str_starts_with($p->image_url, 'http') ? $p->image_url : asset($p->image_url),
             'numComments' => $p->replies_count, 'numRetweets' => $p->reposts_count, 'numLikes' => $p->likes_count, 'numDownvotes' => $p->downs_count,
             'isFavorited' => (int) in_array('save', $mine[$p->id] ?? []),

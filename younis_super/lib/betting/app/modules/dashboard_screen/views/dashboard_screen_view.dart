@@ -139,7 +139,10 @@ class DashboardScreenView extends GetView<DashboardScreenController> {
                       const SizedBox(
                         height: 20.0,
                       ),
-                      AutoScaleTabBarView(children: [
+                      AutoScaleTabBarView(
+                          // Its height is measured only once, so it starts again when the matches arrive.
+                          key: ValueKey('${logic.data.matches?.length}-${logic.data.upComMatche?.length}'),
+                          children: [
                         ListView.builder(
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),

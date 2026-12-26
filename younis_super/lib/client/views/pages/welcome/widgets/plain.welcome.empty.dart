@@ -7,7 +7,6 @@ import 'package:fuodz/services/navigation.service.dart';
 import 'package:fuodz/utils/ui_spacer.dart';
 import 'package:fuodz/utils/utils.dart';
 import 'package:fuodz/client/view_models/welcome.vm.dart';
-import 'package:fuodz/client/views/pages/vendor/widgets/banners.view.dart';
 import 'package:fuodz/client/views/pages/vendor/widgets/section_vendors.view.dart';
 import 'package:fuodz/client/views/shared/widgets/section_coupons.view.dart';
 import 'package:fuodz/widgets/cards/custom.visibility.dart';
@@ -104,15 +103,6 @@ class _PlainEmptyWelcomeState extends State<PlainEmptyWelcome> {
               ],
             ).p20(),
 
-            //botton banner
-            CustomVisibilty(
-              visible: HomeScreenConfig.showBannerOnHomeScreen &&
-                  !HomeScreenConfig.isBannerPositionTop,
-              child: Banners(
-                null,
-                featured: true,
-              ).py12(),
-            ),
 
             //coupons
             SectionCouponsView(

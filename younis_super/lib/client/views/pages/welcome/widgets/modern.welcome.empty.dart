@@ -5,7 +5,6 @@ import 'package:fuodz/constants/home_screen.config.dart';
 import 'package:fuodz/client/models/search.dart';
 import 'package:fuodz/services/navigation.service.dart';
 import 'package:fuodz/client/view_models/welcome.vm.dart';
-import 'package:fuodz/client/views/pages/vendor/widgets/banners.view.dart';
 import 'package:fuodz/client/views/pages/vendor/widgets/section_vendors.view.dart';
 import 'package:fuodz/client/views/pages/welcome/widgets/welcome_header.section.dart';
 import 'package:fuodz/client/views/shared/widgets/section_coupons.view.dart';
@@ -38,16 +37,6 @@ class ModernEmptyWelcome extends StatelessWidget {
               child: WalletManagementView().px20().py16(),
             ),
 
-            //top banner
-            CustomVisibilty(
-              visible: (HomeScreenConfig.showBannerOnHomeScreen &&
-                  HomeScreenConfig.isBannerPositionTop),
-              child: Banners(
-                null,
-                featured: true,
-                padding: 6,
-              ),
-            ),
             //
             VStack(
               [
@@ -88,15 +77,6 @@ class ModernEmptyWelcome extends StatelessWidget {
               ],
             ).p20(),
 
-            //botton banner
-            CustomVisibilty(
-              visible: HomeScreenConfig.showBannerOnHomeScreen &&
-                  !HomeScreenConfig.isBannerPositionTop,
-              child: Banners(
-                null,
-                featured: true,
-              ).py12(),
-            ),
             //coupons
             SectionCouponsView(
               null,

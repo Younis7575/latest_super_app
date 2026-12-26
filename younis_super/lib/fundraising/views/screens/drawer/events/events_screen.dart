@@ -239,7 +239,7 @@ class EventsScreen extends StatelessWidget {
               tag: '',
               title: data[index].title,
               details: (data[index].details).length > 34
-                  ? data[index].details.substring(0, 34)
+                  ? data[index].details.substring(0, 34) + "…"
                   : data[index].details,
               date:
                   DateFormat("d MMM").format(data[index].createdAt).toString(),

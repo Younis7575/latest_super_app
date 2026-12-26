@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/api.dart';
 import 'package:fuodz/fundraising/backend/utils/custom_loading_api.dart';
 import 'package:fuodz/fundraising/controller/dashboard/dashbaord_controller.dart';
 import 'package:flutter/material.dart';
@@ -58,7 +59,7 @@ class _FundraisingDashboardScreenState
                                       60
                                   ? controller.dashbaordModel.campaigns!
                                       .data[index].desc
-                                      .substring(0, 60)
+                                      .substring(0, 60) + "…"
                                   : controller.dashbaordModel.campaigns!
                                       .data[index].desc,
                               goal: double.parse(controller.dashbaordModel
@@ -68,7 +69,7 @@ class _FundraisingDashboardScreenState
                                     .raised,
                               ),
                               img:
-                                  "${controller.dashbaordModel.campaigns!.data[index].image}",
+                                  "${Api.baseUrl}/../${controller.dashbaordModel.campaigns!.data[index].image}",
                             );
 
                             // _homelessPeopleWidget(context),

@@ -41,9 +41,8 @@ class NearbyVendorsViewModel extends MyBaseViewModel {
 
   //
   fetchTopVendors() async {
-    if (LocationService.currenctAddress?.coordinates?.latitude == null) {
-      return;
-    } else {
+    // Without a location the shops still show, just not sorted by distance; they load again once it is known.
+    if (LocationService.currenctAddress?.coordinates?.latitude != null) {
       locationStreamSubscription?.cancel();
     }
 
