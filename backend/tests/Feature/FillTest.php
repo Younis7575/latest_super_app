@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\HubApp;
+use App\Models\HubEntry;
 use App\Models\HubItem;
 use App\Models\Order;
 use App\Models\Product;
@@ -22,7 +23,7 @@ class FillTest extends TestCase
 
     public function test_it_fills_the_shops_once_and_every_picture_exists(): void
     {
-        config(['demo.enabled' => true, 'demo.password' => 'only-for-tests']);
+        config(['demo.enabled' => true]);
         $this->seed(DatabaseSeeder::class);
         $before = Product::count();
         // Something the owner changed must stay as it is.
@@ -45,6 +46,7 @@ class FillTest extends TestCase
         foreach (HubApp::whereIn('kind', $orders)->with('vendorType')->get() as $app) {
             $this->assertGreaterThanOrEqual(2, $app->entries()->where('user_id', $me->id)->where('type', $app->kind)->count(), $app->vendorType->slug);
         }
+        $this->assertSame('done', HubEntry::where('title', 'Water the plants')->value('status'));
         $this->assertGreaterThan(0, (float) Wallet::where('user_id', $me->id)->value('balance'));
 
         foreach (Product::all()->concat(Service::all()) as $x) {

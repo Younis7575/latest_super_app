@@ -346,7 +346,7 @@ class FillSeeder extends Seeder
             }
             $join($a);
             foreach ($rows as $row) {
-                $e = $a->entries()->create(['user_id' => $u->id, 'type' => $type, 'code' => Str::upper(Str::random(10)), 'status' => 'pending'] + array_diff_key($row, ['ago' => 1]));
+                $e = $a->entries()->create(['user_id' => $u->id, 'type' => $type, 'code' => Str::upper(Str::random(10))] + array_diff_key($row, ['ago' => 1]) + ['status' => 'pending']);
                 $e->forceFill(['created_at' => $t = now()->subDays($row['ago'] ?? 0)->subHours(2), 'updated_at' => $t])->saveQuietly();
             }
         };
