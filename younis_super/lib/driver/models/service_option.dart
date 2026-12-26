@@ -2,12 +2,13 @@
 //
 //     final serviceOption = serviceOptionFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 import 'package:supercharged/supercharged.dart';
 
 ServiceOption serviceOptionFromJson(String str) =>
-    ServiceOption.fromJson(json.decode(str));
+    ServiceOption.fromJson(Safe.map(json.decode(str)));
 
 String serviceOptionToJson(ServiceOption data) => json.encode(data.toJson());
 
@@ -35,15 +36,15 @@ class ServiceOption {
   });
 
   factory ServiceOption.fromJson(Map<String, dynamic> json) => ServiceOption(
-        id: json["id"],
-        name: json["name"],
-        description: json["description"] ?? "",
-        price: json["price"] == null ? 0 : json["price"].toString().toDouble()!,
-        serviceOptionGroupId: json["service_option_group_id"],
-        vendorId: json["vendor_id"],
-        formattedDate: json["formatted_date"],
-        formattedUpdatedDate: json["formatted_updated_date"],
-        photo: json["photo"],
+        id: Safe.integer(json["id"]),
+        name: Safe.str(json["name"]),
+        description: Safe.str(json["description"] ?? ""),
+        price: json["price"] == null ? 0 : Safe.dbl(json["price"]),
+        serviceOptionGroupId: Safe.integer(json["service_option_group_id"]),
+        vendorId: Safe.integer(json["vendor_id"]),
+        formattedDate: Safe.str(json["formatted_date"]),
+        formattedUpdatedDate: Safe.str(json["formatted_updated_date"]),
+        photo: Safe.str(json["photo"]),
       );
 
   Map<String, dynamic> toJson() => {

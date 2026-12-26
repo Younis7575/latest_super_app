@@ -54,7 +54,7 @@ class BigHomeCard extends StatelessWidget {
                 Text(
                   "The Classic", 
                   style: TextStyle(
-                    fontFamily: 'Arial',
+                    fontFamily: 'Nunito_regular',
                     fontSize: 25,
                     fontWeight: FontWeight.normal,
                     color: PaintColor.textColor,

@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/data/models/studyMaterial.dart';
 import 'package:fuodz/E-School/ui/widgets/downloadFileButton.dart';
 import 'package:fuodz/E-School/ui/widgets/noDataContainer.dart';
@@ -30,17 +31,13 @@ class _FilesContainerState extends State<FilesContainer> {
         },
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 15.0),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            color: Theme.of(context).scaffoldBackgroundColor,
-            boxShadow: [
+          decoration: ShapeDecoration(color: Theme.of(context).scaffoldBackgroundColor, shadows: [
               BoxShadow(
-                color: Theme.of(context).colorScheme.secondary.withOpacity(0.1),
+                color: Colors.transparent,
                 offset: const Offset(5, 5),
                 blurRadius: 10,
               )
-            ],
-          ),
+            ], shape: CutBorder(cut: 9)),
           height: 60,
           width: MediaQuery.of(context).size.width * (0.85),
           child: LayoutBuilder(

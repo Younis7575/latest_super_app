@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
@@ -243,7 +244,7 @@ class _SearchScreen extends State<SearchScreen> {
 
   List<LocationSuggestion> locationFromJson(String str) =>
       List<LocationSuggestion>.from(
-          json.decode(str).map((x) => LocationSuggestion.fromJson(x)));
+          Safe.list(json.decode(str)).map((x) => LocationSuggestion.fromJson(Safe.map(x))));
 
   // get saved locations from shared pref
   getSavedLocation() async {

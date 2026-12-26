@@ -1,5 +1,8 @@
 // ignore_for_file: prefer_typing_uninitialized_variables, empty_catches
 
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/carlink/utils/light_scaffold.dart';
 import 'dart:convert';
 import 'package:fuodz/carlink/utils/common.dart';
@@ -169,35 +172,21 @@ class _AddCarGalleryScreenState extends State<AddCarGalleryScreen> {
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       floatingActionButton: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10),
-        child: eButton == true ?  ElevatedButton(
-          style: ElevatedButton.styleFrom(
-              backgroundColor: onbordingBlue,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-              fixedSize: Size(Get.width, 50)
-          ),
-          onPressed: () {
+        child: eButton == true ?  ElevatedButton(style: SuperLook.button.copyWith(fixedSize: WidgetStatePropertyAll(Size(Get.width, 50))), onPressed: () {
             if(_formKey.currentState!.validate() && image.isNotEmpty){
               addCar(widget.id, widget.uid == "0" ? "0": id['id'], image.length.toString()).then((value) {
                 if(value['ResponseCode'] == "200"){
                   listCar(widget.uid == "0" ? "0": id['id']);
                   Get.back();
-                  Fluttertoast.showToast(msg: value['ResponseMsg']);
+                  Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                 } else{
-                  Fluttertoast.showToast(msg: value['ResponseMsg']);
+                  Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                 }
               });
             } else{
               Fluttertoast.showToast(msg: 'Please Pick your Image!!!');
             }
-          },
-          child:  Text('Add Car Gallery'.tr,style: const TextStyle(color: Colors.white,fontFamily: FontFamily.europaBold)),
-        ) : load ? loader() : ElevatedButton(
-          style: ElevatedButton.styleFrom(
-              backgroundColor: onbordingBlue,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-              fixedSize: Size(Get.width, 50)
-          ),
-          onPressed: () {
+          }, child:  Text('Add Car Gallery'.tr,style: const TextStyle(color: Colors.white,fontFamily: FontFamily.europaBold))) : load ? loader() : ElevatedButton(style: SuperLook.button.copyWith(fixedSize: WidgetStatePropertyAll(Size(Get.width, 50))), onPressed: () {
             var size = editImage.length + image.length;
               if(size >= 1){
                 setState(() {
@@ -210,20 +199,18 @@ class _AddCarGalleryScreenState extends State<AddCarGalleryScreen> {
                       load = false;
                     });
                     Get.back();
-                    Fluttertoast.showToast(msg: value['ResponseMsg']);
+                    Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                   } else{
-                    Fluttertoast.showToast(msg: value['ResponseMsg']);
+                    Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                   }
                 });
               } else {
                 Fluttertoast.showToast(msg: 'Please Pick your Image!!');
               }
-          },
-          child:  Text('Update Car Gallery'.tr,style: const TextStyle(color: Colors.white,fontFamily: FontFamily.europaBold)),
-        ),
+          }, child:  Text('Update Car Gallery'.tr,style: const TextStyle(color: Colors.white,fontFamily: FontFamily.europaBold))),
       ),
       appBar: AppBar(
-        backgroundColor: onbordingBlue,
+        backgroundColor: SuperLook.bar,
         elevation: 0,
         centerTitle: true,
         title:  Text('${'Car Edit'.tr} ${widget.carTitle}',style: const TextStyle(color: Colors.white,fontFamily: FontFamily.europaBold,fontSize: 18)),
@@ -251,7 +238,7 @@ class _AddCarGalleryScreenState extends State<AddCarGalleryScreen> {
                             padding: const EdgeInsets.all(13),
                             child: Column(
                               children: [
-                                 Text("From where do you want to take the photo?".tr, style: const TextStyle(fontFamily: FontFamily.europaBold, fontSize: 20, color: Colors.black),),
+                                 Text("From where do you want to take the photo?".tr, style: const TextStyle(fontFamily: FontFamily.europaBold, fontSize: 20, color: Colors.white),),
                                 const SizedBox(height: 15),
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
@@ -270,7 +257,7 @@ class _AddCarGalleryScreenState extends State<AddCarGalleryScreen> {
                                           }
                                           Get.back();
                                         },
-                                        child:  Text("Gallery".tr, style: const TextStyle(fontFamily: FontFamily.europaBold, fontSize: 15, color: Colors.black),),
+                                        child:  Text("Gallery".tr, style: const TextStyle(fontFamily: FontFamily.europaBold, fontSize: 15, color: Colors.white),),
                                       ),
                                     ),
                                     const SizedBox(width: 13),
@@ -288,7 +275,7 @@ class _AddCarGalleryScreenState extends State<AddCarGalleryScreen> {
                                           }
                                           Get.back();
                                         },
-                                        child:  Text("Camera".tr, style: const TextStyle(fontFamily: FontFamily.europaBold, fontSize: 15, color: Colors.black),),
+                                        child:  Text("Camera".tr, style: const TextStyle(fontFamily: FontFamily.europaBold, fontSize: 15, color: Colors.white),),
                                       ),
                                     ),
                                   ],
@@ -304,10 +291,7 @@ class _AddCarGalleryScreenState extends State<AddCarGalleryScreen> {
                     height: 40,
                     width: 120,
                     margin: const EdgeInsets.symmetric(vertical: 13),
-                    decoration: BoxDecoration(
-                        border: Border.all(color: onbordingBlue),
-                        borderRadius: BorderRadius.circular(10)
-                    ),
+                    decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: onbordingBlue), cut: 9)),
                     child:  Center(child: Text("Choose Files".tr, style: TextStyle(color: onbordingBlue, fontFamily: FontFamily.europaBold),)),
                   ),
                 ),
@@ -322,10 +306,7 @@ class _AddCarGalleryScreenState extends State<AddCarGalleryScreen> {
                          height: 180,
                          width: 165,
                          margin: const EdgeInsets.only(bottom: 10),
-                         decoration: BoxDecoration(
-                             borderRadius: BorderRadius.circular(10),
-                             image: DecorationImage(image: NetworkImage('${Config.imgUrl}${editImage[i]}'),fit: BoxFit.cover)
-                         ),
+                         decoration: ShapeDecoration(image: DecorationImage(image: NetworkImage('${Config.imgUrl}${editImage[i]}'),fit: BoxFit.cover), shape: CutBorder(cut: 9)),
                        ),
                        Positioned(
                          right: -2,
@@ -340,7 +321,7 @@ class _AddCarGalleryScreenState extends State<AddCarGalleryScreen> {
                              height: 26,
                              width: 26,
                              decoration: BoxDecoration(
-                               color: onbordingBlue,
+                               color: SuperLook.raised,
                                shape: BoxShape.circle,
                              ),
                              child: const Center(child: Icon(Icons.close, color: Colors.white, size: 18,)),
@@ -356,10 +337,7 @@ class _AddCarGalleryScreenState extends State<AddCarGalleryScreen> {
                           height: 180,
                           width: 165,
                           margin: const EdgeInsets.only(bottom: 10),
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              image: DecorationImage(image: FileImage(File(image[i])),fit: BoxFit.cover)
-                          ),
+                          decoration: ShapeDecoration(image: DecorationImage(image: FileImage(File(image[i])),fit: BoxFit.cover), shape: CutBorder(cut: 9)),
                         ),
                         Positioned(
                           right: -2,
@@ -374,7 +352,7 @@ class _AddCarGalleryScreenState extends State<AddCarGalleryScreen> {
                               height: 26,
                               width: 26,
                               decoration: BoxDecoration(
-                                color: onbordingBlue,
+                                color: SuperLook.raised,
                                 shape: BoxShape.circle,
                               ),
                               child: const Center(child: Icon(Icons.close, color: Colors.white, size: 18,)),

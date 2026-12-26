@@ -58,7 +58,7 @@
 //               addHorizontalSpace(Dimensions.widthSize),
 //               Text(
 //                 '$title',
-//                 style: GoogleFonts.poppins(
+//                 style: GoogleFonts.nunito(
 //                   color: values
 //                       ? CustomColor.whiteColor
 //                       : CustomColor.secondaryColor,

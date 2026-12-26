@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:intl/intl.dart';
 
 class HostModel {
@@ -19,19 +20,19 @@ class HostModel {
 
   factory HostModel.fromJson(dynamic json) {
     HostModel model = HostModel();
-    model.id = json['id'];
-    model.name = json['name'];
-    model.categoryId = json['category_id'];
-    model.webUrl = json['web_url'];
-    model.isPaid = json['is_paid'] ?? 0;
-    model.paidCoin = json['paid_coin'] ?? 0;
-    model.description = json['description'] ?? '';
-    model.image = json['imageUrl'];
-    model.copyright = json['copyright'];
-    model.categoryName = json['categoryName'];
-    model.isSubscribed = json['is_subscribed'] ?? 0;
-    model.isFavorite = json['is_favorite'] ?? 0;
-    model.currentViewer = json['currentViewer'] ?? 0;
+    model.id = Safe.integer(json['id']);
+    model.name = Safe.str(json['name']);
+    model.categoryId = Safe.integer(json['category_id']);
+    model.webUrl = Safe.str(json['web_url']);
+    model.isPaid = Safe.integer(json['is_paid'] ?? 0);
+    model.paidCoin = Safe.integer(json['paid_coin'] ?? 0);
+    model.description = Safe.str(json['description'] ?? '');
+    model.image = Safe.str(json['imageUrl']);
+    model.copyright = Safe.str(json['copyright']);
+    model.categoryName = Safe.str(json['categoryName']);
+    model.isSubscribed = Safe.integer(json['is_subscribed'] ?? 0);
+    model.isFavorite = Safe.integer(json['is_favorite'] ?? 0);
+    model.currentViewer = Safe.integer(json['currentViewer'] ?? 0);
 
     return model;
   }
@@ -56,15 +57,15 @@ class PodcastModel {
 
   factory PodcastModel.fromJson(dynamic json) {
     PodcastModel model = PodcastModel();
-    model.id = json['id'];
-    model.name = json['name'];
-    model.podcastChannelId = json['podcast_channel_id'];
-    model.categoryId = json['category_id'];
-    model.language = json['language'];
-    model.ageGroup = json['age_group'];
-    model.description = json['description'] ?? '';
-    model.image = json['imageUrl'];
-    model.showTime = DateFormat('dd-MM-yyyy hh:mm a').format(DateTime.fromMillisecondsSinceEpoch(json['show_time'] * 1000));
+    model.id = Safe.integer(json['id']);
+    model.name = Safe.str(json['name']);
+    model.podcastChannelId = Safe.integer(json['podcast_channel_id']);
+    model.categoryId = Safe.integer(json['category_id']);
+    model.language = Safe.str(json['language']);
+    model.ageGroup = Safe.str(json['age_group']);
+    model.description = Safe.str(json['description'] ?? '');
+    model.image = Safe.str(json['imageUrl']);
+    model.showTime = DateFormat('dd-MM-yyyy hh:mm a').format(DateTime.fromMillisecondsSinceEpoch(Safe.integer(Safe.integer(json['show_time']) * 1000)));
     return model;
   }
 }
@@ -81,12 +82,12 @@ class PodcastEpisodeModel {
 
   factory PodcastEpisodeModel.fromJson(dynamic json) {
     PodcastEpisodeModel model = PodcastEpisodeModel();
-    model.id = json['id'];
-    model.name = json['name'];
-    model.podcastShowId = json['podcast_show_id'];
-    model.episodePeriod = json['episode_period'];
-    model.imageUrl = json['imageUrl'];
-    model.audioUrl = json['audioUrl'];
+    model.id = Safe.integer(json['id']);
+    model.name = Safe.str(json['name']);
+    model.podcastShowId = Safe.integer(json['podcast_show_id']);
+    model.episodePeriod = Safe.str(json['episode_period']);
+    model.imageUrl = Safe.str(json['imageUrl']);
+    model.audioUrl = Safe.str(json['audioUrl']);
     return model;
   }
 }

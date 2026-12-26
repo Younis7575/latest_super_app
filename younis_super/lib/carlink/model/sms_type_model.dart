@@ -1,6 +1,7 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-SmsTypeModel smsTypeModelFromJson(String str) => SmsTypeModel.fromJson(json.decode(str));
+SmsTypeModel smsTypeModelFromJson(String str) => SmsTypeModel.fromJson(Safe.map(json.decode(str)));
 
 String smsTypeModelToJson(SmsTypeModel data) => json.encode(data.toJson());
 

@@ -136,6 +136,7 @@
 // }
 
 
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/constants/ui_data/ui_color.dart';
 import 'package:fuodz/consulting/config/app_colors.dart';
@@ -227,10 +228,7 @@ class _CustomDialogBoxState extends State<CustomDialogBox> {
                   child: Container(
                     padding: EdgeInsets.fromLTRB(0, 10.h, 0, 10.0),
                     width: MediaQuery.of(context).size.width * .5,
-                    decoration: BoxDecoration(
-                      color: AppColors.primaryColor,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
+                    decoration: ShapeDecoration(color: AppColors.fill, shape: CutBorder(cut: 16)),
                     child: Center(
                       child: Text(
                         widget.text!,

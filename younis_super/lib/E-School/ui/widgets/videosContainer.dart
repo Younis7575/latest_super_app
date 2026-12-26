@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:fuodz/E-School/app/routes.dart';
 import 'package:fuodz/E-School/data/models/studyMaterial.dart';
@@ -34,34 +35,26 @@ class VideosContainer extends StatelessWidget {
           child: Container(
             padding:
                 const EdgeInsets.symmetric(horizontal: 10.0, vertical: 10.0),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              color: Theme.of(context).scaffoldBackgroundColor,
-              boxShadow: [
+            decoration: ShapeDecoration(color: Theme.of(context).scaffoldBackgroundColor, shadows: [
                 BoxShadow(
                   color:
-                      Theme.of(context).colorScheme.secondary.withOpacity(0.1),
+                      Colors.transparent,
                   offset: const Offset(5, 5),
                   blurRadius: 10,
                 )
-              ],
-            ),
+              ], shape: CutBorder(cut: 9)),
             width: MediaQuery.of(context).size.width * (0.85),
             child: LayoutBuilder(
               builder: (context, boxConstraints) {
                 return Row(
                   children: [
                     Container(
-                      decoration: BoxDecoration(
-                        image: DecorationImage(
+                      decoration: ShapeDecoration(image: DecorationImage(
                           fit: BoxFit.cover,
                           image: CachedNetworkImageProvider(
                             studyMaterial.fileThumbnail,
                           ),
-                        ),
-                        color: Theme.of(context).colorScheme.primary,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+                        ), color: Theme.of(context).colorScheme.primary, shape: CutBorder(cut: 9)),
                       height: 65,
                       width: boxConstraints.maxWidth * (0.3),
                     ),

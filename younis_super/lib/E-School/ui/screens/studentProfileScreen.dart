@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/data/models/student.dart';
 import 'package:fuodz/E-School/ui/widgets/customUserProfileImageWidget.dart';
 import 'package:fuodz/E-School/ui/widgets/customAppbar.dart';
@@ -41,20 +42,16 @@ class _StudentProfileScreenState extends State<StudentProfileScreen> {
             padding: const EdgeInsets.all(12.5),
             width: 50,
             height: 50,
-            decoration: BoxDecoration(
-              boxShadow: const [
+            decoration: ShapeDecoration(color: Theme.of(context).colorScheme.primary, shadows: const [
                 BoxShadow(
                   color: Color(0x1a212121),
                   offset: Offset(0, 10),
                   blurRadius: 16,
                 )
-              ],
-              color: Theme.of(context).colorScheme.primary,
-              borderRadius: BorderRadius.circular(15.0),
-            ),
+              ], shape: CutBorder(cut: 16)),
             child: SchoolIcon(
               iconUrl,
-              color: Theme.of(context).scaffoldBackgroundColor,
+              color: Colors.white,
             ),
           ),
           SizedBox(

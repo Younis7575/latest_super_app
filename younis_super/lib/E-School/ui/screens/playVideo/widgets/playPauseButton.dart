@@ -64,7 +64,7 @@ class _PlayPauseButtonContainerState extends State<PlayPauseButtonContainer> {
     return Center(
       child: IconButton(
         iconSize: 40,
-        color: Theme.of(context).scaffoldBackgroundColor,
+        color: Colors.white,
         onPressed: () async {
           //if control menu is not opened then open the menu
           if (!widget.controlsAnimationController.isCompleted) {

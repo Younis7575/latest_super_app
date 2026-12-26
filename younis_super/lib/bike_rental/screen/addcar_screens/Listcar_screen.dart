@@ -1,4 +1,6 @@
 // ignore_for_file: file_names, prefer_typing_uninitialized_variables
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/bike_rental/rental_controller/bike_list_controller.dart';
 import 'package:fuodz/bike_rental/screen/addcar_screens/addcar_screen.dart';
 import 'package:fuodz/bike_rental/screen/addcar_screens/addcargallery_screen.dart';
@@ -27,9 +29,9 @@ class ListCarScreen extends StatelessWidget {
     final ListCarController controller = Get.put(ListCarController());
     
     return Scaffold(
-      backgroundColor: Colors.white, // Use appropriate color here
+      backgroundColor: SuperLook.bar, // Use appropriate color here
       appBar: AppBar(
-        backgroundColor: onbordingBlue,
+        backgroundColor: SuperLook.bar,
         elevation: 0,
         centerTitle: true,
         title: Text(
@@ -42,24 +44,18 @@ class ListCarScreen extends StatelessWidget {
         actions: [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 10),
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
-              onPressed: () {
+            child: ElevatedButton(style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.black,
+                shape: CutBorder(cut: 9),
+              ), onPressed: () {
                 Get.to(AddCarScreen(uid: uid == "0" ? "0" : uid));
-              },
-              child: Text(
+              }, child: Text(
                 'Add Car'.tr,
                 style: TextStyle(
                   fontFamily: FontFamily.europaBold,
                   color: onbordingBlue,
                 ),
-              ),
-            ),
+              )),
           ),
           const SizedBox(width: 10),
         ],
@@ -68,7 +64,7 @@ class ListCarScreen extends StatelessWidget {
         if (controller.isLoading.value) {
           return loader(); // Loading widget
         } else if (controller.myCarListModal.isEmpty) {
-          return ematyCar(title: 'My Car List'.tr, colors: Colors.black); // Empty widget
+          return ematyCar(title: 'My Car List'.tr, colors: Colors.white); // Empty widget
         } else {
           return SingleChildScrollView(
             child: Column(
@@ -77,7 +73,7 @@ class ListCarScreen extends StatelessWidget {
                   leading: Text(
                     'List Of Car'.tr,
                     style: TextStyle(
-                      color: Colors.black,
+                      color: Colors.white,
                       fontSize: 18,
                       fontFamily: FontFamily.europaBold,
                     ),
@@ -128,10 +124,7 @@ class CarCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
       padding: const EdgeInsets.only(bottom: 10),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        color: Colors.grey.shade200,
-      ),
+      decoration: ShapeDecoration(color: SuperLook.bar, shape: CutBorder(cut: 16)),
       child: Column(
         children: [
           Stack(
@@ -240,11 +233,11 @@ class CarCard extends StatelessWidget {
   Widget carTool({required String image, String? title, String? number, String? text}) {
     return Row(
       children: [
-        Image.asset(image, height: 20, width: 20),
+        Image.asset(image, color: SuperLook.mark, height: 20, width: 20),
         SizedBox(width: 5),
         number != null
-            ? Text('$number $text', style: TextStyle(color: Colors.black))
-            : Text(title!, style: TextStyle(color: Colors.black)),
+            ? Text('$number $text', style: TextStyle(color: Colors.white))
+            : Text(title!, style: TextStyle(color: Colors.white)),
       ],
     );
   }

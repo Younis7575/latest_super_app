@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -23,17 +24,14 @@ stripePaymentRepo(
           children: [
             Container(
               width: double.infinity,
-              decoration: BoxDecoration(
-                color: AppColors.offWhite,
-                borderRadius: BorderRadius.circular(10),
-              ),
+              decoration: ShapeDecoration(color: AppColors.offWhite, shape: CutBorder(cut: 9)),
               child: Column(
                 children: [
                   Container(
                     margin: const EdgeInsets.fromLTRB(0, 36, 0, 24),
                     padding: const EdgeInsets.all(10),
                     decoration: const BoxDecoration(
-                        shape: BoxShape.circle, color: AppColors.primaryColor),
+                        shape: BoxShape.circle, color: AppColors.fill),
                     child: const Icon(
                       Icons.check,
                       size: 36,

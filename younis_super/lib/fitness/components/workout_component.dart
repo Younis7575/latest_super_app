@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/client/models/address.dart';
 import 'package:fuodz/client/models/coordinates.dart';
@@ -99,7 +100,7 @@ class _WorkoutComponentState extends State<WorkoutComponent> {
                     Container(margin: EdgeInsets.only(right: 6), height: 4, width: 4, decoration: boxDecorationWithRoundedCorners(boxShape: BoxShape.circle, backgroundColor: white)),
                     Text('${widget.mWorkoutModel!.workoutTypeTitle.validate()}', style: secondaryTextStyle(color: white)),
                     8.width,
-                    Container(height: 14, width: 2, color: primaryColor),
+                    Container(height: 14, width: 2, color: SuperLook.raised),
                     8.width,
                     Text(widget.mWorkoutModel!.levelTitle.validate(), style: secondaryTextStyle(color: white)),
                   ],

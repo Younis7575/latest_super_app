@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'package:fuodz/zocdoc/en.dart';
 import 'package:flutter/material.dart';
@@ -42,7 +43,7 @@ class _AboutScreenState extends State<AboutScreen> {
     if (response.statusCode == 200 && jsonResponse['status'] == 1) {
       if (mounted) {
         setState(() {
-          fileText = jsonResponse['data']["about"];
+          fileText = Safe.str(jsonResponse['data']["about"]);
           isLoading = false;
         });
       }
@@ -94,7 +95,7 @@ class _AboutScreenState extends State<AboutScreen> {
               ),
               Text(
                 ABOUT_US,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w600, color: WHITE, fontSize: 22),
               )
             ],

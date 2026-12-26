@@ -2,9 +2,10 @@
 //
 //     final notificatonListModal = notificatonListModalFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-NotificatonListModal notificatonListModalFromJson(String str) => NotificatonListModal.fromJson(json.decode(str));
+NotificatonListModal notificatonListModalFromJson(String str) => NotificatonListModal.fromJson(Safe.map(json.decode(str)));
 
 String notificatonListModalToJson(NotificatonListModal data) => json.encode(data.toJson());
 
@@ -22,10 +23,10 @@ class NotificatonListModal {
   });
 
   factory NotificatonListModal.fromJson(Map<String, dynamic> json) => NotificatonListModal(
-    notificationData: List<NotificationDatum>.from(json["NotificationData"].map((x) => NotificationDatum.fromJson(x))),
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
+    notificationData: List<NotificationDatum>.from(Safe.list(json["NotificationData"]).map((x) => NotificationDatum.fromJson(Safe.map(x)))),
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -52,11 +53,11 @@ class NotificationDatum {
   });
 
   factory NotificationDatum.fromJson(Map<String, dynamic> json) => NotificationDatum(
-    id: json["id"],
-    uid: json["uid"],
-    datetime: DateTime.parse(json["datetime"]),
-    title: json["title"],
-    description: json["description"],
+    id: Safe.str(json["id"]),
+    uid: Safe.str(json["uid"]),
+    datetime: Safe.date(Safe.str(json["datetime"])),
+    title: Safe.str(json["title"]),
+    description: Safe.str(json["description"]),
   );
 
   Map<String, dynamic> toJson() => {

@@ -2,9 +2,10 @@
 //
 //     final OrderFee = feeFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-OrderFee feeFromJson(String str) => OrderFee.fromJson(json.decode(str));
+OrderFee feeFromJson(String str) => OrderFee.fromJson(Safe.map(json.decode(str)));
 
 String feeToJson(OrderFee data) => json.encode(data.toJson());
 
@@ -21,8 +22,8 @@ class OrderFee {
 
   factory OrderFee.fromJson(Map<String, dynamic> json) => OrderFee(
         id: json["id"],
-        name: json["name"],
-        amount: double.parse(json["amount"].toString()),
+        name: Safe.str(json["name"]),
+        amount: Safe.dbl(json["amount"].toString()),
       );
 
   Map<String, dynamic> toJson() => {

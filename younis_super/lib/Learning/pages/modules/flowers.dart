@@ -1,6 +1,7 @@
 
 // ignore_for_file: unused_element
 
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/client/models/address.dart';
 import 'package:fuodz/client/models/coordinates.dart';
 import 'package:fuodz/client/models/address.dart';
@@ -135,18 +136,14 @@ class _FlowerPageState extends State<FlowerPage> {
           child: Container(
             padding: const EdgeInsets.all(20),
             constraints: const BoxConstraints(maxWidth: 400, maxHeight: 700),
-            decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.7),
-              borderRadius: BorderRadius.circular(7.0),
-              boxShadow: [
+            decoration: ShapeDecoration(color: Colors.white.withOpacity(0.7), shadows: [
                 BoxShadow(
                   color: Colors.white.withOpacity(0.2),
                   spreadRadius: 2,
                   blurRadius: 5,
                   offset: const Offset(0, 3),
                 ),
-              ],
-            ),
+              ], shape: CutBorder(cut: 9)),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [

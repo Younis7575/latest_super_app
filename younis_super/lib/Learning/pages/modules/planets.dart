@@ -1,5 +1,6 @@
 // ignore_for_file: library_private_types_in_public_api
 
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/client/models/address.dart';
 import 'package:fuodz/client/models/coordinates.dart';
 import 'package:fuodz/client/models/address.dart';
@@ -99,11 +100,7 @@ class _PlanetWidgetState extends State<PlanetWidget> {
             duration: _animationDuration,
             width: ConstantDimensions.widthExtraLarge * 7,
             height: MediaQuery.of(context).size.height * 0.6,
-            decoration: BoxDecoration(
-              border: Border.all(color: Colors.black),
-              borderRadius: BorderRadius.circular(8.0),
-              color: planet.backgroundColor,
-            ),
+            decoration: ShapeDecoration(color: planet.backgroundColor, shape: CutBorder(side: BorderSide(color: Colors.black), cut: 9)),
             child: Center(
               child: AnimatedSize(
                 duration: _animationDuration,

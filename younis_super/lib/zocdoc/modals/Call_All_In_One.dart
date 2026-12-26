@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class Call_All_Api {
   int? status;
   String? msg;
@@ -33,19 +34,19 @@ class Data {
     if (json['banner'] != null) {
       banner = <BannerList>[];
       json['banner'].forEach((v) {
-        banner!.add(new BannerList.fromJson(v));
+        banner!.add(new BannerList.fromJson(Safe.map(v)));
       });
     }
     if (json['speciality'] != null) {
       speciality = <Speciality>[];
       json['speciality'].forEach((v) {
-        speciality!.add(new Speciality.fromJson(v));
+        speciality!.add(new Speciality.fromJson(Safe.map(v)));
       });
     }
     if (json['appointment'] != null) {
       appointment = <Appointment>[];
       json['appointment'].forEach((v) {
-        appointment!.add(new Appointment.fromJson(v));
+        appointment!.add(new Appointment.fromJson(Safe.map(v)));
       });
     }
   }

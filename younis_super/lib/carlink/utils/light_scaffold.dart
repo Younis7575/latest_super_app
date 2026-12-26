@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
 
 /// Carlink's pages are light, while the super app's theme writes in white.
 /// Text without a colour of its own is dark inside this scaffold.
@@ -37,19 +38,11 @@ class LightScaffold extends StatelessWidget {
       );
 }
 
-/// The same for sheets and dialogs, which do not sit inside a page's scaffold.
-Widget lightText(BuildContext context, Widget child) {
-  const color = Color(0xFF1B2537);
-  final theme = Theme.of(context);
-  return Theme(
-    data: theme.copyWith(
-      textTheme: theme.textTheme.apply(bodyColor: color, displayColor: color),
-      iconTheme: const IconThemeData(color: color),
-      appBarTheme: theme.appBarTheme.copyWith(iconTheme: const IconThemeData(color: color), foregroundColor: color),
-    ),
-    child: DefaultTextStyle.merge(style: const TextStyle(color: color), child: child),
-  );
-}
+/// The common look, for pages that build their own text and fields on the theme.
+Widget lightText(BuildContext context, Widget child) => Theme(
+      data: SuperLook.theme(),
+      child: DefaultTextStyle.merge(style: const TextStyle(color: SuperLook.text), child: child),
+    );
 
 WidgetBuilder lightBuilder(WidgetBuilder builder) =>
     (context) => lightText(context, Builder(builder: builder));

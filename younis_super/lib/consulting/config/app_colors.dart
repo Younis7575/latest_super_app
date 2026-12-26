@@ -4,8 +4,9 @@ class AppColors {
   AppColors._();
 
   // Primary Color
-  static const Color primaryColor = Color(0xffCBB07F);
-  static const Color secondaryColor = Color(0xff3A403B);
+  static const Color primaryColor = Color(0xffD9DAE0);
+  static const Color fill = Color(0xFF353C4C);
+  static const Color secondaryColor = Color(0xFF353C4C);
 
   // Regular colors
   static const Color darkGrey = Color(0xff303041);
@@ -36,7 +37,7 @@ class AppColors {
     begin: Alignment.centerRight,
     end: Alignment.centerLeft,
     colors: [
-      AppColors.primaryColor,
+      AppColors.fill,
       AppColors.secondaryColor,
     ],
   );

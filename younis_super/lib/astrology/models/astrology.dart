@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class Astrology {
   final String luckyNumber;
   final String color;
@@ -11,9 +12,9 @@ class Astrology {
 
   factory Astrology.fromAPI({required data}) {
     return Astrology(
-      luckyNumber: data["number"] ?? '',
-      color: data["color"] ?? '',
-      description: data["prediction"] ?? '',
+      luckyNumber: Safe.str(data["number"] ?? ''),
+      color: Safe.str(data["color"] ?? ''),
+      description: Safe.str(data["prediction"] ?? ''),
     );
   }
 }

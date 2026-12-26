@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
@@ -96,14 +97,14 @@ class ExamOnlineKeyBottomsheetContainerState
                 border: Border.all(
                   width: 1.5,
                   color: rulesAccepted
-                      ? UiUtils.getColorScheme(context).primary
+                      ? Colors.white
                       : UiUtils.getColorScheme(context).secondary,
                 ),
               ),
               child: rulesAccepted
                   ? Icon(
                       Icons.check,
-                      color: Theme.of(context).colorScheme.background,
+                      color: Colors.white,
                       size: 15.0,
                     )
                   : const SizedBox(),
@@ -153,13 +154,7 @@ class ExamOnlineKeyBottomsheetContainerState
       ),
       padding: const EdgeInsetsDirectional.only(start: 20.0),
       height: 55.0,
-      decoration: BoxDecoration(
-        border: Border.all(
-          color: UiUtils.getColorScheme(context).background,
-        ),
-        borderRadius: BorderRadius.circular(10.0),
-        color: UiUtils.getColorScheme(context).background,
-      ),
+      decoration: ShapeDecoration(color: UiUtils.getColorScheme(context).background, shape: CutBorder(side: BorderSide(color: Colors.white), cut: 9)),
       child: TextField(
         controller: textEditingController,
         style: TextStyle(
@@ -325,7 +320,7 @@ class ExamOnlineKeyBottomsheetContainerState
                             },
                       textSize: 18.0,
                       widthPercentage: 0.75,
-                      titleColor: Theme.of(context).scaffoldBackgroundColor,
+                      titleColor: Colors.white,
                       backgroundColor: UiUtils.getColorScheme(context).primary,
                       buttonTitle: UiUtils.getTranslatedLabel(
                         context,

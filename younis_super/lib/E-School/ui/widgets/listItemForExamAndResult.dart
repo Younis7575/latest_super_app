@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/utils/animationConfiguration.dart';
 import 'package:fuodz/E-School/utils/labelKeys.dart';
 import 'package:fuodz/E-School/utils/uiUtils.dart';
@@ -31,10 +32,7 @@ class ListItemForExamAndResult extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 30),
         width: MediaQuery.of(context).size.width * (0.85),
         padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 15.0),
-        decoration: BoxDecoration(
-          color: UiUtils.getColorScheme(context).background,
-          borderRadius: BorderRadius.circular(10.0),
-        ),
+        decoration: ShapeDecoration(color: UiUtils.getColorScheme(context).background, shape: CutBorder(cut: 9)),
         child: child,
       ),
     );

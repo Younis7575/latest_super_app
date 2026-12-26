@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fuodz/banking/core/utils/dimensions.dart';
@@ -98,31 +99,15 @@ class _CustomDropDownTextField2State extends State<CustomDropDownTextField2> {
                         color: MyColor.getTextColor()),
                     contentPadding: const EdgeInsets.symmetric(
                         vertical: 15, horizontal: 20),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(widget.radius),
-                      borderSide: const BorderSide(
-                          color: MyColor.borderColor, width: 1),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(widget.radius),
-                      borderSide: const BorderSide(
-                          color: MyColor.borderColor, width: 1),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(widget.radius),
-                      borderSide: const BorderSide(
-                          color: MyColor.primaryColor, width: 1),
-                    ),
-                    errorBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(widget.radius),
-                      borderSide:
-                          const BorderSide(color: MyColor.colorRed, width: 1),
-                    ),
-                    focusedErrorBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(widget.radius),
-                      borderSide: const BorderSide(
-                          color: MyColor.borderColor, width: 1),
-                    ),
+                    border: CutInputBorder(borderSide: const BorderSide(
+                          color: MyColor.borderColor, width: 1)),
+                    enabledBorder: CutInputBorder(borderSide: const BorderSide(
+                          color: MyColor.borderColor, width: 1)),
+                    focusedBorder: CutInputBorder(borderSide: const BorderSide(
+                          color: MyColor.primaryColor, width: 1)),
+                    errorBorder: CutInputBorder(borderSide: const BorderSide(color: MyColor.colorRed, width: 1)),
+                    focusedErrorBorder: CutInputBorder(borderSide: const BorderSide(
+                          color: MyColor.borderColor, width: 1)),
                   ),
                   isExpanded: false,
                   onChanged: widget.onChanged,

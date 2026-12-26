@@ -1,4 +1,6 @@
 // ignore_for_file: file_names, prefer_typing_uninitialized_variables
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/carlink/utils/light_scaffold.dart';
 import 'dart:convert';
 import 'package:fuodz/carlink/model/mycarlist_modal.dart';
@@ -76,19 +78,17 @@ class _ListCarScreenState extends State<ListCarScreen> {
     return LightScaffold(
       // backgroundColor: notifire.getbgcolor,
       appBar: AppBar(
-        backgroundColor: onbordingBlue,
+        backgroundColor: SuperLook.bar,
         elevation: 0,
         centerTitle: true,
         title:  Text('My Car List'.tr, style: const TextStyle(fontFamily: FontFamily.europaBold, color: Colors.white)),
         actions: [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 10),
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-              ),
-                onPressed: () {
+            child: ElevatedButton(style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.black,
+                shape: CutBorder(cut: 9),
+              ), onPressed: () {
                   button = true;
                   nameController.clear();
                   cNumberController.clear();
@@ -121,8 +121,7 @@ class _ListCarScreenState extends State<ListCarScreen> {
                   carFuel = null;
                   setState(() {});
                   Get.to(AddCarScreen(uid: widget.uid == "0" ? "0" : widget.uid));
-                },
-                child: Text('Add Car'.tr,style: TextStyle(fontFamily: FontFamily.europaBold,color: onbordingBlue))),
+                }, child: Text('Add Car'.tr,style: TextStyle(fontFamily: FontFamily.europaBold,color: onbordingBlue))),
           ),
           const SizedBox(width: 10),
         ],
@@ -151,18 +150,13 @@ class _ListCarScreenState extends State<ListCarScreen> {
                   width: Get.size.width,
                   margin: const EdgeInsets.symmetric(vertical: 10,horizontal: 10),
                   padding: const EdgeInsets.only(bottom: 10),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    // color: notifire.getCarColor,
-                  ),
+                  decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                   child: Column(
                     children: [
                       Container(
                         height: 204,
                         width: Get.width,
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
-                        ),
+                        decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                         child: Stack(
                           children: [
                             image.length == 1 ? Stack(
@@ -171,10 +165,7 @@ class _ListCarScreenState extends State<ListCarScreen> {
                                   height: 204,
                                   width: Get.width,
                                   margin: const EdgeInsets.only(left: 5,right: 5,top: 5),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(20),
-                                    image: DecorationImage(image: NetworkImage('${Config.imgUrl}${myCarListModal!.mycarlist[index].carImg}'), fit: BoxFit.cover),
-                                  ),
+                                  decoration: ShapeDecoration(image: DecorationImage(image: NetworkImage('${Config.imgUrl}${myCarListModal!.mycarlist[index].carImg}'), fit: BoxFit.cover), shape: CutBorder(cut: 16)),
                                 ),
                                 Container(
                                   margin: const EdgeInsets.symmetric(horizontal: 5),
@@ -203,10 +194,7 @@ class _ListCarScreenState extends State<ListCarScreen> {
                                       height: 210,
                                       width: double.infinity,
                                       margin: const EdgeInsets.only(left: 5,right: 5,top: 5),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(20),
-                                        image: DecorationImage(image: NetworkImage('${Config.imgUrl}${image[index1]}'), fit: BoxFit.cover),
-                                      ),
+                                      decoration: ShapeDecoration(image: DecorationImage(image: NetworkImage('${Config.imgUrl}${image[index1]}'), fit: BoxFit.cover), shape: CutBorder(cut: 16)),
                                     ),
                                     Container(
                                       margin: const EdgeInsets.symmetric(horizontal: 5),
@@ -288,9 +276,7 @@ class _ListCarScreenState extends State<ListCarScreen> {
                                         child: Container(
                                           height: 30,
                                           padding: const EdgeInsets.symmetric(horizontal: 10),
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(15),
-                                          ),
+                                          decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                                           child: blurTitle(title: 'Edit Car'.tr,context: context),
                                         ),
                                       ),
@@ -316,12 +302,9 @@ class _ListCarScreenState extends State<ListCarScreen> {
                                           width: temp[index] == e.key ? 24 : 6,
                                           height: 6,
                                           margin: const EdgeInsets.symmetric( horizontal: 2),
-                                          decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(10),
-                                              color: temp[index] == e.key
-                                                  ? onbordingBlue
-                                                  : Colors.grey
-                                          ),
+                                          decoration: ShapeDecoration(color: temp[index] == e.key
+                                                  ? SuperLook.raised
+                                                  : Colors.grey, shape: CutBorder(cut: 9)),
                                         ),
                                       );
                                     }).toList(),
@@ -365,9 +348,7 @@ class _ListCarScreenState extends State<ListCarScreen> {
   Widget carTool({required String image,  String? title,String? number, String? text}){
     return Row(
       children: [
-        Image.asset(image, height: 20, width: 20,
-        //  color: notifire.getwhiteblackcolor
-         ),
+        Image.asset(image, color: SuperLook.mark, height: 20, width: 20),
         const SizedBox(width: 4),
         Text(title ??'', style:  TextStyle(fontFamily: FontFamily.europaWoff, 
         // color: notifire.getwhiteblackcolor,

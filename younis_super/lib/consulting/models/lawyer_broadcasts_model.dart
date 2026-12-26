@@ -1,7 +1,8 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 GetLawyerBroadcastsModel getLawyerBroadcastsModelFromJson(String str) =>
-    GetLawyerBroadcastsModel.fromJson(json.decode(str));
+    GetLawyerBroadcastsModel.fromJson(Safe.map(json.decode(str)));
 String getLawyerBroadcastsModelToJson(GetLawyerBroadcastsModel data) =>
     json.encode(data.toJson());
 
@@ -60,7 +61,7 @@ class GetLawyerBroadcastsModel {
 }
 
 GetLawyerBroadcastsDataModel getLawyerBroadcastsDataModelFromJson(String str) =>
-    GetLawyerBroadcastsDataModel.fromJson(json.decode(str));
+    GetLawyerBroadcastsDataModel.fromJson(Safe.map(json.decode(str)));
 String getLawyerBroadcastsDataModelToJson(GetLawyerBroadcastsDataModel data) =>
     json.encode(data.toJson());
 
@@ -79,7 +80,7 @@ class GetLawyerBroadcastsDataModel {
     if (json['data'] != null) {
       _data = [];
       json['data'].forEach((v) {
-        _data?.add(BroadcastModel.fromJson(v));
+        _data?.add(BroadcastModel.fromJson(Safe.map(v)));
       });
     }
     _links = json['links'] != null ? Links.fromJson(json['links']) : null;
@@ -117,7 +118,7 @@ class GetLawyerBroadcastsDataModel {
   }
 }
 
-Meta metaFromJson(String str) => Meta.fromJson(json.decode(str));
+Meta metaFromJson(String str) => Meta.fromJson(Safe.map(json.decode(str)));
 String metaToJson(Meta data) => json.encode(data.toJson());
 
 class Meta {
@@ -148,7 +149,7 @@ class Meta {
     if (json['links'] != null) {
       _links = [];
       json['links'].forEach((v) {
-        _links?.add(Links.fromJson(v));
+        _links?.add(Links.fromJson(Safe.map(v)));
       });
     }
     _path = json['path'];
@@ -209,7 +210,7 @@ class Meta {
   }
 }
 
-Links linksFromJson(String str) => Links.fromJson(json.decode(str));
+Links linksFromJson(String str) => Links.fromJson(Safe.map(json.decode(str)));
 String linksToJson(Links data) => json.encode(data.toJson());
 
 class Links {
@@ -255,7 +256,7 @@ class Links {
 }
 
 BroadcastModel broadcastModelFromJson(String str) =>
-    BroadcastModel.fromJson(json.decode(str));
+    BroadcastModel.fromJson(Safe.map(json.decode(str)));
 String broadcastModelToJson(BroadcastModel data) => json.encode(data.toJson());
 
 class BroadcastModel {
@@ -315,7 +316,7 @@ class BroadcastModel {
     if (json['tags'] != null) {
       _tags = [];
       json['tags'].forEach((v) {
-        _tags?.add(Tags.fromJson(v));
+        _tags?.add(Tags.fromJson(Safe.map(v)));
       });
     }
     _name = json['name'];
@@ -451,7 +452,7 @@ class BroadcastModel {
   }
 }
 
-Tags tagsFromJson(String str) => Tags.fromJson(json.decode(str));
+Tags tagsFromJson(String str) => Tags.fromJson(Safe.map(json.decode(str)));
 String tagsToJson(Tags data) => json.encode(data.toJson());
 
 class Tags {

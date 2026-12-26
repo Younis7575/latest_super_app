@@ -2,10 +2,11 @@
 //
 //     final episodeByContentModel = episodeByContentModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 VideoByIdModel episodeByContentModelFromJson(String str) =>
-    VideoByIdModel.fromJson(json.decode(str));
+    VideoByIdModel.fromJson(Safe.map(json.decode(str)));
 
 String episodeByContentModelToJson(VideoByIdModel data) =>
     json.encode(data.toJson());
@@ -34,7 +35,7 @@ class VideoByIdModel {
         message: json["message"],
         result: json["result"] == null
             ? null
-            : List<Result>.from(json["result"].map((x) => Result.fromJson(x))),
+            : List<Result>.from(json["result"].map((x) => Result.fromJson(Safe.map(x)))),
         totalRows: json["total_rows"],
         totalPage: json["total_page"],
         currentPage: json["current_page"],

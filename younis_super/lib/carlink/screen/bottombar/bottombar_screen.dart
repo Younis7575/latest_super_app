@@ -1,4 +1,5 @@
 // ignore_for_file: prefer_const_constructors, use_build_context_synchronously, no_leading_underscores_for_local_identifiers, avoid_print, prefer_typing_uninitialized_variables, unused_import
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/carlink/utils/light_scaffold.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -151,7 +152,7 @@ class _RentalBottomBarScreenState extends State<RentalBottomBarScreen> {
     // final notifire = Get.find<ColorNotifire>();
     return RefreshIndicator(
       onRefresh: _refresh,
-      color: onbordingBlue,
+      color: SuperLook.green,
       child: LightScaffold(
         resizeToAvoidBottomInset: false,
         // backgroundColor: notifire.getbgcolor,
@@ -160,7 +161,7 @@ class _RentalBottomBarScreenState extends State<RentalBottomBarScreen> {
         floatingActionButton: load ? SizedBox() : banner.showAddCar == "0" ? SizedBox() : FloatingActionButton(
           heroTag: null,
           elevation: 0,
-          backgroundColor: onbordingBlue,
+          backgroundColor: SuperLook.raised,
             onPressed: () {
               Get.to(CarInfoScreen());
             },
@@ -172,7 +173,7 @@ class _RentalBottomBarScreenState extends State<RentalBottomBarScreen> {
           unselectedItemColor: greyScale1,
           elevation: 0,
           selectedLabelStyle: const TextStyle(fontFamily: FontFamily.europaBold, fontSize: 12),
-          fixedColor: onbordingBlue,
+          fixedColor: Colors.white,
           unselectedLabelStyle: const TextStyle(fontFamily: FontFamily.europaWoff),
           currentIndex: currentIndex,
           landscapeLayout: BottomNavigationBarLandscapeLayout.centered,
@@ -185,7 +186,7 @@ class _RentalBottomBarScreenState extends State<RentalBottomBarScreen> {
               label: 'Home'.tr,
             ),
             BottomNavigationBarItem(
-              icon: Image.asset("assets/location-pin.png", height: MediaQuery.of(context).size.height / 35),
+              icon: Image.asset("assets/location-pin.png", color: greyScale1, height: MediaQuery.of(context).size.height / 35),
               activeIcon: Image.asset("assets/location-pin.png", color: onbordingBlue, height: MediaQuery.of(context).size.height / 35),
               label: 'Explore'.tr,
             ),

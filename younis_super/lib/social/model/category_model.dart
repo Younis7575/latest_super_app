@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/social/screens/add_on/model/podcast_model.dart';
 import 'gift_model.dart';
 import 'live_tv_model.dart';
@@ -20,10 +21,10 @@ class CategoryModel {
   });
 
   factory CategoryModel.fromJson(Map<String, dynamic> json) => CategoryModel(
-        name: json["name"],
-        id: json["id"],
+        name: Safe.str(json["name"]),
+        id: Safe.integer(json["id"]),
         // logo: json["logoUrl"] ?? 'https://images.unsplash.com/photo-1662286844552-81c31af1416c?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxlZGl0b3JpYWwtZmVlZHwzfHx8ZW58MHx8fHw%3D&auto=format&fit=crop&w=800&q=60',
-        coverImage: json["imageUrl"] ?? '',
+        coverImage: Safe.str(json["imageUrl"] ?? ''),
         // subCategories: json["subCategory"] == null
         //     ? []
         //     : (json["subCategory"] as List<dynamic>)
@@ -54,14 +55,14 @@ class TvCategoryModel extends CategoryModel {
 
   factory TvCategoryModel.fromJson(Map<String, dynamic> json) =>
       TvCategoryModel(
-        name: json["name"],
-        id: json["id"],
+        name: Safe.str(json["name"]),
+        id: Safe.integer(json["id"]),
         // logo: json["logoUrl"] ?? 'https://images.unsplash.com/photo-1662286844552-81c31af1416c?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxlZGl0b3JpYWwtZmVlZHwzfHx8ZW58MHx8fHw%3D&auto=format&fit=crop&w=800&q=60',
-        coverImage: json["imageUrl"],
+        coverImage: Safe.str(json["imageUrl"]),
         tvs: json["liveTv"] == null
             ? []
             : (json["liveTv"] as List<dynamic>)
-                .map((e) => TvModel.fromJson(e))
+                .map((e) => TvModel.fromJson(Safe.map(e)))
                 .toList(),
       );
 }
@@ -80,13 +81,13 @@ class GiftCategoryModel extends CategoryModel {
 
   factory GiftCategoryModel.fromJson(Map<String, dynamic> json) =>
       GiftCategoryModel(
-        name: json["name"],
-        id: json["id"],
-        coverImage: json["imageUrl"],
+        name: Safe.str(json["name"]),
+        id: Safe.integer(json["id"]),
+        coverImage: Safe.str(json["imageUrl"]),
         gifts: json["gift"] == null
             ? []
             : (json["gift"] as List<dynamic>)
-                .map((e) => GiftModel.fromJson(e))
+                .map((e) => GiftModel.fromJson(Safe.map(e)))
                 .toList(),
       );
 }
@@ -105,13 +106,13 @@ class PodcastCategoryModel extends CategoryModel {
 
   factory PodcastCategoryModel.fromJson(Map<String, dynamic> json) =>
       PodcastCategoryModel(
-        name: json["name"],
-        id: json["id"],
-        coverImage: json["imageUrl"],
+        name: Safe.str(json["name"]),
+        id: Safe.integer(json["id"]),
+        coverImage: Safe.str(json["imageUrl"]),
         podcasts: json["podcastList"] == null
             ? []
             : (json["podcastList"] as List<dynamic>)
-                .map((e) => HostModel.fromJson(e))
+                .map((e) => HostModel.fromJson(Safe.map(e)))
                 .toList(),
       );
 }

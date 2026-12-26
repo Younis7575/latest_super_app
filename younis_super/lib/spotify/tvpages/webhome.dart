@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:async';
 
 import 'package:carousel_slider/carousel_slider.dart';
@@ -503,14 +504,7 @@ class WebHomeState extends State<WebHome> {
                         constraints:
                             const BoxConstraints(minWidth: 60, maxWidth: 130),
                         padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
-                        decoration: BoxDecoration(
-                          color: white,
-                          border: Border.all(
-                            color: colorPrimary,
-                            width: 0.7,
-                          ),
-                          borderRadius: BorderRadius.circular(5),
-                        ),
+                        decoration: ShapeDecoration(color: white, shape: CutBorder(side: BorderSide(color: colorPrimary, width: 0.7), cut: 9)),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.center,
@@ -2051,17 +2045,13 @@ class WebHomeState extends State<WebHome> {
             },
             child: Row(
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
-                  clipBehavior: Clip.antiAliasWithSaveLayer,
-                  child: MyNetworkImage(
+                ClipPath(clipper: const CutCardClipper(cut: 9), clipBehavior: Clip.antiAliasWithSaveLayer, child: MyNetworkImage(
                     imageUrl:
                         sectionDataList?[index].landscapeImg.toString() ?? "",
                     fit: BoxFit.fill,
                     imgHeight: Dimens.newreleaseimgwidth,
                     imgWidth: Dimens.newreleaseimgheight,
-                  ),
-                ),
+                  )),
                 const SizedBox(
                   width: 10,
                 ),
@@ -2233,18 +2223,14 @@ class WebHomeState extends State<WebHome> {
                 Positioned.fill(
                   child: Align(
                     alignment: Alignment.center,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(5),
-                      clipBehavior: Clip.antiAliasWithSaveLayer,
-                      child: MyNetworkImage(
+                    child: ClipPath(clipper: const CutCardClipper(cut: 9), clipBehavior: Clip.antiAliasWithSaveLayer, child: MyNetworkImage(
                         imageUrl:
                             sectionDataList?[index].landscapeImg.toString() ??
                                 "",
                         fit: BoxFit.fill,
                         imgHeight: Dimens.top10imgHeight,
                         imgWidth: Dimens.top10imgwidth,
-                      ),
-                    ),
+                      )),
                   ),
                 ),
                 Positioned(
@@ -2769,7 +2755,7 @@ class WebHomeState extends State<WebHome> {
       barrierDismissible: true,
       builder: (BuildContext context) {
         return Dialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          shape: CutBorder(cut: 9),
           insetPadding: const EdgeInsets.fromLTRB(100, 25, 100, 25),
           clipBehavior: Clip.antiAliasWithSaveLayer,
           backgroundColor: lightBlack,
@@ -2841,13 +2827,7 @@ class WebHomeState extends State<WebHome> {
                               padding:
                                   const EdgeInsets.only(left: 10, right: 10),
                               alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: otherColor,
-                                  width: .5,
-                                ),
-                                borderRadius: BorderRadius.circular(5),
-                              ),
+                              decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: otherColor, width: .5), cut: 9)),
                               child: MyText(
                                 color: white,
                                 text: "cancel",

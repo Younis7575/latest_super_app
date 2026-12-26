@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/constants/api.dart';
 import 'package:fuodz/client/models/api_response.dart';
 import 'package:fuodz/client/models/vendor_type.dart';
@@ -16,7 +17,7 @@ class VendorTypeRequest extends HttpService {
     );
     final apiResponse = ApiResponse.fromResponse(apiResult);
     if (apiResponse.allGood) {
-      return (apiResponse.body as List)
+      return (Safe.list(apiResponse.body))
           .map((e) => VendorType.fromJson(e))
           .toList();
     }

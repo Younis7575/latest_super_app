@@ -778,7 +778,7 @@ class _DoctorAppointmentDetailsState extends State<DoctorAppointmentDetails> {
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
             title: Text(
               PROCESSING,
-              style: GoogleFonts.poppins(),
+              style: GoogleFonts.nunito(),
             ),
             content: Container(
               margin: EdgeInsets.fromLTRB(0, 10, 0, 10),
@@ -841,7 +841,7 @@ class _DoctorAppointmentDetailsState extends State<DoctorAppointmentDetails> {
                 ),
                 child: Text(
                   OK,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w500,
                     color: PaintColor.textColor,
                   ),
@@ -864,10 +864,7 @@ class _DoctorAppointmentDetailsState extends State<DoctorAppointmentDetails> {
             return Container(
               margin: EdgeInsets.all(16),
               padding: EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(15),
-                color: PaintColor.bgColor,
-              ),
+              decoration: ShapeDecoration(color: PaintColor.bgColor, shape: CutBorder(cut: 16)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
@@ -942,15 +939,12 @@ class _DoctorAppointmentDetailsState extends State<DoctorAppointmentDetails> {
                                 ),
                               ),
                             )
-                          : ClipRRect(
-                              borderRadius: BorderRadius.circular(10),
-                              child: Image.file(
+                          : ClipPath(clipper: const CutCardClipper(cut: 9), child: Image.file(
                                 _image!,
                                 height: 166,
                                 fit: BoxFit.cover,
                                 width: double.maxFinite,
-                              ),
-                            ),
+                              )),
                       Positioned.fill(
                           child: Padding(
                         padding: const EdgeInsets.all(8.0),
@@ -1093,10 +1087,7 @@ class _DoctorAppointmentDetailsState extends State<DoctorAppointmentDetails> {
                             child: Stack(
                               children: [
                                 Container(
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(25),
-                                    color: LIGHT_GREY_TEXT.withOpacity(0.2),
-                                  ),
+                                  decoration: ShapeDecoration(color: LIGHT_GREY_TEXT.withOpacity(0.2), shape: CutBorder(cut: 16)),
                                 ),
                                 Center(
                                   child: Text(REMOVE_PRESCRIPTION,

@@ -1,4 +1,7 @@
 // ignore_for_file: non_constant_identifier_names, empty_catches, prefer_typing_uninitialized_variables, unused_import
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/carlink/utils/light_scaffold.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -451,17 +454,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           Index=index;
                           return InkWell(
                             onTap: () {
-                              Get.to(CarDetailsScreen(id: exploreModal!.featureCar[index].id, currency: currencies['currency']));
+                              Get.to(CarDetailsScreen(id: exploreModal!.featureCar[index].id, currency: Safe.str(currencies['currency'])));
                             },
                             child: Container(
                               height: 160,
                               width: Get.size.width,
                               padding: const EdgeInsets.symmetric(horizontal: 8),
                               margin: const EdgeInsets.only(right: 5),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(15),
-                              ),
+                              decoration: ShapeDecoration(color: SuperLook.bar, shape: CutBorder(cut: 16)),
                               child: Column(
                                 children: [
                                   const SizedBox(height: 10,),
@@ -470,10 +470,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                       Container(
                                         height: 90,
                                         width: 140,
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(10),
-                                          image: DecorationImage(image: NetworkImage(Config.imgUrl+exploreModal!.featureCar[index].carImg.split("\$;").elementAt(0)),fit: BoxFit.cover),
-                                        ),
+                                        decoration: ShapeDecoration(image: DecorationImage(image: NetworkImage(Config.imgUrl+exploreModal!.featureCar[index].carImg.split("\$;").elementAt(0)),fit: BoxFit.cover), shape: CutBorder(cut: 9)),
                                       ),
                                       const SizedBox(width: 10),
                                       Expanded(
@@ -549,10 +546,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               width: Get.size.width,
               padding: const EdgeInsets.symmetric(horizontal: 8),
               margin: const EdgeInsets.only(right: 5),
-              decoration: BoxDecoration(
-                // color: notifire.getblackwhitecolor,
-                borderRadius: BorderRadius.circular(15),
-              ),
+              decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
               // child: 
               // Shimmer.fromColors(
                 // baseColor: notifire.isDark ? Colors.black45 : Colors.grey.shade100,
@@ -568,10 +562,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         Container(
                           height: 90,
                           width: 140,
-                          decoration: BoxDecoration(
-                            // color: notifire.getblackwhitecolor,
-                            borderRadius: BorderRadius.circular(10),
-                          ),
+                          decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
                         ),
                         const SizedBox(width: 10),
                         Column(
@@ -580,20 +571,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             Container(
                               height: 15,
                               width: 90,
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(5),
-                              ),
+                              decoration: ShapeDecoration(color: SuperLook.bar, shape: CutBorder(cut: 9)),
                             ),
                             Padding(
                               padding: const EdgeInsets.only(top: 7),
                               child: Container(
                                 height: 15,
                                 width: 45,
-                                decoration: BoxDecoration(
-                                  // color: notifire.getblackwhitecolor,
-                                  borderRadius: BorderRadius.circular(5),
-                                ),
+                                decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
                               ),
                             ),
                             Padding(
@@ -601,10 +586,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                               child: Container(
                                 height: 15,
                                 width: 60,
-                                decoration: BoxDecoration(
-                                  // color: notifire.getblackwhitecolor,
-                                  borderRadius: BorderRadius.circular(5),
-                                ),
+                                decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
                               ),
                             ),
                           ],
@@ -620,10 +602,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         Container(
                           height: 30,
                           width: 30,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(5),
-                            // color: notifire.getblackwhitecolor,
-                          ),
+                          decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
                         ),
                         const SizedBox(
                           width: 4,
@@ -631,10 +610,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         Container(
                           height: 30,
                           width: 50,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(5),
-                            // color: notifire.getblackwhitecolor,
-                          ),
+                          decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
                         ),
                         const SizedBox(
                           width: 10,
@@ -642,10 +618,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         Container(
                           height: 30,
                           width: 30,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(5),
-                            // color: notifire.getblackwhitecolor,
-                          ),
+                          decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
                         ),
                         const SizedBox(
                           width: 4,
@@ -653,10 +626,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         Container(
                           height: 30,
                           width: 50,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(5),
-                            // color: notifire.getblackwhitecolor,
-                          ),
+                          decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
                         ),
                         const SizedBox(
                           width: 10,
@@ -664,10 +634,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         Container(
                           height: 30,
                           width: 30,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(5),
-                            // color: notifire.getblackwhitecolor,
-                          ),
+                          decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
                         ),
                         const SizedBox(
                           width: 4,
@@ -675,10 +642,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         Container(
                           height: 30,
                           width: 50,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(5),
-                            // color: notifire.getblackwhitecolor,
-                          ),
+                          decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
                         ),
                       ],
                     )
@@ -696,9 +660,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
     return Row(
       children: [
         const SizedBox(width: 4),
-        Image.asset(image, height: 20, width: 20, 
-        // color: notifire.getwhiteblackcolor
-        ),
+        Image.asset(image, color: SuperLook.mark, height: 20, width: 20),
         const SizedBox(width: 4),
         Text(title ?? '', style:  TextStyle(fontFamily: FontFamily.europaWoff,
         //  color: notifire.getwhiteblackcolor,

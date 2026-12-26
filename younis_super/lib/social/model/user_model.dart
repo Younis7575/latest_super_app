@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/client/models/user.dart';
 import 'package:fuodz/social/helper/imports/common_import.dart';
 
@@ -15,10 +16,10 @@ class LiveCallHostUser {
 
   factory LiveCallHostUser.fromJson(dynamic json) {
     LiveCallHostUser model = LiveCallHostUser(
-        userDetail: User.fromJson(json['user']),
+        userDetail: User.fromJson(Safe.map(json['user'])),
         isMainHost: json['isSuperHost'] == 1,
-        totalCoins: json['totalCoin'] ?? 0,
-        totalGifts: json['totalGift'] ?? 0);
+        totalCoins: Safe.integer(json['totalCoin'] ?? 0),
+        totalGifts: Safe.integer(json['totalGift'] ?? 0));
 
     return model;
   }
@@ -39,18 +40,18 @@ class UserLiveCallDetail {
   factory UserLiveCallDetail.fromJson(dynamic json) {
     UserLiveCallDetail model = UserLiveCallDetail();
 
-    model.id = json['id'];
-    model.status = json['status'];
-    model.startTime = json['start_time'];
+    model.id = Safe.integer(json['id']);
+    model.status = Safe.integer(json['status']);
+    model.startTime = Safe.integer(json['start_time']);
     model.endTime = json['end_time'];
     model.totalTime = json['total_time'];
-    model.token = json['token'] ?? '';
-    model.channelName = json['channel_name'] ?? '';
+    model.token = Safe.str(json['token'] ?? '');
+    model.channelName = Safe.str(json['channel_name'] ?? '');
 
     if (json['userdetails'] != null) {
       model.host = <User>[];
       json['userdetails'].forEach((v) {
-        model.host!.add(User.fromJson(v));
+        model.host!.add(User.fromJson(Safe.map(v)));
       });
     }
     return model;
@@ -65,8 +66,8 @@ class GiftSummary {
 
   factory GiftSummary.fromJson(dynamic json) {
     GiftSummary model = GiftSummary();
-    model.totalGift = json['totalGift'];
-    model.totalCoin = json['totalCoin'];
+    model.totalGift = Safe.integer(json['totalGift']);
+    model.totalCoin = Safe.integer(json['totalCoin']);
     return model;
   }
 }
@@ -79,8 +80,8 @@ class InterestModel {
 
   factory InterestModel.fromJson(dynamic json) {
     InterestModel model = InterestModel();
-    model.id = json['id'] ?? json['interest_id'];
-    model.name = json['name'];
+    model.id = Safe.integer(json['id'] ?? json['interest_id']);
+    model.name = Safe.str(json['name']);
     return model;
   }
 }

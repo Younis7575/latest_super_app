@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'dart:developer';
 
@@ -19,7 +20,7 @@ class SearchRequest extends HttpService {
     final apiResult = await get(Api.tags);
     final apiResponse = ApiResponse.fromResponse(apiResult);
     if (apiResponse.allGood) {
-      return (apiResponse.body as List).map(
+      return (Safe.list(apiResponse.body)).map(
         (jsonObject) {
           return Tag.fromJson(jsonObject);
         },

@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/foundation.dart';
 import 'package:fuodz/social/helper/imports/common_import.dart';
 import 'package:fuodz/spotify/spotify_controller/home_controler.dart';
@@ -245,14 +246,7 @@ class _CommonAppBarState extends State<CommonAppBar> {
             height: 25,
             constraints: const BoxConstraints(minWidth: 60, maxWidth: 130),
             padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
-            decoration: BoxDecoration(
-              color: transparentColor,
-              border: Border.all(
-                color: colorPrimary,
-                width: 0.5,
-              ),
-              borderRadius: BorderRadius.circular(5),
-            ),
+            decoration: ShapeDecoration(color: transparentColor, shape: CutBorder(side: BorderSide(color: colorPrimary, width: 0.5), cut: 9)),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -607,7 +601,7 @@ class _CommonAppBarState extends State<CommonAppBar> {
       barrierDismissible: true,
       builder: (BuildContext context) {
         return Dialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          shape: CutBorder(cut: 9),
           insetPadding: const EdgeInsets.fromLTRB(100, 25, 100, 25),
           clipBehavior: Clip.antiAliasWithSaveLayer,
           backgroundColor: lightBlack,
@@ -676,13 +670,7 @@ class _CommonAppBarState extends State<CommonAppBar> {
                           height: 35,
                           padding: const EdgeInsets.only(left: 10, right: 10),
                           alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                              color: otherColor,
-                              width: .5,
-                            ),
-                            borderRadius: BorderRadius.circular(5),
-                          ),
+                          decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: otherColor, width: .5), cut: 9)),
                           child: MyText(
                             color: white,
                             text: "cancel",

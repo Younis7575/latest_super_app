@@ -87,19 +87,14 @@ class WalkThroughScreen extends StatelessWidget {
                     16.height,
                     dotIndicator(controller.walkList, controller.currentIndex.value),
                     30.height,
-                    AppButton(
-                      text: controller.currentIndex.value == 2 ?  "GetStarted" :  "Next",
-                      // width: context.width(),
-                      color: primaryColor,
-                      onTap: () {
+                    AppButton(text: controller.currentIndex.value == 2 ?  "GetStarted" :  "Next", onTap: () {
                         if (controller.currentIndex.value >= 2) {
-                          // setValue(IS_FIRST_TIME, true);
-                          // SignInScreen().launch(context);
+                          
+                          
                         } else {
                           _pageController.nextPage(duration: Duration(seconds: 1), curve: Curves.linearToEaseOut);
                         }
-                      },
-                    ),
+                      }),
                   ],
                 );
               }),

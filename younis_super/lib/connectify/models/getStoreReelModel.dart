@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class GetReelModel {
   Data? data;
 
@@ -51,7 +52,7 @@ class Data {
     if (json['data'] != null) {
       data = <Datum>[];
       json['data'].forEach((v) {
-        data!.add(new Datum.fromJson(v));
+        data!.add(new Datum.fromJson(Safe.map(v)));
       });
     }
     firstPageUrl = json['first_page_url'];
@@ -61,7 +62,7 @@ class Data {
     if (json['links'] != null) {
       links = <Links>[];
       json['links'].forEach((v) {
-        links!.add(new Links.fromJson(v));
+        links!.add(new Links.fromJson(Safe.map(v)));
       });
     }
     nextPageUrl = json['next_page_url'];

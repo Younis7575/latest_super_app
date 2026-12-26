@@ -72,7 +72,7 @@ class ExamTimerContainerState extends State<ExamTimerContainer> {
         hours.isEmpty ? "$minutes:$seconds" : "$hours:$minutes:$seconds",
         textAlign: TextAlign.center,
         style: TextStyle(
-          color: UiUtils.getColorScheme(context).background,
+          color: Colors.white,
         ),
       ),
     );

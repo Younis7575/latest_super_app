@@ -1,10 +1,11 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 import 'package:fuodz/constants/app_strings.dart';
 import 'package:fuodz/services/location.service.dart';
 import 'package:georange/georange.dart';
 
-NewOrder newOrderFromJson(String str) => NewOrder.fromJson(json.decode(str));
+NewOrder newOrderFromJson(String str) => NewOrder.fromJson(Safe.map(json.decode(str)));
 
 String newOrderToJson(NewOrder data) => json.encode(data.toJson());
 
@@ -42,7 +43,7 @@ class NewOrder {
 
   factory NewOrder.fromJson(Map<String, dynamic> json, {bool clean = false}) {
     NewOrder model = NewOrder(
-      amount: json["amount"] == null ? "" : json["amount"],
+      amount: Safe.str(json["amount"] == null ? "" : json["amount"]),
       total: json["total"] == null ? "" : json["total"].toString(),
       earthDistance: json["earth_distance"] == null
           ? 0
@@ -50,30 +51,32 @@ class NewOrder {
       dropoff: json["dropoff"] == null
           ? null
           : Dropoff.fromJson(
-              clean ? json["dropoff"] : jsonDecode(json["dropoff"])),
+              Safe.map(clean ? json["dropoff"] : jsonDecode(json["dropoff"]))),
       id: json["id"] == null ? null : int.parse(json["id"].toString()),
       pickup: json["pickup"] == null
           ? null
           : Pickup.fromJson(
-              clean ? json["pickup"] : jsonDecode(json["pickup"])),
+              Safe.map(clean ? json["pickup"] : jsonDecode(json["pickup"]))),
       range: json["range"] == null ? 0 : double.parse(json["range"].toString()),
       vendorId: json["vendor_id"] == null
           ? null
           : int.parse(json["vendor_id"].toString()),
-      isParcel: json["is_parcel"] == null
+      isParcel: Safe.flag(json["is_parcel"] == null
           ? false
           : clean
               ? json["is_parcel"]
-              : (bool.fromEnvironment(json["is_parcel"])),
-      packageType: json["package_type"],
-      expiresAt: json["expiresAt"] != null
+              : (bool.fromEnvironment(json["is_parcel"]))),
+      packageType: Safe.str(json["package_type"]),
+      expiresAt: Safe.integer(json["expiresAt"] != null
           ? json["expiresAt"]
           : DateTime.now().millisecondsSinceEpoch +
-              (AppStrings.alertDuration * 1000),
+              (AppStrings.alertDuration * 1000)),
     );
 
     //if pickup and dropoff distance is not available, calculate it
-    if (model.pickup?.distance == null) {
+    if (model.pickup?.lat != null &&
+        model.pickup?.long != null &&
+        model.pickup?.distance == null) {
       final location1 = Point(
         latitude: model.pickup!.lat!,
         longitude: model.pickup!.long!,
@@ -86,7 +89,11 @@ class NewOrder {
     }
 
     //if pickup and dropoff distance is not available, calculate it
-    if (model.dropoff?.distance == null) {
+    if (model.pickup?.lat != null &&
+        model.pickup?.long != null &&
+        model.dropoff?.lat != null &&
+        model.dropoff?.long != null &&
+        model.dropoff?.distance == null) {
       final location1 = Point(
         latitude: model.pickup!.lat!,
         longitude: model.pickup!.long!,
@@ -154,7 +161,7 @@ class Dropoff {
   factory Dropoff.fromJson(Map<String, dynamic> json) => Dropoff(
         distance: json["distance"] == null
             ? 0.00
-            : double.parse(
+            : Safe.dbl(
                 json["distance"].toString().replaceAll(",", ""),
               ),
         address: json["address"],
@@ -200,7 +207,7 @@ class Pickup {
         address: json["address"] == null ? null : json["address"],
         distance: json["distance"] == null
             ? 0.0
-            : double.parse(
+            : Safe.dbl(
                 json["distance"].toString().replaceAll(",", ""),
               ),
         city: json["city"],

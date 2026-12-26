@@ -1,4 +1,6 @@
 // ignore_for_file: empty_catches, prefer_typing_uninitialized_variables
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/carlink/utils/light_scaffold.dart';
 import 'dart:convert';
 import 'package:fuodz/carlink/model/faqdata_modal.dart';
@@ -61,7 +63,7 @@ class _FaqScreenState extends State<FaqScreen> {
     return LightScaffold(
       // backgroundColor: notifire.getbgcolor,
       appBar: AppBar(
-        backgroundColor: onbordingBlue,
+        backgroundColor: SuperLook.bar,
         centerTitle: true,
         elevation: 0,
         title: Text("FAQ".tr, style: TextStyle(fontFamily: FontFamily.europaBold, color: WhiteColor, fontSize: 16)),
@@ -77,15 +79,12 @@ class _FaqScreenState extends State<FaqScreen> {
                 itemBuilder: (context, index) {
                 return Container(
                   margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: Colors.grey.withOpacity(0.20)),
-                  ),
+                  decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: Colors.grey.withOpacity(0.20)), cut: 9)),
                   child: ExpansionTile(
                     // collapsedIconColor: notifire.getwhiteblackcolor,
                     iconColor: onbordingBlue,
                     textColor: onbordingBlue,
-                    shape: RoundedRectangleBorder(side: BorderSide(color: onbordingBlue), borderRadius: BorderRadius.circular(10)),
+                    shape: CutBorder(side: BorderSide(color: onbordingBlue), cut: 9),
                     title: Text(fData.faqData[index].question, style:  TextStyle(fontFamily: FontFamily.europaBold,
                     //  color: notifire.getwhiteblackcolor
                      )),

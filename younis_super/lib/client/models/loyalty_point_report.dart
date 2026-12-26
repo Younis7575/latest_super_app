@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class LoyaltyPointReport {
   LoyaltyPointReport({
     required this.id,
@@ -27,19 +28,19 @@ class LoyaltyPointReport {
 
   factory LoyaltyPointReport.fromJson(Map<String, dynamic> json) {
     return LoyaltyPointReport(
-      id: json["id"],
-      points: json["points"].toDouble(),
-      amount: double.parse(json["amount"].toString()),
+      id: Safe.integer(json["id"]),
+      points: Safe.dbl(json["points"]).toDouble(),
+      amount: Safe.dbl(json["amount"].toString()),
       orderId: json["order_id"],
       loyaltyPointId: json["loyalty_point_id"],
       isCredit: json["is_credit"] == null
           ? false
           : (["1", 1].contains(json["is_credit"])),
-      createdAt: DateTime.parse(json["created_at"]),
-      updatedAt: DateTime.parse(json["updated_at"]),
+      createdAt: Safe.date(Safe.str(json["created_at"])),
+      updatedAt: Safe.date(Safe.str(json["updated_at"])),
       deletedAt: json["deleted_at"],
-      formattedDate: json["formatted_date"],
-      formattedUpdatedDate: json["formatted_updated_date"],
+      formattedDate: Safe.str(json["formatted_date"]),
+      formattedUpdatedDate: Safe.str(json["formatted_updated_date"]),
     );
   }
 

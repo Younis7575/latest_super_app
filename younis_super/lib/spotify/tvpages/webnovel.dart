@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:async';
 import 'package:fuodz/spotify/spotify_controller/channelsection_controler.dart';
 import '../utils/color.dart';
@@ -1302,17 +1303,13 @@ class WebNovelState extends State<WebNovel> {
             },
             child: Row(
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
-                  clipBehavior: Clip.antiAliasWithSaveLayer,
-                  child: MyNetworkImage(
+                ClipPath(clipper: const CutCardClipper(cut: 9), clipBehavior: Clip.antiAliasWithSaveLayer, child: MyNetworkImage(
                     imageUrl:
                         sectionDataList?[index].landscapeImg.toString() ?? "",
                     fit: BoxFit.fill,
                     imgHeight: Dimens.newreleaseimgwidth,
                     imgWidth: Dimens.newreleaseimgheight,
-                  ),
-                ),
+                  )),
                 const SizedBox(
                   width: 10,
                 ),
@@ -1483,18 +1480,14 @@ class WebNovelState extends State<WebNovel> {
                 Positioned.fill(
                   child: Align(
                     alignment: Alignment.center,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(5),
-                      clipBehavior: Clip.antiAliasWithSaveLayer,
-                      child: MyNetworkImage(
+                    child: ClipPath(clipper: const CutCardClipper(cut: 9), clipBehavior: Clip.antiAliasWithSaveLayer, child: MyNetworkImage(
                         imageUrl:
                             sectionDataList?[index].landscapeImg.toString() ??
                                 "",
                         fit: BoxFit.fill,
                         imgHeight: Dimens.top10imgHeight,
                         imgWidth: Dimens.top10imgwidth,
-                      ),
-                    ),
+                      )),
                   ),
                 ),
                 Positioned(

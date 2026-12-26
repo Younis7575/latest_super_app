@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 
 class ChangeCalendarMonthButton extends StatelessWidget {
@@ -23,18 +24,14 @@ class ChangeCalendarMonthButton extends StatelessWidget {
             end: isNextButton ? 15.0 : 0, start: isNextButton ? 0 : 15.0,),
         width: 30.0,
         height: 30.0,
-        decoration: BoxDecoration(
-            border: Border.all(color: Colors.transparent),
-            color: Theme.of(context)
+        decoration: ShapeDecoration(color: Theme.of(context)
                 .colorScheme
                 .primary
-                .withOpacity(isDisable ? 0.75 : 1.0),
-            borderRadius: BorderRadius.circular(7.5),),
+                .withOpacity(isDisable ? 0.75 : 1.0), shape: CutBorder(side: BorderSide(color: Colors.transparent), cut: 9)),
         child: Icon(
           isNextButton ? Icons.chevron_right : Icons.chevron_left,
           size: 26,
-          color: Theme.of(context)
-              .scaffoldBackgroundColor
+          color: Colors.white
               .withOpacity(isDisable ? 0.75 : 1.0),
         ),
       ),

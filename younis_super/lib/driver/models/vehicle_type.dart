@@ -2,11 +2,12 @@
 //
 //     final vehicleType = vehicleTypeFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'package:supercharged/supercharged.dart';
 
 VehicleType vehicleTypeFromJson(String str) =>
-    VehicleType.fromJson(json.decode(str));
+    VehicleType.fromJson(Safe.map(json.decode(str)));
 
 String vehicleTypeToJson(VehicleType data) => json.encode(data.toJson());
 
@@ -42,19 +43,19 @@ class VehicleType {
   String photo;
 
   factory VehicleType.fromJson(Map<String, dynamic> json) => VehicleType(
-        id: json["id"],
-        name: json["name"],
-        slug: json["slug"],
-        baseFare: json["base_fare"].toString().toDouble()!,
-        distanceFare: json["distance_fare"].toString().toDouble()!,
-        timeFare: json["time_fare"].toString().toDouble()!,
-        minFare: json["min_fare"].toString().toDouble()!,
-        total: json["total"].toString().toDouble()!,
-        isActive: json["is_active"],
-        createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
-        formattedDate: json["formatted_date"],
-        photo: json["photo"],
+        id: Safe.integer(json["id"]),
+        name: Safe.str(json["name"]),
+        slug: Safe.str(json["slug"]),
+        baseFare: Safe.dbl(json["base_fare"]),
+        distanceFare: Safe.dbl(json["distance_fare"]),
+        timeFare: Safe.dbl(json["time_fare"]),
+        minFare: Safe.dbl(json["min_fare"]),
+        total: Safe.dbl(json["total"]),
+        isActive: Safe.integer(json["is_active"]),
+        createdAt: Safe.date(Safe.str(json["created_at"])),
+        updatedAt: Safe.date(Safe.str(json["updated_at"])),
+        formattedDate: Safe.str(json["formatted_date"]),
+        photo: Safe.str(json["photo"]),
       );
 
   Map<String, dynamic> toJson() => {

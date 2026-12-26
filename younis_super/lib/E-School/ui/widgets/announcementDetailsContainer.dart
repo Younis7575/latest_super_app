@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/data/models/announcement.dart';
 import 'package:fuodz/E-School/ui/widgets/studyMaterialWithDownloadButtonContainer.dart';
 import 'package:flutter/material.dart';
@@ -14,10 +15,7 @@ class AnnouncementDetailsContainer extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 20),
       padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 15.0),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.background,
-        borderRadius: BorderRadius.circular(10.0),
-      ),
+      decoration: ShapeDecoration(color: Theme.of(context).colorScheme.background, shape: CutBorder(cut: 9)),
       width: MediaQuery.of(context).size.width * (0.85),
       child: LayoutBuilder(
         builder: (context, boxConstraints) {

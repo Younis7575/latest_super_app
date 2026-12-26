@@ -131,10 +131,11 @@
 //
 //     final subscriptionModel = subscriptionModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 SubscriptionModel subscriptionModelFromJson(String str) =>
-    SubscriptionModel.fromJson(json.decode(str));
+    SubscriptionModel.fromJson(Safe.map(json.decode(str)));
 
 String subscriptionModelToJson(SubscriptionModel data) =>
     json.encode(data.toJson());
@@ -156,7 +157,7 @@ class SubscriptionModel {
         message: json["message"],
         result: json['result'] == null
             ? null
-            : List<Result>.from(json["result"].map((x) => Result.fromJson(x))),
+            : List<Result>.from(json["result"].map((x) => Result.fromJson(Safe.map(x)))),
       );
 
   Map<String, dynamic> toJson() => {

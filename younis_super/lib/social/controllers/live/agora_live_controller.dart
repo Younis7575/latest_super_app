@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'package:agora_rtc_engine/agora_rtc_engine.dart';
@@ -803,8 +804,8 @@ class AgoraLiveController extends GetxController {
     if (data['localCallId'] == localLiveId) {
       int liveId = data['liveCallId'];
 
-      String agoraToken = data['token'];
-      String channelName = data['channelName'];
+      String agoraToken = Safe.str(data['token']);
+      String channelName = Safe.str(data['channelName']);
 
       Live live = Live(
           channelName: channelName,

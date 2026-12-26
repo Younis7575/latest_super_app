@@ -78,12 +78,12 @@ class _TabsScreenState extends State<TabsScreen> {
             //   label: RECENT_CHATS,
             // ),
           ],
-          selectedLabelStyle: GoogleFonts.poppins(
+          selectedLabelStyle: GoogleFonts.nunito(
             color: AppColor.primaryColor,
             fontSize: 8,
           ),
           type: BottomNavigationBarType.fixed,
-          unselectedLabelStyle: GoogleFonts.poppins(
+          unselectedLabelStyle: GoogleFonts.nunito(
             color: Colors.black,
             fontSize: 7,
           ),

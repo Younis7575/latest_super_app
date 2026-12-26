@@ -1,7 +1,8 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 PackageType packageTypeFromJson(String str) =>
-    PackageType.fromJson(json.decode(str));
+    PackageType.fromJson(Safe.map(json.decode(str)));
 
 String packageTypeToJson(PackageType data) => json.encode(data.toJson());
 
@@ -23,15 +24,15 @@ class PackageType {
   String photo;
 
   factory PackageType.fromJson(dynamic json) => PackageType(
-        id: json["id"] == null ? null : json["id"],
-        name: json["name"] ?? "",
-        description: json["description"] ?? "",
+        id: Safe.integer(json["id"] == null ? null : json["id"]),
+        name: Safe.str(json["name"] ?? ""),
+        description: Safe.str(json["description"] ?? ""),
         isActive: json["is_active"] == null
             ? 0
             : int.parse(json["is_active"].toString()),
         formattedDate:
-            json["formatted_date"] == null ? null : json["formatted_date"],
-        photo: json["photo"] == null ? null : json["photo"],
+            Safe.str(json["formatted_date"] == null ? null : json["formatted_date"]),
+        photo: Safe.str(json["photo"] == null ? null : json["photo"]),
       );
 
   Map<String, dynamic> toJson() => {

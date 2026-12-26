@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/Controller/authCubit.dart';
 import 'package:fuodz/E-School/data/models/result.dart';
 import 'package:fuodz/E-School/data/models/student.dart';
@@ -57,7 +58,7 @@ class ResultScreen extends StatelessWidget {
                 child: Text(
                   UiUtils.getTranslatedLabel(context, resultKey),
                   style: TextStyle(
-                    color: Theme.of(context).scaffoldBackgroundColor,
+                    color: Colors.white,
                     fontSize: UiUtils.screenTitleFontSize,
                   ),
                 ),
@@ -74,7 +75,7 @@ class ResultScreen extends StatelessWidget {
                     maxLines: 1,
                     style: TextStyle(
                       fontSize: UiUtils.screenSubTitleFontSize,
-                      color: Theme.of(context).scaffoldBackgroundColor,
+                      color: Colors.white,
                     ),
                   ),
                 ),
@@ -87,20 +88,13 @@ class ResultScreen extends StatelessWidget {
                       horizontal: 10.0, vertical: 12.5),
                   alignment: Alignment.center,
                   height: 50,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    boxShadow: [
+                  decoration: ShapeDecoration(color: Theme.of(context).scaffoldBackgroundColor, shadows: [
                       BoxShadow(
-                        color: Theme.of(context)
-                            .colorScheme
-                            .secondary
-                            .withOpacity(0.075),
+                        color: Colors.transparent,
                         offset: const Offset(2.5, 2.5),
                         blurRadius: 5,
                       )
-                    ],
-                    color: Theme.of(context).scaffoldBackgroundColor,
-                  ),
+                    ], shape: CutBorder(cut: 9)),
                   width: MediaQuery.of(context).size.width * (0.85),
                   child: Column(
                     children: [
@@ -215,17 +209,13 @@ class ResultScreen extends StatelessWidget {
   Widget _buildResultValues(BuildContext context) {
     return Container(
       alignment: Alignment.center,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        boxShadow: [
+      decoration: ShapeDecoration(color: Theme.of(context).scaffoldBackgroundColor, shadows: [
           BoxShadow(
-            color: Theme.of(context).colorScheme.secondary.withOpacity(0.075),
+            color: Colors.transparent,
             offset: const Offset(2.5, 2.5),
             blurRadius: 5,
           ),
-        ],
-        color: Theme.of(context).scaffoldBackgroundColor,
-      ),
+        ], shape: CutBorder(cut: 9)),
       width: MediaQuery.of(context).size.width * (0.85),
       child: LayoutBuilder(
         builder: (context, boxConstraints) {
@@ -257,17 +247,13 @@ class ResultScreen extends StatelessWidget {
     return Container(
       alignment: Alignment.center,
       height: 50,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        boxShadow: [
+      decoration: ShapeDecoration(color: Theme.of(context).scaffoldBackgroundColor, shadows: [
           BoxShadow(
-            color: Theme.of(context).colorScheme.secondary.withOpacity(0.075),
+            color: Colors.transparent,
             offset: const Offset(2.5, 2.5),
             blurRadius: 5,
           )
-        ],
-        color: Theme.of(context).scaffoldBackgroundColor,
-      ),
+        ], shape: CutBorder(cut: 9)),
       width: MediaQuery.of(context).size.width * (0.85),
       child: LayoutBuilder(
         builder: (context, boxConstraints) {
@@ -306,17 +292,13 @@ class ResultScreen extends StatelessWidget {
       alignment: Alignment.center,
       padding: const EdgeInsets.symmetric(horizontal: 15.0),
       height: 60,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        boxShadow: [
+      decoration: ShapeDecoration(color: Theme.of(context).scaffoldBackgroundColor, shadows: [
           BoxShadow(
-            color: Theme.of(context).colorScheme.secondary.withOpacity(0.075),
+            color: Colors.transparent,
             offset: const Offset(2.5, 2.5),
             blurRadius: 5,
           )
-        ],
-        color: Theme.of(context).scaffoldBackgroundColor,
-      ),
+        ], shape: CutBorder(cut: 9)),
       width: MediaQuery.of(context).size.width * (0.85),
       child: Text(
         "${UiUtils.getTranslatedLabel(context, obtainedMarksKey)}  :  ${result.obtainedMark}/${result.totalMark}",
@@ -367,10 +349,7 @@ class ResultScreen extends StatelessWidget {
         Container(
           height: 80,
           padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 15.0),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            color: Theme.of(context).colorScheme.background,
-          ),
+          decoration: ShapeDecoration(color: Theme.of(context).colorScheme.background, shape: CutBorder(cut: 9)),
           width: MediaQuery.of(context).size.width * (0.85),
           child: Row(
             children: [
@@ -402,7 +381,7 @@ class ResultScreen extends StatelessWidget {
                 shape: BoxShape.circle,
                 color: result.isPassed ? greenColor : redColor,
                 border: Border.all(
-                  color: Theme.of(context).colorScheme.background,
+                  color: Colors.white,
                   width: 8,
                   strokeAlign: BorderSide.strokeAlignOutside,
                 ),

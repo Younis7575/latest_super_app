@@ -49,7 +49,7 @@ class ErrorContainer extends StatelessWidget {
                     : "somethingWentWrong.svg",
               ),
               size: 110,
-              color: Theme.of(context).colorScheme.primary.withOpacity(0.4),
+              color: Colors.white.withOpacity(0.4),
             ),
           ),
           SizedBox(
@@ -80,7 +80,7 @@ class ErrorContainer extends StatelessWidget {
                     onTapRetry?.call();
                   },
                   titleColor: retryButtonTextColor ??
-                      Theme.of(context).scaffoldBackgroundColor,
+                      Colors.white,
                   buttonTitle: UiUtils.getTranslatedLabel(context, retryKey),
                   showBorder: false,
                 )

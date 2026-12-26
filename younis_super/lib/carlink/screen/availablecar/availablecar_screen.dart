@@ -1,4 +1,6 @@
 // ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables, sort_child_properties_last, empty_catches, prefer_typing_uninitialized_variables
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/carlink/utils/light_scaffold.dart';
 import 'dart:convert';
 import 'package:fuodz/carlink/model/viewfeature_modal.dart';
@@ -96,9 +98,7 @@ class _AvailablecarScreenState extends State<AvailablecarScreen> {
             width: 40,
             alignment: Alignment.center,
             padding: EdgeInsets.all(12),
-            child: Image.asset(Appcontent.back, 
-            // color: notifire.getwhiteblackcolor,
-            ),
+            child: Image.asset(Appcontent.back, color: SuperLook.mark),
           ),
         ),
         title: Text(widget.title, style: TextStyle(fontFamily: FontFamily.europaBold, fontSize: 15,
@@ -132,10 +132,7 @@ class _AvailablecarScreenState extends State<AvailablecarScreen> {
                                 Container(
                                   height: 90,
                                   width: 140,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(10),
-                                    image: DecorationImage(image: NetworkImage(Config.imgUrl+viewFeatureModal!.featureCar[index].carImg),fit: BoxFit.cover),
-                                  ),
+                                  decoration: ShapeDecoration(image: DecorationImage(image: NetworkImage(Config.imgUrl+viewFeatureModal!.featureCar[index].carImg),fit: BoxFit.cover), shape: CutBorder(cut: 9)),
                                 ),
                                 SizedBox(width: 10),
                                 Expanded(
@@ -191,11 +188,7 @@ class _AvailablecarScreenState extends State<AvailablecarScreen> {
                             )
                           ],
                         ),
-                        decoration: BoxDecoration(
-                          // border: Border.all(color: notifire.getborderColor),
-                          // color: notifire.getblackwhitecolor,
-                          borderRadius: BorderRadius.circular(15),
-                        ),
+                        decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                       ),
                     );
                   },
@@ -226,10 +219,7 @@ class _AvailablecarScreenState extends State<AvailablecarScreen> {
                   height: 90,
                   width: 140,
                   margin: EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    // color: notifire.getblackwhitecolor,
-                  ),
+                  decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
                 ),
                 SizedBox(
                   width: 10,
@@ -241,10 +231,7 @@ class _AvailablecarScreenState extends State<AvailablecarScreen> {
                       Container(
                         height: 25,
                         width: 100,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          // color: notifire.getblackwhitecolor,
-                        ),
+                        decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
                       ),
                       SizedBox(
                         height: 5,
@@ -254,19 +241,13 @@ class _AvailablecarScreenState extends State<AvailablecarScreen> {
                           Container(
                             height: 25,
                             width: 70,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              // color: notifire.getblackwhitecolor,
-                            ),
+                            decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
                           ),
                           Spacer(),
                           Container(
                             height: 25,
                             width: 40,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              // color: notifire.getblackwhitecolor,
-                            ),
+                            decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
                           ),
                         ],
                       ),
@@ -282,10 +263,7 @@ class _AvailablecarScreenState extends State<AvailablecarScreen> {
                   Container(
                     height: 25,
                     width: 30,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(5),
-                      // color: notifire.getblackwhitecolor,
-                    ),
+                    decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
                   ),
                   SizedBox(
                     width: 4,
@@ -293,10 +271,7 @@ class _AvailablecarScreenState extends State<AvailablecarScreen> {
                   Container(
                     height: 25,
                     width: 50,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(5),
-                      // color: notifire.getblackwhitecolor,
-                    ),
+                    decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
                   ),
                   SizedBox(
                     width: 10,
@@ -305,10 +280,7 @@ class _AvailablecarScreenState extends State<AvailablecarScreen> {
                   Container(
                     height: 25,
                     width: 100,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(5),
-                      // color: notifire.getblackwhitecolor,
-                    ),
+                    decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
                   ),
                 ],
               ),
@@ -319,11 +291,7 @@ class _AvailablecarScreenState extends State<AvailablecarScreen> {
         // highlightColor: notifire.isDark ? Color(0xFF475569) : Color(0xFFeaeff4),
       //   enabled: true,
       // ),
-      decoration: BoxDecoration(
-        // border: Border.all(color: notifire.getborderColor),
-        // color: notifire.getblackwhitecolor,
-        borderRadius: BorderRadius.circular(15),
-      ),
+      decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
     );
   }
 
@@ -331,9 +299,7 @@ class _AvailablecarScreenState extends State<AvailablecarScreen> {
     return Row(
       children: [
         SizedBox(width: 4),
-        Image.asset(image, height: 20, width: 20,
-        // color: notifire.getwhiteblackcolor
-        ),
+        Image.asset(image, color: SuperLook.mark, height: 20, width: 20),
         SizedBox(width: 4),
         Text(title, style: TextStyle(fontFamily: FontFamily.europaWoff, 
         // color: notifire.getwhiteblackcolor, 

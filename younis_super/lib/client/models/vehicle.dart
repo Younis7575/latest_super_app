@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class Vehicle {
   int id;
   String reg_no;
@@ -15,11 +16,11 @@ class Vehicle {
 
   factory Vehicle.fromJson(Map<String, dynamic> json) {
     return Vehicle(
-      id: json['id'],
-      reg_no: json['reg_no'],
-      color: json['color'],
-      carMake: json['car_model']['car_make']["name"] ?? "",
-      carModel: json['car_model']["name"] ?? "",
+      id: Safe.integer(json['id']),
+      reg_no: Safe.str(json['reg_no']),
+      color: Safe.str(json['color']),
+      carMake: Safe.str(json['car_model']?['car_make']?["name"] ?? ""),
+      carModel: Safe.str(json['car_model']?["name"] ?? ""),
     );
   }
   //

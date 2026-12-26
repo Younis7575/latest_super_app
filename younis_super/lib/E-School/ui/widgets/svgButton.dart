@@ -26,7 +26,7 @@ class SvgButton extends StatelessWidget {
         width: 25,
         child: SchoolIcon(
           svgIconUrl,
-          color: buttonColor ?? Theme.of(context).scaffoldBackgroundColor,
+          color: buttonColor ?? Colors.white,
         ),
       ),
     );

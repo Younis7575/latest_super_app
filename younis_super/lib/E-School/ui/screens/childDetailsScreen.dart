@@ -81,7 +81,7 @@ class ChildDetailsScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsetsDirectional.only(end: 20.0, bottom: 20.0),
       decoration: BoxDecoration(
-        border: Border.all(color: Theme.of(context).scaffoldBackgroundColor.withOpacity(0.1)),
+        border: Border.all(color: Colors.white.withOpacity(0.1)),
         shape: BoxShape.circle,
       ),
       width: appBarHeight * 0.6,
@@ -92,7 +92,7 @@ class ChildDetailsScreen extends StatelessWidget {
   Widget _buildBottomCircle(BuildContext context, double appBarHeight) {
     return Container(
       decoration: BoxDecoration(
-        color: Theme.of(context).scaffoldBackgroundColor.withOpacity(0.1),
+        color: Colors.white12,
         shape: BoxShape.circle,
       ),
       width: appBarHeight * 0.4,
@@ -118,7 +118,7 @@ class ChildDetailsScreen extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                color: Theme.of(Get.context!).scaffoldBackgroundColor,
+                color: Colors.white,
                 fontWeight: FontWeight.w500,
                 fontSize: 15.0,
               ),
@@ -130,7 +130,7 @@ class ChildDetailsScreen extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                color: Theme.of(Get.context!).scaffoldBackgroundColor,
+                color: Colors.white,
                 fontWeight: FontWeight.w500,
                 fontSize: 11.0,
               ),
@@ -148,7 +148,7 @@ class ChildDetailsScreen extends StatelessWidget {
         return Align(
           alignment: AlignmentDirectional.topEnd,
           child: IconButton(
-            color: Theme.of(Get.context!).colorScheme.background,
+            color: Colors.white,
             padding: EdgeInsets.only(top: MediaQuery.of(Get.context!).padding.top + UiUtils.appBarContentTopPadding),
             onPressed: () {
               UiUtils.rootNavigatorKey.currentState?.pushNamed(

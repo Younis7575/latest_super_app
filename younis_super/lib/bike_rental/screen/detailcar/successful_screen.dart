@@ -1,4 +1,5 @@
  
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/bike_rental/screen/mypurchases/mypurchases_screen.dart';
 import 'package:fuodz/bike_rental/utils/Colors.dart';
 import 'package:fuodz/bike_rental/utils/fontfameli_model.dart';
@@ -13,8 +14,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 class ColorController extends GetxController {
   // Use observable properties for color management
   var isDark = false.obs;
-  var bgColor = Colors.white.obs;
-  var whiteBlackColor = Colors.black.obs;
+  var bgColor = Colors.black.obs;
+  var whiteBlackColor = Colors.white.obs;
   var greyColor = Colors.grey.obs;
 
   // Function to fetch and set the previous dark mode state
@@ -30,8 +31,8 @@ class ColorController extends GetxController {
   }
 
   void updateColors() {
-    bgColor.value = isDark.value ? Colors.black : Colors.white;
-    whiteBlackColor.value = isDark.value ? Colors.white : Colors.black;
+    bgColor.value = Colors.black;
+    whiteBlackColor.value = Colors.white;
     greyColor.value = Colors.grey; // Adjust if necessary for dark mode
   }
 
@@ -88,20 +89,12 @@ class _SuccessfulScreenState extends State<SuccessfulScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(35)),
-                  backgroundColor: onbordingBlue,
-                  fixedSize: Size(Get.width, 56),
-                ),
-                onPressed: () {
+              ElevatedButton(style: SuperLook.button.copyWith(fixedSize: WidgetStatePropertyAll(Size(Get.width, 56))), onPressed: () {
                   Get.to(const MyPurchasesScreen());
-                },
-                child: Text(
+                }, child: Text(
                   'View My Booking'.tr,
                   style: const TextStyle(fontSize: 15, color: Colors.white, fontFamily: FontFamily.europaBold),
-                ),
-              ),
+                )),
             ],
           ),
         ),
@@ -130,7 +123,7 @@ class _SuccessfulScreenState extends State<SuccessfulScreen> {
               width: 100,
               margin: const EdgeInsets.symmetric(vertical: 20),
               decoration: BoxDecoration(
-                color: onbordingBlue,
+                color: SuperLook.raised,
                 shape: BoxShape.circle,
               ),
               child: const Icon(Icons.check, color: Colors.white, size: 70),

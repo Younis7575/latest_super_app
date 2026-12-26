@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class BankDepositeModel {
   List<Data>? data;
 
@@ -7,7 +8,7 @@ class BankDepositeModel {
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(new Data.fromJson(v));
+        data!.add(new Data.fromJson(Safe.map(v)));
       });
     }
   }

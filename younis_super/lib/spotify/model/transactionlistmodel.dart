@@ -1,8 +1,9 @@
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 TransactionListModel transactionListModelFromJson(String str) =>
-    TransactionListModel.fromJson(json.decode(str));
+    TransactionListModel.fromJson(Safe.map(json.decode(str)));
 
 String transactionListModelToJson(TransactionListModel data) =>
     json.encode(data.toJson());
@@ -32,7 +33,7 @@ class TransactionListModel {
         message: json["message"],
         result: json['result'] == null
             ? null
-            : List<Result>.from(json["result"].map((x) => Result.fromJson(x))),
+            : List<Result>.from(json["result"].map((x) => Result.fromJson(Safe.map(x)))),
         totalRows: json["total_rows"],
         totalPage: json["total_page"],
         currentPage: json["current_page"],

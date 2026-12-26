@@ -1,4 +1,5 @@
 
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/fitness/models/pagination_model.dart';
 
 class ProductResponse {
@@ -12,7 +13,7 @@ class ProductResponse {
     if (json['data'] != null) {
       data = <ProductModel>[];
       json['data'].forEach((v) {
-        data!.add(new ProductModel.fromJson(v));
+        data!.add(new ProductModel.fromJson(Safe.map(v)));
       });
     }
   }

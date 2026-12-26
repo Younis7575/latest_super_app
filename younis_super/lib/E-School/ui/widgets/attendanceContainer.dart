@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/data/models/sessionYear.dart';
 import 'package:get/get.dart';
 import 'package:fuodz/E-School/Controller/attendanceCubit.dart';
@@ -84,24 +85,20 @@ class _AttendanceContainerState extends State<AttendanceContainer> {
     return Container(
       height: boxConstraints.maxWidth * (0.425),
       width: boxConstraints.maxWidth * (0.425),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        color: backgroundColor,
-        boxShadow: [
+      decoration: ShapeDecoration(color: backgroundColor, shadows: [
           BoxShadow(
             color: backgroundColor.withOpacity(0.25),
             offset: const Offset(5, 5),
             blurRadius: 10,
           )
-        ],
-      ),
+        ], shape: CutBorder(cut: 9)),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
             title,
             style: TextStyle(
-              color: Theme.of(context).scaffoldBackgroundColor,
+              color: Colors.white,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -110,7 +107,7 @@ class _AttendanceContainerState extends State<AttendanceContainer> {
           ),
           CircleAvatar(
             radius: 25,
-            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            backgroundColor: Colors.white,
             child: Center(
               child: Text(
                 value,
@@ -140,7 +137,7 @@ class _AttendanceContainerState extends State<AttendanceContainer> {
             child: Text(
               UiUtils.getTranslatedLabel(context, attendanceKey),
               style: TextStyle(
-                color: Theme.of(context).scaffoldBackgroundColor,
+                color: Colors.white,
                 fontSize: UiUtils.screenTitleFontSize,
               ),
             ),
@@ -150,20 +147,13 @@ class _AttendanceContainerState extends State<AttendanceContainer> {
             start: MediaQuery.of(context).size.width * (0.075),
             child: Container(
               height: 50,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                boxShadow: [
+              decoration: ShapeDecoration(color: Theme.of(context).scaffoldBackgroundColor, shadows: [
                   BoxShadow(
-                    color: Theme.of(context)
-                        .colorScheme
-                        .secondary
-                        .withOpacity(0.075),
+                    color: Colors.transparent,
                     offset: const Offset(2.5, 2.5),
                     blurRadius: 5,
                   )
-                ],
-                color: Theme.of(context).scaffoldBackgroundColor,
-              ),
+                ], shape: CutBorder(cut: 9)),
               width: MediaQuery.of(context).size.width * (0.85),
               child: Stack(
                 children: [
@@ -227,17 +217,13 @@ class _AttendanceContainerState extends State<AttendanceContainer> {
   }) {
     return Container(
       padding: const EdgeInsets.all(5),
-      decoration: BoxDecoration(
-        color: Theme.of(context).scaffoldBackgroundColor,
-        boxShadow: [
+      decoration: ShapeDecoration(color: Theme.of(context).scaffoldBackgroundColor, shadows: [
           BoxShadow(
-            color: Theme.of(context).colorScheme.secondary.withOpacity(0.075),
+            color: Colors.transparent,
             offset: const Offset(5.0, 5),
             blurRadius: 10,
           )
-        ],
-        borderRadius: BorderRadius.circular(15.0),
-      ),
+        ], shape: CutBorder(cut: 16)),
       margin: const EdgeInsets.only(top: 20),
       child: TableCalendar(
         headerVisible: false,
@@ -284,7 +270,7 @@ class _AttendanceContainerState extends State<AttendanceContainer> {
         calendarStyle: CalendarStyle(
           isTodayHighlighted: false,
           holidayTextStyle:
-              TextStyle(color: Theme.of(context).scaffoldBackgroundColor),
+              TextStyle(color: Colors.white),
           holidayDecoration: BoxDecoration(
             shape: BoxShape.circle,
             color: Theme.of(context).colorScheme.onPrimary,
@@ -296,11 +282,11 @@ class _AttendanceContainerState extends State<AttendanceContainer> {
         ),
         daysOfWeekStyle: DaysOfWeekStyle(
           weekendStyle: TextStyle(
-            color: Theme.of(context).colorScheme.primary,
+            color: Colors.white,
             fontWeight: FontWeight.bold,
           ),
           weekdayStyle: TextStyle(
-            color: Theme.of(context).colorScheme.primary,
+            color: Colors.white,
             fontWeight: FontWeight.bold,
           ),
         ),

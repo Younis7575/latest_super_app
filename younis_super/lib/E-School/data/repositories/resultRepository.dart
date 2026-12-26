@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/E-School/data/models/resultOnline.dart';
 import 'package:fuodz/E-School/data/models/resultOnlineDetails.dart';
 import 'package:fuodz/E-School/utils/api.dart';
@@ -27,7 +28,7 @@ class ResultOnlineRepository {
       }
 
       return {
-        "results": (result['data']['data'] as List)
+        "results": (Safe.list(result['data']['data']))
             .map((e) => ResultOnline.fromJson(Map.from(e)))
             .toList(),
         "totalPage": result['data']['last_page'] as int,

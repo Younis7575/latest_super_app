@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'package:fuodz/zocdoc/en.dart';
 import 'package:flutter/material.dart';
@@ -46,7 +47,7 @@ class _TermAndConditionsState extends State<TermAndConditions> {
       //print([0].name);
       if (mounted) {
         setState(() {
-          fileText = jsonResponse['data']["trems"];
+          fileText = Safe.str(jsonResponse['data']["trems"]);
           isLoading = false;
         });
       }
@@ -99,7 +100,7 @@ class _TermAndConditionsState extends State<TermAndConditions> {
               ),
               Text(
                 TERM_AND_CONDITIONS,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w600, color: WHITE, fontSize: 22),
               )
             ],

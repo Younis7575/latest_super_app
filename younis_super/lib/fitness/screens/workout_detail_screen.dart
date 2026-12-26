@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/client/models/address.dart';
 import 'package:fuodz/client/models/coordinates.dart';
 import 'package:fuodz/client/models/address.dart';
@@ -196,10 +197,10 @@ class WorkoutDetailScreen extends StatelessWidget {
                 ).paddingSymmetric(horizontal: 16).visible(!controller.mWorkoutDetailModel.value.description.isEmptyOrNull),
                 SizedBox(height: 20),
                 TabBar(
-                  indicatorColor: Colors.blue,
+                  indicatorColor: SuperLook.mark,
                   unselectedLabelStyle: TextStyle(color: Colors.grey),
                   labelStyle: TextStyle(fontWeight: FontWeight.bold),
-                  labelColor: Colors.blue,
+                  labelColor: SuperLook.mark,
                   labelPadding: EdgeInsets.only(bottom: 8),
                   unselectedLabelColor: Colors.grey,
                   onTap: (index) {

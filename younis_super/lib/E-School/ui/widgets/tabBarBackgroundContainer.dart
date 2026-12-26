@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 
 class TabBarBackgroundContainer extends StatelessWidget {
@@ -9,9 +10,7 @@ class TabBarBackgroundContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(5),
-      decoration: BoxDecoration(
-          border: Border.all(color: Theme.of(context).scaffoldBackgroundColor),
-          borderRadius: BorderRadius.circular(15.0),),
+      decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: Colors.white), cut: 16)),
       margin: EdgeInsets.only(
           left: boxConstraints.maxWidth * (0.1),
           right: boxConstraints.maxWidth * (0.1),
@@ -19,9 +18,7 @@ class TabBarBackgroundContainer extends StatelessWidget {
       height: boxConstraints.maxHeight * (0.325),
       width: boxConstraints.maxWidth * (0.375),
       child: Container(
-        decoration: BoxDecoration(
-            color: Theme.of(context).scaffoldBackgroundColor,
-            borderRadius: BorderRadius.circular(10.0),),
+        decoration: ShapeDecoration(color: Theme.of(context).scaffoldBackgroundColor, shape: CutBorder(cut: 9)),
       ),
     );
   }

@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/client/models/address.dart';
 import 'package:fuodz/client/models/coordinates.dart';
 import 'package:fuodz/client/models/address.dart';
@@ -250,7 +251,7 @@ class SearchScreen extends StatelessWidget {
                       padding: EdgeInsets.symmetric(horizontal: 18, vertical: 8),
                       decoration: boxDecorationWithRoundedCorners(
                         borderRadius: radius(24),
-                        backgroundColor: controller.selectedCategoryList[index].select! ? primaryColor : context.scaffoldBackgroundColor,
+                        backgroundColor: controller.selectedCategoryList[index].select! ? SuperLook.raised : context.scaffoldBackgroundColor,
                         border: Border.all(color: controller.selectedCategoryList[index].select! ? primaryColor : context.dividerColor),
                       ),
                       child: Text(

@@ -1,3 +1,5 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 
 class CustomRoundedButton extends StatelessWidget {
@@ -39,27 +41,23 @@ class CustomRoundedButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // A main button is the green one of the whole app.
+    final main = backgroundColor == Theme.of(context).colorScheme.primary;
     return Material(
       shadowColor: shadowColor ?? Colors.black54,
       elevation: elevation ?? 0.0,
-      color: backgroundColor,
-      borderRadius: BorderRadius.circular(radius ?? 10.0),
+      color: main ? SuperLook.green : backgroundColor,
+      shape: const CutBorder(cut: 9),
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
-        borderRadius: BorderRadius.circular(radius ?? 10.0),
         onTap: onTap as void Function()?,
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 15.0), //
           alignment: Alignment.center,
           height: height ?? 55.0,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(radius ?? 10.0),
-            border: showBorder
-                ? Border.all(
-                    color: borderColor ??
-                        Theme.of(context).scaffoldBackgroundColor,
-                  )
-                : null,
-          ),
+          decoration: ShapeDecoration(
+              shape: CutBorder(
+                  side: showBorder ? BorderSide(color: borderColor ?? SuperLook.line) : BorderSide.none, cut: 9)),
           width: MediaQuery.of(context).size.width * widthPercentage,
           child: child ??
               Text(
@@ -70,7 +68,7 @@ class CustomRoundedButton extends StatelessWidget {
                 style: TextStyle(
                     fontSize: textSize ?? 18.0,
                     color:
-                        titleColor ?? Theme.of(context).scaffoldBackgroundColor,
+                        main ? Colors.black : titleColor ?? Colors.white,
                     fontWeight: fontWeight ?? FontWeight.normal,),
               ),
         ),

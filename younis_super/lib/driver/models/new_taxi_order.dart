@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'package:fuodz/constants/app_strings.dart';
 import 'package:fuodz/driver/models/new_order.dart';
@@ -7,7 +8,7 @@ import 'package:georange/georange.dart';
 import 'package:supercharged/supercharged.dart';
 
 NewTaxiOrder newTaxiOrderFromJson(String str) =>
-    NewTaxiOrder.fromJson(json.decode(str));
+    NewTaxiOrder.fromJson(Safe.map(json.decode(str)));
 
 String newTaxiOrderToJson(NewTaxiOrder data) => json.encode(data.toJson());
 
@@ -45,22 +46,22 @@ class NewTaxiOrder {
   String? docRef;
 
   factory NewTaxiOrder.fromJson(Map<String, dynamic> json) {
-    String amount = json["amount"] == null ? "" : json["amount"];
+    String amount = Safe.str(json["amount"] == null ? "" : json["amount"]);
     NewTaxiOrder model = NewTaxiOrder(
-      id: json["id"].toString().toInt()!,
+      id: Safe.integer(json["id"]),
       amount: amount,
       total: json["total"] == null ? amount : json["total"].toString(),
-      pickup: Pickup.fromJson(jsonDecode(json["pickup"])),
+      pickup: Pickup.fromJson(Safe.map(_place(json["pickup"]))),
       status: json["status"].toString(),
-      driverId: json["driver_id"].toString().toInt() ?? null,
+      driverId: Safe.integerOrNull(json["driver_id"]),
       code: json["code"].toString(),
-      vehicleTypeId: json["vehicle_type_id"].toString().toInt(),
-      tripDistance: json["trip_distance"].toString().toDouble(),
+      vehicleTypeId: Safe.integer(json["vehicle_type_id"]),
+      tripDistance: Safe.dblOrNull(json["trip_distance"]),
       serverPickupDistance: json["pickup_distance"] != null
-          ? json["pickup_distance"].toString().toDouble()
+          ? Safe.dblOrNull(json["pickup_distance"])
           : null,
-      dropoff: Dropoff.fromJson(jsonDecode(json["dropoff"])),
-      earthDistance: json["earth_distance"].toString().toDouble(),
+      dropoff: Dropoff.fromJson(Safe.map(_place(json["dropoff"]))),
+      earthDistance: Safe.dblOrNull(json["earth_distance"]),
       expiresAt: json["expiresAt"] != null
           ? json["expiresAt"]
           : DateTime.now().millisecondsSinceEpoch +
@@ -68,7 +69,9 @@ class NewTaxiOrder {
     );
 
     //if pickup and dropoff distance is not available, calculate it
-    if (model.pickup?.distance == null) {
+    if (model.pickup?.lat != null &&
+        model.pickup?.long != null &&
+        model.pickup?.distance == null) {
       final location1 = Point(
         latitude: model.pickup!.lat!,
         longitude: model.pickup!.long!,
@@ -81,7 +84,11 @@ class NewTaxiOrder {
     }
 
     //if pickup and dropoff distance is not available, calculate it
-    if (model.dropoff?.distance == null) {
+    if (model.pickup?.lat != null &&
+        model.pickup?.long != null &&
+        model.dropoff?.lat != null &&
+        model.dropoff?.long != null &&
+        model.dropoff?.distance == null) {
       final location1 = Point(
         latitude: model.pickup!.lat!,
         longitude: model.pickup!.long!,
@@ -138,3 +145,6 @@ class NewTaxiOrder {
     return duration;
   }
 }
+
+/// The place comes as text inside the text.
+dynamic _place(dynamic v) => v is String && v.isNotEmpty ? jsonDecode(v) : v;

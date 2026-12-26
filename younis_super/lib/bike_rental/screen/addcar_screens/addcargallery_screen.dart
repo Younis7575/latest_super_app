@@ -1,5 +1,8 @@
 // ignore_for_file: prefer_typing_uninitialized_variables, empty_catches
 
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:convert';
 import 'package:fuodz/bike_rental/utils/Dark_lightmode.dart';
 import 'package:fuodz/bike_rental/utils/common.dart';
@@ -555,41 +558,31 @@ class AddCarGalleryScreen extends StatelessWidget {
     controller.getValidate(uid!, id!);
 
     return Scaffold(
-      backgroundColor: Get.isDarkMode ? Colors.black : Colors.white,
+      backgroundColor: Get.isDarkMode ? Colors.black : SuperLook.bar,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       floatingActionButton: Builder(builder: (_) {
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10),
-          child: ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: onbordingBlue,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(15),
-              ),
-              fixedSize: Size(Get.width, 50),
-            ),
-            onPressed: () {
+          child: ElevatedButton(style: SuperLook.button.copyWith(fixedSize: WidgetStatePropertyAll(Size(Get.width, 50))), onPressed: () {
               if (_formKey.currentState!.validate() && controller.image.isNotEmpty) {
                 controller.addCar(id, uid, controller.image.length.toString())
                   .then((value) {
                     if (value['ResponseCode'] == "200") {
                       controller.listCar(uid == "0" ? "0" : controller.image);
                       Get.back();
-                      Fluttertoast.showToast(msg: value['ResponseMsg']);
+                      Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                     } else {
-                      Fluttertoast.showToast(msg: value['ResponseMsg']);
+                      Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                     }
                   });
               } else {
                 Fluttertoast.showToast(msg: 'Please Pick your Image!!!');
               }
-            },
-            child: Text('Add Car Gallery'.tr, style: const TextStyle(color: Colors.white, fontFamily: FontFamily.europaBold)),
-          ),
+            }, child: Text('Add Car Gallery'.tr, style: const TextStyle(color: Colors.white, fontFamily: FontFamily.europaBold))),
         );
       }),
       appBar: AppBar(
-        backgroundColor: onbordingBlue,
+        backgroundColor: SuperLook.bar,
         elevation: 0,
         centerTitle: true,
         title: Text('${'Car Edit'.tr} ${carTitle}', style: const TextStyle(color: Colors.white, fontFamily: FontFamily.europaBold, fontSize: 18)),
@@ -640,11 +633,7 @@ class AddCarGalleryScreen extends StatelessWidget {
                   },
                   child: Container(
                     padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 15),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(10),
-                      boxShadow: [BoxShadow(color: Colors.grey.shade200, spreadRadius: 5, blurRadius: 7)],
-                    ),
+                    decoration: ShapeDecoration(color: SuperLook.bar, shadows: [BoxShadow(color: Colors.grey.shade200, spreadRadius: 5, blurRadius: 7)], shape: CutBorder(cut: 9)),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [Text('Select Car Image'.tr), const Icon(Icons.image)],

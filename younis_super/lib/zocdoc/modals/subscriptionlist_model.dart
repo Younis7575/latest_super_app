@@ -2,9 +2,10 @@
 //
 //     final subscriptionListModel = subscriptionListModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-SubscriptionListModel subscriptionListModelFromJson(String str) => SubscriptionListModel.fromJson(json.decode(str));
+SubscriptionListModel subscriptionListModelFromJson(String str) => SubscriptionListModel.fromJson(Safe.map(json.decode(str)));
 
 String subscriptionListModelToJson(SubscriptionListModel data) => json.encode(data.toJson());
 
@@ -25,7 +26,7 @@ class SubscriptionListModel {
     status: json["status"],
     register: json["register"],
     success: json["success"],
-    data: Data.fromJson(json["data"]),
+    data: Data.fromJson(Safe.map(json["data"])),
   );
 
   Map<String, dynamic> toJson() => {
@@ -44,7 +45,7 @@ class Data {
   List<DoctorsSubscription>? doctorsSubscription;
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-    doctorsSubscription: List<DoctorsSubscription>.from(json["doctors_subscription"].map((x) => DoctorsSubscription.fromJson(x))),
+    doctorsSubscription: List<DoctorsSubscription>.from(Safe.list(json["doctors_subscription"]).map((x) => DoctorsSubscription.fromJson(Safe.map(x)))),
   );
 
   Map<String, dynamic> toJson() => {
@@ -69,7 +70,7 @@ class DoctorsSubscription {
     status: json["status"],
     month: json["month"],
     price: json["price"],
-    date: DateTime.parse(json["date"]),
+    date: Safe.date(Safe.str(json["date"])),
   );
 
   Map<String, dynamic> toJson() => {

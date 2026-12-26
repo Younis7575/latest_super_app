@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:fuodz/client/views/pages/auth/login.page.dart';
 import 'package:fuodz/constants/api.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/services/auth.service.dart';
 import 'package:http/http.dart' as http;
 
@@ -31,7 +32,6 @@ class Hub extends ChangeNotifier {
   String get name => info['name'] ?? '';
   String get kind => info['kind'] ?? '';
   String get style => info['style'] ?? 'grid';
-  bool get dark => info['dark'] == true;
   Json get config => Json.from(info['config'] ?? {});
   List<Json> get groups => list(info['groups']);
   List<Json> get fields => list(info['fields']);
@@ -42,88 +42,21 @@ class Hub extends ChangeNotifier {
 
   // ---- look ----
 
-  static Color hex(dynamic v, Color or) {
-    final n = int.tryParse('$v'.replaceFirst('#', ''), radix: 16);
-    return n == null ? or : Color(0xFF000000 | n);
-  }
-
-  Color get color => hex(info['color'], const Color(0xFF1565C0));
-  Color get accent => hex(info['accent'], const Color(0xFFFFB300));
+  /// Every app looks like E Commerce and Eats; only the layout (`style`) is its own.
+  Color get color => SuperLook.bar;
+  Color get accent => SuperLook.green;
 
   static Color on(Color c) =>
       c.computeLuminance() > .42 ? const Color(0xFF1B1B1F) : Colors.white;
 
-  /// Buttons and marks. A dark page needs a bright one, a light page one that can be read on white.
-  Color get strong {
-    if (dark) return accent;
-    return color.computeLuminance() > .42
-        ? Color.lerp(color, Colors.black, .45)!
-        : color;
-  }
+  Color get strong => SuperLook.mark;
+  Color get page => SuperLook.page;
+  Color get card => SuperLook.bar;
+  Color get text => SuperLook.text;
+  Color get faint => SuperLook.faint;
 
-  Color get page => dark
-      ? Color.lerp(color, const Color(0xFF0B0B10), .82)!
-      : Color.lerp(color, Colors.white, .955)!;
-  Color get card =>
-      dark ? Color.lerp(page, Colors.white, .08)! : Colors.white;
-  Color get text => dark ? Colors.white : const Color(0xFF1C1C22);
-  Color get faint => text.withOpacity(.62);
-
-  ThemeData get theme {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: color,
-      brightness: dark ? Brightness.dark : Brightness.light,
-    ).copyWith(
-      primary: strong,
-      onPrimary: on(strong),
-      secondary: accent,
-      onSecondary: on(accent),
-      surface: card,
-      onSurface: text,
-    );
-    final sharp = style == 'lookbook' ? 4.0 : 14.0;
-    final shape = RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(sharp));
-    return ThemeData(
-      useMaterial3: true,
-      colorScheme: scheme,
-      scaffoldBackgroundColor: page,
-      canvasColor: card,
-      cardColor: card,
-      dividerColor: text.withOpacity(.1),
-      appBarTheme: AppBarTheme(
-        backgroundColor: page,
-        foregroundColor: text,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        centerTitle: style == 'lookbook',
-      ),
-      filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-            minimumSize: const Size(64, 48), shape: shape),
-      ),
-      outlinedButtonTheme: OutlinedButtonThemeData(
-        style: OutlinedButton.styleFrom(
-            minimumSize: const Size(64, 48), shape: shape),
-      ),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: dark ? Colors.white.withOpacity(.07) : Colors.white,
-        border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(sharp),
-            borderSide: BorderSide(color: text.withOpacity(.15))),
-        enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(sharp),
-            borderSide: BorderSide(color: text.withOpacity(.15))),
-      ),
-      bottomSheetTheme: BottomSheetThemeData(
-          backgroundColor: dark ? Color.lerp(page, Colors.white, .05) : page,
-          surfaceTintColor: Colors.transparent,
-          showDragHandle: true),
-      snackBarTheme:
-          const SnackBarThemeData(behavior: SnackBarBehavior.floating),
-    );
-  }
+  static final ThemeData _theme = SuperLook.theme();
+  ThemeData get theme => _theme;
 
   // ---- words and numbers ----
 

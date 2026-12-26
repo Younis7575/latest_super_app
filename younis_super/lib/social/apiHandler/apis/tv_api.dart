@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/social/apiHandler/api_wrapper.dart';
 import 'package:fuodz/social/helper/imports/models.dart';
 
@@ -11,7 +12,7 @@ class TVModuleApi {
         var items = result!.data['category'];
 
         resultCallback(List<TvCategoryModel>.from(
-            items.map((x) => TvCategoryModel.fromJson(x))));
+            Safe.list(items).map((x) => TvCategoryModel.fromJson(x))));
       }
     });
   }
@@ -34,7 +35,7 @@ class TVModuleApi {
         var tvShows = result!.data['tv_show'];
         var items = tvShows['items'];
         resultCallback(
-            List<TVShowModel>.from(items.map((x) => TVShowModel.fromJson(x))));
+            List<TVShowModel>.from(Safe.list(items).map((x) => TVShowModel.fromJson(x))));
       }
     });
   }
@@ -74,7 +75,7 @@ class TVModuleApi {
         var items = tvShowEpisode['items'];
         // if (url == NetworkConstantsUtil.getTVShowEpisodes) {
         resultCallback(List<TVShowEpisodeModel>.from(
-            items.map((x) => TVShowEpisodeModel.fromJson(x))));
+            Safe.list(items).map((x) => TVShowEpisodeModel.fromJson(x))));
         // }
       }
     });
@@ -112,8 +113,8 @@ class TVModuleApi {
       if (result?.success == true) {
         var items = result!.data['live_tv']['items'];
         resultCallback(
-            List<TvModel>.from(items.map((x) => TvModel.fromJson(x))),
-            APIMetaData.fromJson(result.data['live_tv']['_meta']));
+            List<TvModel>.from(Safe.list(items).map((x) => TvModel.fromJson(x))),
+            APIMetaData.fromJson(Safe.map(result.data['live_tv']['_meta'])));
       }
     });
   }
@@ -150,8 +151,8 @@ class TVModuleApi {
       if (result?.success == true) {
         var items = result!.data['live_tv']['items'];
         resultCallback(
-            List<TvModel>.from(items.map((x) => TvModel.fromJson(x))),
-            APIMetaData.fromJson(result.data['live_tv']['_meta']));
+            List<TvModel>.from(Safe.list(items).map((x) => TvModel.fromJson(x))),
+            APIMetaData.fromJson(Safe.map(result.data['live_tv']['_meta'])));
       }
     });
   }
@@ -165,8 +166,8 @@ class TVModuleApi {
       if (result?.success == true) {
         var items = result!.data['live_tv']['items'];
         resultCallback(
-            List<TvModel>.from(items.map((x) => TvModel.fromJson(x))),
-            APIMetaData.fromJson(result.data['live_tv']['_meta']));
+            List<TvModel>.from(Safe.list(items).map((x) => TvModel.fromJson(x))),
+            APIMetaData.fromJson(Safe.map(result.data['live_tv']['_meta'])));
       }
     });
   }
@@ -181,7 +182,7 @@ class TVModuleApi {
         var items = tvBanners['items'];
         if (url == NetworkConstantsUtil.tvBanners) {
           resultCallback(List<TVBannersModel>.from(
-              items.map((x) => TVBannersModel.fromJson(x))));
+              Safe.list(items).map((x) => TVBannersModel.fromJson(x))));
         }
       }
     });

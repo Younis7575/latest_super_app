@@ -4,9 +4,10 @@
 
 // ignore_for_file: file_names
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-WalletUpModal walletUpModalFromJson(String str) => WalletUpModal.fromJson(json.decode(str));
+WalletUpModal walletUpModalFromJson(String str) => WalletUpModal.fromJson(Safe.map(json.decode(str)));
 
 String walletUpModalToJson(WalletUpModal data) => json.encode(data.toJson());
 
@@ -24,10 +25,10 @@ class WalletUpModal {
   });
 
   factory WalletUpModal.fromJson(Map<String, dynamic> json) => WalletUpModal(
-    wallet: json["wallet"],
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
+    wallet: Safe.str(json["wallet"]),
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
   );
 
   Map<String, dynamic> toJson() => {

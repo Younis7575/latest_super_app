@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/social/helper/imports/common_import.dart';
 import '../../apiHandler/apis/post_api.dart';
 import '../../model/post_model.dart';
@@ -29,7 +30,7 @@ class WinnerDetailState extends State<WinnerDetailScreen> {
     return Scaffold(
         backgroundColor: AppColorConstants.backgroundColor,
         appBar: AppBar(
-          backgroundColor: Colors.white,
+          backgroundColor: SuperLook.bar,
           centerTitle: true,
           elevation: 0.0,
           title: Heading5Text(

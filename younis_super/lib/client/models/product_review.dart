@@ -1,10 +1,11 @@
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 import 'package:fuodz/client/models/user.dart';
 
 ProductReview productReviewFromJson(String str) =>
-    ProductReview.fromJson(json.decode(str));
+    ProductReview.fromJson(Safe.map(json.decode(str)));
 
 String productReviewToJson(ProductReview data) => json.encode(data.toJson());
 
@@ -38,18 +39,18 @@ class ProductReview {
   User user;
 
   factory ProductReview.fromJson(Map<String, dynamic> json) => ProductReview(
-        id: json["id"],
-        productId: json["product_id"],
-        orderId: json["order_id"],
-        userId: json["user_id"],
-        rating: json["rating"],
-        review: json["review"],
-        createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
-        formattedDate: json["formatted_date"],
-        formattedUpdatedDate: json["formatted_updated_date"],
-        photo: json["photo"],
-        user: User.fromJson(json["user"]),
+        id: Safe.integer(json["id"]),
+        productId: Safe.integer(json["product_id"]),
+        orderId: Safe.integer(json["order_id"]),
+        userId: Safe.integer(json["user_id"]),
+        rating: Safe.integer(json["rating"]),
+        review: Safe.str(json["review"]),
+        createdAt: Safe.date(Safe.str(json["created_at"])),
+        updatedAt: Safe.date(Safe.str(json["updated_at"])),
+        formattedDate: Safe.str(json["formatted_date"]),
+        formattedUpdatedDate: Safe.str(json["formatted_updated_date"]),
+        photo: Safe.str(json["photo"]),
+        user: User.fromJson(Safe.map(json["user"])),
       );
 
   Map<String, dynamic> toJson() => {

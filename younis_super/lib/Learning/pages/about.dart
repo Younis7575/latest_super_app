@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/client/models/address.dart';
 import 'package:fuodz/client/models/coordinates.dart';
 import 'package:fuodz/client/models/address.dart';
@@ -36,7 +37,7 @@ class AboutPage extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 32.0,
                     fontWeight: FontWeight.bold,
-                    color: Colors.deepPurple,
+                    color: SuperLook.bar,
                   ),
                 ),
               ),
@@ -169,13 +170,7 @@ class AboutPage extends StatelessWidget {
                       ),
                     );
                   },
-                  style: ElevatedButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    backgroundColor: Colors.deepPurple,
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 24, vertical: 12),
-                    textStyle: const TextStyle(fontSize: 18.0),
-                  ),
+                  style: SuperLook.button,
                   child: const Text('Learn More'),
                 ),
               ),
@@ -192,7 +187,7 @@ class AboutPage extends StatelessWidget {
       style: const TextStyle(
         fontSize: 20.0,
         fontWeight: FontWeight.bold,
-        color: Colors.deepPurple,
+        color: SuperLook.bar,
       ),
     );
   }
@@ -218,7 +213,7 @@ class AboutPage extends StatelessWidget {
             style: const TextStyle(
               fontSize: 18.0,
               fontWeight: FontWeight.bold,
-              color: Colors.deepPurple,
+              color: SuperLook.bar,
             ),
           ),
           const SizedBox(height: 4.0),
@@ -271,7 +266,7 @@ class LearnMorePage extends StatelessWidget {
           'Learn More',
           style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
-        backgroundColor: Colors.deepPurple,
+        backgroundColor: SuperLook.bar,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
@@ -351,7 +346,7 @@ class LearnMorePage extends StatelessWidget {
       style: const TextStyle(
         fontSize: 20.0,
         fontWeight: FontWeight.bold,
-        color: Colors.deepPurple,
+        color: SuperLook.bar,
       ),
     );
   }
@@ -377,7 +372,7 @@ class LearnMorePage extends StatelessWidget {
             style: const TextStyle(
               fontSize: 18.0,
               fontWeight: FontWeight.bold,
-              color: Colors.deepPurple,
+              color: SuperLook.bar,
             ),
           ),
           const SizedBox(height: 4.0),

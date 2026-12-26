@@ -1,10 +1,11 @@
 // To parse this JSON data, do
 // final avatarModel = avatarModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 AvatarModel avatarModelFromJson(String str) =>
-    AvatarModel.fromJson(json.decode(str));
+    AvatarModel.fromJson(Safe.map(json.decode(str)));
 
 String avatarModelToJson(AvatarModel data) => json.encode(data.toJson());
 
@@ -23,7 +24,7 @@ class AvatarModel {
         status: json["status"],
         message: json["message"],
         result: List<Result>.from(
-            json["result"]?.map((x) => Result.fromJson(x)) ?? []),
+            Safe.list(json["result"]?.map((x) => Result.fromJson(Safe.map(x))) ?? [])),
       );
 
   Map<String, dynamic> toJson() => {

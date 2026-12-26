@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/E-School/data/models/electiveSubject.dart';
 
 class ElectiveSubjectGroup {
@@ -14,16 +15,16 @@ class ElectiveSubjectGroup {
   });
 
   ElectiveSubjectGroup.fromJson(Map<String, dynamic> json) {
-    id = json['id'] ?? 0;
-    totalSelectableSubjects = json['total_selectable_subjects'] ?? 0;
-    totalSubjects = json['total_subjects'] ?? 0;
+    id = Safe.integer(json['id'] ?? 0);
+    totalSelectableSubjects = Safe.integer(json['total_selectable_subjects'] ?? 0);
+    totalSubjects = Safe.integer(json['total_subjects'] ?? 0);
     subjects = json['elective_subjects'] == null
-        ? [] as List<ElectiveSubject>
+        ? <ElectiveSubject>[]
         : (json['elective_subjects'] as List)
             .map(
               (electiveSubject) => ElectiveSubject.fromJson(
                 electiveSubjectGroupId: id,
-                json: Map.from(electiveSubject['subject']),
+                json: Map.from(Safe.map(electiveSubject['subject'])),
               ),
             )
             .toList();

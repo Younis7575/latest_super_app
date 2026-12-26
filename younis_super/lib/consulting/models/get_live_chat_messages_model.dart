@@ -1,7 +1,8 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 GetLiveChatMessagesModel getLiveChatMessagesModelFromJson(String str) =>
-    GetLiveChatMessagesModel.fromJson(json.decode(str));
+    GetLiveChatMessagesModel.fromJson(Safe.map(json.decode(str)));
 String getLiveChatMessagesModelToJson(GetLiveChatMessagesModel data) =>
     json.encode(data.toJson());
 
@@ -22,7 +23,7 @@ class GetLiveChatMessagesModel {
     if (json['data'] != null) {
       _data = [];
       json['data'].forEach((v) {
-        _data?.add(GetLiveChatMessagesDataModel.fromJson(v));
+        _data?.add(GetLiveChatMessagesDataModel.fromJson(Safe.map(v)));
       });
     }
     _success = json['success'];
@@ -63,7 +64,7 @@ class GetLiveChatMessagesModel {
 }
 
 GetLiveChatMessagesDataModel dataFromJson(String str) =>
-    GetLiveChatMessagesDataModel.fromJson(json.decode(str));
+    GetLiveChatMessagesDataModel.fromJson(Safe.map(json.decode(str)));
 String dataToJson(GetLiveChatMessagesDataModel data) =>
     json.encode(data.toJson());
 

@@ -37,7 +37,7 @@
 //         fillColor: MaterialStateProperty.all(primaryColor),
 //         materialTapTargetSize: MaterialTapTargetSize.padded,
 //       ),
-//       textTheme: GoogleFonts.interTextTheme(),
+//       textTheme: GoogleFonts.nunitoTextTheme(),
 //       pageTransitionsTheme: PageTransitionsTheme(
 //         builders: <TargetPlatform, PageTransitionsBuilder>{
 //           TargetPlatform.android: OpenUpwardsPageTransitionsBuilder(),
@@ -65,7 +65,7 @@
 //       brightness: Brightness.dark,
 //     ),
 //     dividerColor: Colors.white24,
-//     textTheme: GoogleFonts.interTextTheme(),
+//     textTheme: GoogleFonts.nunitoTextTheme(),
 //     checkboxTheme: CheckboxThemeData(
 //       shape: RoundedRectangleBorder(borderRadius: radius(20), side: BorderSide(width: 1,color: primaryColor)),
 //       checkColor: MaterialStateProperty.all(Colors.white),

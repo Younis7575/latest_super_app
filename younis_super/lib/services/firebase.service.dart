@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
@@ -194,9 +195,9 @@ class FirebaseService {
         //
         if (isChat) {
           //
-          dynamic user = jsonDecode(notificationPayloadData!['user']);
-          dynamic peer = jsonDecode(notificationPayloadData!['peer']);
-          String chatPath = notificationPayloadData!['path'];
+          dynamic user = jsonDecode(Safe.str(notificationPayloadData!['user']));
+          dynamic peer = jsonDecode(Safe.str(notificationPayloadData!['peer']));
+          String chatPath = Safe.str(notificationPayloadData!['path']);
           //
           Map<String, PeerUser> peers = {
             '${user['id']}': PeerUser(
@@ -262,7 +263,7 @@ class FirebaseService {
         else if (hasVendor) {
           //
           final vendor = Vendor.fromJson(
-            jsonDecode(notificationPayloadData?['vendor']),
+            jsonDecode(Safe.str(notificationPayloadData?['vendor'])),
           );
           //
           Navigator.of(AppService().navigatorKey.currentContext!).pushNamed(
@@ -274,7 +275,7 @@ class FirebaseService {
         else if (hasProduct) {
           //
           final product = Product.fromJson(
-            jsonDecode(notificationPayloadData?['product']),
+            jsonDecode(Safe.str(notificationPayloadData?['product'])),
           );
           //
           Navigator.of(AppService().navigatorKey.currentContext!).pushNamed(
@@ -286,7 +287,7 @@ class FirebaseService {
         else if (hasService) {
           //
           final service = Service.fromJson(
-            jsonDecode(notificationPayloadData!['service']),
+            jsonDecode(Safe.str(notificationPayloadData!['service'])),
           );
           //
           Navigator.of(AppService().navigatorKey.currentContext!).push(

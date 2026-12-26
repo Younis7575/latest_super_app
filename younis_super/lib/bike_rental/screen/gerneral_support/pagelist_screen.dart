@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'dart:convert';
 import 'package:fuodz/carlink/utils/own_server_http.dart' as http;
 import 'package:fuodz/bike_rental/utils/config.dart';
@@ -49,7 +50,7 @@ class _PageListScreenState extends State<PageListScreen> {
     return Scaffold(
       backgroundColor: colorController.getbgcolor,
       appBar: AppBar(
-        backgroundColor: onbordingBlue,
+        backgroundColor: SuperLook.bar,
         centerTitle: true,
         elevation: 0,
         title: Text(widget.title, style: TextStyle(fontFamily: FontFamily.europaBold, color: WhiteColor, fontSize: 16)),

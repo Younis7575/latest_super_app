@@ -301,7 +301,7 @@
 //       },
 //       child: Center(
 //         child: Text(keyboardItemList[index],
-//             style: GoogleFonts.inter(
+//             style: GoogleFonts.nunito(
 //                 color: CustomColor.primaryColor,
 //                 fontSize: Dimensions.smallTextSize * 2,
 //                 fontWeight: FontWeight.w700)),

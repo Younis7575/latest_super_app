@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'pagination_model.dart';
 
 class BodyPartResponse {
@@ -13,7 +14,7 @@ class BodyPartResponse {
     if (json['data'] != null) {
       data = <BodyPartModel>[];
       json['data'].forEach((v) {
-        data!.add(new BodyPartModel.fromJson(v));
+        data!.add(new BodyPartModel.fromJson(Safe.map(v)));
       });
     }
   }

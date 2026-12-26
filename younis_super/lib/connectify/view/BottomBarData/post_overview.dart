@@ -18,7 +18,7 @@ class ConnectifyEditDelete extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: PaintColor.bgColor,
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: FloatingActionButton(heroTag: null,
         onPressed: () {
           Get.to(() => CreatePostScreen());
         },

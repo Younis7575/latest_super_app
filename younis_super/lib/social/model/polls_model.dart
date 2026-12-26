@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class PollsModel {
   int? id;
   String? title;
@@ -22,7 +23,7 @@ class PollsModel {
     if (json['pollOptions'] != null) {
       pollOptions = <PollOption>[];
       json['pollOptions'].forEach((v) {
-        pollOptions!.add(PollOption.fromJson(v));
+        pollOptions!.add(PollOption.fromJson(Safe.map(v)));
       });
     }
   }

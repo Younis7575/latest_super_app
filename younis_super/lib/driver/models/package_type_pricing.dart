@@ -2,11 +2,12 @@
 //
 //     final packageTypePricing = packageTypePricingFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'package:supercharged/supercharged.dart';
 
 PackageTypePricing packageTypePricingFromJson(String str) =>
-    PackageTypePricing.fromJson(json.decode(str));
+    PackageTypePricing.fromJson(Safe.map(json.decode(str)));
 
 String packageTypePricingToJson(PackageTypePricing data) =>
     json.encode(data.toJson());
@@ -36,18 +37,18 @@ class PackageTypePricing {
 
   factory PackageTypePricing.fromJson(Map<String, dynamic> json) {
     return PackageTypePricing(
-      id: json["id"] == null ? null : json["id"],
-      vendorId: json["vendor_id"].toString().toInt()!,
-      packageTypeId: json["package_type_id"].toString().toInt()!,
+      id: Safe.integer(json["id"] == null ? null : json["id"]),
+      vendorId: Safe.integer(json["vendor_id"]),
+      packageTypeId: Safe.integer(json["package_type_id"]),
       maxBookingDays: json["max_booking_days"] == null
           ? 7
-          : json["max_booking_days"].toString().toInt()!,
-      sizePrice: double.parse(json["size_price"].toString()),
-      pricePerKg: double.parse(json["price_per_kg"].toString()),
-      distancePrice: double.parse(json["distance_price"].toString()),
-      pricePerKm: double.parse(json["price_per_km"].toString()),
+          : Safe.integer(json["max_booking_days"]),
+      sizePrice: Safe.dbl(json["size_price"].toString()),
+      pricePerKg: Safe.dbl(json["price_per_kg"].toString()),
+      distancePrice: Safe.dbl(json["distance_price"].toString()),
+      pricePerKm: Safe.dbl(json["price_per_km"].toString()),
       fieldRequired:
-          json["field_required"] == null ? true : json["field_required"],
+          Safe.flag(json["field_required"] == null ? true : json["field_required"]),
     );
   }
   Map<String, dynamic> toJson() => {

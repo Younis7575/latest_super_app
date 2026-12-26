@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'pagination_model.dart';
 
 class BlogResponse {
@@ -13,7 +14,7 @@ class BlogResponse {
     if (json['data'] != null) {
       data = <BlogModel>[];
       json['data'].forEach((v) {
-        data!.add(new BlogModel.fromJson(v));
+        data!.add(new BlogModel.fromJson(Safe.map(v)));
       });
     }
   }
@@ -66,15 +67,15 @@ class BlogModel {
     if (json['tags_name'] != null) {
       tagsName = <TagsName>[];
       json['tags_name'].forEach((v) {
-        tagsName!.add(new TagsName.fromJson(v));
+        tagsName!.add(new TagsName.fromJson(Safe.map(v)));
       });
     }
-    tagsId = json['tags_id'].cast<String>();
-    categoryIds = json['category_ids'].cast<String>();
+    tagsId = Safe.list(json['tags_id']).cast<String>();
+    categoryIds = Safe.list(json['category_ids']).cast<String>();
     if (json['category_name'] != null) {
       categoryName = <TagsName>[];
       json['category_name'].forEach((v) {
-        categoryName!.add(new TagsName.fromJson(v));
+        categoryName!.add(new TagsName.fromJson(Safe.map(v)));
       });
     }
     datetime = json['datetime'];

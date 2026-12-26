@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'package:fuodz/weather/model/location_search.dart';
 import 'package:fuodz/weather/model/weather_data.dart';
@@ -37,7 +38,7 @@ Future<dynamic> getFavLocation() async {
 
 List<LocationSuggestion> locationFromJson(String str) =>
     List<LocationSuggestion>.from(
-        json.decode(str).map((x) => LocationSuggestion.fromJson(x)));
+        Safe.list(json.decode(str)).map((x) => LocationSuggestion.fromJson(Safe.map(x))));
 
 setTheme(bool value) async {
   SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
@@ -66,4 +67,4 @@ Future<dynamic> getWeatherDataList() async {
 }
 
 List<WeatherData> weatherDataFromJson(String str) => List<WeatherData>.from(
-    json.decode(str).map((x) => WeatherData.fromJson(x)));
+    Safe.list(json.decode(str)).map((x) => WeatherData.fromJson(Safe.map(x))));

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import '../../model/api_meta_data.dart';
 import '../../model/category_model.dart';
 import '../../screens/add_on/model/reel_music_model.dart';
@@ -13,7 +14,7 @@ class ReelApi {
         var items = result!.data['category'];
 
         resultCallback(List<CategoryModel>.from(
-            items.map((x) => CategoryModel.fromJson(x))));
+            Safe.list(items).map((x) => CategoryModel.fromJson(x))));
       }
     });
   }
@@ -36,8 +37,8 @@ class ReelApi {
         var items = result!.data['audio']['items'];
           resultCallback(
               List<ReelMusicModel>.from(
-                  items.map((x) => ReelMusicModel.fromJson(x))),
-              APIMetaData.fromJson(result.data['audio']['_meta']));
+                  Safe.list(items).map((x) => ReelMusicModel.fromJson(x))),
+              APIMetaData.fromJson(Safe.map(result.data['audio']['_meta'])));
 
       }
     });

@@ -1,10 +1,11 @@
 // To parse this JSON data, do
 // final generalSettingModel = generalSettingModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 GeneralSettingModel generalSettingModelFromJson(String str) =>
-    GeneralSettingModel.fromJson(json.decode(str));
+    GeneralSettingModel.fromJson(Safe.map(json.decode(str)));
 
 String generalSettingModelToJson(GeneralSettingModel data) =>
     json.encode(data.toJson());
@@ -28,7 +29,7 @@ class GeneralSettingModel {
         status: json["status"],
         message: json["message"],
         result:
-            List<Result>.from(json["result"].map((x) => Result.fromJson(x))),
+            List<Result>.from(Safe.list(json["result"]).map((x) => Result.fromJson(Safe.map(x)))),
       );
 
   Map<String, dynamic> toJson() => {

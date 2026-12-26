@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class EventDetailsModel {
   EventDetailsModel({
 //  required   this.message,
@@ -9,7 +10,7 @@ class EventDetailsModel {
 
   factory EventDetailsModel.fromJson(json) => EventDetailsModel(
         // message: Message.fromJson(json["message"]),
-        data: Data.fromJson(json),
+        data: Data.fromJson(Safe.map(json)),
       );
 
   Map<String, dynamic> toJson() => {
@@ -30,9 +31,9 @@ class Data {
   Event event;
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-        defaultImage: json["default_image"],
-        imagePath: json["image_path"],
-        event: Event.fromJson(json["event"]),
+        defaultImage: Safe.str(json["default_image"]),
+        imagePath: Safe.str(json["image_path"]),
+        event: Event.fromJson(Safe.map(json["event"])),
       );
 
   Map<String, dynamic> toJson() => {
@@ -66,15 +67,15 @@ class Event {
   DateTime updatedAt;
 
   factory Event.fromJson(json) => Event(
-        id: json["id"],
-        slug: json["slug"],
-        title: json["title"],
-        details: json["details"],
+        id: Safe.integer(json["id"]),
+        slug: Safe.str(json["slug"]),
+        title: Safe.str(json["title"]),
+        details: Safe.str(json["details"]),
         tags: [],
-        image: json["image"],
-        status: json["status"],
-        createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
+        image: Safe.str(json["image"]),
+        status: Safe.integer(json["status"]),
+        createdAt: Safe.date(Safe.str(json["created_at"])),
+        updatedAt: Safe.date(Safe.str(json["updated_at"])),
       );
 
   Map<String, dynamic> toJson() => {
@@ -98,7 +99,7 @@ class Message {
   List<String> success;
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
-        success: List<String>.from(json["success"].map((x) => x)),
+        success: List<String>.from(Safe.list(json["success"]).map((x) => x)),
       );
 
   Map<String, dynamic> toJson() => {

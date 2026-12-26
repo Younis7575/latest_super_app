@@ -4,9 +4,10 @@
 
 // ignore_for_file: file_names
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-HomeBanner homeBannerFromJson(String str) => HomeBanner.fromJson(json.decode(str));
+HomeBanner homeBannerFromJson(String str) => HomeBanner.fromJson(Safe.map(json.decode(str)));
 
 String homeBannerToJson(HomeBanner data) => json.encode(data.toJson());
 
@@ -40,18 +41,18 @@ class HomeBanner {
   });
 
   factory HomeBanner.fromJson(Map<String, dynamic> json) => HomeBanner(
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
-    banner: List<Banner>.from(json["banner"].map((x) => Banner.fromJson(x))),
-    isBlock: json["is_block"],
-    tax: json["tax"],
-    currency: json["currency"],
-    cartypelist: List<Carlist>.from(json["cartypelist"].map((x) => Carlist.fromJson(x))),
-    carbrandlist: List<Carlist>.from(json["carbrandlist"].map((x) => Carlist.fromJson(x))),
-    featureCar: List<FeatureCar>.from(json["FeatureCar"].map((x) => FeatureCar.fromJson(x))),
-    recommendCar: List<RecommendCar>.from(json["Recommend_car"].map((x) => RecommendCar.fromJson(x))),
-    showAddCar: json["show_add_car"],
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
+    banner: List<Banner>.from(Safe.list(json["banner"]).map((x) => Banner.fromJson(Safe.map(x)))),
+    isBlock: Safe.str(json["is_block"]),
+    tax: Safe.str(json["tax"]),
+    currency: Safe.str(json["currency"]),
+    cartypelist: List<Carlist>.from(Safe.list(json["cartypelist"]).map((x) => Carlist.fromJson(Safe.map(x)))),
+    carbrandlist: List<Carlist>.from(Safe.list(json["carbrandlist"]).map((x) => Carlist.fromJson(Safe.map(x)))),
+    featureCar: List<FeatureCar>.from(Safe.list(json["FeatureCar"]).map((x) => FeatureCar.fromJson(Safe.map(x)))),
+    recommendCar: List<RecommendCar>.from(Safe.list(json["Recommend_car"]).map((x) => RecommendCar.fromJson(Safe.map(x)))),
+    showAddCar: Safe.str(json["show_add_car"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -80,8 +81,8 @@ class Banner {
   });
 
   factory Banner.fromJson(Map<String, dynamic> json) => Banner(
-    id: json["id"],
-    img: json["img"],
+    id: Safe.str(json["id"]),
+    img: Safe.str(json["img"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -102,9 +103,9 @@ class Carlist {
   });
 
   factory Carlist.fromJson(Map<String, dynamic> json) => Carlist(
-    id: json["id"],
-    title: json["title"],
-    img: json["img"],
+    id: Safe.str(json["id"]),
+    title: Safe.str(json["title"]),
+    img: Safe.str(json["img"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -146,19 +147,19 @@ class FeatureCar {
   });
 
   factory FeatureCar.fromJson(Map<String, dynamic> json) => FeatureCar(
-    id: json["id"],
-    carTitle: json["car_title"],
-    carImg: json["car_img"],
-    carRating: json["car_rating"],
-    carNumber: json["car_number"],
-    totalSeat: json["total_seat"],
-    carGear: json["car_gear"],
-    carRentPrice: json["car_rent_price"],
-    priceType: json["price_type"],
-    engineHp: json["engine_hp"],
-    fuelType: json["fuel_type"],
-    carTypeTitle: json["car_type_title"],
-    carDistance: json["car_distance"],
+    id: Safe.str(json["id"]),
+    carTitle: Safe.str(json["car_title"]),
+    carImg: Safe.str(json["car_img"]),
+    carRating: Safe.str(json["car_rating"]),
+    carNumber: Safe.str(json["car_number"]),
+    totalSeat: Safe.str(json["total_seat"]),
+    carGear: Safe.str(json["car_gear"]),
+    carRentPrice: Safe.str(json["car_rent_price"]),
+    priceType: Safe.str(json["price_type"]),
+    engineHp: Safe.str(json["engine_hp"]),
+    fuelType: Safe.str(json["fuel_type"]),
+    carTypeTitle: Safe.str(json["car_type_title"]),
+    carDistance: Safe.str(json["car_distance"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -210,19 +211,19 @@ class RecommendCar {
   });
 
   factory RecommendCar.fromJson(Map<String, dynamic> json) => RecommendCar(
-    id: json["id"],
-    carTitle: json["car_title"],
-    carImg: List<String>.from(json["car_img"].map((x) => x)),
-    carRating: json["car_rating"],
-    carNumber: json["car_number"],
-    totalSeat: json["total_seat"],
-    carGear: json["car_gear"],
-    carRentPrice: json["car_rent_price"],
-    priceType: json["price_type"],
-    engineHp: json["engine_hp"],
-    fuelType: json["fuel_type"],
-    carTypeTitle: json["car_type_title"],
-    carDistance: json["car_distance"],
+    id: Safe.str(json["id"]),
+    carTitle: Safe.str(json["car_title"]),
+    carImg: List<String>.from(Safe.list(json["car_img"]).map((x) => x)),
+    carRating: Safe.str(json["car_rating"]),
+    carNumber: Safe.str(json["car_number"]),
+    totalSeat: Safe.str(json["total_seat"]),
+    carGear: Safe.str(json["car_gear"]),
+    carRentPrice: Safe.str(json["car_rent_price"]),
+    priceType: Safe.str(json["price_type"]),
+    engineHp: Safe.str(json["engine_hp"]),
+    fuelType: Safe.str(json["fuel_type"]),
+    carTypeTitle: Safe.str(json["car_type_title"]),
+    carDistance: Safe.str(json["car_distance"]),
   );
 
   Map<String, dynamic> toJson() => {

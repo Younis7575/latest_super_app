@@ -39,7 +39,7 @@ class ExamContainer extends StatelessWidget {
                 child: Text(
                   UiUtils.getTranslatedLabel(context, examsKey),
                   style: TextStyle(
-                    color: Theme.of(context).scaffoldBackgroundColor,
+                    color: Colors.white,
                     fontSize: UiUtils.screenTitleFontSize,
                   ),
                 ),

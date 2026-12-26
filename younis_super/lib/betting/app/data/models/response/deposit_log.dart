@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class DepositLog {
   DepositLog({
       String? pageTitle, 
@@ -13,7 +14,7 @@ class DepositLog {
     if (json['deposits'] != null) {
       _deposits = [];
       json['deposits'].forEach((v) {
-        _deposits?.add(Deposits.fromJson(v));
+        _deposits?.add(Deposits.fromJson(Safe.map(v)));
       });
     }
     _success = json['success'];

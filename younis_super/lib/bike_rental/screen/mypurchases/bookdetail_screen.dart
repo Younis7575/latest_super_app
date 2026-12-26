@@ -1,4 +1,7 @@
 // ignore_for_file: prefer_const_constructors, non_constant_identifier_names, empty_catches, prefer_typing_uninitialized_variables
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -268,7 +271,7 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
     // notifire = Provider.of<ColorNotifire>(context, listen: true);
     return RefreshIndicator(
       onRefresh: _refresh,
-      color: onbordingBlue,
+      color: SuperLook.green,
       child: Scaffold(
         backgroundColor:  PaintColor.bgColor,
         appBar: AppBar(
@@ -304,7 +307,7 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                     style: OutlinedButton.styleFrom(
                       fixedSize: Size(Get.width / 2.2, 50),
                       backgroundColor: Colors.red,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                      shape: CutBorder(cut: 16),
                     ),
                     onPressed: () {
                       Get.bottomSheet(
@@ -323,9 +326,9 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                     controller: reason,
                                     maxLines: 5,
                                     decoration: InputDecoration(
-                                      focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: onbordingBlue)),
-                                      enabledBorder: OutlineInputBorder(borderSide: BorderSide(color:  PaintColor.tranColor),borderRadius: BorderRadius.circular(10)),
-                                      border: OutlineInputBorder(),
+                                      focusedBorder: CutInputBorder(borderSide: BorderSide(color: onbordingBlue)),
+                                      enabledBorder: CutInputBorder(borderSide: BorderSide(color:  PaintColor.tranColor)),
+                                      border: CutInputBorder(),
                                       hintText: 'Cancel Reason'.tr,
                                       hintStyle: TextStyle(color:   PaintColor.textColor)
                                     ),
@@ -333,29 +336,21 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                   SizedBox(height: 13),
                                   Padding(
                                     padding: const EdgeInsets.symmetric(vertical: 8),
-                                    child: ElevatedButton(
-                                      style: ElevatedButton.styleFrom(
-                                        fixedSize: Size(Get.width, 50),
-                                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(50)),
-                                        backgroundColor: onbordingBlue,
-                                      ),
-                                      onPressed: () {
+                                    child: ElevatedButton(style: SuperLook.button.copyWith(fixedSize: WidgetStatePropertyAll(Size(Get.width, 50))), onPressed: () {
                                         if(reason.text.isNotEmpty){
                                           cancel(Id['id'], widget.id, reason.text).then((value) {
                                             bDetail(Id['id'], widget.id);
                                             if(value['ResponseCode'] == "200"){
                                               Get.back();
-                                              Fluttertoast.showToast(msg: value['ResponseMsg']);
+                                              Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                                             }else{
-                                              Fluttertoast.showToast(msg: value['ResponseMsg']);
+                                              Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                                             }
                                           });
                                         } else{
                                           Fluttertoast.showToast(msg: 'Please some your text!!');
                                         }
-                                      },
-                                      child: Text('Submit'.tr, style: TextStyle(fontFamily: FontFamily.europaBold, color: Colors.white, fontSize: 15)),
-                                    ),
+                                      }, child: Text('Submit'.tr, style: TextStyle(fontFamily: FontFamily.europaBold, color: Colors.white, fontSize: 15))),
                                   ),
                                 ],
                               ),
@@ -375,10 +370,10 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                     style: OutlinedButton.styleFrom(
                       fixedSize: Size(Get.width, 50),
                       side: BorderSide(color: onbordingBlue),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                      shape: CutBorder(cut: 16),
                     ),
                     onPressed: () {
-                      Get.to(CarDetailsScreen(id: carId, currency: currencies['currency']));
+                      Get.to(CarDetailsScreen(id: carId, currency: Safe.str(currencies['currency'])));
                     },
                     child: Text('Book again', style: TextStyle(fontSize: 15, color: onbordingBlue, fontFamily: FontFamily.europaBold)),
                   ),
@@ -390,10 +385,10 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                       style: OutlinedButton.styleFrom(
                         fixedSize: Size(Get.width, 50),
                         side: BorderSide(color: onbordingBlue),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                        shape: CutBorder(cut: 16),
                       ),
                       onPressed: () {
-                        Get.to(CarDetailsScreen(id: carId, currency: currencies['currency']));
+                        Get.to(CarDetailsScreen(id: carId, currency: Safe.str(currencies['currency'])));
                       },
                       child: Text('Book again'.tr, style: TextStyle(fontSize: 15, color: onbordingBlue, fontFamily: FontFamily.europaBold)),
                     ),
@@ -403,13 +398,7 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                 bookDetails!.bookDetails[0].bookStatus == "Pending" ?SizedBox(): bookDetails!.bookDetails[0].isRate == '0' ?SizedBox(width: 10):SizedBox(width: 10),
 
                 if (bookDetails!.bookDetails[0].bookStatus == "Pending") Expanded(
-                  child:   ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      fixedSize: Size(Get.width, 50),
-                      backgroundColor: onbordingBlue,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-                    ),
-                    onPressed: () {
+                  child:   ElevatedButton(style: SuperLook.button.copyWith(fixedSize: WidgetStatePropertyAll(Size(Get.width, 50))), onPressed: () {
                       Get.bottomSheet(
                         backgroundColor:  PaintColor.bgColor,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
@@ -441,13 +430,7 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                   SizedBox(height: 13),
                                   Text('Important: The car renter has a 4-digit OTP. Please verify this code with them before releasing the car.'.tr, style: TextStyle(fontFamily: FontFamily.europaWoff, color: Colors.grey, fontSize: 16),textAlign: TextAlign.center),
                                   SizedBox(height: 20),
-                                  ElevatedButton(
-                                    style: ElevatedButton.styleFrom(
-                                      fixedSize: Size(Get.width, 50),
-                                      backgroundColor: onbordingBlue,
-                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-                                    ),
-                                    onPressed: () {
+                                  ElevatedButton(style: SuperLook.button.copyWith(fixedSize: WidgetStatePropertyAll(Size(Get.width, 50))), onPressed: () {
                                       verifyOtp(bookDetails!.bookDetails[0].bookId, Id['id'], 'Pickup', code).then((value) {
                                         if(value["ResponseCode"] == "200"){
                                           Get.back();
@@ -462,13 +445,7 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                                       backgroundColor: Colors.transparent,
                                                       bottomNavigationBar: Padding(
                                                         padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
-                                                        child: ElevatedButton(
-                                                          style: ElevatedButton.styleFrom(
-                                                            fixedSize: Size(Get.width, 50),
-                                                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(50)),
-                                                            backgroundColor: onbordingBlue,
-                                                          ),
-                                                          onPressed: () {
+                                                        child: ElevatedButton(style: SuperLook.button.copyWith(fixedSize: WidgetStatePropertyAll(Size(Get.width, 50))), onPressed: () {
                                                             if(image.isNotEmpty && image1.isNotEmpty){
                                                               setState(() {
                                                                 loading=true;
@@ -481,20 +458,18 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                                                     loading=false;
                                                                   });
                                                                   Get.back();
-                                                                  Fluttertoast.showToast(msg: value['ResponseMsg']);
+                                                                  Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                                                                 } else{
                                                                   setState(() {
                                                                     loading=false;
                                                                   });
-                                                                  Fluttertoast.showToast(msg: value['ResponseMsg']);
+                                                                  Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                                                                 }
                                                               });
                                                             } else{
                                                               Fluttertoast.showToast(msg: 'Please Upload your image!!');
                                                             }
-                                                          },
-                                                          child: Text('Confirm Pick-up'.tr, style: TextStyle(fontFamily: FontFamily.europaBold, color: Colors.white, fontSize: 15)),
-                                                        ),
+                                                          }, child: Text('Confirm Pick-up'.tr, style: TextStyle(fontFamily: FontFamily.europaBold, color: Colors.white, fontSize: 15))),
                                                       ),
                                                       body: StatefulBuilder(builder: (context, setState) {
                                                         return Stack(
@@ -517,24 +492,18 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                                                       child: Container(
                                                                         height: 50,
                                                                         margin: const EdgeInsets.symmetric(vertical: 15),
-                                                                        decoration: BoxDecoration(
-                                                                          borderRadius: BorderRadius.circular(10),
-                                                                          border: Border.all(color: onbordingBlue),
-                                                                        ),
+                                                                        decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: onbordingBlue), cut: 9)),
                                                                         child: Row(
                                                                           mainAxisAlignment: MainAxisAlignment.center,
                                                                           children: [
                                                                             Container(
                                                                               height: 22,
                                                                               width: 22,
-                                                                              decoration: BoxDecoration(
-                                                                                color: onbordingBlue,
-                                                                                borderRadius: BorderRadius.circular(20),
-                                                                              ),
+                                                                              decoration: ShapeDecoration(color: SuperLook.raised, shape: CutBorder(cut: 16)),
                                                                               child: const Center(child: Icon(Icons.add, color: Colors.white, size: 18,)),
                                                                             ),
                                                                             const SizedBox(width: 10),
-                                                                            Text('Upload Car Interior & Exterior'.tr, style: TextStyle(fontSize: 18, color: onbordingBlue, fontFamily: 'GilroyBold'),),
+                                                                            Text('Upload Car Interior & Exterior'.tr, style: TextStyle(fontSize: 18, color: onbordingBlue, fontFamily: 'Nunito_regular'),),
                                                                           ],
                                                                         ),
                                                                       ),
@@ -553,10 +522,7 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                                                                 height: 300,
                                                                                 width: 150,
                                                                                 margin: EdgeInsets.only(right: 15),
-                                                                                decoration: BoxDecoration(
-                                                                                    borderRadius: BorderRadius.circular(15),
-                                                                                    image: DecorationImage(image: FileImage(File(image[index])),fit: BoxFit.cover)
-                                                                                ),
+                                                                                decoration: ShapeDecoration(image: DecorationImage(image: FileImage(File(image[index])),fit: BoxFit.cover), shape: CutBorder(cut: 16)),
                                                                               ),
                                                                               Positioned(
                                                                                 right: 5,
@@ -570,10 +536,7 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                                                                   child: Container(
                                                                                     height: 26,
                                                                                     width: 26,
-                                                                                    decoration: BoxDecoration(
-                                                                                      color: onbordingBlue,
-                                                                                      borderRadius: BorderRadius.circular(20),
-                                                                                    ),
+                                                                                    decoration: ShapeDecoration(color: SuperLook.raised, shape: CutBorder(cut: 16)),
                                                                                     child: const Center(child: Icon(Icons.close, color: Colors.white, size: 18,)),
                                                                                   ),
                                                                                 ),
@@ -593,24 +556,18 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                                                       child: Container(
                                                                         height: 50,
                                                                         margin: const EdgeInsets.symmetric(vertical: 15),
-                                                                        decoration: BoxDecoration(
-                                                                          borderRadius: BorderRadius.circular(10),
-                                                                          border: Border.all(color: onbordingBlue),
-                                                                        ),
+                                                                        decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: onbordingBlue), cut: 9)),
                                                                         child: Row(
                                                                           mainAxisAlignment: MainAxisAlignment.center,
                                                                           children: [
                                                                             Container(
                                                                               height: 22,
                                                                               width: 22,
-                                                                              decoration: BoxDecoration(
-                                                                                color: onbordingBlue,
-                                                                                borderRadius: BorderRadius.circular(20),
-                                                                              ),
+                                                                              decoration: ShapeDecoration(color: SuperLook.raised, shape: CutBorder(cut: 16)),
                                                                               child: const Center(child: Icon(Icons.add, color: Colors.white, size: 18,)),
                                                                             ),
                                                                             const SizedBox(width: 10),
-                                                                            Text('Upload ID Proof or Driving License'.tr, style: TextStyle(fontSize: 18, color: onbordingBlue, fontFamily: 'GilroyBold'),),
+                                                                            Text('Upload ID Proof or Driving License'.tr, style: TextStyle(fontSize: 18, color: onbordingBlue, fontFamily: 'Nunito_regular'),),
                                                                           ],
                                                                         ),
                                                                       ),
@@ -629,10 +586,7 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                                                                 height: 300,
                                                                                 width: 150,
                                                                                 margin: EdgeInsets.only(right: 10),
-                                                                                decoration: BoxDecoration(
-                                                                                    borderRadius: BorderRadius.circular(15),
-                                                                                    image: DecorationImage(image: FileImage(File(image1[index])),fit: BoxFit.cover)
-                                                                                ),
+                                                                                decoration: ShapeDecoration(image: DecorationImage(image: FileImage(File(image1[index])),fit: BoxFit.cover), shape: CutBorder(cut: 16)),
                                                                               ),
                                                                               Positioned(
                                                                                 right: 5,
@@ -646,10 +600,7 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                                                                   child: Container(
                                                                                     height: 26,
                                                                                     width: 26,
-                                                                                    decoration: BoxDecoration(
-                                                                                      color: onbordingBlue,
-                                                                                      borderRadius: BorderRadius.circular(20),
-                                                                                    ),
+                                                                                    decoration: ShapeDecoration(color: SuperLook.raised, shape: CutBorder(cut: 16)),
                                                                                     child: const Center(child: Icon(Icons.close, color: Colors.white, size: 18,)),
                                                                                   ),
                                                                                 ),
@@ -670,30 +621,20 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                                   },
                                                 );
                                               });
-                                          Fluttertoast.showToast(msg: value["ResponseMsg"]);
+                                          Fluttertoast.showToast(msg: Safe.str(value["ResponseMsg"]));
                                         } else{
-                                          Fluttertoast.showToast(msg: value["ResponseMsg"]);
+                                          Fluttertoast.showToast(msg: Safe.str(value["ResponseMsg"]));
                                         }
                                       });
-                                    },
-                                    child: Text( 'Pick Up'.tr, style: TextStyle(fontFamily: FontFamily.europaBold, color: Colors.white, fontSize: 15)),
-                                  ),
+                                    }, child: Text( 'Pick Up'.tr, style: TextStyle(fontFamily: FontFamily.europaBold, color: Colors.white, fontSize: 15))),
                                 ],
                               ),
                             ),
                           ),
                       );
-                    },
-                    child: Text( 'Pick Up OTP'.tr, style: TextStyle(fontFamily: FontFamily.europaBold, color: Colors.white, fontSize: 15)),
-                  ),
+                    }, child: Text( 'Pick Up OTP'.tr, style: TextStyle(fontFamily: FontFamily.europaBold, color: Colors.white, fontSize: 15))),
                 ) else bookDetails!.bookDetails[0].bookStatus == "Pick_up" ?  Expanded(
-                  child:   ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      fixedSize: Size(Get.width, 50),
-                      backgroundColor: onbordingBlue,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-                    ),
-                    onPressed: () {
+                  child:   ElevatedButton(style: SuperLook.button.copyWith(fixedSize: WidgetStatePropertyAll(Size(Get.width, 50))), onPressed: () {
                       Get.bottomSheet(
                         backgroundColor:  PaintColor.bgColor,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
@@ -725,18 +666,12 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                 SizedBox(height: 13),
                                 Text('Important: The car renter has a 4-digit OTP. Please verify this code with them before releasing the car.' , style: TextStyle(fontFamily: FontFamily.europaWoff, color: Colors.grey, fontSize: 16),textAlign: TextAlign.center),
                                 SizedBox(height: 20),
-                                ElevatedButton(
-                                  style: ElevatedButton.styleFrom(
-                                    fixedSize: Size(Get.width, 50),
-                                    backgroundColor: onbordingBlue,
-                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-                                  ),
-                                  onPressed: () {
+                                ElevatedButton(style: SuperLook.button.copyWith(fixedSize: WidgetStatePropertyAll(Size(Get.width, 50))), onPressed: () {
                                     verifyOtp(bookDetails!.bookDetails[0].bookId, Id['id'], 'Drop', code).then((value) {
                                       if(value["ResponseCode"] == "200"){
                                         Get.back();
                                         showModalBottomSheet(
-                                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                                            shape: CutBorder(cut: 16),
                                             isDismissible: false,
                                             isScrollControlled: true,
                                             context: context,
@@ -749,14 +684,11 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                                     child: Column(
                                                       crossAxisAlignment: CrossAxisAlignment.start,
                                                       children: [
-                                                        Center(child: Image.asset(Appcontent.drop,height: 96)),
+                                                        Center(child: Image.asset(Appcontent.drop, height: 96)),
                                                         SizedBox(height: 10),
                                                         Container(
                                                           padding: EdgeInsets.symmetric(vertical: 8),
-                                                          decoration: BoxDecoration(
-                                                            borderRadius: BorderRadius.circular(16),
-                                                            border: Border.all(color: const Color(0xffEEF2F6), width: 1),
-                                                          ),
+                                                          decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: const Color(0xffEEF2F6), width: 1), cut: 16)),
                                                           child: Center(
                                                             child: ListTile(
                                                               leading: Container(
@@ -767,7 +699,7 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                                                   borderRadius: BorderRadius.circular(100),
                                                                 ),
                                                                 child: Center(
-                                                                  child: Image.asset(Appcontent.mappin1, height: 22, width: 22,),
+                                                                  child: Image.asset(Appcontent.mappin1, color: SuperLook.mark, height: 22, width: 22),
                                                                 ),
                                                               ),
                                                               title: Text('Drop Location'.tr, style: TextStyle(fontFamily: FontFamily.europaBold, fontWeight: FontWeight.w700, fontSize: 16, color:   PaintColor.textColor),),
@@ -778,12 +710,8 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                                         Container(
                                                           height: 200,
                                                           margin: const EdgeInsets.symmetric(vertical: 20),
-                                                          decoration: BoxDecoration(
-                                                            borderRadius: BorderRadius.circular(15),
-                                                          ),
-                                                          child: ClipRRect(
-                                                            borderRadius: BorderRadius.circular(15),
-                                                            child: GoogleMap(
+                                                          decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
+                                                          child: ClipPath(clipper: const CutCardClipper(cut: 16), child: GoogleMap(
                                                               markers: {
                                                                 Marker(
                                                                   markerId: MarkerId('1'),
@@ -792,8 +720,8 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                                                 ),
                                                               },
                                                               initialCameraPosition:  CameraPosition(
-                                                                target: LatLng(double.parse(bookDetails!.bookDetails[0].pickLat), double.parse(bookDetails!.bookDetails[0].pickLng)), //initial position
-                                                                zoom: 15.0, //initial zoom level
+                                                                target: LatLng(double.parse(bookDetails!.bookDetails[0].pickLat), double.parse(bookDetails!.bookDetails[0].pickLng)), 
+                                                                zoom: 15.0, 
                                                               ),
                                                               mapType: MapType.normal,
                                                               myLocationEnabled: true,
@@ -806,36 +734,27 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                                                   mapController = controller;
                                                                 });
                                                               },
-                                                            ),
-                                                          ),
+                                                            )),
                                                         ),
-                                                        ElevatedButton(
-                                                          style: ElevatedButton.styleFrom(
-                                                            fixedSize: Size(Get.width, 56),
-                                                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                                                            backgroundColor: onbordingBlue,
-                                                          ),
-                                                          onPressed: () {
+                                                        ElevatedButton(style: SuperLook.button.copyWith(fixedSize: WidgetStatePropertyAll(Size(Get.width, 56))), onPressed: () {
                                                             drop(Id['id'], widget.id).then((value) {
                                                               bDetail(Id['id'], widget.id);
                                                               rate(Id['id'], widget.id, rated,commentController.text);
                                                               if(value["ResponseCode"] == "200"){
                                                                 Get.back();
                                                                 setState(() {});
-                                                                Fluttertoast.showToast(msg: value['ResponseMsg']);
+                                                                Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                                                               } else{
-                                                                Fluttertoast.showToast(msg: value['ResponseMsg']);
+                                                                Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                                                               }
                                                             });
-                                                          },
-                                                          child: Text('Confirm Drop-off'.tr, style: TextStyle(fontFamily: FontFamily.europaBold, color: Colors.white, fontSize: 15)),
-                                                        ),
+                                                          }, child: Text('Confirm Drop-off'.tr, style: TextStyle(fontFamily: FontFamily.europaBold, color: Colors.white, fontSize: 15))),
                                                         SizedBox(height: 10),
                                                         OutlinedButton(
                                                           style: OutlinedButton.styleFrom(
                                                             fixedSize: Size(Get.width, 56),
                                                             side: BorderSide(color: greyScale),
-                                                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16),side: BorderSide(color: greyScale)),
+                                                            shape: CutBorder(side: BorderSide(color: greyScale), cut: 16),
                                                           ),
                                                           onPressed: () {
                                                             Get.back();
@@ -849,31 +768,21 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                               },
                                               );
                                             });
-                                        Fluttertoast.showToast(msg: value["ResponseMsg"]);
+                                        Fluttertoast.showToast(msg: Safe.str(value["ResponseMsg"]));
                                       } else{
-                                        Fluttertoast.showToast(msg: value["ResponseMsg"]);
+                                        Fluttertoast.showToast(msg: Safe.str(value["ResponseMsg"]));
                                       }
                                     });
-                                  },
-                                  child: Text( 'Drop OTP'.tr, style: TextStyle(fontFamily: FontFamily.europaBold, color: Colors.white, fontSize: 15)),
-                                ),
+                                  }, child: Text( 'Drop OTP'.tr, style: TextStyle(fontFamily: FontFamily.europaBold, color: Colors.white, fontSize: 15))),
                               ],
                             ),
                           ),
                         ),
                       );
-                    },
-                    child: Text( 'Drop'.tr, style: TextStyle(fontFamily: FontFamily.europaBold, color: Colors.white, fontSize: 15)),
-                  ),
+                    }, child: Text( 'Drop'.tr, style: TextStyle(fontFamily: FontFamily.europaBold, color: Colors.white, fontSize: 15))),
                 ) :SizedBox(),
 
-                bookDetails!.bookDetails[0].bookStatus == "Completed" ? bookDetails!.bookDetails[0].isRate == '0' ? ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      fixedSize: Size(Get.width / 2.2, 50),
-                      backgroundColor: onbordingBlue,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-                    ),
-                    onPressed: () {
+                bookDetails!.bookDetails[0].bookStatus == "Completed" ? bookDetails!.bookDetails[0].isRate == '0' ? ElevatedButton(style: SuperLook.button.copyWith(fixedSize: WidgetStatePropertyAll(Size(Get.width / 2.2, 50))), onPressed: () {
                       Get.bottomSheet(
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
                         backgroundColor:  PaintColor.bgColor,
@@ -908,9 +817,9 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                     controller: commentController,
                                     maxLines: 5,
                                     decoration: InputDecoration(
-                                      focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: onbordingBlue)),
-                                      enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: greyScale)),
-                                      border: OutlineInputBorder(borderSide: BorderSide(color:   PaintColor.textColor)),
+                                      focusedBorder: CutInputBorder(borderSide: BorderSide(color: onbordingBlue)),
+                                      enabledBorder: CutInputBorder(borderSide: BorderSide(color: greyScale)),
+                                      border: CutInputBorder(borderSide: BorderSide(color:   PaintColor.textColor)),
                                       hintText: 'Comment'.tr,
                                       hintStyle: TextStyle(color:   PaintColor.textColor)
                                     ),
@@ -918,13 +827,7 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                   SizedBox(height: 13),
                                   Padding(
                                     padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
-                                    child: ElevatedButton(
-                                      style: ElevatedButton.styleFrom(
-                                        fixedSize: Size(Get.width, 50),
-                                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(50)),
-                                        backgroundColor: onbordingBlue,
-                                      ),
-                                      onPressed: () {
+                                    child: ElevatedButton(style: SuperLook.button.copyWith(fixedSize: WidgetStatePropertyAll(Size(Get.width, 50))), onPressed: () {
                                         if(commentController.text.isNotEmpty){
                                           rate(Id['id'], widget.id, rated, commentController.text).then((value) {
                                             if(value["ResponseCode"] == "200"){
@@ -932,17 +835,15 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                               rate(Id['id'], widget.id, rated,commentController.text);
                                               Get.back();
                                               setState(() {});
-                                              Fluttertoast.showToast(msg: value['ResponseMsg']);
+                                              Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                                             } else{
-                                              Fluttertoast.showToast(msg: value['ResponseMsg']);
+                                              Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                                             }
                                           });
                                         } else {
                                           Fluttertoast.showToast(msg: 'Please some your text!!');
                                         }
-                                      },
-                                      child: Text('Submit'.tr, style: TextStyle(fontFamily: FontFamily.europaBold, color: Colors.white, fontSize: 15)),
-                                    ),
+                                      }, child: Text('Submit'.tr, style: TextStyle(fontFamily: FontFamily.europaBold, color: Colors.white, fontSize: 15))),
                                   ),
                                 ],
                               ),
@@ -951,8 +852,7 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                         },
                         ),
                       );
-                    },
-                    child: Text('Rate Your Rental Car'.tr)) :SizedBox() : SizedBox(),
+                    }, child: Text('Rate Your Rental Car'.tr)) :SizedBox() : SizedBox(),
               ],
             ),
           ),
@@ -978,18 +878,13 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                           return Container(
                             height: 245,
                             width: Get.size.width,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(20),
-                              color: PaintColor.tranColor,
-                            ),
+                            decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 16)),
                             child: Column(
                               children: [
                                 Container(
                                   height: 204,
                                   width: Get.width,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(20),
-                                  ),
+                                  decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                                   child: Stack(
                                     children: [
                                       img.length == 1 ? Stack(
@@ -998,10 +893,7 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                             height: 200,
                                             width: Get.width,
                                             // margin: EdgeInsets.only(right: 5, left: 5, top: 5),
-                                            decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(15),
-                                              image: DecorationImage(image: NetworkImage('${Config.imgUrl}${img[index]}'), fit: BoxFit.cover),
-                                            ),
+                                            decoration: ShapeDecoration(image: DecorationImage(image: NetworkImage('${Config.imgUrl}${img[index]}'), fit: BoxFit.cover), shape: CutBorder(cut: 16)),
                                           ),
                                           Container(
                                             decoration: BoxDecoration(
@@ -1029,10 +921,7 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                                 height: 200,
                                                 width: Get.width,
                                                 // margin: EdgeInsets.only(right: 5, left: 5, top: 5),
-                                                decoration: BoxDecoration(
-                                                  borderRadius: BorderRadius.circular(15),
-                                                  image: DecorationImage(image: NetworkImage('${Config.imgUrl}${img[index]}'), fit: BoxFit.cover),
-                                                ),
+                                                decoration: ShapeDecoration(image: DecorationImage(image: NetworkImage('${Config.imgUrl}${img[index]}'), fit: BoxFit.cover), shape: CutBorder(cut: 16)),
                                               ),
                                               Container(
                                                 decoration: BoxDecoration(
@@ -1103,10 +992,7 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                                             width: _current == index ? 24 : 6,
                                                             height: 6,
                                                             margin: EdgeInsets.symmetric(horizontal: 2),
-                                                            decoration: BoxDecoration(
-                                                              borderRadius: BorderRadius.circular(20),
-                                                              color: _current == index ? onbordingBlue : Colors.grey,
-                                                            ),
+                                                            decoration: ShapeDecoration(color: _current == index ? SuperLook.raised : Colors.grey, shape: CutBorder(cut: 16)),
                                                           ),
                                                         );
                                                       }),
@@ -1201,9 +1087,7 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                       Container(
                         height: 200,
                         margin: const EdgeInsets.symmetric(vertical: 15),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: GoogleMap(
+                        child: ClipPath(clipper: const CutCardClipper(cut: 9), child: GoogleMap(
                             markers: {
                               Marker(
                                 markerId: MarkerId('1'),
@@ -1222,8 +1106,7 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
                                 mapController = controller;
                               });
                             },
-                          ),
-                        ),
+                          )),
                       ),
                       Row(
                         children: [
@@ -1347,7 +1230,7 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
       width: Get.width,
       margin: EdgeInsets.only(right: 12),
       child: Shimmer.fromColors(
-        baseColor: Colors.grey.shade100,
+        baseColor: SuperLook.bar,
         highlightColor:   Color(0xFFeaeff4),
         child: ListView.builder(
           itemCount: 2,
@@ -1359,10 +1242,7 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
               height: 330,
               width: 155,
               margin: EdgeInsets.only(right: 12),
-              decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
-                  color: Colors.grey,
-              ),
+              decoration: ShapeDecoration(color: Colors.grey, shape: CutBorder(cut: 16)),
             );
           },
         ),
@@ -1375,7 +1255,7 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
       width: Get.width,
       margin: EdgeInsets.only(right: 12),
       child: Shimmer.fromColors(
-        baseColor:   Colors.grey.shade100,
+        baseColor:   SuperLook.bar,
         highlightColor:  Color(0xFFeaeff4),
         child: ListView.builder(
           itemCount: 2,
@@ -1386,10 +1266,7 @@ class _BookdetailScreenState extends State<BookdetailScreen> {
               height: 200,
               width: 155,
               margin: EdgeInsets.only(right: 12),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
-                color: Colors.grey,
-              ),
+              decoration: ShapeDecoration(color: Colors.grey, shape: CutBorder(cut: 16)),
             );
           },
         ),

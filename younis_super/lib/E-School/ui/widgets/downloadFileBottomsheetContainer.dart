@@ -93,7 +93,7 @@ class _DownloadFileBottomsheetContainerState
               widget.studyMaterial.fileName,
               style: TextStyle(
                 fontSize: 18.0,
-                color: Theme.of(context).colorScheme.primary,
+                color: Colors.white,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -116,7 +116,7 @@ class _DownloadFileBottomsheetContainerState
                               ),
                               _buildProgressContainer(
                                 width: boxConstraints.maxWidth * state.uploadedPercentage * 0.01,
-                                color: Theme.of(context).colorScheme.primary,
+                                color: Colors.white,
                               ),
                             ],
                           );
@@ -139,7 +139,7 @@ class _DownloadFileBottomsheetContainerState
               height: 40,
               textSize: 16.0,
               widthPercentage: 0.35,
-              titleColor: Theme.of(context).scaffoldBackgroundColor,
+              titleColor: Colors.white,
               backgroundColor: Theme.of(context).colorScheme.primary,
               buttonTitle: UiUtils.getTranslatedLabel(context, cancelKey),
               showBorder: false,

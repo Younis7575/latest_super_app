@@ -2,9 +2,10 @@
 //
 //     final bookRangeModal = bookRangeModalFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-BookRangeModal bookRangeModalFromJson(String str) => BookRangeModal.fromJson(json.decode(str));
+BookRangeModal bookRangeModalFromJson(String str) => BookRangeModal.fromJson(Safe.map(json.decode(str)));
 
 String bookRangeModalToJson(BookRangeModal data) => json.encode(data.toJson());
 
@@ -22,10 +23,10 @@ class BookRangeModal {
   });
 
   factory BookRangeModal.fromJson(Map<String, dynamic> json) => BookRangeModal(
-    bookeddate: List<Bookeddate>.from(json["bookeddate"].map((x) => Bookeddate.fromJson(x))),
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
+    bookeddate: List<Bookeddate>.from(Safe.list(json["bookeddate"]).map((x) => Bookeddate.fromJson(Safe.map(x)))),
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -46,8 +47,8 @@ class Bookeddate {
   });
 
   factory Bookeddate.fromJson(Map<String, dynamic> json) => Bookeddate(
-    pickupDate: DateTime.parse(json["pickup_date"]),
-    returnDate: DateTime.parse(json["return_date"]),
+    pickupDate: Safe.date(Safe.str(json["pickup_date"])),
+    returnDate: Safe.date(Safe.str(json["return_date"])),
   );
 
   Map<String, dynamic> toJson() => {

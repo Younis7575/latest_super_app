@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'dart:io';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
@@ -58,7 +59,7 @@ class WebViewScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('WebView'),
-        backgroundColor: primaryColor,
+        backgroundColor: SuperLook.raised,
         leading: IconButton(
           icon: Icon(Feather.chevron_left, color: Colors.white),
           onPressed: () => Get.back(),

@@ -17,7 +17,7 @@ class AppBarWidget extends AppBar {
   }) : super(
             title: Text(
               text,
-              style: GoogleFonts.inter(
+              style: GoogleFonts.nunito(
                 color: CustomColor.primaryTextColor,
                 fontSize: Dimensions.extraLargeTextSize,
                 fontWeight: FontWeight.w600,

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:io';
 
 import 'package:fuodz/widgets/chat/order_chat.dart';
@@ -126,7 +127,7 @@ class MyBaseViewModel extends BaseViewModel {
 
   toastError(String msg) {
     Fluttertoast.showToast(
-      msg: msg,
+      msg: Safe.message(msg),
       toastLength: Toast.LENGTH_SHORT,
       gravity: ToastGravity.BOTTOM,
       timeInSecForIosWeb: 2,

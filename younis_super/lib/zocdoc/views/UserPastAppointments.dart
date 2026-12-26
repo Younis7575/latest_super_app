@@ -248,9 +248,7 @@ class _UserPastAppointmentsState extends State<UserPastAppointments> {
             padding: EdgeInsets.all(8), 
             child: Row(
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(15),
-                  child: CachedNetworkImage(
+                ClipPath(clipper: const CutCardClipper(cut: 16), child: CachedNetworkImage(
                     imageUrl: data[index].image!,
                     height: 70,
                     width: 70,
@@ -283,8 +281,7 @@ class _UserPastAppointmentsState extends State<UserPastAppointments> {
                             ),
                           )),
                     ),
-                  ),
-                ),
+                  )),
                 SizedBox(
                   width: 10,
                 ),
@@ -299,14 +296,14 @@ class _UserPastAppointmentsState extends State<UserPastAppointments> {
                           children: [
                             Text(
                               data[index].name!,
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.nunito(
                                   color: PaintColor.textColor,
                                   fontSize: 13,
                                   fontWeight: FontWeight.w500),
                             ),
                             Text(
                               data[index].departmentName!,
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.nunito(
                                   color: BLACK,
                                   fontSize: 11,
                                   fontWeight: FontWeight.w400),
@@ -320,7 +317,7 @@ class _UserPastAppointmentsState extends State<UserPastAppointments> {
                           data[index].address!,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.nunito(
                               color: PaintColor.textColor,
                               fontSize: 10,
                               fontWeight: FontWeight.w400),
@@ -346,14 +343,14 @@ class _UserPastAppointmentsState extends State<UserPastAppointments> {
                           data[index].date.toString().substring(5, 7) +
                           "-" +
                           data[index].date.toString().substring(0, 4),
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.nunito(
                           color: PaintColor.textColor,
                           fontSize: 11,
                           fontWeight: FontWeight.w400),
                     ),
                     Text(
                       data[index].slot!,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.nunito(
                           color: BLACK, fontSize: 15, fontWeight: FontWeight.w500),
                     ),
                   ],

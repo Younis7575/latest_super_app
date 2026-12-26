@@ -1,6 +1,7 @@
 
 
 
+import 'package:fuodz/utils/safe.dart';
 import '../auth/registration_response_model.dart';
 
 class CountryModel {
@@ -56,7 +57,7 @@ class Data {
     if (json['countries'] != null) {
       _countries = [];
       json['countries'].forEach((v) {
-        _countries?.add(Countries.fromJson(v));
+        _countries?.add(Countries.fromJson(Safe.map(v)));
       });
     }
   }

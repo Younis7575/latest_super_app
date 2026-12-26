@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'package:fuodz/constants/app_strings.dart';
 import 'package:fuodz/vendor/models/delivery_address.dart';
@@ -14,7 +15,7 @@ import 'package:fuodz/vendor/models/vendor.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:dartx/dartx.dart';
 
-Order orderFromJson(String str) => Order.fromJson(json.decode(str));
+Order orderFromJson(String str) => Order.fromJson(Safe.map(json.decode(str)));
 
 String orderToJson(Order data) => json.encode(data.toJson());
 
@@ -135,18 +136,18 @@ class Order {
     }
 
     return Order(
-      id: json["id"] == null ? null : json["id"],
-      canRate: json["can_rate"] == null ? null : json["can_rate"],
+      id: Safe.integer(json["id"] == null ? null : json["id"]),
+      canRate: Safe.flag(json["can_rate"] == null ? null : json["can_rate"]),
       rateDriver:
-          json["can_rate_driver"] == null ? false : json["can_rate_driver"],
-      code: json["code"] == null ? null : json["code"],
+          Safe.flag(json["can_rate_driver"] == null ? false : json["can_rate_driver"]),
+      code: Safe.str(json["code"] == null ? null : json["code"]),
       verificationCode:
-          json["verification_code"] == null ? "" : json["verification_code"],
-      note: json["note"] == null ? "--" : json["note"],
-      type: json["type"] == null ? null : json["type"],
-      status: json["status"] == null ? null : json["status"],
+          Safe.str(json["verification_code"] == null ? "" : json["verification_code"]),
+      note: Safe.str(json["note"] == null ? "--" : json["note"]),
+      type: Safe.str(json["type"] == null ? null : json["type"]),
+      status: Safe.str(json["status"] == null ? null : json["status"]),
       paymentStatus:
-          json["payment_status"] == null ? null : json["payment_status"],
+          Safe.str(json["payment_status"] == null ? null : json["payment_status"]),
       subTotal: json["sub_total"] == null
           ? null
           : double.parse(json["sub_total"].toString()),
@@ -177,20 +178,20 @@ class Order {
       vendorId: json["vendor_id"] == null
           ? null
           : int.parse(json["vendor_id"].toString()),
-      userId: int.parse(json["user_id"].toString()),
+      userId: Safe.integer(json["user_id"].toString()),
       driverId: json["driver_id"] == null
           ? null
           : int.parse(json["driver_id"].toString()),
-      createdAt: DateTime.parse(json["created_at"]),
-      updatedAt: DateTime.parse(json["updated_at"]),
+      createdAt: Safe.date(Safe.str(json["created_at"])),
+      updatedAt: Safe.date(Safe.str(json["updated_at"])),
       formattedDate:
-          json["formatted_date"] == null ? null : json["formatted_date"],
-      paymentLink: json["payment_link"] == null ? "" : json["payment_link"],
+          Safe.str(json["formatted_date"] == null ? null : json["formatted_date"]),
+      paymentLink: Safe.str(json["payment_link"] == null ? "" : json["payment_link"]),
       //
       statuses: json["statuses"] == null
           ? []
           : List<OrderStatus>.from(
-                  json["statuses"].map((x) => OrderStatus.fromJson(x)))
+                  json["statuses"].map((x) => OrderStatus.fromJson(Safe.map(x))))
               .distinctBy((element) => element.name)
               .reversed
               .toList(),
@@ -198,12 +199,12 @@ class Order {
       orderProducts: json["products"] == null
           ? null
           : List<OrderProduct>.from(
-              json["products"].map((x) => OrderProduct.fromJson(x))),
+              json["products"].map((x) => OrderProduct.fromJson(Safe.map(x)))),
       orderStops: json["stops"] == null
           ? null
           : List<OrderStop>.from(
-              json["stops"].map((x) => OrderStop.fromJson(x))),
-      user: User.fromJson(json["user"]),
+              json["stops"].map((x) => OrderStop.fromJson(Safe.map(x)))),
+      user: User.fromJson(Safe.map(json["user"])),
       driver: json["driver"] == null ? null : User.fromJson(json["driver"]),
       deliveryAddress: json["delivery_address"] == null
           ? null
@@ -242,12 +243,12 @@ class Order {
       attachments: json["attachments"] == null
           ? []
           : List<OrderAttachment>.from(
-              json["attachments"].map((x) => OrderAttachment.fromJson(x))),
+              json["attachments"].map((x) => OrderAttachment.fromJson(Safe.map(x)))),
       fees: json["fees"] == null
           ? []
           : List<OrderFee>.from(
-              (fees as List).map(
-                (x) => OrderFee.fromJson(x),
+              (Safe.list(fees)).map(
+                (x) => OrderFee.fromJson(Safe.map(x)),
               ),
             ),
     );

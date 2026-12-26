@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/client/models/delivery_address.dart';
 import 'package:fuodz/client/models/order_attachment.dart';
 
@@ -55,7 +56,7 @@ class OrderStop {
       attachments: json["attachments"] == null
           ? []
           : List<OrderAttachment>.from(
-              json["attachments"].map((x) => OrderAttachment.fromJson(x))),
+              json["attachments"].map((x) => OrderAttachment.fromJson(Safe.map(x)))),
     );
   }
 

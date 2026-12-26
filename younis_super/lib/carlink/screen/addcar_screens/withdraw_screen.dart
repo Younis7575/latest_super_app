@@ -1,5 +1,8 @@
 // ignore_for_file: unused_import, unnecessary_import, depend_on_referenced_packages, camel_case_types, prefer_typing_uninitialized_variables, non_constant_identifier_names, avoid_print, sort_child_properties_last, no_leading_underscores_for_local_identifiers
 
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/carlink/utils/light_scaffold.dart';
 import 'dart:convert';
 import 'package:fuodz/carlink/model/payoutlist_modal.dart';
@@ -98,7 +101,7 @@ class _payout_screenState extends State<payout_screen> {
         setState(() {
           // data1 = requestWithdrawFromJson(response.body);
           isloading = false;
-          payout_api(user['id']);
+          payout_api(Safe.str(user['id']));
         });
         return data;
       }else {
@@ -150,8 +153,8 @@ class _payout_screenState extends State<payout_screen> {
       currencies = jsonDecode(_prefs.getString('bannerData')!);
       print('+ ++ ++  $user');
       print('+ ++ ++  $currencies');
-      walletreport(user['id']);
-      payout_api(user['id']);
+      walletreport(Safe.str(user['id']));
+      payout_api(Safe.str(user['id']));
     });
   }
 
@@ -178,7 +181,7 @@ class _payout_screenState extends State<payout_screen> {
             children: [
               Container(
                 height: 190,
-                color: onbordingBlue,
+                color: SuperLook.raised,
                 child:  Padding(
                   padding: const EdgeInsets.only(top: 55),
                   child: Padding(
@@ -206,11 +209,7 @@ class _payout_screenState extends State<payout_screen> {
                 padding: const EdgeInsets.only(top: 100,left: 20,right: 20),
                 child: Container(
                   height: 150,
-                  decoration: BoxDecoration(
-                    // color: notifier.getbgcolor,
-                    // border: Border.all(color: Colors.grey.withOpacity(0.2)),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
+                  decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
                   child: Column(
                     children: [
                       ListTile(
@@ -236,19 +235,11 @@ class _payout_screenState extends State<payout_screen> {
                       const Spacer(),
                       Padding(
                         padding: const EdgeInsets.only(left: 15,right: 15),
-                        child:  ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: onbordingBlue,
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(35)),
-                            fixedSize: Size(Get.width, 46),
-                          ),
-                          onPressed: () {
+                        child:  ElevatedButton(style: SuperLook.button.copyWith(fixedSize: WidgetStatePropertyAll(Size(Get.width, 46))), onPressed: () {
                             payOutController.amount.clear();
                             selectType = null;
                             widget.earning < 10 ? Fluttertoast.showToast(msg: "No earnings, so you can't withdraw; limit is ${currencies['currency']}10."): requestSheet();
-                          },
-                          child:  Text("Withdraw Request".tr, style: const TextStyle(color: Colors.white, fontSize: 15, fontFamily: FontFamily.europaBold)),
-                        ),
+                          }, child:  Text("Withdraw Request".tr, style: const TextStyle(color: Colors.white, fontSize: 15, fontFamily: FontFamily.europaBold))),
                       ),
                       const SizedBox(height: 20,)
                     ],
@@ -549,11 +540,7 @@ class _payout_screenState extends State<payout_screen> {
                         });
                       },
                     ),
-                    decoration: BoxDecoration(
-                      // color: notifier.textColor,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: Colors.grey.withOpacity(0.4)),
-                    ),
+                    decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: Colors.grey.withOpacity(0.4)), cut: 9)),
                   ),
                   selectType == "UPI"
                       ? Column(
@@ -749,7 +736,7 @@ class _payout_screenState extends State<payout_screen> {
                       children: [
                         Expanded(
                           child: ElevatedButton(
-                            style: ButtonStyle(fixedSize: const MaterialStatePropertyAll(Size(120, 40)),elevation: const MaterialStatePropertyAll(0),shape: MaterialStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(15))),backgroundColor: const MaterialStatePropertyAll(Colors.transparent)),
+                            style: ButtonStyle(fixedSize: const MaterialStatePropertyAll(Size(120, 40)),elevation: const MaterialStatePropertyAll(0),shape: MaterialStatePropertyAll(CutBorder(cut: 16)),backgroundColor: const MaterialStatePropertyAll(Colors.transparent)),
                             onPressed: () {
                               Navigator.pop(context);
                               payOutController.amount.clear();
@@ -762,29 +749,25 @@ class _payout_screenState extends State<payout_screen> {
                         ),
                         const SizedBox(width: 10,),
                         Expanded(
-                          child: ElevatedButton(
-                            style: ButtonStyle(fixedSize: const MaterialStatePropertyAll(Size(120, 40)),elevation: const MaterialStatePropertyAll(0),shape: MaterialStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),backgroundColor:  MaterialStatePropertyAll(onbordingBlue)),
-                            onPressed: () => {
+                          child: ElevatedButton(style: ButtonStyle(fixedSize: const MaterialStatePropertyAll(Size(120, 40)),elevation: const MaterialStatePropertyAll(0),shape: MaterialStatePropertyAll(CutBorder(cut: 9)),backgroundColor:  MaterialStatePropertyAll(SuperLook.raised)), onPressed: () => {
                               if (_formKey.currentState?.validate() ?? false) {
                                 if (selectType != null) {
-                                  request_withdraw(user['id']).then((value) {
+                                  request_withdraw(Safe.str(user['id'])).then((value) {
                                     if(value["ResponseCode"] == "200"){
-                                      payout_api(user['id']);
+                                      payout_api(Safe.str(user['id']));
                                       payOutController.amount.clear();
                                       selectType = null;
                                       Get.back();
-                                      Fluttertoast.showToast(msg: value['ResponseMsg']);
+                                      Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                                     } else{
-                                      Fluttertoast.showToast(msg: value['ResponseMsg']);
+                                      Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                                     }
                                   }),
                                 } else {
                                   Fluttertoast.showToast(msg: 'Please Select Type'.tr,timeInSecForIosWeb: 4),
                                 }
                               }
-                            },
-                            child: Text('Proceed'.tr,style: const TextStyle(color: Colors.white)),
-                          ),
+                            }, child: Text('Proceed'.tr,style: const TextStyle(color: Colors.white))),
                         ),
                       ],
                     ),
@@ -830,18 +813,9 @@ class _payout_screenState extends State<payout_screen> {
           hintText: labelText,
           hintStyle: const TextStyle(
               color: Colors.grey, fontFamily: FontFamily.europaWoff, fontSize: 16),
-          focusedBorder: OutlineInputBorder(
-            borderSide: const BorderSide(color: Color(0xff7D2AFF)),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide:  BorderSide(color: Colors.grey.withOpacity(0.4)),
-          ),
-          border: OutlineInputBorder(
-            borderSide:  BorderSide(color: Colors.grey.withOpacity(0.4)),
-            borderRadius: BorderRadius.circular(10),
-          ),
+          focusedBorder: CutInputBorder(borderSide: const BorderSide(color: Color(0xff7D2AFF))),
+          enabledBorder: CutInputBorder(borderSide: BorderSide(color: Colors.grey.withOpacity(0.4))),
+          border: CutInputBorder(borderSide: BorderSide(color: Colors.grey.withOpacity(0.4))),
         ),
         validator: validator,
       ),

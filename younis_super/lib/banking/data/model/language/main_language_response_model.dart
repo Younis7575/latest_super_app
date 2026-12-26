@@ -1,5 +1,6 @@
 
 
+import 'package:fuodz/utils/safe.dart';
 import '../auth/registration_response_model.dart';
 
 class MainLanguageResponseModel {
@@ -32,7 +33,7 @@ class Data {
     if (json['languages'] != null) {
       languages = [];
       json['languages'].forEach((v) {
-        languages?.add(Languages.fromJson(v));
+        languages?.add(Languages.fromJson(Safe.map(v)));
       });
     }
     file = json['file'];

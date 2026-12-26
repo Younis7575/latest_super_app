@@ -205,19 +205,13 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
               .launch(context);
         })
       ]),
-      bottomNavigationBar: AppButton(
-        color: primaryColor,
-        margin: EdgeInsets.fromLTRB(16, 0, 16, 16),
-        width: context.width(),
-        onTap: () {
+      bottomNavigationBar: AppButton(margin: EdgeInsets.fromLTRB(16, 0, 16, 16), width: context.width(), onTap: () {
           if (mExerciseModel!.data!.type == "duration") {
             ExerciseDurationScreen(mExerciseModel).launch(context);
           } else {
             ExerciseDurationScreen1(mExerciseModel).launch(context);
           }
-        },
-        text:  "StartExercise",
-      ),
+        }, text:  "StartExercise"),
       body: FutureBuilder(
         future: geExerciseDetailApi(widget.mExerciseId),
         builder: (context, snapshot) {

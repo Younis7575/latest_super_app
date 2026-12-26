@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/E-School/data/models/studyMaterial.dart';
 import 'package:fuodz/E-School/data/models/subject.dart';
 
@@ -56,24 +57,24 @@ class Assignment {
   }
 
   Assignment.fromJson(Map<String, dynamic> json) {
-    id = json['id'] ?? 0;
-    classSectionId = json['class_section_id'] ?? 0;
-    subjectId = json['subject_id'] ?? 0;
-    name = json['name'] ?? "";
-    instructions = json['instructions'] ?? "";
+    id = Safe.integer(json['id'] ?? 0);
+    classSectionId = Safe.integer(json['class_section_id'] ?? 0);
+    subjectId = Safe.integer(json['subject_id'] ?? 0);
+    name = Safe.str(json['name'] ?? "");
+    instructions = Safe.str(json['instructions'] ?? "");
     dueDate = json['due_date'] == null
         ? DateTime.now()
         : DateTime.parse(json['due_date']);
-    points = json['points'] ?? 0;
-    resubmission = json['resubmission'] ?? -1;
-    extraDaysForResubmission = json['extra_days_for_resubmission'] ?? 0;
-    sessionYearId = json['session_year_id'] ?? 0;
-    referenceMaterials = ((json['file'] ?? []) as List)
-        .map((file) => StudyMaterial.fromJson(Map.from(file)))
+    points = Safe.integer(json['points'] ?? 0);
+    resubmission = Safe.integer(json['resubmission'] ?? -1);
+    extraDaysForResubmission = Safe.integer(json['extra_days_for_resubmission'] ?? 0);
+    sessionYearId = Safe.integer(json['session_year_id'] ?? 0);
+    referenceMaterials = (Safe.list((json['file'] ?? [])))
+        .map((file) => StudyMaterial.fromJson(Map.from(Safe.map(file))))
         .toList();
     assignmentSubmission =
-        AssignmentSubmission.fromJson(Map.from(json['submission'] ?? {}));
-    subject = Subject.fromJson(json['subject'] ?? {});
+        AssignmentSubmission.fromJson(Map.from(Safe.map(json['submission'] ?? {})));
+    subject = Subject.fromJson(Safe.map(json['subject'] ?? {}));
     createdAt = json['created_at'] == null
         ? DateTime.now()
         : DateTime.parse(json['created_at'].toString());
@@ -105,22 +106,22 @@ class AssignmentSubmission {
   late final DateTime updatedAt;
 
   AssignmentSubmission.fromJson(Map<String, dynamic> json) {
-    id = json['id'] ?? 0;
-    points = json['points'] ?? 0;
-    assignmentId = json['assignment_id'] ?? 0;
-    studentId = json['student_id'] ?? 0;
-    sessionYearId = json['session_year_id'] ?? 0;
-    feedback = json['feedback'] ?? "";
-    status = json['status'] ?? -1;
+    id = Safe.integer(json['id'] ?? 0);
+    points = Safe.integer(json['points'] ?? 0);
+    assignmentId = Safe.integer(json['assignment_id'] ?? 0);
+    studentId = Safe.integer(json['student_id'] ?? 0);
+    sessionYearId = Safe.integer(json['session_year_id'] ?? 0);
+    feedback = Safe.str(json['feedback'] ?? "");
+    status = Safe.integer(json['status'] ?? -1);
     createdAt = json['created_at'] == null
         ? DateTime.now()
         : DateTime.parse(json['created_at']);
     updatedAt = json['updated_at'] == null
         ? DateTime.now()
         : DateTime.parse(json['updated_at']);
-    submittedFiles = ((json['file'] ?? []) as List)
+    submittedFiles = (Safe.list((json['file'] ?? [])))
         .map(
-          (submittedFiles) => StudyMaterial.fromJson(Map.from(submittedFiles)),
+          (submittedFiles) => StudyMaterial.fromJson(Map.from(Safe.map(submittedFiles))),
         )
         .toList();
   }

@@ -48,7 +48,7 @@ class SettingsContainer extends StatelessWidget {
             child: Text(
               UiUtils.getTranslatedLabel(context, settingsKey),
               style: TextStyle(
-                color: Theme.of(context).scaffoldBackgroundColor,
+                color: Colors.white,
                 fontSize: UiUtils.screenTitleFontSize,
               ),
             ),

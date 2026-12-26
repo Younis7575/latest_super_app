@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/E-School/data/models/feesSettings.dart';
 import 'package:fuodz/E-School/data/models/sessionYear.dart';
 
@@ -24,17 +25,17 @@ class AppConfiguration {
   late final String isOnlineFeesPaymentEnabled;
 
   AppConfiguration.fromJson(Map<String, dynamic> json) {
-    appLink = json['app_link'] ?? "";
-    iosAppLink = json['ios_app_link'] ?? "";
-    appVersion = json['app_version'] ?? "";
-    iosAppVersion = json['ios_app_version'] ?? "";
-    forceAppUpdate = json['force_app_update'] ?? "0";
-    appMaintenance = json['app_maintenance'] ?? "0";
-    schoolName = json['school_name'] ?? "";
-    schoolTagline = json['school_tagline'] ?? "";
-    sessionYear = SessionYear.fromJson(json['session_year'] ?? {});
-    feesSettings = FeesSettings.fromJson(json['fees_settings'] ?? {});
-    onlineExamRules = json['online_exam_terms_condition'] ?? "";
-    isOnlineFeesPaymentEnabled = json['online_payment'] ?? "false";
+    appLink = Safe.str(json['app_link'] ?? "");
+    iosAppLink = Safe.str(json['ios_app_link'] ?? "");
+    appVersion = Safe.str(json['app_version'] ?? "");
+    iosAppVersion = Safe.str(json['ios_app_version'] ?? "");
+    forceAppUpdate = Safe.str(json['force_app_update'] ?? "0");
+    appMaintenance = Safe.str(json['app_maintenance'] ?? "0");
+    schoolName = Safe.str(json['school_name'] ?? "");
+    schoolTagline = Safe.str(json['school_tagline'] ?? "");
+    sessionYear = SessionYear.fromJson(Safe.map(json['session_year'] ?? {}));
+    feesSettings = FeesSettings.fromJson(Safe.map(json['fees_settings'] ?? {}));
+    onlineExamRules = Safe.str(json['online_exam_terms_condition'] ?? "");
+    isOnlineFeesPaymentEnabled = Safe.str(json['online_payment'] ?? "false");
   }
 }

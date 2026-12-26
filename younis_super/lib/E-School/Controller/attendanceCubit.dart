@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:get/get.dart';
 import 'package:fuodz/E-School/data/models/sessionYear.dart';
 import 'package:fuodz/E-School/data/models/attendanceDay.dart';
@@ -40,7 +41,7 @@ class AttendanceController extends GetxController {
 
       // Use fromJson to correctly parse sessionYear
       sessionYear.value = result['sessionYear'];
-      attendanceDays.assignAll(result['attendanceDays']);
+      attendanceDays.assignAll(Safe.listOf<AttendanceDay>(result['attendanceDays']));
     } catch (e) {
       errorMessage.value = e.toString();
     } finally {

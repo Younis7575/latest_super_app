@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class CategoryModel {
   List<Data>? data;
 
@@ -7,7 +8,7 @@ class CategoryModel {
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(new Data.fromJson(v));
+        data!.add(new Data.fromJson(Safe.map(v)));
       });
     }
   }
@@ -141,7 +142,7 @@ class VendorType {
     color = json['color'];
     description = json['description'];
     slug = json['slug'];
-    isActive = json['is_active'].to;
+    isActive = Safe.integerOrNull(json['is_active']);
     inOrder = json['in_order'].toString();
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];

@@ -159,7 +159,7 @@ class _DetailsPageState extends State<DetailsPage> {
               ),
               Text(
                 DOCTOR_DETAILS,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w600,
                     color: PaintColor.textColor,
                     fontSize: 22),
@@ -620,7 +620,7 @@ class _DetailsPageState extends State<DetailsPage> {
           alignment: Alignment.center, // Center the content inside the container
           child: Text(
             isLoggedIn! ? BOOK_NOW : LOGIN_TO_BOOK_APPOINTMENT,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.nunito(
               fontWeight: FontWeight.w500,
               color: PaintColor.textColor,
               fontSize: 14,
@@ -671,14 +671,14 @@ class _DetailsPageState extends State<DetailsPage> {
     //                         children: [
     //                           // Text(
     //                           //   "${CURRENCY.trim()}${doctorDetailsClass!.data!.consultationFee ?? NOT_SPECIFIED}",
-    //                           //   style: GoogleFonts.poppins(
+    //                           //   style: GoogleFonts.nunito(
     //                           //       fontWeight: FontWeight.w500,
     //                           //       color: PaintColor.textColor,
     //                           //       fontSize: 18),
     //                           // ),
     //                           // Text(
     //                           //   APPOINTMENT_FEE,
-    //                           //   style: GoogleFonts.poppins(
+    //                           //   style: GoogleFonts.nunito(
     //                           //       fontWeight: FontWeight.w500,
     //                           //       color: PaintColor.textColor,
     //                           //       fontSize: 9),
@@ -693,7 +693,7 @@ class _DetailsPageState extends State<DetailsPage> {
     //                     Expanded(child: SizedBox()),
     //                     Text(
     //                       isLoggedIn! ? BOOK_NOW : LOGIN_TO_BOOK_APPOINTMENT,
-    //                       style: GoogleFonts.poppins(
+    //                       style: GoogleFonts.nunito(
     //                           fontWeight: FontWeight.w500,
     //                           color: PaintColor.textColor,
     //                           fontSize: 14),

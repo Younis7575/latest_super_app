@@ -65,7 +65,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
                           Container(
                             alignment: Alignment.center,
                             child: Text("No recent chats",
-                                style: GoogleFonts.poppins(
+                                style: GoogleFonts.nunito(
                                   fontSize: 22,
                                 )),
                           ),
@@ -77,7 +77,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
                             child: Text(
                                 """"To initiate chat with doctor you need to book appointment first”""",
                                 textAlign: TextAlign.center,
-                                style: GoogleFonts.poppins(
+                                style: GoogleFonts.nunito(
                                   fontSize: 15,
                                 )),
                           )

@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:io';
 // import 'package:fuodz/spotify/pages/pdfviewpage.dart';
 // import 'package:fuodz/spotify/provider/novelsectiondataprovider.dart';
@@ -1798,9 +1799,7 @@ class WebNovelDetailsState extends State<WebNovelDetails> {
                 child: Container(
                     padding: const EdgeInsets.fromLTRB(5, 2, 5, 2),
                     alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                        color: primaryDark,
-                        borderRadius: BorderRadius.circular(14)),
+                    decoration: ShapeDecoration(color: primaryDark, shape: CutBorder(cut: 16)),
                     child: MyText(
                         fontsizeWeb: 15,
                         fontsizeNormal: 15,
@@ -1942,7 +1941,7 @@ class WebNovelDetailsState extends State<WebNovelDetails> {
             backgroundColor: white,
             alignment: Alignment.center,
             shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                CutBorder(cut: 16),
             child: Wrap(
               children: [
                 _buildCommentDialog(),
@@ -2090,7 +2089,7 @@ class WebNovelDetailsState extends State<WebNovelDetails> {
                   fillColor: transparentColor,
                   border: InputBorder.none,
                   hintText: "Add comments...",
-                  hintStyle: GoogleFonts.inter(
+                  hintStyle: GoogleFonts.nunito(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                     fontStyle: FontStyle.normal,
@@ -2099,7 +2098,7 @@ class WebNovelDetailsState extends State<WebNovelDetails> {
                   contentPadding: const EdgeInsets.only(left: 10, right: 10),
                 ),
                 obscureText: false,
-                style: GoogleFonts.inter(
+                style: GoogleFonts.nunito(
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
                   fontStyle: FontStyle.normal,
@@ -2337,9 +2336,7 @@ class WebNovelDetailsState extends State<WebNovelDetails> {
                               clipBehavior: Clip.antiAliasWithSaveLayer,
                               elevation: 3,
                               color: subscriptionBG,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(8),
-                              ),
+                              shape: CutBorder(cut: 9),
                               child: Container(
                                 color: black1,
                                 width: MediaQuery.of(context).size.width,
@@ -2401,10 +2398,7 @@ class WebNovelDetailsState extends State<WebNovelDetails> {
                   margin: const EdgeInsets.all(10),
                   alignment: Alignment.center,
                   height: 100,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(15),
-                    color: black1,
-                  ),
+                  decoration: ShapeDecoration(color: black1, shape: CutBorder(cut: 16)),
                   child: Row(
                     children: [
                       Expanded(
@@ -2553,9 +2547,7 @@ class WebNovelDetailsState extends State<WebNovelDetails> {
                           margin: const EdgeInsets.all(10),
                           height: 60,
                           alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                              color: lightGreen,
-                              borderRadius: BorderRadius.circular(10)),
+                          decoration: ShapeDecoration(color: lightGreen, shape: CutBorder(cut: 9)),
                           child: MyText(
                             color: white,
                             text: "buythisepisode",
@@ -2588,9 +2580,7 @@ class WebNovelDetailsState extends State<WebNovelDetails> {
                           margin: const EdgeInsets.all(10),
                           height: 60,
                           alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                              color: lightGreen,
-                              borderRadius: BorderRadius.circular(10)),
+                          decoration: ShapeDecoration(color: lightGreen, shape: CutBorder(cut: 9)),
                           child: MyText(
                             color: white,
                             text: "getmorecoin",
@@ -2825,7 +2815,7 @@ class WebNovelDetailsState extends State<WebNovelDetails> {
       builder: (BuildContext context) {
         return Dialog(
             shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                CutBorder(cut: 9),
             insetPadding: const EdgeInsets.fromLTRB(100, 25, 100, 25),
             clipBehavior: Clip.antiAliasWithSaveLayer,
             backgroundColor: lightBlack,
@@ -2995,9 +2985,7 @@ class WebNovelDetailsState extends State<WebNovelDetails> {
                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                 elevation: 3,
                                 color: subscriptionBG,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
+                                shape: CutBorder(cut: 9),
                                 child: Container(
                                   color: black1,
                                   width: MediaQuery.of(context).size.width,
@@ -3060,10 +3048,7 @@ class WebNovelDetailsState extends State<WebNovelDetails> {
                     margin: const EdgeInsets.all(10),
                     alignment: Alignment.center,
                     height: 100,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(15),
-                      color: black1,
-                    ),
+                    decoration: ShapeDecoration(color: black1, shape: CutBorder(cut: 16)),
                     child: Row(
                       children: [
                         Expanded(
@@ -3206,9 +3191,7 @@ class WebNovelDetailsState extends State<WebNovelDetails> {
                             margin: const EdgeInsets.all(10),
                             height: 60,
                             alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                                color: lightGreen,
-                                borderRadius: BorderRadius.circular(10)),
+                            decoration: ShapeDecoration(color: lightGreen, shape: CutBorder(cut: 9)),
                             child: MyText(
                               color: white,
                               text: "buythisepisode",
@@ -3241,9 +3224,7 @@ class WebNovelDetailsState extends State<WebNovelDetails> {
                             margin: const EdgeInsets.all(10),
                             height: 60,
                             alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                                color: lightGreen,
-                                borderRadius: BorderRadius.circular(10)),
+                            decoration: ShapeDecoration(color: lightGreen, shape: CutBorder(cut: 9)),
                             child: MyText(
                               color: white,
                               text: "getmorecoin",

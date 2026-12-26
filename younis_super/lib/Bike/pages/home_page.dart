@@ -58,7 +58,7 @@ import 'package:flutter/material.dart';
 //                         painter: CustomSuperForm(),
 //                         child: TextField(
 //                           //searchbar
-//                           style: GoogleFonts.poppins(
+//                           style: GoogleFonts.nunito(
 //                             color: themeData.primaryColor,
 //                           ),
 //                           textInputAction: TextInputAction.next,
@@ -69,7 +69,7 @@ import 'package:flutter/material.dart';
 //                               right: size.width * 0.04,
 //                             ), 
 //                             border:InputBorder.none,
-//                             hintStyle: GoogleFonts.poppins(
+//                             hintStyle: GoogleFonts.nunito(
 //                               color: themeData.primaryColor,
 //                             ),
 //                             hintText: 'Search a bike',
@@ -108,7 +108,7 @@ import 'package:flutter/material.dart';
 //     );
 //   }
 
-//   OutlineInputBorder textFieldBorder() {
+//   InputBorder textFieldBorder() {
 //     return OutlineInputBorder(
 //       borderRadius: const BorderRadius.all(Radius.circular(15.0)),
 //       borderSide: BorderSide(
@@ -175,7 +175,7 @@ class BileListHomeScreen extends StatelessWidget {
                                 bikeSearchController.searchBikes(value);  
                               }
                             },
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.nunito(
                               color: themeData.primaryColor,
                             ),
                             textInputAction: TextInputAction.next,
@@ -186,7 +186,7 @@ class BileListHomeScreen extends StatelessWidget {
                                 right: size.width * 0.04,
                               ), 
                               border: InputBorder.none,
-                              hintStyle: GoogleFonts.poppins(
+                              hintStyle: GoogleFonts.nunito(
                                 color: themeData.primaryColor,
                               ),
                               hintText: 'Search a bike',
@@ -252,13 +252,10 @@ class BileListHomeScreen extends StatelessWidget {
     );
   }
 
-  OutlineInputBorder textFieldBorder() {
-    return OutlineInputBorder(
-      borderRadius: const BorderRadius.all(Radius.circular(15.0)),
-      borderSide: BorderSide(
+  InputBorder textFieldBorder() {
+    return CutInputBorder(borderSide: BorderSide(
         color: Colors.grey.withOpacity(0.5),
         width: 1.0,
-      ),
-    );
+      ));
   }
 }

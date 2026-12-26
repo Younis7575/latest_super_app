@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/client/models/user.dart';
 import 'package:fuodz/social/helper/imports/common_import.dart';
 
@@ -91,11 +92,11 @@ class BattleDetail {
       required this.totalBattleTime});
 
   factory BattleDetail.fromJson(Map<String, dynamic> json) => BattleDetail(
-      id: json["id"],
-      mainHostId: json["super_host_user_id"],
-      opponentHostId: json["host_user_id"],
-      timeRemainingInBattle: json["timeToEnd"],
-      totalBattleTime: json["total_allowed_time"]);
+      id: Safe.integer(json["id"]),
+      mainHostId: Safe.integer(json["super_host_user_id"]),
+      opponentHostId: Safe.integer(json["host_user_id"]),
+      timeRemainingInBattle: Safe.integer(json["timeToEnd"]),
+      totalBattleTime: Safe.integer(json["total_allowed_time"]));
 
   bool get amIMainHostInLive {
     return mainHost.userDetail.id == AuthServices.currentUser!.id;

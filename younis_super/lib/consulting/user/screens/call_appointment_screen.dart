@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -164,7 +165,7 @@ class _CallAppointmentScreenState extends State<CallAppointmentScreen> {
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: indexPage >= 0
-                                    ? AppColors.primaryColor
+                                    ? AppColors.fill
                                     : AppColors.lightGrey,
                               ),
                             ),
@@ -185,7 +186,7 @@ class _CallAppointmentScreenState extends State<CallAppointmentScreen> {
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: indexPage >= 1
-                                    ? AppColors.primaryColor
+                                    ? AppColors.fill
                                     : AppColors.lightGrey,
                               ),
                             ),
@@ -206,7 +207,7 @@ class _CallAppointmentScreenState extends State<CallAppointmentScreen> {
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: indexPage >= 2
-                                    ? AppColors.primaryColor
+                                    ? AppColors.fill
                                     : AppColors.lightGrey,
                               ),
                             ),
@@ -279,9 +280,7 @@ class _CallAppointmentScreenState extends State<CallAppointmentScreen> {
           Container(
             margin: const EdgeInsets.fromLTRB(0, 30, 0, 18),
             padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
-            decoration: BoxDecoration(
-                color: AppColors.offWhite,
-                borderRadius: BorderRadius.circular(10)),
+            decoration: ShapeDecoration(color: AppColors.offWhite, shape: CutBorder(cut: 9)),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -296,9 +295,7 @@ class _CallAppointmentScreenState extends State<CallAppointmentScreen> {
           Container(
             margin: const EdgeInsets.fromLTRB(0, 0, 0, 30),
             padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
-            decoration: BoxDecoration(
-                color: AppColors.offWhite,
-                borderRadius: BorderRadius.circular(10)),
+            decoration: ShapeDecoration(color: AppColors.offWhite, shape: CutBorder(cut: 9)),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -320,26 +317,10 @@ class _CallAppointmentScreenState extends State<CallAppointmentScreen> {
               labelStyle: AppTextStyles.hintTextStyle1,
               contentPadding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
               isDense: true,
-              border: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              errorBorder: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
+              border: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
+              enabledBorder: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
+              errorBorder: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
+              focusedBorder: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
             ),
           ),
           const SizedBox(height: 30),
@@ -366,17 +347,14 @@ class _CallAppointmentScreenState extends State<CallAppointmentScreen> {
         children: [
           Container(
             width: double.infinity,
-            decoration: BoxDecoration(
-              color: AppColors.offWhite,
-              borderRadius: BorderRadius.circular(10),
-            ),
+            decoration: ShapeDecoration(color: AppColors.offWhite, shape: CutBorder(cut: 9)),
             child: Column(
               children: [
                 Container(
                   margin: const EdgeInsets.fromLTRB(0, 36, 0, 24),
                   padding: const EdgeInsets.all(10),
                   decoration: const BoxDecoration(
-                      shape: BoxShape.circle, color: AppColors.primaryColor),
+                      shape: BoxShape.circle, color: AppColors.fill),
                   child: const Icon(
                     Icons.check,
                     size: 36,
@@ -436,10 +414,7 @@ class _CallAppointmentScreenState extends State<CallAppointmentScreen> {
           Container(
             margin: const EdgeInsets.fromLTRB(0, 20, 0, 20),
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-            decoration: BoxDecoration(
-              gradient: AppColors.gradientThree,
-              borderRadius: BorderRadius.circular(10),
-            ),
+            decoration: ShapeDecoration(gradient: AppColors.gradientThree, shape: CutBorder(cut: 9)),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -455,14 +430,7 @@ class _CallAppointmentScreenState extends State<CallAppointmentScreen> {
             ),
           ),
           DecoratedBox(
-            decoration: BoxDecoration(
-              color: AppColors.offWhite, //background color of dropdown button
-              border: Border.all(
-                  color: AppColors.primaryColor,
-                  width: 1), //border of dropdown button
-              borderRadius:
-                  BorderRadius.circular(10), //border raiuds of dropdown button
-            ),
+            decoration: ShapeDecoration(color: AppColors.offWhite, shape: CutBorder(side: BorderSide(color: AppColors.primaryColor, width: 1), cut: 9)),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
               child: DropdownButtonHideUnderline(
@@ -533,7 +501,7 @@ class _CallAppointmentScreenState extends State<CallAppointmentScreen> {
                 child: Container(
                   padding: EdgeInsets.fromLTRB(8.0, 4.h, 8.0, 4.0),
                   decoration: BoxDecoration(
-                      color: AppColors.primaryColor,
+                      color: AppColors.fill,
                       borderRadius: BorderRadius.circular(4)),
                   child: Row(
                     children: [
@@ -605,14 +573,9 @@ class _CallAppointmentScreenState extends State<CallAppointmentScreen> {
                                   mainAxisSpacing: 8),
                           itemBuilder: (BuildContext context, int index) {
                             return Container(
-                              decoration: BoxDecoration(
-                                  gradient: value == index
+                              decoration: ShapeDecoration(gradient: value == index
                                       ? AppColors.gradientOne
-                                      : AppColors.gradientTwo,
-                                  border: Border.all(
-                                    color: AppColors.primaryColor,
-                                  ),
-                                  borderRadius: BorderRadius.circular(8)),
+                                      : AppColors.gradientTwo, shape: CutBorder(side: BorderSide(color: AppColors.primaryColor), cut: 9)),
                               child: Theme(
                                 data: Theme.of(context).copyWith(
                                     splashColor: AppColors.transparent,
@@ -656,11 +619,7 @@ class _CallAppointmentScreenState extends State<CallAppointmentScreen> {
                           child: Container(
                             width: double.infinity,
                             padding: EdgeInsets.fromLTRB(0, 18.h, 0, 18.0),
-                            decoration: BoxDecoration(
-                                color: AppColors.offWhite.withOpacity(0.4),
-                                borderRadius: BorderRadius.circular(10),
-                                border:
-                                    Border.all(color: AppColors.primaryColor)),
+                            decoration: ShapeDecoration(color: AppColors.offWhite.withOpacity(0.4), shape: CutBorder(side: BorderSide(color: AppColors.primaryColor), cut: 9)),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
@@ -684,11 +643,7 @@ class _CallAppointmentScreenState extends State<CallAppointmentScreen> {
                           child: Container(
                             width: double.infinity,
                             padding: EdgeInsets.fromLTRB(0, 18.h, 0, 18.0),
-                            decoration: BoxDecoration(
-                                color: AppColors.offWhite.withOpacity(0.4),
-                                borderRadius: BorderRadius.circular(10),
-                                border:
-                                    Border.all(color: AppColors.primaryColor)),
+                            decoration: ShapeDecoration(color: AppColors.offWhite.withOpacity(0.4), shape: CutBorder(side: BorderSide(color: AppColors.primaryColor), cut: 9)),
                             child: Column(
                               children: [
                                 Text(
@@ -713,11 +668,7 @@ class _CallAppointmentScreenState extends State<CallAppointmentScreen> {
                           child: Container(
                             width: double.infinity,
                             padding: EdgeInsets.fromLTRB(0, 18.h, 0, 18.0),
-                            decoration: BoxDecoration(
-                                color: AppColors.offWhite.withOpacity(0.4),
-                                borderRadius: BorderRadius.circular(10),
-                                border:
-                                    Border.all(color: AppColors.primaryColor)),
+                            decoration: ShapeDecoration(color: AppColors.offWhite.withOpacity(0.4), shape: CutBorder(side: BorderSide(color: AppColors.primaryColor), cut: 9)),
                             child: Center(
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
@@ -740,11 +691,7 @@ class _CallAppointmentScreenState extends State<CallAppointmentScreen> {
                           child: Container(
                             width: double.infinity,
                             padding: EdgeInsets.fromLTRB(0, 18.h, 0, 18.0),
-                            decoration: BoxDecoration(
-                                color: AppColors.offWhite.withOpacity(0.4),
-                                borderRadius: BorderRadius.circular(10),
-                                border:
-                                    Border.all(color: AppColors.primaryColor)),
+                            decoration: ShapeDecoration(color: AppColors.offWhite.withOpacity(0.4), shape: CutBorder(side: BorderSide(color: AppColors.primaryColor), cut: 9)),
                             child: Column(
                               children: [
                                 const Text(
@@ -819,26 +766,10 @@ class _CallAppointmentScreenState extends State<CallAppointmentScreen> {
               labelStyle: AppTextStyles.hintTextStyle1,
               contentPadding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
               isDense: true,
-              border: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              errorBorder: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
+              border: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
+              enabledBorder: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
+              errorBorder: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
+              focusedBorder: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
             ),
           ),
           const SizedBox(height: 24),
@@ -891,10 +822,7 @@ class _CallAppointmentScreenState extends State<CallAppointmentScreen> {
               : Container(
                   padding: const EdgeInsets.fromLTRB(0, 8, 0, 8),
                   margin: const EdgeInsets.fromLTRB(0, 10, 0, 24),
-                  decoration: BoxDecoration(
-                      color: AppColors.offWhite,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: AppColors.primaryColor)),
+                  decoration: ShapeDecoration(color: AppColors.offWhite, shape: CutBorder(side: BorderSide(color: AppColors.primaryColor), cut: 9)),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

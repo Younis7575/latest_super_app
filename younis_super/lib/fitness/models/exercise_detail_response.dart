@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class ExerciseDetailResponse {
   Data? data;
 
@@ -73,14 +74,14 @@ class Data {
     if (json['bodypart_name'] != null) {
       bodypartName = <BodypartName>[];
       json['bodypart_name'].forEach((v) {
-        bodypartName!.add(new BodypartName.fromJson(v));
+        bodypartName!.add(new BodypartName.fromJson(Safe.map(v)));
       });
     }
     duration = json['duration'];
     if (json['sets'] != null) {
       sets = <Sets>[];
       json['sets'].forEach((v) {
-        sets!.add(new Sets.fromJson(v));
+        sets!.add(new Sets.fromJson(Safe.map(v)));
       });
     }
     equipmentId = json['equipment_id'];

@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/client/models/address.dart';
 import 'package:fuodz/client/models/coordinates.dart';
 import 'package:fuodz/client/models/address.dart';
@@ -45,7 +46,7 @@ class ProgressSettingScreen extends StatelessWidget {
               margin: EdgeInsets.only(bottom: 16),
               decoration: boxDecorationWithRoundedCorners(
                   backgroundColor: data.isEnable == true
-                      ? primaryColor
+                      ? SuperLook.raised
                       : Get.isDarkMode
                       ? context.scaffoldBackgroundColor
                       : cardLightColor,

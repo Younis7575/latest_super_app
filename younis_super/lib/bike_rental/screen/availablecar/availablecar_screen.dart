@@ -1,3 +1,6 @@
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:convert';
 import 'package:fuodz/bike_rental/screen/detailcar/cardetails_screen.dart';
 import 'package:fuodz/constants/ui_data/ui_color.dart';
@@ -51,7 +54,7 @@ class _AvailableCarScreenState extends State<AvailableCarScreen> {
     final lats = jsonDecode(sharedPreferences.getString('lats') ?? '0.0');
     final long = jsonDecode(sharedPreferences.getString('longs') ?? '0.0');
     final dId = sharedPreferences.getString('lId');
-    await viewFeature(id['id'], lats, long, dId ?? '');
+    await viewFeature(Safe.str(id['id']), lats, long, dId ?? '');
   }
 
   Future<void> viewFeature(String uid, double lats, double longs, String city) async {
@@ -143,11 +146,7 @@ class _AvailableCarScreenState extends State<AvailableCarScreen> {
       width: Get.size.width,
       padding: EdgeInsets.symmetric(horizontal: 8),
       margin: EdgeInsets.symmetric(vertical: 8),
-      decoration: BoxDecoration(
-        border: Border.all(color:  PaintColor.tranColor),
-        color:  PaintColor.tranColor,
-        borderRadius: BorderRadius.circular(15),
-      ),
+      decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(side: BorderSide(color:  PaintColor.tranColor), cut: 16)),
       child: Column(
         children: [
           SizedBox(height: 10),
@@ -156,13 +155,10 @@ class _AvailableCarScreenState extends State<AvailableCarScreen> {
               Container(
                 height: 90,
                 width: 140,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  image: DecorationImage(
+                decoration: ShapeDecoration(image: DecorationImage(
                     image: NetworkImage(Config.imgUrl + viewPopularModal!.recommendCar[index].carImg),
                     fit: BoxFit.cover,
-                  ),
-                ),
+                  ), shape: CutBorder(cut: 9)),
               ),
               SizedBox(width: 10),
               Expanded(
@@ -271,13 +267,10 @@ class _AvailableCarScreenState extends State<AvailableCarScreen> {
       width: Get.size.width,
       padding: EdgeInsets.symmetric(horizontal: 15),
       margin: EdgeInsets.symmetric(vertical: 8),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        color: Colors.grey[300],
-      ),
+      decoration: ShapeDecoration(color: Colors.grey[300], shape: CutBorder(cut: 9)),
       child: Shimmer.fromColors(
         baseColor: Colors.grey[300]!,
-        highlightColor: Colors.white,
+        highlightColor: SuperLook.raised,
         child: Column(
           children: [
             SizedBox(height: 10),

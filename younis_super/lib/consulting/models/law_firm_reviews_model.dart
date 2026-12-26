@@ -1,9 +1,10 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 import 'lawyer_reviews_model.dart';
 
 GetLawFirmReviewsModel getLawFirmReviewsModelFromJson(String str) =>
-    GetLawFirmReviewsModel.fromJson(json.decode(str));
+    GetLawFirmReviewsModel.fromJson(Safe.map(json.decode(str)));
 String getLawFirmReviewsModelToJson(GetLawFirmReviewsModel data) =>
     json.encode(data.toJson());
 
@@ -62,7 +63,7 @@ class GetLawFirmReviewsModel {
 }
 
 GetLawFirmReviewsDataModel dataFromJson(String str) =>
-    GetLawFirmReviewsDataModel.fromJson(json.decode(str));
+    GetLawFirmReviewsDataModel.fromJson(Safe.map(json.decode(str)));
 String dataToJson(GetLawFirmReviewsDataModel data) =>
     json.encode(data.toJson());
 
@@ -81,7 +82,7 @@ class GetLawFirmReviewsDataModel {
     if (json['data'] != null) {
       _data = [];
       json['data'].forEach((v) {
-        _data?.add(ReviewModel.fromJson(v));
+        _data?.add(ReviewModel.fromJson(Safe.map(v)));
       });
     }
     _links = json['links'] != null ? Links.fromJson(json['links']) : null;
@@ -119,7 +120,7 @@ class GetLawFirmReviewsDataModel {
   }
 }
 
-Meta metaFromJson(String str) => Meta.fromJson(json.decode(str));
+Meta metaFromJson(String str) => Meta.fromJson(Safe.map(json.decode(str)));
 String metaToJson(Meta data) => json.encode(data.toJson());
 
 class Meta {
@@ -150,7 +151,7 @@ class Meta {
     if (json['links'] != null) {
       _links = [];
       json['links'].forEach((v) {
-        _links?.add(Links.fromJson(v));
+        _links?.add(Links.fromJson(Safe.map(v)));
       });
     }
     _path = json['path'];
@@ -211,7 +212,7 @@ class Meta {
   }
 }
 
-Links linksFromJson(String str) => Links.fromJson(json.decode(str));
+Links linksFromJson(String str) => Links.fromJson(Safe.map(json.decode(str)));
 String linksToJson(Links data) => json.encode(data.toJson());
 
 class Links {
@@ -256,7 +257,7 @@ class Links {
   }
 }
 
-Customer customerFromJson(String str) => Customer.fromJson(json.decode(str));
+Customer customerFromJson(String str) => Customer.fromJson(Safe.map(json.decode(str)));
 String customerToJson(Customer data) => json.encode(data.toJson());
 
 class Customer {

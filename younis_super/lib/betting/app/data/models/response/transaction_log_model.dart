@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class TransactionLogModel {
   TransactionLogModel({
       String? pageTitle, 
@@ -68,7 +69,7 @@ class Trans {
     if (json['data'] != null) {
       _data = [];
       json['data'].forEach((v) {
-        _data?.add(Data.fromJson(v));
+        _data?.add(Data.fromJson(Safe.map(v)));
       });
     }
     _firstPageUrl = json['first_page_url'];
@@ -78,7 +79,7 @@ class Trans {
     if (json['links'] != null) {
       _links = [];
       json['links'].forEach((v) {
-        _links?.add(Links.fromJson(v));
+        _links?.add(Links.fromJson(Safe.map(v)));
       });
     }
     _nextPageUrl = json['next_page_url'];

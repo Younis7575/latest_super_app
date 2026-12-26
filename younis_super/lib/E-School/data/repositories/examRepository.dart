@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/E-School/data/models/examsOnline.dart';
 import 'package:fuodz/E-School/ui/screens/exam/onlineExam/models/question.dart';
 import 'package:fuodz/E-School/utils/api.dart';
@@ -26,7 +27,7 @@ class ExamOnlineRepository {
       }
 
       return {
-        "examList": (result['data']['data'] as List)
+        "examList": (Safe.list(result['data']['data']))
             .map((e) => ExamsOnline.fromJson(Map.from(e)))
             .toList(),
         "totalPage": result['data']['last_page'] as int,
@@ -49,7 +50,7 @@ class ExamOnlineRepository {
         queryParameters: {'exam_id': examId, 'exam_key': examKey},
       );
       return {
-        "question": (result['data'] as List)
+        "question": (Safe.list(result['data']))
             .map((e) => Question.fromJson(Map.from(e)))
             .toList(),
         "totalMarks": result['total_marks'],

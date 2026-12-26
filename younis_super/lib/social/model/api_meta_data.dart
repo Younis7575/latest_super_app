@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class APIMetaData {
   int totalCount;
   int pageCount;
@@ -13,9 +14,9 @@ class APIMetaData {
 
   factory APIMetaData.fromJson(Map<String, dynamic> json) =>
       APIMetaData(
-        totalCount: json["totalCount"] ,
-        pageCount: json["pageCount"] ,
-        currentPage: json["currentPage"] ,
+        totalCount: Safe.integer(json["totalCount"]) ,
+        pageCount: Safe.integer(json["pageCount"]) ,
+        currentPage: Safe.integer(json["currentPage"]) ,
         perPage: json["perPage"] = 20,
       );
 

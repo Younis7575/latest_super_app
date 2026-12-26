@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/E-School/data/models/subject.dart';
 
 class ExamsOnline {
@@ -21,13 +22,13 @@ class ExamsOnline {
   late final Subject subject;
 
   ExamsOnline.fromJson(Map<String, dynamic> json) {
-    id = json['exam_id'];
-    title = json['title'];
-    examKey = json['exam_key'];
-    duration = json['duration'];
-    startDate = json['start_date'];
-    endDate = json['end_date'];
-    totalMarks = json['total_marks'];
-    subject = Subject.fromJson(json['subject']);
+    id = Safe.integer(json['exam_id']);
+    title = Safe.str(json['title']);
+    examKey = Safe.integer(json['exam_key']);
+    duration = Safe.integer(json['duration']);
+    startDate = Safe.str(json['start_date']);
+    endDate = Safe.str(json['end_date']);
+    totalMarks = Safe.str(json['total_marks']);
+    subject = Subject.fromJson(Safe.map(json['subject']));
   }
 }

@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/spotify/shimmer/shimmerwidget.dart';
 import 'package:fuodz/spotify/spotify_controller/seall_controler.dart';
 import 'package:fuodz/spotify/utils/color.dart';
@@ -280,18 +281,14 @@ class _ViewAllState extends State<ViewAll> {
                       width: Dimens.viewallwidthContiLand,
                       height: Dimens.viewallheightContiLand,
                       alignment: Alignment.center,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(10),
-                        clipBehavior: Clip.antiAliasWithSaveLayer,
-                        child: MyNetworkImage(
+                      child: ClipPath(clipper: const CutCardClipper(cut: 9), clipBehavior: Clip.antiAliasWithSaveLayer, child: MyNetworkImage(
                           imageUrl:
                               seeAllcontroler.contentList[index].landscapeImg ??
                                   "",
                           fit: BoxFit.fill,
                           imgHeight: MediaQuery.of(context).size.height,
                           imgWidth: MediaQuery.of(context).size.width,
-                        ),
-                      ),
+                        )),
                     ),
                   ),
                   Column(
@@ -515,18 +512,14 @@ class _ViewAllState extends State<ViewAll> {
             },
             child: Row(
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
-                  clipBehavior: Clip.antiAliasWithSaveLayer,
-                  child: MyNetworkImage(
+                ClipPath(clipper: const CutCardClipper(cut: 9), clipBehavior: Clip.antiAliasWithSaveLayer, child: MyNetworkImage(
                     imageUrl: seeAllcontroler.contentList[index].landscapeImg
                             .toString() ??
                         "",
                     fit: BoxFit.fill,
                     imgHeight: Dimens.newreleaseimgwidth,
                     imgWidth: Dimens.newreleaseimgheight,
-                  ),
-                ),
+                  )),
                 const SizedBox(
                   width: 10,
                 ),
@@ -797,10 +790,7 @@ class _ViewAllState extends State<ViewAll> {
                 Positioned.fill(
                   child: Align(
                     alignment: Alignment.center,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(5),
-                      clipBehavior: Clip.antiAliasWithSaveLayer,
-                      child: MyNetworkImage(
+                    child: ClipPath(clipper: const CutCardClipper(cut: 9), clipBehavior: Clip.antiAliasWithSaveLayer, child: MyNetworkImage(
                         imageUrl: seeAllcontroler
                                 .contentList[index].landscapeImg
                                 .toString() ??
@@ -808,8 +798,7 @@ class _ViewAllState extends State<ViewAll> {
                         fit: BoxFit.fill,
                         imgHeight: Dimens.top10imgHeight,
                         imgWidth: Dimens.top10imgwidth,
-                      ),
-                    ),
+                      )),
                   ),
                 ),
                 Positioned(
@@ -874,18 +863,14 @@ class _ViewAllState extends State<ViewAll> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    clipBehavior: Clip.antiAliasWithSaveLayer,
-                    child: MyNetworkImage(
+                  ClipPath(clipper: const CutCardClipper(cut: 9), clipBehavior: Clip.antiAliasWithSaveLayer, child: MyNetworkImage(
                       imageUrl: seeAllcontroler.contentList[index].landscapeImg
                               .toString() ??
                           "",
                       fit: BoxFit.fill,
                       imgHeight: Dimens.imgheightcontempory,
                       imgWidth: Dimens.imgwidthcontempory,
-                    ),
-                  ),
+                    )),
                   const SizedBox(
                     height: 5,
                   ),
@@ -1003,12 +988,8 @@ class _ViewAllState extends State<ViewAll> {
               Positioned.fill(
                 child: Align(
                   alignment: Alignment.center,
-                  child: ClipRRect(
-                      borderRadius: BorderRadius.circular(5),
-                      clipBehavior: Clip.antiAliasWithSaveLayer,
-                      child: ShimmerWidget.roundcorner(
-                        shapeBorder: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8)),
+                  child: ClipPath(clipper: const CutCardClipper(cut: 9), clipBehavior: Clip.antiAliasWithSaveLayer, child: ShimmerWidget.roundcorner(
+                        shapeBorder: CutBorder(cut: 9),
                         height: Dimens.top10imgHeight,
                         width: Dimens.top10imgwidth,
                       )),
@@ -1121,9 +1102,7 @@ class _ViewAllState extends State<ViewAll> {
                     height: Dimens.viewallheightContiLand,
                     alignment: Alignment.center,
                     child: ShimmerWidget.roundcorner(
-                      shapeBorder: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+                      shapeBorder: CutBorder(cut: 9),
                       height: MediaQuery.of(context).size.height,
                       width: MediaQuery.of(context).size.width,
                     ),
@@ -1154,9 +1133,7 @@ class _ViewAllState extends State<ViewAll> {
                 height: 10,
               ),
               ShimmerWidget.roundcorner(
-                shapeBorder: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
+                shapeBorder: CutBorder(cut: 9),
                 height: 15,
                 width: 45,
               ),
@@ -1164,9 +1141,7 @@ class _ViewAllState extends State<ViewAll> {
                 height: 5,
               ),
               ShimmerWidget.roundcorner(
-                shapeBorder: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
+                shapeBorder: CutBorder(cut: 9),
                 height: 15,
                 width: 45,
               ),

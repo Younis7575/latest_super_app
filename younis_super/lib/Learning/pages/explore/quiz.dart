@@ -1,5 +1,7 @@
 // ignore_for_file: non_constant_identifier_names
 
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/client/models/address.dart';
 import 'package:fuodz/client/models/coordinates.dart';
 import 'package:fuodz/client/models/address.dart';
@@ -57,13 +59,13 @@ class _QuizState extends State<Quiz> {
                   },
                   icon: const Icon(
                     Icons.arrow_back_ios,
-                    color: Colors.black,
+                    color: Colors.white,
                   ),
                 ),
                 Text(
                   "Question ${questionnumber + 1}/${AppConstants.ques.length}",
                   style: const TextStyle(
-                    color: Colors.black,
+                    color: Colors.white,
                     fontSize: 20,
                   ),
                 ),
@@ -78,10 +80,7 @@ class _QuizState extends State<Quiz> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
               width: width * 0.90,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(8),
-              ),
+              decoration: ShapeDecoration(color: SuperLook.bar, shape: SuperLook.cardShape),
               child: Column(
                 children: [
                   AppConstants.ques[questionnumber].image != null
@@ -103,7 +102,7 @@ class _QuizState extends State<Quiz> {
                     AppConstants.ques[questionnumber].question, // [1]
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                        color: Colors.black,
+                        color: Colors.white,
                         fontSize: 25,
                         fontWeight: FontWeight.w600),
                   ),
@@ -164,13 +163,7 @@ class _QuizState extends State<Quiz> {
                                         fontWeight: FontWeight.w500),
                                   ),
                                   ElevatedButton(
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.purple,
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 40, vertical: 20),
-                                        maximumSize: Size(width * 0.7, 60),
-                                        minimumSize: Size(width * 0.7, 60),
-                                      ),
+                                      style: SuperLook.button,
                                       onPressed: () {
                                         // Navigator.of(context).pop();
                                         Navigator.of(context)
@@ -180,7 +173,7 @@ class _QuizState extends State<Quiz> {
                                       },
                                       child: const Text(
                                         "Go Back",
-                                        style: TextStyle(color: Colors.white),
+                                        style: TextStyle(color: Colors.black),
                                       ))
                                 ],
                               ),
@@ -190,20 +183,11 @@ class _QuizState extends State<Quiz> {
                   //     arguments: _score.toString());
                 }
               },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.purple,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 40, vertical: 20),
-                maximumSize: Size(width * 0.7, 60),
-                minimumSize: Size(width * 0.7, 60),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(40),
-                ),
-              ),
+              style: SuperLook.button,
               child: const Text(
                 "Continue",
                 style: TextStyle(
-                  color: Colors.white,
+                  color: Colors.black,
                   fontSize: 18,
                   fontWeight: FontWeight.w500,
                 ),
@@ -239,36 +223,29 @@ class _QuizState extends State<Quiz> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
         width: width * 0.9,
-        decoration: BoxDecoration(
-          color: selectedIndex == currentindex
+        decoration: ShapeDecoration(color: selectedIndex == currentindex
               ? currentindex == AppConstants.ques[questionnumber].answer
                   ? Colors.green.withOpacity(0.3)
                   : Colors.red.withOpacity(0.3)
-              : Colors.white,
-          border: Border.all(
-            color: selectedIndex == currentindex
+              : SuperLook.page, shape: CutBorder(side: BorderSide(color: selectedIndex == currentindex
                 ? currentindex == AppConstants.ques[questionnumber].answer
                     ? Colors.green
                     : Colors.red
-                : Colors.black,
-            width: 1,
-          ),
-          borderRadius: BorderRadius.circular(14),
-        ),
+                : SuperLook.line, width: 1), cut: 16)),
         child: Row(
           children: [
             Container(
               height: 25,
               width: 25,
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: SuperLook.bar,
                 shape: BoxShape.circle,
                 border: Border.all(
                   color: selectedIndex == currentindex
                       ? currentindex == AppConstants.ques[questionnumber].answer
                           ? Colors.green
                           : Colors.red
-                      : Colors.black,
+                      : SuperLook.line,
                   width: selectedIndex == currentindex ? 5 : 1,
                 ),
               ),
@@ -278,7 +255,7 @@ class _QuizState extends State<Quiz> {
             ),
             Text(
               option,
-              style: const TextStyle(fontSize: 22, color: Colors.black),
+              style: const TextStyle(fontSize: 22, color: Colors.white),
             ),
           ],
         ),

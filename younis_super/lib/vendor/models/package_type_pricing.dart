@@ -2,12 +2,13 @@
 //
 //     final packageTypePricing = packageTypePricingFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 import 'package:fuodz/vendor/models/package_type.dart';
 
 PackageTypePricing packageTypePricingFromJson(String str) =>
-    PackageTypePricing.fromJson(json.decode(str));
+    PackageTypePricing.fromJson(Safe.map(json.decode(str)));
 
 String packageTypePricingToJson(PackageTypePricing data) =>
     json.encode(data.toJson());
@@ -45,14 +46,14 @@ class PackageTypePricing {
 
   factory PackageTypePricing.fromJson(Map<String, dynamic> json) {
     return PackageTypePricing(
-      id: json["id"] == null ? null : json["id"],
+      id: Safe.integer(json["id"] == null ? null : json["id"]),
       vendorId: int.tryParse(json["vendor_id"].toString()) ?? 0,
       autoReady:
           (json["auto_assignment"] == null || json["auto_assignment"] == 0)
               ? false
               : true,
       extraFields:
-          json["field_required"] == null ? false : json["field_required"],
+          Safe.flag(json["field_required"] == null ? false : json["field_required"]),
       isActive: int.tryParse(json["is_active"].toString()) ?? 1,
       packageTypeId: int.tryParse(json["package_type_id"].toString()) ?? 0,
       maxBookingDays: int.tryParse(json["max_booking_days"].toString()) ?? 7,
@@ -61,7 +62,7 @@ class PackageTypePricing {
       distancePrice: double.tryParse(json["distance_price"].toString()) ?? 0,
       pricePerKm: double.tryParse(json["price_per_km"].toString()) ?? 0,
       basePrice: double.tryParse(json["base_price"].toString()) ?? 0.00,
-      packageType: PackageType.fromJson(json["package_type"]),
+      packageType: PackageType.fromJson(Safe.map(json["package_type"])),
     );
   }
   Map<String, dynamic> toJson() => {

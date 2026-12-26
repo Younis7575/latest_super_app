@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/social/model/story_model.dart';
 import 'package:fuodz/social/util/time_convertor.dart';
 
@@ -18,12 +19,12 @@ class HighlightsModel {
 
   factory HighlightsModel.fromJson(Map<String, dynamic> json) =>
       HighlightsModel(
-          id: json["id"],
-          userId: json["user_id"],
-          name: json["name"],
-          coverImage: json["imageUrl"],
-          medias: List<HighlightMediaModel>.from(json['highlightStory']
-              .map((x) => HighlightMediaModel.fromJson(x))));
+          id: Safe.integer(json["id"]),
+          userId: Safe.integer(json["user_id"]),
+          name: Safe.str(json["name"]),
+          coverImage: Safe.str(json["imageUrl"]),
+          medias: List<HighlightMediaModel>.from(Safe.list(json['highlightStory'])
+              .map((x) => HighlightMediaModel.fromJson(Safe.map(x)))));
 }
 
 class HighlightMediaModel {
@@ -44,13 +45,13 @@ class HighlightMediaModel {
 
   factory HighlightMediaModel.fromJson(dynamic json) {
     HighlightMediaModel model = HighlightMediaModel(
-        id: json['id'],
-        highlightId: json['highlight_id'],
-        storyId: json['story_id'],
+        id: Safe.integer(json['id']),
+        highlightId: Safe.integer(json['highlight_id']),
+        storyId: Safe.integer(json['story_id']),
         createdAt: TimeAgo.timeAgoSinceDate(
-            DateTime.fromMillisecondsSinceEpoch(json['created_at'] * 1000)
+            DateTime.fromMillisecondsSinceEpoch(Safe.integer(Safe.integer(json['created_at']) * 1000))
                 .toUtc()),
-        story: StoryMediaModel.fromJson(json['story']));
+        story: StoryMediaModel.fromJson(Safe.map(json['story'])));
 
     return model;
   }

@@ -2,9 +2,10 @@
 //
 //     final payoutListModal = payoutListModalFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-PayoutListModal payoutListModalFromJson(String str) => PayoutListModal.fromJson(json.decode(str));
+PayoutListModal payoutListModalFromJson(String str) => PayoutListModal.fromJson(Safe.map(json.decode(str)));
 
 String payoutListModalToJson(PayoutListModal data) => json.encode(data.toJson());
 
@@ -22,10 +23,10 @@ class PayoutListModal {
   });
 
   factory PayoutListModal.fromJson(Map<String, dynamic> json) => PayoutListModal(
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
-    payoutlist: List<Payoutlist>.from(json["Payoutlist"].map((x) => Payoutlist.fromJson(x))),
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
+    payoutlist: List<Payoutlist>.from(Safe.list(json["Payoutlist"]).map((x) => Payoutlist.fromJson(Safe.map(x)))),
   );
 
   Map<String, dynamic> toJson() => {
@@ -66,18 +67,18 @@ class Payoutlist {
   });
 
   factory Payoutlist.fromJson(Map<String, dynamic> json) => Payoutlist(
-    payoutId: json["payout_id"],
-    amt: json["amt"],
-    status: json["status"],
+    payoutId: Safe.str(json["payout_id"]),
+    amt: Safe.str(json["amt"]),
+    status: Safe.str(json["status"]),
     proof: json["proof"],
-    rDate: DateTime.parse(json["r_date"]),
-    rType: json["r_type"],
-    accNumber: json["acc_number"],
-    bankName: json["bank_name"],
-    accName: json["acc_name"],
-    ifscCode: json["ifsc_code"],
-    upiId: json["upi_id"],
-    paypalId: json["paypal_id"],
+    rDate: Safe.date(Safe.str(json["r_date"])),
+    rType: Safe.str(json["r_type"]),
+    accNumber: Safe.str(json["acc_number"]),
+    bankName: Safe.str(json["bank_name"]),
+    accName: Safe.str(json["acc_name"]),
+    ifscCode: Safe.str(json["ifsc_code"]),
+    upiId: Safe.str(json["upi_id"]),
+    paypalId: Safe.str(json["paypal_id"]),
   );
 
   Map<String, dynamic> toJson() => {

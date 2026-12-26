@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class CountryModel {
   int id = 0;
   String name = '';
@@ -11,13 +12,13 @@ class CountryModel {
 
   factory CountryModel.fromJson(dynamic json) {
     CountryModel model = CountryModel();
-    model.id = json['id'];
-    model.name = json['name'];
-    model.iso3 = json['iso3'];
-    model.iso2 = json['iso2'];
-    model.phoneCode = json['phone_code'];
-    model.capital = json['capital'];
-    model.currency = json['currency'];
+    model.id = Safe.integer(json['id']);
+    model.name = Safe.str(json['name']);
+    model.iso3 = Safe.str(json['iso3']);
+    model.iso2 = Safe.str(json['iso2']);
+    model.phoneCode = Safe.str(json['phone_code']);
+    model.capital = Safe.str(json['capital']);
+    model.currency = Safe.str(json['currency']);
 
     return model;
   }

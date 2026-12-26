@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class SettingModel {
   String? siteName;
   String? email;
@@ -204,10 +205,10 @@ class SettingModel {
         pinterest: json["pinterest"],
         instagram: json["instagram"],
         latestVersion: json["release_version"],
-        watchVideoRewardCoins: json["each_view_coin"] ?? 0,
-        minWithdrawLimit: json["min_widhdraw_price"] ?? 0,
-        minCoinsWithdrawLimit: json["min_coin_redeem"] ?? 0,
-        coinsValue: double.parse(json["per_coin_value"].toString()),
+        watchVideoRewardCoins: Safe.integer(json["each_view_coin"] ?? 0),
+        minWithdrawLimit: Safe.integer(json["min_widhdraw_price"] ?? 0),
+        minCoinsWithdrawLimit: Safe.integer(json["min_coin_redeem"] ?? 0),
+        coinsValue: Safe.dbl(json["per_coin_value"].toString()),
         pid: json["user_p_id"],
 
         siteName: json["site_name"],
@@ -243,7 +244,7 @@ class SettingModel {
         fbRewardInterstitialAdUnitIdForiOS:
             json["fb_reward_interstitial_ad_unit_id_for_IOS"],
         networkToUse: json["network_to_use"],
-        serviceFee: json["serviceFee"] ?? 5,
+        serviceFee: Safe.dbl(json["serviceFee"] ?? 5),
         stripePublishableKey: json["stripe_publishable_key"],
         razorpayKey: json["razorpay_api_key"],
         enableChat: json["is_chat"] == 1,

@@ -1,3 +1,5 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/client/models/address.dart';
 import 'package:fuodz/client/models/coordinates.dart';
 import 'package:fuodz/client/models/address.dart';
@@ -123,16 +125,16 @@ class _AppButtonState extends State<AppButton>
                 ? widget.onTap as void Function()?
                 : null
             : null,
-        color: widget.color ?? appButtonBackgroundColorGlobal,
+        color: widget.color ?? SuperLook.green,
         child: widget.child ??
             Text(
               widget.text.validate(),
               style: widget.textStyle ??
                   boldTextStyle(
-                    color: widget.textColor ?? defaultAppButtonTextColorGlobal,
+                    color: widget.textColor ?? (widget.color == null ? Colors.black : defaultAppButtonTextColorGlobal),
                   ),
             ),
-        shape: widget.shapeBorder ?? defaultAppButtonShapeBorder,
+        shape: widget.shapeBorder ?? const CutBorder(cut: 9),
         elevation: widget.elevation ?? defaultAppButtonElevation,
         animationDuration: Duration(milliseconds: 300),
         height: widget.height,

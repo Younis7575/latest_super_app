@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/fitness/models/pagination_model.dart';
 
 class DayExerciseResponse {
@@ -13,7 +14,7 @@ class DayExerciseResponse {
     if (json['data'] != null) {
       data = <DayExerciseModel>[];
       json['data'].forEach((v) {
-        data!.add(new DayExerciseModel.fromJson(v));
+        data!.add(new DayExerciseModel.fromJson(Safe.map(v)));
       });
     }
   }
@@ -135,7 +136,7 @@ class Exercise {
     if (json['bodypart_name'] != null) {
       bodypartName = <BodypartName>[];
       json['bodypart_name'].forEach((v) {
-        bodypartName!.add(new BodypartName.fromJson(v));
+        bodypartName!.add(new BodypartName.fromJson(Safe.map(v)));
       });
     }
     levelId = json['level_id'];
@@ -144,7 +145,7 @@ class Exercise {
     if (json['sets'] != null) {
       sets = <Sets>[];
       json['sets'].forEach((v) {
-        sets!.add(new Sets.fromJson(v));
+        sets!.add(new Sets.fromJson(Safe.map(v)));
       });
     }
     based = json['based'];

@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:fuodz/betting/app/components/extension.dart';
@@ -26,17 +27,11 @@ class LawyerCardWidget extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
       margin: const EdgeInsets.only(bottom: 18),
-      decoration: BoxDecoration(
-        color: AppColors.offWhite,
-        borderRadius: BorderRadius.circular(18),
-      ),
+      decoration: ShapeDecoration(color: AppColors.offWhite, shape: CutBorder(cut: 16)),
       child: Row(
         // mainAxisSize: MainAxisSize.min,
         children: [
-          ClipRRect(
-              borderRadius: BorderRadius.circular(18),
-              // ignore: unrelated_type_equality_checks
-              child: lawyerImage),
+          ClipPath(clipper: const CutCardClipper(cut: 16), child: lawyerImage),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(12, 0, 6, 0),

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:io';
 import 'package:fuodz/vendor/models/vendor.dart';
 import 'package:fuodz/vendor/requests/vendor.request.dart';
@@ -21,7 +22,7 @@ class DocumentRequestViewModel extends MyBaseViewModel {
     setBusy(true);
     try {
       final response = await _vendorRequest.getVendorDetails();
-      currentVendor = Vendor.fromJson(response["vendor"]);
+      currentVendor = Vendor.fromJson(Safe.map(response["vendor"]));
     } catch (error) {
       print(error);
     }

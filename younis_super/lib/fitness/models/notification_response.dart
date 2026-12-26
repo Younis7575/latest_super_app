@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class NotificationResponse {
   List<NotificationData>? notificationData;
   int? allUnreadCount;
@@ -8,7 +9,7 @@ class NotificationResponse {
     if (json['notification_data'] != null) {
       notificationData = <NotificationData>[];
       json['notification_data'].forEach((v) {
-        notificationData!.add(new NotificationData.fromJson(v));
+        notificationData!.add(new NotificationData.fromJson(Safe.map(v)));
       });
     }
     allUnreadCount = json['all_unread_count'];

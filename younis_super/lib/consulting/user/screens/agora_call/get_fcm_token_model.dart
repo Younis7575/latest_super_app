@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class GetFcmTokenModel {
   GetFcmTokenModel({
       bool? status, 
@@ -49,7 +50,7 @@ class GetFcmTokenModelData {
     if (json['tokens'] != null) {
       _tokens = [];
       json['tokens'].forEach((v) {
-        _tokens?.add(Tokens.fromJson(v));
+        _tokens?.add(Tokens.fromJson(Safe.map(v)));
       });
     }
   }

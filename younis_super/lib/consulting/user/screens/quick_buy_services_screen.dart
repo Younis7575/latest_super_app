@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/streaming/common/common_ui.dart';
 import 'package:get/get.dart';
@@ -80,11 +81,7 @@ class QuickBuyServicesScreenState extends State<QuickBuyServicesScreen> {
                               },
                               child: Container(
                                 padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
-                                decoration: BoxDecoration(
-                                    border: Border.all(
-                                        color: AppColors.primaryColor,
-                                        width: 1.5),
-                                    borderRadius: BorderRadius.circular(10)),
+                                decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: AppColors.primaryColor, width: 1.5), cut: 9)),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [

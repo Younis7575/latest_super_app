@@ -20,7 +20,7 @@ Row buildCategory(String text, size, ThemeData themeData) {
         child: Text(
           text,
           textAlign: TextAlign.center,
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.nunito(
             color: themeData.secondaryHeaderColor,
             fontWeight: FontWeight.bold,
             fontSize: size.width * 0.055,
@@ -39,7 +39,7 @@ Row buildCategory(String text, size, ThemeData themeData) {
           child: Text(
             'View All',
             textAlign: TextAlign.center,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.nunito(
               color: themeData.primaryColor.withOpacity(0.8),
               fontSize: size.width * 0.04,
             ),

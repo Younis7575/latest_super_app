@@ -76,7 +76,7 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       navigatorKey: UiUtils.rootNavigatorKey,
       theme: Theme.of(context).copyWith(
-        textTheme: GoogleFonts.poppinsTextTheme(Theme.of(context).textTheme),
+        textTheme: GoogleFonts.nunitoTextTheme(Theme.of(context).textTheme),
         scaffoldBackgroundColor: pageBackgroundColor,
         colorScheme: Theme.of(context).colorScheme.copyWith(
               primary: primaryColor,

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class WorkoutDetailResponse {
   WorkoutDetailModel? data;
   List<Workoutday>? workoutday;
@@ -9,7 +10,7 @@ class WorkoutDetailResponse {
     if (json['workoutday'] != null) {
       workoutday = <Workoutday>[];
       json['workoutday'].forEach((v) {
-        workoutday!.add(new Workoutday.fromJson(v));
+        workoutday!.add(new Workoutday.fromJson(Safe.map(v)));
       });
     }
   }

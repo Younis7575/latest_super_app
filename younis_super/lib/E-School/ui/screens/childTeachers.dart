@@ -1,4 +1,5 @@
 
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/Controller/childTeachersCubit.dart';
 import 'package:fuodz/E-School/data/models/teacher.dart';
 import 'package:fuodz/E-School/data/repositories/parentRepository.dart';
@@ -79,27 +80,20 @@ class ChildTeachersScreen extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 20),
       height: 80,
       width: MediaQuery.of(Get.context!).size.width * (0.85),
-      decoration: BoxDecoration(
-        boxShadow: [
+      decoration: ShapeDecoration(color: Theme.of(Get.context!).scaffoldBackgroundColor, shadows: [
           BoxShadow(
             offset: const Offset(2.5, 2.5),
             blurRadius: 10,
-            color: Theme.of(Get.context!).colorScheme.secondary.withOpacity(0.15),
+            color: Colors.transparent,
           )
-        ],
-        color: Theme.of(Get.context!).scaffoldBackgroundColor,
-        borderRadius: BorderRadius.circular(15),
-      ),
+        ], shape: CutBorder(cut: 16)),
       padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 5.0),
       child: LayoutBuilder(
         builder: (context, boxConstraints) {
           return Row(
             children: [
               Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  color: Theme.of(Get.context!).colorScheme.primary,
-                ),
+                decoration: ShapeDecoration(color: Theme.of(Get.context!).colorScheme.primary, shape: CutBorder(cut: 9)),
                 margin: const EdgeInsets.symmetric(vertical: 5),
                 width: boxConstraints.maxWidth * (0.25),
                 height: double.maxFinite,

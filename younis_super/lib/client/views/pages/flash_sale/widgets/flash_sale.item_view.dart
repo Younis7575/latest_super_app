@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/constants/app_strings.dart';
 import 'package:fuodz/client/extensions/dynamic.dart';
@@ -74,7 +75,7 @@ class FlashSaleItemListItem extends StatelessWidget {
     )
         .w(context.percentWidth * 42)
         .box
-        .border(color: Vx.gray300)
+        .border(color: SuperLook.line)
         // .roundedSM
         .make()
         .onTap(

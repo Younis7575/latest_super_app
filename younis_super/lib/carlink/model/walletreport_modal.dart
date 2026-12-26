@@ -2,9 +2,10 @@
 //
 //     final walletReport = walletReportFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-WalletReport walletReportFromJson(String str) => WalletReport.fromJson(json.decode(str));
+WalletReport walletReportFromJson(String str) => WalletReport.fromJson(Safe.map(json.decode(str)));
 
 String walletReportToJson(WalletReport data) => json.encode(data.toJson());
 
@@ -24,11 +25,11 @@ class WalletReport {
   });
 
   factory WalletReport.fromJson(Map<String, dynamic> json) => WalletReport(
-    walletitem: List<Walletitem>.from(json["Walletitem"].map((x) => Walletitem.fromJson(x))),
-    wallet: json["wallet"],
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
+    walletitem: List<Walletitem>.from(Safe.list(json["Walletitem"]).map((x) => Walletitem.fromJson(Safe.map(x)))),
+    wallet: Safe.str(json["wallet"]),
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -52,9 +53,9 @@ class Walletitem {
   });
 
   factory Walletitem.fromJson(Map<String, dynamic> json) => Walletitem(
-    message: json["message"],
-    status: json["status"],
-    amt: json["amt"],
+    message: Safe.str(json["message"]),
+    status: Safe.str(json["status"]),
+    amt: Safe.str(json["amt"]),
   );
 
   Map<String, dynamic> toJson() => {

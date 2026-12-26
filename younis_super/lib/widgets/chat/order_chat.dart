@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:async';
 
 import 'package:dash_chat_2/dash_chat_2.dart';
@@ -99,8 +100,8 @@ class OrderChatViewModel extends BaseViewModel {
         createdAt: DateTime.fromMillisecondsSinceEpoch(row["timestamp"]),
         medias: (row["photos"] as List)
             .map((photo) => ChatMedia(
-                  url: photo["url"],
-                  fileName: photo["fileName"],
+                  url: Safe.str(photo["url"]),
+                  fileName: Safe.str(photo["fileName"]),
                   type: MediaType.image,
                 ))
             .toList(),
@@ -122,7 +123,7 @@ class OrderChatViewModel extends BaseViewModel {
         }),
       );
       if (response.statusCode == 200) {
-        _add(response.data["data"]);
+        _add(Safe.map(response.data["data"]));
         chatEntity.onMessageSent(text.isEmpty ? "Photo" : text, chatEntity);
       } else {
         setError(response.data is Map ? response.data["message"] : "Error");

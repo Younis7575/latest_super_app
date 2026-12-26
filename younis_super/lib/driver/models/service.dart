@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'package:fuodz/driver/models/category.dart';
 import 'package:fuodz/driver/models/vendor.dart';
@@ -6,7 +7,7 @@ import 'package:localize_and_translate/localize_and_translate.dart';
 import 'service_option.dart';
 import 'service_option_group.dart';
 
-Service ServiceFromJson(String str) => Service.fromJson(json.decode(str));
+Service ServiceFromJson(String str) => Service.fromJson(Safe.map(json.decode(str)));
 
 String ServiceToJson(Service data) => json.encode(data.toJson());
 
@@ -58,24 +59,24 @@ class Service {
 
   factory Service.fromJson(Map<String, dynamic> json) {
     return Service(
-      id: json["id"] == null ? null : json["id"],
-      name: json["name"] == null ? null : json["name"],
-      description: json["description"] == null ? "" : json["description"],
-      price: double.parse(json["price"].toString()),
+      id: Safe.integer(json["id"] == null ? null : json["id"]),
+      name: Safe.str(json["name"] == null ? null : json["name"]),
+      description: Safe.str(json["description"] == null ? "" : json["description"]),
+      price: Safe.dbl(json["price"].toString()),
       discountPrice: json["discount_price"] == null
           ? null
           : double.parse(json["discount_price"].toString()),
-      duration: json["duration"],
+      duration: Safe.str(json["duration"]),
       isActive: json["is_active"] == null
           ? 0
           : int.parse(json["is_active"].toString()),
-      vendorId: int.parse(json["vendor_id"].toString()),
+      vendorId: Safe.integer(json["vendor_id"].toString()),
       categoryId: json["category_id"] == null ? null : json["category_id"],
-      createdAt: DateTime.parse(json["created_at"]),
-      updatedAt: DateTime.parse(json["updated_at"]),
+      createdAt: Safe.date(Safe.str(json["created_at"])),
+      updatedAt: Safe.date(Safe.str(json["updated_at"])),
       formattedDate:
-          json["formatted_date"] == null ? null : json["formatted_date"],
-      vendor: Vendor.fromJson(json["vendor"]),
+          Safe.str(json["formatted_date"] == null ? null : json["formatted_date"]),
+      vendor: Vendor.fromJson(Safe.map(json["vendor"])),
       category:
           json["category"] == null ? null : Category.fromJson(json["category"]),
 
@@ -85,14 +86,14 @@ class Service {
           : List<String>.from(
               json["photos"].map((x) => x),
             ),
-      location: json["location"] ?? true,
+      location: Safe.flag(json["location"] ?? true),
 
       //
       optionGroups: json["option_groups"] == null
           ? []
           : List<ServiceOptionGroup>.from(
               json["option_groups"].map(
-                (x) => ServiceOptionGroup.fromJson(x),
+                (x) => ServiceOptionGroup.fromJson(Safe.map(x)),
               ),
             ),
 

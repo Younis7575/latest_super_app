@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/social/components/giphy/src/client/models/images.dart';
 import 'package:fuodz/social/components/giphy/src/client/models/user.dart';
 
@@ -59,12 +60,12 @@ class GiphyGif {
         contentUrl: json['content_url'],
         sourceTld: json['source_tld'],
         sourcePostUrl: json['source_post_url'],
-        isSticker: json['is_sticker'] as int,
-        importDatetime: DateTime.parse(json['import_datetime']),
-        trendingDatetime: DateTime.parse(json['trending_datetime']),
+        isSticker: Safe.integer(json['is_sticker']),
+        importDatetime: Safe.date(Safe.str(json['import_datetime'])),
+        trendingDatetime: Safe.date(Safe.str(json['trending_datetime'])),
         user: GiphyUser.fromJson(json['user'] as Map<String, dynamic>?),
         images: GiphyImages.fromJson(
-          json['images'] as Map<String, dynamic>,
+          Safe.map(json['images']),
         ),
       );
 

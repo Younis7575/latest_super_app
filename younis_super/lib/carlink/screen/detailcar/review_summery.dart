@@ -1,4 +1,7 @@
 // ignore_for_file: non_constant_identifier_names, prefer_typing_uninitialized_variables, empty_catches, avoid_print
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/carlink/utils/light_scaffold.dart';
 import 'dart:convert';
 import 'package:fuodz/carlink/model/booknow_modal.dart';
@@ -295,9 +298,7 @@ class _ReviewSummeryState extends State<ReviewSummery> {
             height: 40,
             width: 40,
             padding: const EdgeInsets.all(12),
-            child: Image.asset("assets/back.png", 
-            // color: notifire.getwhiteblackcolor
-            ),
+            child: Image.asset("assets/back.png", color: SuperLook.mark),
           ),
         ),
         title: Text("Review Summary".tr, style: TextStyle(fontFamily: FontFamily.europaBold, fontSize: 15,
@@ -313,7 +314,7 @@ class _ReviewSummeryState extends State<ReviewSummery> {
           height: 50,
           Width: Get.width,
           margin: const EdgeInsets.all(8),
-          buttoncolor: onbordingBlue,
+          buttoncolor: SuperLook.raised,
           buttontext: 'Continue'.tr,
           style: TextStyle(fontFamily: FontFamily.europaBold, color: WhiteColor, fontSize: 15),
           onclick: () {
@@ -333,15 +334,10 @@ class _ReviewSummeryState extends State<ReviewSummery> {
                       child: Container(
                         height: 45,
                         width: MediaQuery.of(context).size.width,
-                        decoration: BoxDecoration(
-                          // color: notifire.getbgcolor,
-                          borderRadius: BorderRadius.circular(15),
-                        ),
-                        child: ElevatedButton(
-                          style: ButtonStyle(
-                              backgroundColor: MaterialStatePropertyAll(onbordingBlue),
-                              shape: const MaterialStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(15))))),
-                          onPressed: () {
+                        decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
+                        child: ElevatedButton(style: ButtonStyle(
+                              backgroundColor: MaterialStatePropertyAll(SuperLook.raised),
+                              shape: const MaterialStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(15))))), onPressed: () {
                             if (gPayment?.paymentdata[payment].title == "Razorpay") {
                               razorPayClass.openCheckout(
                                   key: gPayment!.paymentdata[0].attributes,
@@ -352,22 +348,22 @@ class _ReviewSummeryState extends State<ReviewSummery> {
                             } else if(gPayment?.paymentdata[payment].title == "Paypal"){
                               List ids = gPayment!.paymentdata[1].attributes.toString().split(",");
                               print('++++++++++ids:------$ids');
-                              // paypalPayment(
-                              //   context: context,
-                              //   function: (e){
-                              //     bNow(car['id'], id['id'], widget.toggle == true ? car['car_rent_price_driver'] : car['car_rent_price'], car['price_type'] == '1' ? 'hr' : 'days', widget.startDate, widget.sTime, widget.endDate, widget.eTime, coupon == 1 ? cList?.couponlist[inDex].id : '5', cAmt ?? '0', walletValue, car['price_type'] == '1' ? widget.hours : widget.days, total.toStringAsFixed(2), tax['tax'], totalTax,  totalPayment.toStringAsFixed(2) , gPayment?.paymentdata[0].id, "0", car['type_id'], car['brand_id'], widget.toggle == true ? 'With' : 'Without', car['city_id']);
-                              //   },
-                              //   amt: totalPayment.toStringAsFixed(2),
-                              //   // clientId: from12.paymentdata[1].attributes.toString().split(",").first,
-                              //   // secretKey: from12.paymentdata[1].attributes.toString().split(",").last,
-                              //   clientId: ids[0],
-                              //   secretKey: ids[1],
-                              // );
+                              
+                              
+                              
+                              
+                              
+                              
+                              
+                              
+                              
+                              
+                              
                             } else if(gPayment?.paymentdata[payment].title == "Stripe"){
                               Get.back();
                               stripePayment();
                             } else if(gPayment?.paymentdata[payment].title == "PayStack"){
-                              payStackController.paystackApi(context: context, email: name['email'], amount: totalPayment.toStringAsFixed(2)).then((value) {
+                              payStackController.paystackApi(context: context, email: Safe.str(name['email']), amount: totalPayment.toStringAsFixed(2)).then((value) {
                                 List ids = gPayment!.paymentdata[1].attributes.toString().split(",");
                                 Get.to(Paystackweb(url: payStackController.payStackModel!.data.authorizationUrl, skID: sk_key))!.then((value) {
                                   if (verifyPaystack == 1) {
@@ -377,7 +373,7 @@ class _ReviewSummeryState extends State<ReviewSummery> {
                                     Get.back();
                                   }
                                 },);
-                                Get.to(Paystackweb(url: payStackController.payStackModel!.data.accessCode,skID: ids[1]))!.then((value) {
+                                Get.to(Paystackweb(url: payStackController.payStackModel!.data.accessCode,skID: Safe.str(ids[1])))!.then((value) {
                                   if (verifyPaystack == 1) {
                                     Get.back();
                                     bNow(car['id'], id['id'], widget.toggle == true ? car['car_rent_price_driver'] : car['car_rent_price'], car['price_type'] == '1' ? 'hr' : 'days', widget.startDate, widget.sTime, widget.endDate, widget.eTime, coupon == 1 ? cList?.couponlist[inDex].id : '5', cAmt ?? '0', walletValue, car['price_type'] == '1' ? widget.hours : widget.days, total.toStringAsFixed(2), tax['tax'], totalTax,  totalPayment.toStringAsFixed(2) , gPayment?.paymentdata[0].id, "0", car['type_id'], car['brand_id'], widget.toggle == true ? 'With' : 'Without', car['city_id']);
@@ -415,10 +411,10 @@ class _ReviewSummeryState extends State<ReviewSummery> {
                               });
                             } else if(gPayment?.paymentdata[payment].title == "SenangPay"){
                               Get.to(SenangPay(
-                                  email: name['email'],
+                                  email: Safe.str(name['email']),
                                   totalAmount: totalPayment.toStringAsFixed(2),
-                                  name: name['name'],
-                                  phon: name['mobile']))!
+                                  name: Safe.str(name['name']),
+                                  phon: Safe.str(name['mobile'])))!
                                   .then((otid) {
                                 if (otid != null) {
                                   bNow(car['id'], id['id'], widget.toggle == true ? car['car_rent_price_driver'] : car['car_rent_price'], car['price_type'] == '1' ? 'hr' : 'days', widget.startDate, widget.sTime, widget.endDate, widget.eTime, coupon == 1 ? cList?.couponlist[inDex].id : '5', cAmt ?? '0', walletValue, car['price_type'] == '1' ? widget.hours : widget.days, total.toStringAsFixed(2), tax['tax'], totalTax,  totalPayment.toStringAsFixed(2) , gPayment?.paymentdata[0].id, "0", car['type_id'], car['brand_id'], widget.toggle == true ? 'With' : 'Without', car['city_id']);
@@ -472,20 +468,18 @@ class _ReviewSummeryState extends State<ReviewSummery> {
                               });
 
                             } else {
-                              // "Pay at pick-up": nothing to pay online.
+                              
                               Get.back();
                               bNow(car['id'], id['id'], widget.toggle == true ? car['car_rent_price_driver'] : car['car_rent_price'], car['price_type'] == '1' ? 'hr' : 'days', widget.startDate, widget.sTime, widget.endDate, widget.eTime, coupon == 1 ? cList?.couponlist[inDex].id : '5', cAmt ?? '0', walletValue, car['price_type'] == '1' ? widget.hours : widget.days, total.toStringAsFixed(2), tax['tax'], totalTax,  totalPayment.toStringAsFixed(2) , gPayment?.paymentdata[0].id, "0", car['type_id'], car['brand_id'], widget.toggle == true ? 'With' : 'Without', car['city_id']);
                             }
-                            // Get.close(0);
-                            // Get.back();
-                          },
-                          child: Center(
+                            
+                            
+                          }, child: Center(
                             child: RichText(
                                 text: TextSpan(children: [
                                   TextSpan(text: 'Continue'.tr, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
                                 ])),
-                          ),
-                        ),
+                          )),
                       ),
                     ),
                     body: Loading
@@ -528,15 +522,10 @@ class _ReviewSummeryState extends State<ReviewSummery> {
                                         height: 90,
                                         margin: const EdgeInsets.only(left: 10, right: 10, top: 6, bottom: 7),
                                         padding: const EdgeInsets.all(5),
-                                        decoration: BoxDecoration(
-                                          border: Border.all(
-                                              color: payment == index
+                                        decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: payment == index
                                                   ? onbordingBlue
                                                   : Colors.grey
-                                                  .withOpacity(0.4)),
-                                          borderRadius:
-                                          BorderRadius.circular(15),
-                                        ),
+                                                  .withOpacity(0.4)), cut: 16)),
                                         child: Center(
                                           child: ListTile(
                                             leading: Transform.translate(
@@ -599,7 +588,7 @@ class _ReviewSummeryState extends State<ReviewSummery> {
                                                   : false,
                                               fillColor:
                                               MaterialStatePropertyAll(
-                                                  onbordingBlue),
+                                                  SuperLook.raised),
                                               groupValue: true,
                                               onChanged: (value) {
                                                 payment = index;
@@ -643,13 +632,9 @@ class _ReviewSummeryState extends State<ReviewSummery> {
                             Container(
                               height: 130,
                               width: 130,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(15),
-                                color: Colors.grey.withOpacity(0.10),
-                                image: DecorationImage(
-                                    image: NetworkImage(car['car_img']),
-                                    fit: BoxFit.cover),
-                              ),
+                              decoration: ShapeDecoration(color: Colors.grey.withOpacity(0.10), image: DecorationImage(
+                                    image: NetworkImage(Safe.str(car['car_img'])),
+                                    fit: BoxFit.cover), shape: CutBorder(cut: 16)),
                             ),
                             SizedBox(width: Get.width / 30),
                             Expanded(
@@ -664,13 +649,9 @@ class _ReviewSummeryState extends State<ReviewSummery> {
                                         height: 30,
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 10),
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(8),
-                                          color: Colors.grey.withOpacity(0.10),
-                                        ),
+                                        decoration: ShapeDecoration(color: Colors.grey.withOpacity(0.10), shape: CutBorder(cut: 9)),
                                         child: Center(
-                                            child: Text(car['car_type_title'],
+                                            child: Text(Safe.str(car['car_type_title']),
                                                 style: TextStyle(
                                                     fontFamily: FontFamily.europaWoff,
                                                     color: onbordingBlue,
@@ -679,14 +660,14 @@ class _ReviewSummeryState extends State<ReviewSummery> {
                                       const Spacer(),
                                       Image.asset(Appcontent.star1,height: 16),
                                       const SizedBox(width: 5),
-                                      Text(car['car_rating'],
+                                      Text(Safe.str(car['car_rating']),
                                           style: const TextStyle(
                                               fontFamily: FontFamily.europaWoff,
                                               color: Colors.grey,
                                               fontSize: 14)),
                                     ],
                                   ),
-                                  Text(car['car_title'],
+                                  Text(Safe.str(car['car_title']),
                                       style: TextStyle(
                                           fontFamily: FontFamily.europaBold,
                                           fontSize: 16,
@@ -715,9 +696,7 @@ class _ReviewSummeryState extends State<ReviewSummery> {
                       Container(
                         width: MediaQuery.of(context).size.width,
                         margin: const EdgeInsets.symmetric(vertical: 15),
-                        decoration: BoxDecoration(
-                            color: Colors.grey.withOpacity(0.10),
-                            borderRadius: BorderRadius.circular(15)),
+                        decoration: ShapeDecoration(color: Colors.grey.withOpacity(0.10), shape: CutBorder(cut: 16)),
                         child: Padding(
                           padding: const EdgeInsets.all(0),
                           child: Column(
@@ -774,10 +753,7 @@ class _ReviewSummeryState extends State<ReviewSummery> {
                                                                       height: 60,
                                                                       width: 60,
                                                                       padding: const EdgeInsets.all(5),
-                                                                      decoration: BoxDecoration(
-                                                                        borderRadius: BorderRadius.circular(15),
-                                                                        border: Border.all(color: Colors.grey.withOpacity(0.4)),
-                                                                      ),
+                                                                      decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: Colors.grey.withOpacity(0.4)), cut: 16)),
                                                                       child: Image.network("${Config.imgUrl}${cList?.couponlist[index].couponImg}"),
                                                                     ),
                                                                     Flexible(
@@ -815,9 +791,7 @@ class _ReviewSummeryState extends State<ReviewSummery> {
                                                                                   children: [
                                                                                     Row(
                                                                                       children: [
-                                                                                        Image.asset(Appcontent.coupon, height: 15, width: 15,
-                                                                                        // color: notifire.getwhiteblackcolor
-                                                                                        ),
+                                                                                        Image.asset(Appcontent.coupon, color: SuperLook.mark, height: 15, width: 15),
                                                                                         const SizedBox(width: 5),
                                                                                         Text('Coupon Code', style: TextStyle(fontSize: 12, fontFamily: FontFamily.europaBold, 
                                                                                         // color: notifire.getwhiteblackcolor
@@ -838,9 +812,7 @@ class _ReviewSummeryState extends State<ReviewSummery> {
                                                                                   children: [
                                                                                     Row(
                                                                                       children: [
-                                                                                        Image.asset(Appcontent.coupon, height: 15, width: 15,
-                                                                                        // color: notifire.getwhiteblackcolor
-                                                                                        ),
+                                                                                        Image.asset(Appcontent.coupon, color: SuperLook.mark, height: 15, width: 15),
                                                                                         const SizedBox(width: 5),
                                                                                         Text('Coupon Value', style: TextStyle(fontSize: 12, fontFamily: FontFamily.europaBold,
                                                                                         //  color: notifire.getwhiteblackcolor
@@ -919,30 +891,24 @@ class _ReviewSummeryState extends State<ReviewSummery> {
                                                                                                 cAmt = double.parse(cList!.couponlist[index].couponVal);
                                                                                                 coupon == 0 ? fTotal -= cAmt : totalPayment -= cAmt;
                                                                                               });
-                                                                                              Fluttertoast.showToast(msg: value['ResponseMsg']);
+                                                                                              Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                                                                                               Get.back(result: 1);
                                                                                             } else {
-                                                                                              Fluttertoast.showToast(msg: value['ResponseMsg']);
+                                                                                              Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                                                                                             }
                                                                                           });
                                                                                         },
                                                                                         child: Container(
                                                                                           height: 30,
                                                                                           padding: const EdgeInsets.symmetric(horizontal: 10),
-                                                                                          decoration: BoxDecoration(
-                                                                                            color: onbordingBlue,
-                                                                                            borderRadius: BorderRadius.circular(10),
-                                                                                          ),
+                                                                                          decoration: ShapeDecoration(color: SuperLook.raised, shape: CutBorder(cut: 9)),
                                                                                           child:  Center(child: Text('Apply'.tr, style: const TextStyle(color: Colors.white, fontFamily: FontFamily.europaBold))),
                                                                                         ),
                                                                                       )
                                                                                     : Container(
                                                                                         height: 30,
                                                                                         padding: const EdgeInsets.symmetric(horizontal: 10),
-                                                                                        decoration: BoxDecoration(
-                                                                                          color: Colors.grey,
-                                                                                          borderRadius: BorderRadius.circular(10),
-                                                                                        ),
+                                                                                        decoration: ShapeDecoration(color: Colors.grey, shape: CutBorder(cut: 9)),
                                                                                         child:  Center(child: Text('Not Apply'.tr, style: const TextStyle(color: Colors.white, fontFamily: FontFamily.europaWoff, fontSize: 13))),
                                                                                       ),
                                                                                 const SizedBox(width: 10),
@@ -1043,10 +1009,7 @@ class _ReviewSummeryState extends State<ReviewSummery> {
                         width: MediaQuery.of(context).size.width,
                         margin: const EdgeInsets.only(bottom: 15),
                         padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          color: Colors.grey.withOpacity(0.10),
-                          borderRadius: BorderRadius.circular(15),
-                        ),
+                        decoration: ShapeDecoration(color: Colors.grey.withOpacity(0.10), shape: CutBorder(cut: 16)),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -1065,7 +1028,7 @@ class _ReviewSummeryState extends State<ReviewSummery> {
                                   scale: 0.8,
                                   child: CupertinoSwitch(
                                     value: light,
-                                    activeColor: onbordingBlue,
+                                    activeColor: SuperLook.green,
                                     onChanged: (bool value) {
                                       setState(() {
                                         light = value;
@@ -1282,26 +1245,18 @@ class _ReviewSummeryState extends State<ReviewSummery> {
                                             child: CardUtils.getCardIcon(_paymentCard.type,),
                                           ),
                                         ),
-                                        focusedErrorBorder:  OutlineInputBorder(
-                                          borderSide: BorderSide(
+                                        focusedErrorBorder:  CutInputBorder(borderSide: BorderSide(
                                             color: Colors.grey.withOpacity(0.4),
-                                          ),
-                                        ),
-                                        errorBorder:  OutlineInputBorder(
-                                          borderSide: BorderSide(
+                                          )),
+                                        errorBorder:  CutInputBorder(borderSide: BorderSide(
                                             color: Colors.grey.withOpacity(0.4),
-                                          ),
-                                        ),
-                                        enabledBorder:  OutlineInputBorder(
-                                          borderSide: BorderSide(
+                                          )),
+                                        enabledBorder:  CutInputBorder(borderSide: BorderSide(
                                             color: Colors.grey.withOpacity(0.4),
-                                          ),
-                                        ),
-                                        focusedBorder:  OutlineInputBorder(
-                                          borderSide: BorderSide(
+                                          )),
+                                        focusedBorder:  CutInputBorder(borderSide: BorderSide(
                                             color: Colors.grey.withOpacity(0.4),
-                                          ),
-                                        ),
+                                          )),
                                         hintText:
                                         "What number is written on card?".tr,
                                         hintStyle: const TextStyle(color: Colors.grey),
@@ -1334,23 +1289,16 @@ class _ReviewSummeryState extends State<ReviewSummery> {
                                                   ),
                                                 ),
                                                 focusedErrorBorder:
-                                                OutlineInputBorder(
-                                                  borderSide: BorderSide(
+                                                CutInputBorder(borderSide: BorderSide(
                                                     color: Colors.grey.withOpacity(0.4),
-                                                  ),
-                                                ),
-                                                errorBorder:  OutlineInputBorder(
-                                                  borderSide: BorderSide(
+                                                  )),
+                                                errorBorder:  CutInputBorder(borderSide: BorderSide(
                                                     color: Colors.grey.withOpacity(0.4),
-                                                  ),
-                                                ),
-                                                enabledBorder:  OutlineInputBorder(
-                                                  borderSide: BorderSide(
+                                                  )),
+                                                enabledBorder:  CutInputBorder(borderSide: BorderSide(
                                                     color: Colors.grey.withOpacity(0.4),
-                                                  ),
-                                                ),
-                                                focusedBorder:  OutlineInputBorder(
-                                                    borderSide: BorderSide(
+                                                  )),
+                                                focusedBorder:  CutInputBorder(borderSide: BorderSide(
                                                         color:
                                                         Colors.grey.withOpacity(0.4))),
                                                 hintText: "Number behind the card".tr,
@@ -1388,27 +1336,19 @@ class _ReviewSummeryState extends State<ReviewSummery> {
                                                   child: Icon(Icons.calendar_month,color: Color(0xff7D2AFF)),
                                                 ),
                                               ),
-                                              errorBorder:  OutlineInputBorder(
-                                                borderSide: BorderSide(
+                                              errorBorder:  CutInputBorder(borderSide: BorderSide(
                                                   color: Colors.grey.withOpacity(0.4),
-                                                ),
-                                              ),
+                                                )),
                                               focusedErrorBorder:
-                                              OutlineInputBorder(
-                                                borderSide: BorderSide(
+                                              CutInputBorder(borderSide: BorderSide(
                                                   color: Colors.grey.withOpacity(0.4),
-                                                ),
-                                              ),
-                                              enabledBorder:  OutlineInputBorder(
-                                                borderSide: BorderSide(
+                                                )),
+                                              enabledBorder:  CutInputBorder(borderSide: BorderSide(
                                                   color: Colors.grey.withOpacity(0.4),
-                                                ),
-                                              ),
-                                              focusedBorder:  OutlineInputBorder(
-                                                borderSide: BorderSide(
+                                                )),
+                                              focusedBorder:  CutInputBorder(borderSide: BorderSide(
                                                   color: Colors.grey.withOpacity(0.4),
-                                                ),
-                                              ),
+                                                )),
                                               hintText: 'MM/YY',
                                               hintStyle:  const TextStyle(color: Colors.grey),
                                               labelStyle: const TextStyle(color: Colors.grey),

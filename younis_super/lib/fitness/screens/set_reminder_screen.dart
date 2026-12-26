@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/client/models/address.dart';
 import 'package:fuodz/client/models/coordinates.dart';
 import 'package:fuodz/client/models/address.dart';
@@ -100,7 +101,7 @@ class SetReminderScreenState extends State<SetReminderScreen> {
                                 height: 40,
                                 width: 40,
                                 padding: EdgeInsets.all(12),
-                                color: selectedDay == index ? primaryColor : primaryOpacity,
+                                color: selectedDay == index ? SuperLook.raised : primaryOpacity,
                                 child: Text(weekdays[index].substring(0, 1).toUpperCase(), style: boldTextStyle(color: selectedDay == index ? white : primaryColor)).center())
                             .cornerRadiusWithClipRRect(100)
                             .onTap(() {
@@ -132,11 +133,7 @@ class SetReminderScreenState extends State<SetReminderScreen> {
               decoration: defaultInputDecoration(context, label:  "EnterDescription"),
             ),
             24.height,
-            AppButton(
-              text:  "Save",
-              width: context.width(),
-              color: primaryColor,
-              onTap: () async {
+            AppButton(text:  "Save", width: context.width(), onTap: () async {
                 if (widget.isDaily == true) {
                   for (int i = 0; i < 7; i++) {
                     await AwesomeNotifications().createNotification(
@@ -152,28 +149,27 @@ class SetReminderScreenState extends State<SetReminderScreen> {
                 } else {
                   int day = selectedDay.validate() + 1;
                   ReminderModel reminderModel = ReminderModel();
-                  // reminderModel.id = notificationStore.mRemindList.length + 1;
+                  
                   reminderModel.status = 0;
                   reminderModel.duration = _dateTime.toString();
                   reminderModel.week = day.toString();
                   reminderModel.title = mReminderNameCount.text.validate();
                   reminderModel.subTitle = mDescriptionCont.text.validate();
-                  // notificationStore.addToReminder(reminderModel);
+                  
                   NotificationWeekAndTime(dayOfTheWeek: day, timeOfDay: _dateTime, title: mReminderNameCount.text.validate(), subTitle: mDescriptionCont.text.validate());
-                  // await AwesomeNotifications().createNotification(
-                  //   content: NotificationContent(
-                  //     id: notificationStore.mRemindList.length + 1,
-                  //     channelKey: 'scheduled_channel',
-                  //     title: mReminderNameCount.text.validate(),
-                  //     body: mDescriptionCont.text.validate(),
-                  //   ),
-                  //   schedule: NotificationCalendar(weekday: day, hour: _dateTime.hour, minute: _dateTime.minute, second: 0, allowWhileIdle: true, repeats: true),
-                  // );
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
                 }
                 finish(context, true);
                 setState(() {});
-              },
-            ),
+              }),
             16.height,
           ],
         ).paddingSymmetric(horizontal: 16),

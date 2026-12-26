@@ -2,9 +2,10 @@
 //
 //     final galleryListmodal = galleryListmodalFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-GalleryListmodal galleryListmodalFromJson(String str) => GalleryListmodal.fromJson(json.decode(str));
+GalleryListmodal galleryListmodalFromJson(String str) => GalleryListmodal.fromJson(Safe.map(json.decode(str)));
 
 String galleryListmodalToJson(GalleryListmodal data) => json.encode(data.toJson());
 
@@ -22,10 +23,10 @@ class GalleryListmodal {
   });
 
   factory GalleryListmodal.fromJson(Map<String, dynamic> json) => GalleryListmodal(
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
-    gallerylist: List<Gallerylist>.from(json["gallerylist"].map((x) => Gallerylist.fromJson(x))),
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
+    gallerylist: List<Gallerylist>.from(Safe.list(json["gallerylist"]).map((x) => Gallerylist.fromJson(Safe.map(x)))),
   );
 
   Map<String, dynamic> toJson() => {
@@ -48,9 +49,9 @@ class Gallerylist {
   });
 
   factory Gallerylist.fromJson(Map<String, dynamic> json) => Gallerylist(
-    id: json["id"],
-    img: json["img"],
-    carTitle: json["car_title"]
+    id: Safe.str(json["id"]),
+    img: Safe.str(json["img"]),
+    carTitle: Safe.str(json["car_title"])
   );
 
   Map<String, dynamic> toJson() => {

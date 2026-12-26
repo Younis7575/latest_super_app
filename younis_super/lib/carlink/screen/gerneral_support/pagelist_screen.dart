@@ -1,4 +1,5 @@
 // ignore_for_file: empty_catches
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/carlink/utils/light_scaffold.dart';
 import 'dart:convert';
 import 'package:fuodz/carlink/utils/Dark_lightmode.dart';
@@ -46,7 +47,7 @@ class _PageListScreenState extends State<PageListScreen> {
     return LightScaffold(
       // backgroundColor: notifire.getbgcolor,
       appBar: AppBar(
-        backgroundColor: onbordingBlue,
+        backgroundColor: SuperLook.bar,
         centerTitle: true,
         elevation: 0,
         title: Text(widget.title, style: TextStyle(fontFamily: FontFamily.europaBold, color: WhiteColor, fontSize: 16)),

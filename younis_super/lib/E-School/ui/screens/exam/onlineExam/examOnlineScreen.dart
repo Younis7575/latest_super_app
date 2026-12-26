@@ -171,7 +171,7 @@ class ExamOnlineScreenState extends State<ExamOnlineScreen>
                   ? widget.exam.subject.subjectNameWithType
                   : widget.exam.subject.name,
               style: TextStyle(
-                color: Theme.of(context).scaffoldBackgroundColor,
+                color: Colors.white,
                 fontSize: UiUtils.screenTitleFontSize,
               ),
             ),
@@ -195,7 +195,7 @@ class ExamOnlineScreenState extends State<ExamOnlineScreen>
                 Text(
                   widget.exam.title,
                   style: TextStyle(
-                    color: UiUtils.getColorScheme(context).background,
+                    color: Colors.white,
                     fontSize: UiUtils.screenSubTitleFontSize,
                   ),
                 ),
@@ -211,7 +211,7 @@ class ExamOnlineScreenState extends State<ExamOnlineScreen>
                 Text(
                   "${widget.exam.totalMarks} ${UiUtils.getTranslatedLabel(context, marksKey)}",
                   style: TextStyle(
-                    color: UiUtils.getColorScheme(context).background,
+                    color: Colors.white,
                     fontSize: UiUtils.screenSubTitleFontSize,
                   ),
                 ),
@@ -306,7 +306,7 @@ class ExamOnlineScreenState extends State<ExamOnlineScreen>
           showExamQuestionStatusBottomSheet();
         },
         padding: EdgeInsets.zero,
-        color: UiUtils.getColorScheme(context).background,
+        color: Colors.white,
         highlightColor: Colors.transparent,
         icon: const Icon(
           Icons.keyboard_arrow_up_rounded,
@@ -410,7 +410,7 @@ class ExamOnlineScreenState extends State<ExamOnlineScreen>
   Widget buildExamCompleteDialog() {
     return Container(
       alignment: Alignment.center,
-      color: UiUtils.getColorScheme(context).secondary.withOpacity(0.5),
+      color: Colors.black87,
       child: AlertDialog(
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -438,7 +438,7 @@ class ExamOnlineScreenState extends State<ExamOnlineScreen>
           CustomRoundedButton(
             backgroundColor: UiUtils.getColorScheme(context).primary,
             buttonTitle: UiUtils.getTranslatedLabel(context, homeKey),
-            titleColor: Theme.of(context).scaffoldBackgroundColor,
+            titleColor: Colors.white,
             showBorder: false,
             widthPercentage: 0.3,
             height: 45,
@@ -493,7 +493,7 @@ class ExamOnlineScreenState extends State<ExamOnlineScreen>
               Container(
                 alignment: Alignment.center,
                 color:
-                    UiUtils.getColorScheme(context).secondary.withOpacity(0.5),
+                    Colors.black87,
                 child: const CircularProgressIndicator(),
               ),
             if (isExamCompleted) buildExamCompleteDialog(),

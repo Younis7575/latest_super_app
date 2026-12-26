@@ -2,9 +2,10 @@
 //
 //     final couponlist = couponlistFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-Couponlist couponlistFromJson(String str) => Couponlist.fromJson(json.decode(str));
+Couponlist couponlistFromJson(String str) => Couponlist.fromJson(Safe.map(json.decode(str)));
 
 String couponlistToJson(Couponlist data) => json.encode(data.toJson());
 
@@ -22,10 +23,10 @@ class Couponlist {
   });
 
   factory Couponlist.fromJson(Map<String, dynamic> json) => Couponlist(
-    couponlist: List<CouponlistElement>.from(json["couponlist"].map((x) => CouponlistElement.fromJson(x))),
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
+    couponlist: List<CouponlistElement>.from(Safe.list(json["couponlist"]).map((x) => CouponlistElement.fromJson(Safe.map(x)))),
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -60,15 +61,15 @@ class CouponlistElement {
   });
 
   factory CouponlistElement.fromJson(Map<String, dynamic> json) => CouponlistElement(
-    id: json["id"],
-    couponImg: json["coupon_img"],
-    expireDate: DateTime.parse(json["expire_date"]),
-    cDesc: json["c_desc"],
-    couponVal: json["coupon_val"],
-    couponCode: json["coupon_code"],
-    couponTitle: json["coupon_title"],
-    couponSubtitle: json["coupon_subtitle"],
-    minAmt: json["min_amt"],
+    id: Safe.str(json["id"]),
+    couponImg: Safe.str(json["coupon_img"]),
+    expireDate: Safe.date(Safe.str(json["expire_date"])),
+    cDesc: Safe.str(json["c_desc"]),
+    couponVal: Safe.str(json["coupon_val"]),
+    couponCode: Safe.str(json["coupon_code"]),
+    couponTitle: Safe.str(json["coupon_title"]),
+    couponSubtitle: Safe.str(json["coupon_subtitle"]),
+    minAmt: Safe.str(json["min_amt"]),
   );
 
   Map<String, dynamic> toJson() => {

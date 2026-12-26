@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/client/models/address.dart';
 import 'package:fuodz/client/models/coordinates.dart';
 import 'package:fuodz/client/models/address.dart';
@@ -80,7 +81,7 @@ class FilterWorkoutScreen extends StatelessWidget {
                           EdgeInsets.symmetric(horizontal: 18, vertical: 8),
                       decoration: boxDecorationWithRoundedCorners(
                         backgroundColor: list[index].select!
-                            ? primaryColor
+                            ? SuperLook.raised
                             : context.scaffoldBackgroundColor,
                         borderRadius: radius(24),
                         border: Border.all(

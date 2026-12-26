@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/E-School/data/models/shift.dart';
 
 class Student {
@@ -68,36 +69,36 @@ class Student {
   late final Shift? shift;
 
   Student.fromJson(Map<String, dynamic> json) {
-    id = json['id'] ?? 0;
-    lastName = json['last_name'] ?? "";
-    firstName = json['first_name'] ?? "";
-    currentAddress = json['current_address'] ?? "";
-    permanentAddress = json['permanent_address'] ?? "";
-    email = json['email'] ?? "";
-    mobile = json['mobile'] ?? "";
-    image = json['image'] ?? "";
-    dob = json['dob'] ?? "";
-    status = json['status'] ?? 0;
-    createdAt = json['created_at'] ?? "";
-    updatedAt = json['updated_at'] ?? "";
-    userId = json['user_id'] ?? 0;
-    classSectionId = json['class_section_id'] ?? 0;
-    categoryId = json['category_id'] ?? 0;
-    admissionNo = json['admission_no'] ?? "";
-    rollNumber = json['roll_number'] ?? 0;
-    caste = json['caste'] ?? "";
-    religion = json['religion'] ?? "";
-    admissionDate = json['admission_date'] ?? "";
-    bloodGroup = json['blood_group'] ?? "";
-    height = json['height'] ?? "";
-    weight = json['weight'] ?? "";
-    fatherId = json['father_id'] ?? 0;
-    motherId = json['mother_id'] ?? 0;
-    guardianId = json['guardian_id'] ?? 0;
-    isNewAdmission = json['is_new_admission'] ?? 0;
-    classSectionName = json['class_section_name'] ?? "";
-    mediumName = json['medium_name'] ?? "";
-    categoryName = json['category_name'] ?? "";
+    id = Safe.integer(json['id'] ?? 0);
+    lastName = Safe.str(json['last_name'] ?? "");
+    firstName = Safe.str(json['first_name'] ?? "");
+    currentAddress = Safe.str(json['current_address'] ?? "");
+    permanentAddress = Safe.str(json['permanent_address'] ?? "");
+    email = Safe.str(json['email'] ?? "");
+    mobile = Safe.str(json['mobile'] ?? "");
+    image = Safe.str(json['image'] ?? "");
+    dob = Safe.str(json['dob'] ?? "");
+    status = Safe.integer(json['status'] ?? 0);
+    createdAt = Safe.str(json['created_at'] ?? "");
+    updatedAt = Safe.str(json['updated_at'] ?? "");
+    userId = Safe.integer(json['user_id'] ?? 0);
+    classSectionId = Safe.integer(json['class_section_id'] ?? 0);
+    categoryId = Safe.integer(json['category_id'] ?? 0);
+    admissionNo = Safe.str(json['admission_no'] ?? "");
+    rollNumber = Safe.integer(json['roll_number'] ?? 0);
+    caste = Safe.str(json['caste'] ?? "");
+    religion = Safe.str(json['religion'] ?? "");
+    admissionDate = Safe.str(json['admission_date'] ?? "");
+    bloodGroup = Safe.str(json['blood_group'] ?? "");
+    height = Safe.str(json['height'] ?? "");
+    weight = Safe.str(json['weight'] ?? "");
+    fatherId = Safe.integer(json['father_id'] ?? 0);
+    motherId = Safe.integer(json['mother_id'] ?? 0);
+    guardianId = Safe.integer(json['guardian_id'] ?? 0);
+    isNewAdmission = Safe.integer(json['is_new_admission'] ?? 0);
+    classSectionName = Safe.str(json['class_section_name'] ?? "");
+    mediumName = Safe.str(json['medium_name'] ?? "");
+    categoryName = Safe.str(json['category_name'] ?? "");
     shift = json['shift'] == null || json['shift'].isEmpty
         ? null
         : Shift.fromJson(json['shift']);

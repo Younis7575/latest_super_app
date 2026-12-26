@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class ManualDonationGatewayModel {
   ManualDonationGatewayModel({
     required this.message,
@@ -9,8 +10,8 @@ class ManualDonationGatewayModel {
 
   factory ManualDonationGatewayModel.fromJson(Map<String, dynamic> json) =>
       ManualDonationGatewayModel(
-        message: Message.fromJson(json["message"]),
-        data: Data.fromJson(json["data"]),
+        message: Message.fromJson(Safe.map(json["message"])),
+        data: Data.fromJson(Safe.map(json["data"])),
       );
 
   Map<String, dynamic> toJson() => {
@@ -45,18 +46,18 @@ class Data {
   String method;
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-        gatewayType: json["gateway_type"],
-        paymentType: json["payment_type"],
-        gatewayCurrencyName: json["gateway_currency_name"],
-        alias: json["alias"],
-        identify: json["identify"],
-        details: json["details"],
+        gatewayType: Safe.str(json["gateway_type"]),
+        paymentType: Safe.str(json["payment_type"]),
+        gatewayCurrencyName: Safe.str(json["gateway_currency_name"]),
+        alias: Safe.str(json["alias"]),
+        identify: Safe.str(json["identify"]),
+        details: Safe.str(json["details"]),
         inputFields: List<InputField>.from(
-            json["input_fields"].map((x) => InputField.fromJson(x))),
+            Safe.list(json["input_fields"]).map((x) => InputField.fromJson(Safe.map(x)))),
         paymentInformations:
-            PaymentInformations.fromJson(json["payment_informations"]),
-        url: json["url"],
-        method: json["method"],
+            PaymentInformations.fromJson(Safe.map(json["payment_informations"])),
+        url: Safe.str(json["url"]),
+        method: Safe.str(json["method"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -89,11 +90,11 @@ class InputField {
   Validation validation;
 
   factory InputField.fromJson(Map<String, dynamic> json) => InputField(
-        type: json["type"],
-        label: json["label"],
-        name: json["name"],
-        required: json["required"],
-        validation: Validation.fromJson(json["validation"]),
+        type: Safe.str(json["type"]),
+        label: Safe.str(json["label"]),
+        name: Safe.str(json["name"]),
+        required: Safe.flag(json["required"]),
+        validation: Validation.fromJson(Safe.map(json["validation"])),
       );
 
   Map<String, dynamic> toJson() => {
@@ -122,10 +123,10 @@ class Validation {
 
   factory Validation.fromJson(Map<String, dynamic> json) => Validation(
         max: json["max"],
-        mimes: List<dynamic>.from(json["mimes"].map((x) => x)),
+        mimes: List<dynamic>.from(Safe.list(json["mimes"]).map((x) => x)),
         min: json["min"],
-        options: List<dynamic>.from(json["options"].map((x) => x)),
-        required: json["required"],
+        options: List<dynamic>.from(Safe.list(json["options"]).map((x) => x)),
+        required: Safe.flag(json["required"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -158,13 +159,13 @@ class PaymentInformations {
 
   factory PaymentInformations.fromJson(Map<String, dynamic> json) =>
       PaymentInformations(
-        trx: json["trx"],
-        gatewayCurrencyName: json["gateway_currency_name"],
-        requestAmount: json["request_amount"],
-        exchangeRate: json["exchange_rate"],
-        totalCharge: json["total_charge"],
-        willGet: json["will_get"],
-        payableAmount: json["payable_amount"],
+        trx: Safe.str(json["trx"]),
+        gatewayCurrencyName: Safe.str(json["gateway_currency_name"]),
+        requestAmount: Safe.str(json["request_amount"]),
+        exchangeRate: Safe.str(json["exchange_rate"]),
+        totalCharge: Safe.str(json["total_charge"]),
+        willGet: Safe.str(json["will_get"]),
+        payableAmount: Safe.str(json["payable_amount"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -186,7 +187,7 @@ class Message {
   List<String> success;
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
-        success: List<String>.from(json["success"].map((x) => x)),
+        success: List<String>.from(Safe.list(json["success"]).map((x) => x)),
       );
 
   Map<String, dynamic> toJson() => {

@@ -23,9 +23,9 @@ class RentalExploreController extends GetxController {
   var currentIndex = 0;  
   RxBool isShimmer = true.obs;  
 
-  Color bgColor = Colors.white; 
-  Color textColor = Colors.black;  
-  Color cardColor = Colors.white; 
+  Color bgColor = Colors.black; 
+  Color textColor = Colors.white;  
+  Color cardColor = Colors.black; 
 
   @override
   void onInit() {

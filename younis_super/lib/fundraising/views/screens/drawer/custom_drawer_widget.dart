@@ -122,7 +122,7 @@
 //                   children: [
 //                     Text(
 //                       AuthServices.currentUser!.name,
-//                       style: GoogleFonts.inter(
+//                       style: GoogleFonts.nunito(
 //                         fontSize: Dimensions.defaultTextSize,
 //                         fontWeight: FontWeight.w600,
 //                         color: CustomColor.primaryColor,
@@ -189,7 +189,7 @@
 //                       addHorizontalSpace(Dimensions.widthSize),
 //                       Text(
 //                         Strings.wallet,
-//                         style: GoogleFonts.inter(
+//                         style: GoogleFonts.nunito(
 //                           fontSize: Dimensions.mediumTextSize * 1.06,
 //                           fontWeight: FontWeight.w500,
 //                           color: CustomColor.primaryTextColor.withOpacity(0.6),
@@ -223,7 +223,7 @@
 //                       addHorizontalSpace(Dimensions.widthSize),
 //                       Text(
 //                         Strings.profile,
-//                         style: GoogleFonts.inter(
+//                         style: GoogleFonts.nunito(
 //                           fontSize: Dimensions.mediumTextSize * 1.06,
 //                           fontWeight: FontWeight.w500,
 //                           color: CustomColor.primaryTextColor.withOpacity(0.6),
@@ -255,7 +255,7 @@
 //                 addHorizontalSpace(Dimensions.widthSize),
 //                 Text(
 //                   Strings.campaigns,
-//                   style: GoogleFonts.inter(
+//                   style: GoogleFonts.nunito(
 //                     fontSize: Dimensions.mediumTextSize * 1.06,
 //                     fontWeight: FontWeight.w500,
 //                     color: CustomColor.primaryTextColor.withOpacity(0.6),
@@ -287,7 +287,7 @@
 //                       addHorizontalSpace(Dimensions.widthSize),
 //                       Text(
 //                         Strings.events,
-//                         style: GoogleFonts.inter(
+//                         style: GoogleFonts.nunito(
 //                           fontSize: Dimensions.mediumTextSize * 1.06,
 //                           fontWeight: FontWeight.w500,
 //                           color: CustomColor.primaryTextColor.withOpacity(0.6),
@@ -321,7 +321,7 @@
 //                       addHorizontalSpace(Dimensions.widthSize),
 //                       Text(
 //                         Strings.donateHistory,
-//                         style: GoogleFonts.inter(
+//                         style: GoogleFonts.nunito(
 //                           fontSize: Dimensions.mediumTextSize * 1.06,
 //                           fontWeight: FontWeight.w500,
 //                           color: CustomColor.primaryTextColor.withOpacity(0.6),
@@ -355,7 +355,7 @@
 //         //               addHorizontalSpace(Dimensions.widthSize),
 //         //               Text(
 //         //                 Strings.changeLanguage,
-//         //                 style: GoogleFonts.inter(
+//         //                 style: GoogleFonts.nunito(
 //         //                   fontSize: Dimensions.mediumTextSize * 1.06,
 //         //                   fontWeight: FontWeight.w500,
 //         //                   color: CustomColor.primaryTextColor.withOpacity(0.6),
@@ -389,7 +389,7 @@
 //                       addHorizontalSpace(Dimensions.widthSize),
 //                       Text(
 //                         Strings.changePassword,
-//                         style: GoogleFonts.inter(
+//                         style: GoogleFonts.nunito(
 //                           fontSize: Dimensions.mediumTextSize * 1.06,
 //                           fontWeight: FontWeight.w500,
 //                           color: CustomColor.primaryTextColor.withOpacity(0.6),
@@ -421,7 +421,7 @@
 //                 addHorizontalSpace(Dimensions.widthSize),
 //                 Text(
 //                   Strings.aboutUS,
-//                   style: GoogleFonts.inter(
+//                   style: GoogleFonts.nunito(
 //                     fontSize: Dimensions.mediumTextSize * 1.06,
 //                     fontWeight: FontWeight.w500,
 //                     color: CustomColor.primaryTextColor.withOpacity(0.6),
@@ -452,7 +452,7 @@
 //                 addHorizontalSpace(Dimensions.widthSize),
 //                 Text(
 //                   Strings.privacyPolicy,
-//                   style: GoogleFonts.inter(
+//                   style: GoogleFonts.nunito(
 //                     fontSize: Dimensions.mediumTextSize * 1.06,
 //                     fontWeight: FontWeight.w500,
 //                     color: CustomColor.primaryTextColor.withOpacity(0.6),

@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -86,7 +87,7 @@ backgroundColor: PaintColor.bgColor,
           isErrorInLoading
               ? Center(
                   child: CircularProgressIndicator(
-                  color: Colors.blue,
+                  color: SuperLook.green,
                 ))
               : info.isEmpty
                   ? Center(
@@ -163,7 +164,7 @@ backgroundColor: PaintColor.bgColor,
                                                               .status
                                                               .toString() ==
                                                           '1'
-                                                      ? Colors.blue
+                                                      ? SuperLook.green
                                                       : info[index]
                                                                   .status
                                                                   .toString() ==
@@ -203,7 +204,7 @@ backgroundColor: PaintColor.bgColor,
                                                                       .status
                                                                       .toString() ==
                                                                   '1'
-                                                              ? Colors.blue
+                                                              ? SuperLook.green
                                                               : info[index]
                                                                           .status
                                                                           .toString() ==

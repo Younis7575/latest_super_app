@@ -1,5 +1,6 @@
 
 
+import 'package:fuodz/utils/safe.dart';
 import 'package:flutter/foundation.dart';
 import '../../auth/registration_response_model.dart';
 
@@ -83,7 +84,7 @@ class Deposits {
     if (json['data'] != null) {
       _data = [];
       json['data'].forEach((v) {
-        _data?.add(DepositHistoryListModel.fromJson(v));
+        _data?.add(DepositHistoryListModel.fromJson(Safe.map(v)));
       });
     }
     _nextPageUrl = json['next_page_url'];

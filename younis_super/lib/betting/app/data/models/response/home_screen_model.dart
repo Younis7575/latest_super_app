@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/client/models/user.dart';
 import 'package:fuodz/zocdoc/modals/Call_All_In_One.dart';
 
@@ -28,49 +29,49 @@ class HomeScreenModel {
     if (json['slider'] != null) {
       _slider = [];
       json['slider'].forEach((v) {
-        _slider?.add(BannerList.fromJson(v));
+        _slider?.add(BannerList.fromJson(Safe.map(v)));
       });
     }
     if (json['news'] != null) {
       _news = [];
       json['news'].forEach((v) {
-        _news?.add(News.fromJson(v));
+        _news?.add(News.fromJson(Safe.map(v)));
       });
     }
     if (json['sub_category'] != null) {
       _subCategory = [];
       json['sub_category'].forEach((v) {
-        _subCategory?.add(SubCategory.fromJson(v));
+        _subCategory?.add(SubCategory.fromJson(Safe.map(v)));
       });
     }
     if (json['category'] != null) {
       _category = [];
       json['category'].forEach((v) {
-        _category?.add(Category.fromJson(v));
+        _category?.add(Category.fromJson(Safe.map(v)));
       });
     }
     if (json['matches'] != null) {
       _matches = [];
       json['matches'].forEach((v) {
-        _matches?.add(Matches.fromJson(v));
+        _matches?.add(Matches.fromJson(Safe.map(v)));
       });
     }
     if (json['up_com_matche'] != null) {
       _upComMatche = [];
       json['up_com_matche'].forEach((v) {
-        _upComMatche?.add(UpComMatche.fromJson(v));
+        _upComMatche?.add(UpComMatche.fromJson(Safe.map(v)));
       });
     }
     if (json['weeklyLeader'] != null) {
       _weeklyLeader = [];
       json['weeklyLeader'].forEach((v) {
-        _weeklyLeader?.add(WeeklyLeader.fromJson(v));
+        _weeklyLeader?.add(WeeklyLeader.fromJson(Safe.map(v)));
       });
     }
     if (json['leader'] != null) {
       _leader = [];
       json['leader'].forEach((v) {
-        _leader?.add(Leader.fromJson(v));
+        _leader?.add(Leader.fromJson(Safe.map(v)));
       });
     }
     _success = json['success'];
@@ -277,13 +278,13 @@ class UpComMatche {
     if (json['questions'] != null) {
       _questions = [];
       json['questions'].forEach((v) {
-        _questions?.add(Questions.fromJson(v));
+        _questions?.add(Questions.fromJson(Safe.map(v)));
       });
     }
     if (json['options'] != null) {
       _options = [];
       json['options'].forEach((v) {
-        _options?.add(Options.fromJson(v));
+        _options?.add(Options.fromJson(Safe.map(v)));
       });
     }
   }
@@ -712,13 +713,13 @@ class Matches {
     if (json['questions'] != null) {
       _questions = [];
       json['questions'].forEach((v) {
-        _questions?.add(Questions.fromJson(v));
+        _questions?.add(Questions.fromJson(Safe.map(v)));
       });
     }
     if (json['options'] != null) {
       _options = [];
       json['options'].forEach((v) {
-        _options?.add(Options.fromJson(v));
+        _options?.add(Options.fromJson(Safe.map(v)));
       });
     }
   }

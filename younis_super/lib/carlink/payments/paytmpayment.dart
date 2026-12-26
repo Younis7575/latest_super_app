@@ -91,7 +91,7 @@ class _PayTmPaymentState extends State<PayTmPayment> {
                           textAlign: TextAlign.center,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                              color: Colors.black,
+                              color: Colors.white,
                               fontSize: 15,
                               fontWeight: FontWeight.w500,
                               letterSpacing: 0.5),

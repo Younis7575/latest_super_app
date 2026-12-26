@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/ui/screens/exam/onlineExam/examOnlineScreen.dart';
 import 'package:fuodz/E-School/ui/screens/exam/onlineExam/models/question.dart';
 import 'package:fuodz/E-School/ui/widgets/customCircularProgressIndicator.dart';
@@ -91,17 +92,14 @@ class ExamQuestionStatusBottomSheetContainer extends StatelessWidget {
       child: Container(
         alignment: Alignment.center,
         margin: const EdgeInsets.symmetric(horizontal: 5.0, vertical: 5.0),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
-          color: attempted
+        decoration: ShapeDecoration(color: attempted
               ? UiUtils.getColorScheme(context).onSecondary
-              : UiUtils.getColorScheme(context).error,
-        ),
+              : UiUtils.getColorScheme(context).error, shape: CutBorder(cut: 9)),
         height: 35.0,
         width: 35.0,
         child: Text(
           "${questionIndex + 1}",
-          style: TextStyle(color: Theme.of(context).scaffoldBackgroundColor),
+          style: TextStyle(color: Colors.white),
         ),
       ),
     );
@@ -117,10 +115,7 @@ class ExamQuestionStatusBottomSheetContainer extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 15),
       height: 50,
       width: MediaQuery.of(context).size.width * 0.90,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        color: bgColor,
-      ),
+      decoration: ShapeDecoration(color: bgColor, shape: CutBorder(cut: 9)),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -129,7 +124,7 @@ class ExamQuestionStatusBottomSheetContainer extends StatelessWidget {
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
-              color: UiUtils.getColorScheme(context).background,
+              color: Colors.white,
             ),
           ),
           Text(
@@ -137,7 +132,7 @@ class ExamQuestionStatusBottomSheetContainer extends StatelessWidget {
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
-              color: UiUtils.getColorScheme(context).background,
+              color: Colors.white,
             ),
           ),
         ],
@@ -233,11 +228,11 @@ class ExamQuestionStatusBottomSheetContainer extends StatelessWidget {
                   buttonTitle: UiUtils.getTranslatedLabel(context, submitKey),
                   radius: 10,
                   showBorder: false,
-                  titleColor: UiUtils.getColorScheme(context).background,
+                  titleColor: Colors.white,
                   height: 50.0,
                   child: controller.isLoading.value
                       ? CustomCircularProgressIndicator(
-                          indicatorColor: Theme.of(context).scaffoldBackgroundColor,
+                          indicatorColor: Colors.white,
                         )
                       : null,
                 );

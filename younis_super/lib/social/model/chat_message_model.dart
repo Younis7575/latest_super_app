@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'package:flutter_contacts/flutter_contacts.dart';
 import 'package:fuodz/client/models/user.dart';
@@ -15,7 +16,7 @@ class ChatContentJson {
 
   factory ChatContentJson.fromJson(dynamic json) {
     ChatContentJson model = ChatContentJson();
-    model.originalMessageId = json['originalMessageId'] as int;
+    model.originalMessageId = Safe.integer(json['originalMessageId']);
     return model;
   }
 }
@@ -58,13 +59,13 @@ class ChatMedia {
 
     model.file = (data["file"] as Map<String, dynamic>?) != null
         ? FileModel(
-            path: data["file"]["path"],
-            type: data["file"]["type"],
-            name: data["file"]["name"],
-            size: data["file"]["size"] ?? 0)
+            path: Safe.str(data["file"]?["path"]),
+            type: Safe.integer(data["file"]?["type"]),
+            name: Safe.str(data["file"]?["name"]),
+            size: Safe.integer(data["file"]?["size"] ?? 0))
         : null;
     model.contact = (data["contactCard"] as String?) != null
-        ? Contact.fromVCard(data["contactCard"] as String)
+        ? Contact.fromVCard(Safe.str(data["contactCard"]))
         : null;
 
     return model;
@@ -90,7 +91,7 @@ class ChatPost {
 
   factory ChatPost.fromJson(dynamic json) {
     ChatPost model = ChatPost();
-    model.postId = json['postId'];
+    model.postId = Safe.integer(json['postId']);
     model.title = "Title";
     model.postOwnerName = "Adam";
     model.postOwnerImage =
@@ -111,8 +112,8 @@ class GiftContent {
 
   factory GiftContent.fromJson(dynamic json) {
     GiftContent model = GiftContent();
-    model.image = json['giftImage'];
-    model.coins = int.parse(json['coins']);
+    model.image = Safe.str(json['giftImage']);
+    model.coins = Safe.integer(Safe.str(json['coins']));
 
     return model;
   }
@@ -125,7 +126,7 @@ class TextContent {
 
   factory TextContent.fromJson(dynamic json) {
     TextContent model = TextContent();
-    model.message = json['text'];
+    model.message = Safe.str(json['text']);
 
     return model;
   }
@@ -141,10 +142,10 @@ class ProfileMinimumContent {
 
   factory ProfileMinimumContent.fromJson(dynamic json) {
     ProfileMinimumContent model = ProfileMinimumContent();
-    model.userId = json['userId'];
+    model.userId = Safe.integer(json['userId']);
     model.userPicture = json['userPicture'];
-    model.name = json['name'];
-    model.location = json['location'] ?? '';
+    model.name = Safe.str(json['name']);
+    model.location = Safe.str(json['location'] ?? '');
 
     return model;
   }
@@ -160,10 +161,10 @@ class ChatMessageUser {
 
   factory ChatMessageUser.fromJson(dynamic json) {
     ChatMessageUser model = ChatMessageUser();
-    model.id = json['id'] ?? 0;
-    model.messageId = json['chat_message_id'] ?? 0;
-    model.userId = json['user_id'] ?? 0;
-    model.status = json['status'] ?? 0;
+    model.id = Safe.integer(json['id'] ?? 0);
+    model.messageId = Safe.integer(json['chat_message_id'] ?? 0);
+    model.userId = Safe.integer(json['user_id'] ?? 0);
+    model.status = Safe.integer(json['status'] ?? 0);
 
     return model;
   }
@@ -213,41 +214,41 @@ class ChatMessageModel {
   factory ChatMessageModel.fromJson(dynamic jsonObj) {
     Map<dynamic, dynamic> jsonMap;
     if (jsonObj is String) {
-      jsonMap = json.decode(jsonObj);
+      jsonMap = Safe.map(json.decode(jsonObj));
     } else {
       jsonMap = jsonObj;
     }
     ChatMessageModel model = ChatMessageModel();
-    model.id = jsonMap['id'] ?? 0;
+    model.id = Safe.integer(jsonMap['id'] ?? 0);
     model.sender =
         jsonMap['user'] == null ? null : User.fromJson(jsonMap['user']);
     model.localMessageId =
-        jsonMap['local_message_id'] ?? jsonMap['localMessageId'];
+        Safe.str(jsonMap['local_message_id'] ?? jsonMap['localMessageId']);
     model.roomId =
-        jsonMap['room'] ?? jsonMap['room_id'] ?? jsonMap['liveCallId'] ?? 0;
-    model.liveTvId = jsonMap['liveTvId'] ?? '';
-    model.isEncrypted = jsonMap['is_encrypted'] ?? 0;
+        Safe.integer(jsonMap['room'] ?? jsonMap['room_id'] ?? jsonMap['liveCallId'] ?? 0);
+    model.liveTvId = Safe.str(jsonMap['liveTvId'] ?? '');
+    model.isEncrypted = Safe.integer(jsonMap['is_encrypted'] ?? 0);
     model.chatVersion =
         jsonMap['chat_version'] is String? ? 0 : jsonMap['chat_version'];
-    model.messageContent = jsonMap['message'].replaceAll('\\', '');
+    model.messageContent = Safe.str(jsonMap['message']).replaceAll('\\', '');
     model.repliedOnMessageContent = jsonMap['replied_on_message'];
-    model.messageType = jsonMap['messageType'] ?? jsonMap['type'];
-    model.senderId = jsonMap['created_by'];
-    model.createdAt = jsonMap['created_at'];
+    model.messageType = Safe.integer(jsonMap['messageType'] ?? jsonMap['type']);
+    model.senderId = Safe.integer(jsonMap['created_by']);
+    model.createdAt = Safe.integer(jsonMap['created_at']);
     model.viewedAt = jsonMap['viewed_at'];
     model.deleteAfter =
-        jsonMap['deleteAfter'] ?? AuthServices.currentUser!.chatDeleteTime;
+        Safe.integer(jsonMap['deleteAfter'] ?? AuthServices.currentUser?.chatDeleteTime);
     model.isDeleted = jsonMap['isDeleted'] == 1;
-    model.isStar = jsonMap['isStar'] ?? 0;
-    model.opponentId = jsonMap['opponent_id'] ?? 0;
-    model.name = jsonMap['name'] ?? '';
+    model.isStar = Safe.integer(jsonMap['isStar'] ?? 0);
+    model.opponentId = Safe.integer(jsonMap['opponent_id'] ?? 0);
+    model.name = Safe.str(jsonMap['name'] ?? '');
     model.userPicture = jsonMap['photo'] ?? '';
-    model.status = jsonMap['current_status'] ?? 0;
+    model.status = Safe.integer(jsonMap['current_status'] ?? 0);
     model.isDateSeparator = false;
     model.chatMessageUser = jsonMap['chatMessageUser'] == null
         ? []
         : List<ChatMessageUser>.from(
-            jsonMap['chatMessageUser'].map((x) => ChatMessageUser.fromJson(x)));
+            jsonMap['chatMessageUser'].map((x) => ChatMessageUser.fromJson(Safe.map(x))));
 
     return model;
   }

@@ -143,7 +143,7 @@ class ChildAssignmentsScreen extends StatelessWidget {
                       child: Text(
                         UiUtils.getTranslatedLabel(context, assignmentsKey),
                         style: TextStyle(
-                          color: Theme.of(context).scaffoldBackgroundColor,
+                          color: Colors.white,
                           fontSize: UiUtils.screenTitleFontSize,
                         ),
                       ),

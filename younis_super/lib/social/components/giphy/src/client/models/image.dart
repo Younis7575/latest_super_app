@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class GiphyFullImage {
   final String url;
   final String width;
@@ -20,10 +21,10 @@ class GiphyFullImage {
   });
 
   factory GiphyFullImage.fromJson(Map<String, dynamic> json) => GiphyFullImage(
-        url: json['url'],
-        width: json['width'],
-        height: json['height'],
-        size: json['size'],
+        url: Safe.str(json['url']),
+        width: Safe.str(json['width']),
+        height: Safe.str(json['height']),
+        size: Safe.str(json['size']),
         mp4: json['mp4'],
         mp4Size: json['mp4_size'],
         webp: json['webp'],
@@ -101,16 +102,16 @@ class GiphyOriginalImage {
 
   factory GiphyOriginalImage.fromJson(Map<String, dynamic> json) {
     return GiphyOriginalImage(
-      url: json['url'],
-      width: json['width'],
-      height: json['height'],
-      size: json['size'],
-      frames: json['frames'],
-      mp4: json['mp4'],
-      mp4Size: json['mp4_size'],
+      url: Safe.str(json['url']),
+      width: Safe.str(json['width']),
+      height: Safe.str(json['height']),
+      size: Safe.str(json['size']),
+      frames: Safe.str(json['frames']),
+      mp4: Safe.str(json['mp4']),
+      mp4Size: Safe.str(json['mp4_size']),
       webp: json['webp'],
       webpSize: json['webp_size'],
-      hash: json['hash'],
+      hash: Safe.str(json['hash']),
     );
   }
 
@@ -179,10 +180,10 @@ class GiphyStillImage {
 
   factory GiphyStillImage.fromJson(Map<String, dynamic> json) =>
       GiphyStillImage(
-        url: json['url'],
-        width: json['width'],
-        height: json['height'],
-        size: json['size'] ?? '',
+        url: Safe.str(json['url']),
+        width: Safe.str(json['width']),
+        height: Safe.str(json['height']),
+        size: Safe.str(json['size'] ?? ''),
       );
 
   Map<String, dynamic> toJson() {
@@ -233,10 +234,10 @@ class GiphyDownsampledImage {
 
   factory GiphyDownsampledImage.fromJson(Map<String, dynamic> json) {
     return GiphyDownsampledImage(
-      url: json['url'],
-      width: json['width'],
-      height: json['height'],
-      size: json['size'],
+      url: Safe.str(json['url']),
+      width: Safe.str(json['width']),
+      height: Safe.str(json['height']),
+      size: Safe.str(json['size']),
       webp: json['webp'],
       webpSize: json['webp_size'],
     );
@@ -293,8 +294,8 @@ class GiphyLoopingImage {
     Map<String, dynamic> json,
   ) =>
       GiphyLoopingImage(
-        mp4: json['mp4'],
-        mp4Size: json['mp4_size'],
+        mp4: Safe.str(json['mp4']),
+        mp4Size: Safe.str(json['mp4_size']),
       );
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -334,10 +335,10 @@ class GiphyPreviewImage {
 
   factory GiphyPreviewImage.fromJson(Map<String, dynamic> json) {
     return GiphyPreviewImage(
-      width: json['width'],
-      height: json['height'],
-      mp4: json['mp4'] ?? '',
-      mp4Size: json['mp4_size'] ?? '',
+      width: Safe.str(json['width']),
+      height: Safe.str(json['height']),
+      mp4: Safe.str(json['mp4'] ?? ''),
+      mp4Size: Safe.str(json['mp4_size'] ?? ''),
     );
   }
 
@@ -385,10 +386,10 @@ class GiphyDownsizedImage {
 
   factory GiphyDownsizedImage.fromJson(Map<String, dynamic> json) {
     return GiphyDownsizedImage(
-      url: json['url'],
-      width: json['width'],
-      height: json['height'],
-      size: json['size'],
+      url: Safe.str(json['url']),
+      width: Safe.str(json['width']),
+      height: Safe.str(json['height']),
+      size: Safe.str(json['size']),
     );
   }
 
@@ -436,10 +437,10 @@ class GiphyWebPImage {
 
   factory GiphyWebPImage.fromJson(Map<String, dynamic> json) {
     return GiphyWebPImage(
-      url: json['url'],
-      width: json['width'],
-      height: json['height'],
-      size: json['size'],
+      url: Safe.str(json['url']),
+      width: Safe.str(json['width']),
+      height: Safe.str(json['height']),
+      size: Safe.str(json['size']),
     );
   }
 

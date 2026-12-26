@@ -1,6 +1,7 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-TwilioOtpModel twilioOtpModelFromJson(String str) => TwilioOtpModel.fromJson(json.decode(str));
+TwilioOtpModel twilioOtpModelFromJson(String str) => TwilioOtpModel.fromJson(Safe.map(json.decode(str)));
 
 String twilioOtpModelToJson(TwilioOtpModel data) => json.encode(data.toJson());
 

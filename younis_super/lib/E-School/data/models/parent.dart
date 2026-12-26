@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/E-School/data/models/student.dart';
 
 class Parent {
@@ -34,23 +35,23 @@ class Parent {
   //
 
   Parent.fromJson(Map<String, dynamic> json) {
-    currentAddress = json['current_address'] ?? "";
-    permanentAddress = json['permanent_address'] ?? "";
-    id = json['id'] ?? 0;
-    gender = json['gender'] ?? "";
-    email = json['email'] ?? "";
-    mobile = json['mobile'] ?? "";
-    image = json['image'] ?? "";
-    dob = json['dob'] ?? "";
-    status = json['status'] ?? 0;
-    userId = json['user_id'] ?? 0;
-    occupation = json['occupation'] ?? "";
-    lastName = json['last_name'] ?? "";
-    firstName = json['first_name'] ?? "";
+    currentAddress = Safe.str(json['current_address'] ?? "");
+    permanentAddress = Safe.str(json['permanent_address'] ?? "");
+    id = Safe.integer(json['id'] ?? 0);
+    gender = Safe.str(json['gender'] ?? "");
+    email = Safe.str(json['email'] ?? "");
+    mobile = Safe.str(json['mobile'] ?? "");
+    image = Safe.str(json['image'] ?? "");
+    dob = Safe.str(json['dob'] ?? "");
+    status = Safe.integer(json['status'] ?? 0);
+    userId = Safe.integer(json['user_id'] ?? 0);
+    occupation = Safe.str(json['occupation'] ?? "");
+    lastName = Safe.str(json['last_name'] ?? "");
+    firstName = Safe.str(json['first_name'] ?? "");
     children = json['children'] == null
         ? []
         : (json['children'] as List)
-            .map((studentJson) => Student.fromJson(Map.from(studentJson)))
+            .map((studentJson) => Student.fromJson(Map.from(Safe.map(studentJson))))
             .toList();
   }
 

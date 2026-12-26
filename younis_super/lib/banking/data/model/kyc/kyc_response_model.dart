@@ -1,5 +1,6 @@
 
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -60,7 +61,7 @@ class Form {
   List<FormModel>? get list => _list;
 
   Form.fromJson(dynamic json) {
-    var map=Map.from(json).map((key, value) => MapEntry(key, value));
+    var map=Map.from(Safe.map(json)).map((key, value) => MapEntry(key, value));
     try{
 
       List<FormModel>?list=map.entries.map((e) =>

@@ -189,11 +189,7 @@ class _FlowersTestPageState extends State<FlowersTestPage> {
                 child: Container(
                   width: 200,
                   height: 200,
-                  decoration: BoxDecoration(
-                    border: Border.all(color: Colors.black),
-                    borderRadius: BorderRadius.circular(10),
-                    color: Colors.amberAccent,
-                  ),
+                  decoration: ShapeDecoration(color: Colors.amberAccent, shape: CutBorder(side: BorderSide(color: Colors.black), cut: 9)),
                   child: SvgPicture.asset(
                     currentQuestion.imageAsset,
                   ),

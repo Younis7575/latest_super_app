@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fuodz/streaming/screen/shimmer_screen/shimmer_screen.dart';
@@ -26,13 +27,10 @@ class ShimmerSavedCard extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: ShimmerScreen.rectangular(
+                  ClipPath(clipper: const CutCardClipper(cut: 9), child: ShimmerScreen.rectangular(
                         height: double.infinity,
                         width: Get.width / 2.6,
-                        shapeBorder: const RoundedRectangleBorder()),
-                  ),
+                        shapeBorder: const RoundedRectangleBorder())),
                   const SizedBox(
                     width: 6,
                   ),

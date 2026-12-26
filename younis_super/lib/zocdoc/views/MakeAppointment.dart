@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:convert';
 import 'package:fuodz/client/models/user.dart';
@@ -277,7 +278,7 @@ class _MakeAppointmentState extends State<MakeAppointment> {
               ),
               Text(
                 widget.name,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w600, color: Theme.of(context).textTheme.bodyMedium!.color, fontSize: 22),
               ),
             ],
@@ -343,14 +344,14 @@ class _MakeAppointmentState extends State<MakeAppointment> {
                 Text(
                   days[dateTime.add(Duration(days: i)).weekday],
                   //days[dateTime.weekday+i < 6 ? dateTime.weekday : i],
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                       fontWeight: FontWeight.w500,
                       color: isSelected[i] ? WHITE : BLACK,
                       fontSize: 10),
                 ),
                 Text(
                   dateTime.add(Duration(days: i)).day.toString(),
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                       fontWeight: FontWeight.w500,
                       color: isSelected[i] ? WHITE : LIGHT_GREY_TEXT,
                       fontSize: 20),
@@ -366,7 +367,7 @@ class _MakeAppointmentState extends State<MakeAppointment> {
                   months[dateTime.add(Duration(days: i)).month - 1].toString() +
                       ", " +
                       dateTime.add(Duration(days: i)).year.toString(),
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                       fontWeight: FontWeight.w500,
                       color: isSelected[i] ? WHITE : LIGHT_GREY_TEXT,
                       fontSize: 10),
@@ -544,7 +545,7 @@ class _MakeAppointmentState extends State<MakeAppointment> {
                 ),
                 Text(
                   makeAppointmentClass!.data![i].title!,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                       fontWeight: FontWeight.w500,
                       color: selectedSlot[i] ? WHITE : BLACK,
                       fontSize: 14),
@@ -660,7 +661,7 @@ class _MakeAppointmentState extends State<MakeAppointment> {
                 child: Text(
                   list[i].name!,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w500,
                     color: list[i].isBook == "0"
                         ? selectedTimingSlot[i]
@@ -883,10 +884,10 @@ class _MakeAppointmentState extends State<MakeAppointment> {
       } else if (jsonResponse["success"].toString() == "3") {
         print("Here");
         Navigator.pop(context);
-        messageDialog1(ERROR, jsonResponse['register']);
+        messageDialog1(ERROR, Safe.str(jsonResponse['register']));
       } else {
         Navigator.pop(context);
-        messageDialog(ERROR, jsonResponse['register']);
+        messageDialog(ERROR, Safe.str(jsonResponse['register']));
       }
     }
   }
@@ -935,7 +936,7 @@ class _MakeAppointmentState extends State<MakeAppointment> {
           return AlertDialog(
             title: Text(
               PROCESSING,
-              style: GoogleFonts.poppins(),
+              style: GoogleFonts.nunito(),
             ),
             content: Container(
               margin: EdgeInsets.fromLTRB(0, 10, 0, 10),
@@ -948,7 +949,7 @@ class _MakeAppointmentState extends State<MakeAppointment> {
                   Expanded(
                     child: Text(
                       PLEASE_WAIT_WHILE_MAKING_APPOINTMENT,
-                      style: GoogleFonts.poppins(fontSize: 12),
+                      style: GoogleFonts.nunito(fontSize: 12),
                     ),
                   )
                 ],
@@ -1036,7 +1037,7 @@ class _MakeAppointmentState extends State<MakeAppointment> {
               children: [
                 Text(
                   s2,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontSize: 14,
                   ),
                 )
@@ -1060,7 +1061,7 @@ class _MakeAppointmentState extends State<MakeAppointment> {
                 ),
                 child: Text(
                   OK,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w500,
                     color: BLACK,
                   ),
@@ -1160,7 +1161,7 @@ class _MakeAppointmentState extends State<MakeAppointment> {
                             ),
                             Text(
                               CURRENCY.trim() + (widget.consultationFee),
-                              style: GoogleFonts.ubuntu(
+                              style: GoogleFonts.nunito(
                                   color: AMBER,
                                   fontSize: 25,
                                   fontWeight: FontWeight.bold),
@@ -1288,7 +1289,7 @@ class _MakeAppointmentState extends State<MakeAppointment> {
                                 selectedPaymentMethod == 2
                                     ? MAKE_AN_APPOINTMENT
                                     : PROCESS_PAYMENT,
-                                style: GoogleFonts.poppins(
+                                style: GoogleFonts.nunito(
                                     fontWeight: FontWeight.w500,
                                     color: AppColor.shimmerBaseColor,
                                     fontSize: 18),

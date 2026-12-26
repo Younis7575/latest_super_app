@@ -1,4 +1,7 @@
 // ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables, sort_child_properties_last, camel_case_types, prefer_typing_uninitialized_variables, empty_catches
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:convert';
 import 'package:fuodz/bike_rental/model/recommendCar_modal.dart';
 import 'package:fuodz/bike_rental/screen/detailcar/cardetails_screen.dart';
@@ -80,7 +83,7 @@ class _recommendScreenState extends State<recommendScreen> {
     var lats = jsonDecode(sharedPreferences.getString('lats') ?? '0.0');
     var longs = jsonDecode(sharedPreferences.getString('longs') ?? '0.0');
     var cityId = sharedPreferences.getString('lId');
-    await viewFeature(userId['id'], lats, longs, cityId ?? '');
+    await viewFeature(Safe.str(userId['id']), lats, longs, cityId ?? '');
   }
 
   @override
@@ -147,13 +150,10 @@ class _recommendScreenState extends State<recommendScreen> {
                                       Container(
                                         height: 90,
                                         width: 140,
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(10),
-                                          image: DecorationImage(
+                                        decoration: ShapeDecoration(image: DecorationImage(
                                             image: NetworkImage(Config.imgUrl + viewPopularModal!.recommendCar[index].carImg),
                                             fit: BoxFit.cover,
-                                          ),
-                                        ),
+                                          ), shape: CutBorder(cut: 9)),
                                       ),
                                       SizedBox(width: 10),
                                       Expanded(
@@ -244,11 +244,7 @@ class _recommendScreenState extends State<recommendScreen> {
                                   ),
                                 ],
                               ),
-                              decoration: BoxDecoration(
-                                border: Border.all(color:  PaintColor.tranColor),
-                                color:  PaintColor.tranColor,
-                                borderRadius: BorderRadius.circular(15),
-                              ),
+                              decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(side: BorderSide(color:  PaintColor.tranColor), cut: 16)),
                             ),
                           );
                   },
@@ -277,10 +273,7 @@ class _recommendScreenState extends State<recommendScreen> {
                   height: 90,
                   width: 140,
                   margin: EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    color:  PaintColor.tranColor,
-                  ),
+                  decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
                 ),
                 SizedBox(width: 10),
                 Expanded(
@@ -339,8 +332,8 @@ class _recommendScreenState extends State<recommendScreen> {
             ),
           ],
         ),
-        baseColor: Colors.grey.shade300,
-        highlightColor: Colors.white,
+        baseColor: SuperLook.bar,
+        highlightColor: SuperLook.raised,
       ),
     );
   }
@@ -348,7 +341,7 @@ class _recommendScreenState extends State<recommendScreen> {
   Widget carTool({required String image, required String title}) {
     return Column(
       children: [
-        Image.asset(image, height: 25),
+        Image.asset(image, color: SuperLook.mark, height: 25),
         SizedBox(height: 4),
         Text(
           title,

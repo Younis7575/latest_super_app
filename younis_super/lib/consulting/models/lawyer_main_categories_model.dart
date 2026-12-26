@@ -1,7 +1,8 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 GetLawyerMainCategoriesModel getLawyerMainCategoriesModelFromJson(String str) =>
-    GetLawyerMainCategoriesModel.fromJson(json.decode(str));
+    GetLawyerMainCategoriesModel.fromJson(Safe.map(json.decode(str)));
 String getLawyerMainCategoriesModelToJson(GetLawyerMainCategoriesModel data) =>
     json.encode(data.toJson());
 
@@ -22,7 +23,7 @@ class GetLawyerMainCategoriesModel {
     if (json['data'] != null) {
       _data = [];
       json['data'].forEach((v) {
-        _data?.add(GetLawyerMainCategoriesDataModel.fromJson(v));
+        _data?.add(GetLawyerMainCategoriesDataModel.fromJson(Safe.map(v)));
       });
     }
     _success = json['success'];
@@ -63,7 +64,7 @@ class GetLawyerMainCategoriesModel {
 }
 
 GetLawyerMainCategoriesDataModel dataFromJson(String str) =>
-    GetLawyerMainCategoriesDataModel.fromJson(json.decode(str));
+    GetLawyerMainCategoriesDataModel.fromJson(Safe.map(json.decode(str)));
 String dataToJson(GetLawyerMainCategoriesDataModel data) =>
     json.encode(data.toJson());
 
@@ -106,7 +107,7 @@ class GetLawyerMainCategoriesDataModel {
     if (json['categories'] != null) {
       _categories = [];
       json['categories'].forEach((v) {
-        _categories?.add(Categories.fromJson(v));
+        _categories?.add(Categories.fromJson(Safe.map(v)));
       });
     }
     _createdAt = json['created_at'];
@@ -181,7 +182,7 @@ class GetLawyerMainCategoriesDataModel {
 }
 
 Categories categoriesFromJson(String str) =>
-    Categories.fromJson(json.decode(str));
+    Categories.fromJson(Safe.map(json.decode(str)));
 String categoriesToJson(Categories data) => json.encode(data.toJson());
 
 class Categories {

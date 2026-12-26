@@ -41,16 +41,13 @@ class DonateCardWidget extends StatelessWidget {
             padding: const EdgeInsets.only(left: 24, right: 24, top: 24, bottom: 36),
             child: Column(
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(6),
-                  child: CachedNetworkImage(
+                ClipPath(clipper: const CutCardClipper(cut: 9), child: CachedNetworkImage(
                     imageUrl: img,
                     height: 160,
                     width: double.infinity,
                     fit: BoxFit.cover,
                     errorWidget: (_, __, ___) => const SizedBox.shrink(),
-                  ),
-                ),
+                  )),
                 Container( 
                   margin: const EdgeInsets.all(10),
                   child: Column(

@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/data/models/lesson.dart';
 import 'package:fuodz/E-School/data/models/studyMaterial.dart';
 import 'package:fuodz/E-School/ui/widgets/filesContainer.dart';
@@ -57,19 +58,16 @@ class _ChapterDetailsScreenState extends State<ChapterDetailsScreen> {
                 },
                 child: Container(
                   margin: const EdgeInsets.symmetric(horizontal: 10),
-                  decoration: BoxDecoration(
-                    color: _selectedTabTitleKey == title
+                  decoration: ShapeDecoration(color: _selectedTabTitleKey == title
                         ? Theme.of(context).colorScheme.primary
-                        : Colors.transparent,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
+                        : Colors.transparent, shape: CutBorder(cut: 9)),
                   padding: const EdgeInsets.symmetric(horizontal: 15),
                   alignment: Alignment.center,
                   child: Text(
                     UiUtils.getTranslatedLabel(context, title),
                     style: TextStyle(
                       color: _selectedTabTitleKey == title
-                          ? Theme.of(context).scaffoldBackgroundColor
+                          ? Colors.white
                           : Theme.of(context).colorScheme.onBackground,
                     ),
                   ),

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/client/models/user.dart';
 import 'package:fuodz/social/util/time_convertor.dart';
 
@@ -21,12 +22,12 @@ class StoryModel {
 
   factory StoryModel.fromJson(dynamic json) {
     StoryModel model = StoryModel(
-      id: json['id'],
+      id: Safe.integer(json['id']),
       // isReported: json['is_reported'],
-      name: json['name'],
+      name: Safe.str(json['name']),
       userImage: json['photo'],
-      media: (json['userStory'] as List<dynamic>)
-          .map((e) => StoryMediaModel.fromJson(e))
+      media: (Safe.list(json['userStory']))
+          .map((e) => StoryMediaModel.fromJson(Safe.map(e)))
           .toList(),
     );
 
@@ -68,20 +69,20 @@ class StoryMediaModel {
 
   factory StoryMediaModel.fromJson(dynamic json) {
     StoryMediaModel model = StoryMediaModel(
-        id: json['id'],
-        userId: json['user_id'],
+        id: Safe.integer(json['id']),
+        userId: Safe.integer(json['user_id']),
         description: json['description'],
         bgColor: json['background_color'],
         video: json['videoUrl'],
         videoDuration: json['video_time'],
         imageName: json['image'],
         image: json['imageUrl'],
-        createdAtDate: json['created_at'] * 1000,
+        createdAtDate: Safe.integer(Safe.integer(json['created_at']) * 1000),
         createdAt: TimeAgo.timeAgoSinceDate(
-            DateTime.fromMillisecondsSinceEpoch(json['created_at'] * 1000)
+            DateTime.fromMillisecondsSinceEpoch(Safe.integer(Safe.integer(json['created_at']) * 1000))
                 .toUtc()),
-        type: json['type'],
-        totalView: json['totalView'],
+        type: Safe.integer(json['type']),
+        totalView: Safe.integer(json['totalView']),
         user: json['user'] == null ? null : User.fromJson(json['user']));
 
     return model;
@@ -114,9 +115,9 @@ class StoryViewerModel {
 
   factory StoryViewerModel.fromJson(dynamic json) {
     StoryViewerModel model = StoryViewerModel();
-    model.user = User.fromJson(json['user']);
+    model.user = User.fromJson(Safe.map(json['user']));
     model.viewedAt = TimeAgo.timeAgoSinceDate(
-        DateTime.fromMillisecondsSinceEpoch(json['created_at'] * 1000).toUtc());
+        DateTime.fromMillisecondsSinceEpoch(Safe.integer(Safe.integer(json['created_at']) * 1000)).toUtc());
 
     return model;
   }

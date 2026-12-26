@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class TvModel {
   int id = 0;
   int categoryId = 0;
@@ -18,20 +19,20 @@ class TvModel {
 
   factory TvModel.fromJson(dynamic json) {
     TvModel model = TvModel();
-    model.id = json['id'];
-    model.name = json['name'];
-    model.categoryId = json['category_id'];
-    model.tvUrl = json['tv_url'];
-    model.image = json['imageUrl'];
-    model.categoryName = json['categoryName'];
-    model.description = json['description'];
-    model.isFav = json['is_favorite'];
-    model.isPaid = json['is_paid'] ?? 0;
-    model.isLive = json['is_live'] ?? 0;
+    model.id = Safe.integer(json['id']);
+    model.name = Safe.str(json['name']);
+    model.categoryId = Safe.integer(json['category_id']);
+    model.tvUrl = Safe.str(json['tv_url']);
+    model.image = Safe.str(json['imageUrl']);
+    model.categoryName = Safe.str(json['categoryName']);
+    model.description = Safe.str(json['description']);
+    model.isFav = Safe.integer(json['is_favorite']);
+    model.isPaid = Safe.integer(json['is_paid'] ?? 0);
+    model.isLive = Safe.integer(json['is_live'] ?? 0);
 
-    model.coinsNeededToUnlock = json['paid_coin'] ?? 0;
-    model.isSubscribed = json['is_subscribed'] ?? 0;
-    model.totalViewer = json['currentViewer'] ?? 0;
+    model.coinsNeededToUnlock = Safe.integer(json['paid_coin'] ?? 0);
+    model.isSubscribed = Safe.integer(json['is_subscribed'] ?? 0);
+    model.totalViewer = Safe.integer(json['currentViewer'] ?? 0);
 
     return model;
   }

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class PackageModel {
   int id = 0;
   String name = '';
@@ -11,13 +12,13 @@ class PackageModel {
 
   factory PackageModel.fromJson(dynamic json) {
     PackageModel model = PackageModel();
-    model.id = json['id'];
-    model.name = json['name'];
-    model.price = double.parse(json['price'].toString());
-    model.coin = json['coin'];
+    model.id = Safe.integer(json['id']);
+    model.name = Safe.str(json['name']);
+    model.price = Safe.dbl(json['price'].toString());
+    model.coin = Safe.integer(json['coin']);
 
-    model.inAppPurchaseIdIOS = json['in_app_purchase_id_ios'];
-    model.inAppPurchaseIdAndroid = json['in_app_purchase_id_android'];
+    model.inAppPurchaseIdIOS = Safe.str(json['in_app_purchase_id_ios']);
+    model.inAppPurchaseIdAndroid = Safe.str(json['in_app_purchase_id_android']);
 
     return model;
   }

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:flutter_callkit_incoming/entities/call_event.dart'
     as call_event;
 import 'package:flutter_callkit_incoming/entities/call_kit_params.dart';
@@ -30,14 +31,14 @@ class CallData {
   });
 
   factory CallData.fromJson(Map<String, dynamic> json) => CallData(
-        uuid: json["id"],
-        callerName: json["nameCaller"],
-        type: json["type"],
-        id: json["extra"]["id"],
-        callerId: json["extra"]["callerId"],
-        callerImage: json["extra"]["callerImage"],
-        channelName: json["extra"]["channelName"],
-        token: json["extra"]["token"],
+        uuid: Safe.str(json["id"]),
+        callerName: Safe.str(json["nameCaller"]),
+        type: Safe.integer(json["type"]),
+        id: Safe.integer(json["extra"]?["id"]),
+        callerId: Safe.integer(json["extra"]?["callerId"]),
+        callerImage: Safe.str(json["extra"]?["callerImage"]),
+        channelName: Safe.str(json["extra"]?["channelName"]),
+        token: Safe.str(json["extra"]?["token"]),
       );
 }
 

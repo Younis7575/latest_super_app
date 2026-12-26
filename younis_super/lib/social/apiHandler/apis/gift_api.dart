@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:ui';
 import 'package:fuodz/social/apiHandler/api_wrapper.dart';
 import 'package:fuodz/social/model/user_model.dart';
@@ -30,8 +31,8 @@ class GiftApi {
 
         resultCallback(
             List<ReceivedGiftModel>.from(
-                items.map((x) => ReceivedGiftModel.fromJson(x))),
-            APIMetaData.fromJson(result.data['gift']['_meta']));
+                Safe.list(items).map((x) => ReceivedGiftModel.fromJson(x))),
+            APIMetaData.fromJson(Safe.map(result.data['gift']['_meta'])));
       }
     });
   }
@@ -57,9 +58,9 @@ class GiftApi {
 
         resultCallback(
             List<ReceivedGiftModel>.from(
-                giftsItems.map((x) => ReceivedGiftModel.fromJson(x))),
+                Safe.list(giftsItems).map((x) => ReceivedGiftModel.fromJson(x))),
             List<LiveCallHostUser>.from(
-                users.map((x) => LiveCallHostUser.fromJson(x))),
+                Safe.list(users).map((x) => LiveCallHostUser.fromJson(x))),
             result.data['gift']['_meta'] == null
                 ? null
                 : APIMetaData.fromJson(result.data['gift']['_meta']));
@@ -76,7 +77,7 @@ class GiftApi {
         var items = result!.data['category'];
 
         resultCallback(List<GiftCategoryModel>.from(
-            items.map((x) => GiftCategoryModel.fromJson(x))));
+            Safe.list(items).map((x) => GiftCategoryModel.fromJson(x))));
       }
     });
   }
@@ -90,7 +91,7 @@ class GiftApi {
         var items = result!.data['gift']['items'];
 
         resultCallback(
-            List<GiftModel>.from(items.map((x) => GiftModel.fromJson(x))));
+            List<GiftModel>.from(Safe.list(items).map((x) => GiftModel.fromJson(x))));
       }
     });
   }
@@ -104,7 +105,7 @@ class GiftApi {
         var items = result!.data['gift']['items'];
 
         resultCallback(
-            List<GiftModel>.from(items.map((x) => GiftModel.fromJson(x))));
+            List<GiftModel>.from(Safe.list(items).map((x) => GiftModel.fromJson(x))));
       }
     });
   }
@@ -149,10 +150,10 @@ class GiftApi {
 
     ApiWrapper().getApi(url: url).then((result) {
       if (result?.success == true) {
-        List items = result!.data['timeline_gift']['items'];
+        List items = Safe.list(result!.data['timeline_gift']['items']);
 
         resultCallback(items.map((e) => TimelineGift.fromJson(e)).toList(),
-            APIMetaData.fromJson(result.data['timeline_gift']['_meta']));
+            APIMetaData.fromJson(Safe.map(result.data['timeline_gift']['_meta'])));
       }
     });
   }
@@ -167,10 +168,10 @@ class GiftApi {
     ApiWrapper().getApi(url: url).then((result) {
       if (result?.success == true) {
         final timelineGiftData = result!.data['timelineGift']['items'];
-        resultCallback(List<PostGiftModel>.from(timelineGiftData.map((value) {
+        resultCallback(List<PostGiftModel>.from(Safe.list(timelineGiftData).map((value) {
           final postGift = PostGiftModel.fromJson(value);
           return postGift;
-        })), APIMetaData.fromJson(result.data['timelineGift']['_meta']));
+        })), APIMetaData.fromJson(Safe.map(result.data['timelineGift']['_meta'])));
       }
     });
   }

@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/Controller/appConfigurationCubit.dart';
 import 'package:fuodz/E-School/Controller/authCubit.dart';
 import 'package:fuodz/E-School/Controller/noticeBoardCubit.dart';
@@ -69,8 +70,7 @@ class _ParentHomeScreenState extends State<ParentHomeScreen> {
                         end: 20.0, bottom: 20.0),
                     decoration: BoxDecoration(
                       border: Border.all(
-                        color: Theme.of(context)
-                            .scaffoldBackgroundColor
+                        color: Colors.white
                             .withOpacity(0.1),
                       ),
                       shape: BoxShape.circle,
@@ -80,8 +80,7 @@ class _ParentHomeScreenState extends State<ParentHomeScreen> {
                     child: Container(
                       decoration: BoxDecoration(
                         border: Border.all(
-                          color: Theme.of(context)
-                              .scaffoldBackgroundColor
+                          color: Colors.white
                               .withOpacity(0.1),
                         ),
                         shape: BoxShape.circle,
@@ -96,9 +95,7 @@ class _ParentHomeScreenState extends State<ParentHomeScreen> {
                   end: MediaQuery.of(context).size.width * (-0.15),
                   child: Container(
                     decoration: BoxDecoration(
-                      color: Theme.of(context)
-                          .scaffoldBackgroundColor
-                          .withOpacity(0.1),
+                      color: Colors.white12,
                       shape: BoxShape.circle,
                     ),
                     width: MediaQuery.of(context).size.width * (0.4),
@@ -147,8 +144,7 @@ class _ParentHomeScreenState extends State<ParentHomeScreen> {
                                     style: TextStyle(
                                       fontSize: 18.0,
                                       fontWeight: FontWeight.w500,
-                                      color: Theme.of(context)
-                                          .scaffoldBackgroundColor,
+                                      color: Colors.white,
                                     ),
                                   ),
                                   Text(
@@ -160,8 +156,7 @@ class _ParentHomeScreenState extends State<ParentHomeScreen> {
                                     style: TextStyle(
                                       fontSize: 12.0,
                                       fontWeight: FontWeight.w400,
-                                      color: Theme.of(context)
-                                          .scaffoldBackgroundColor,
+                                      color: Colors.white,
                                     ),
                                   )
                                 ],
@@ -172,7 +167,7 @@ class _ParentHomeScreenState extends State<ParentHomeScreen> {
                         const Spacer(),
                         IconButton(
                           iconSize: 20,
-                          color: Theme.of(context).scaffoldBackgroundColor,
+                          color: Colors.white,
                           onPressed: () {
                             Navigator.of(context).pushNamed(Routes.settings);
                             // context.read<AuthCubit>().signOut();
@@ -206,10 +201,7 @@ class _ParentHomeScreenState extends State<ParentHomeScreen> {
               .pushNamed(Routes.studentDetails, arguments: student);
         },
         child: Container(
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.primary,
-            borderRadius: BorderRadius.circular(20),
-          ),
+          decoration: ShapeDecoration(color: Theme.of(context).colorScheme.primary, shape: CutBorder(cut: 16)),
           width: width,
           height: 150,
           child: LayoutBuilder(
@@ -245,7 +237,7 @@ class _ParentHomeScreenState extends State<ParentHomeScreen> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              color: Theme.of(context).scaffoldBackgroundColor,
+                              color: Colors.white,
                               fontWeight: FontWeight.w500,
                               fontSize: 14.0,
                             ),
@@ -256,7 +248,7 @@ class _ParentHomeScreenState extends State<ParentHomeScreen> {
                           Text(
                             "${UiUtils.getTranslatedLabel(context, classKey)} - ${student.classSectionName}",
                             style: TextStyle(
-                              color: Theme.of(context).scaffoldBackgroundColor,
+                              color: Colors.white,
                               fontWeight: FontWeight.w500,
                               fontSize: 10,
                             ),
@@ -275,10 +267,7 @@ class _ParentHomeScreenState extends State<ParentHomeScreen> {
                       decoration: BoxDecoration(
                         boxShadow: [
                           BoxShadow(
-                            color: Theme.of(context)
-                                .colorScheme
-                                .secondary
-                                .withOpacity(0.3),
+                            color: Colors.transparent,
                             offset: const Offset(0, 5),
                             blurRadius: 20,
                           )
@@ -288,7 +277,7 @@ class _ParentHomeScreenState extends State<ParentHomeScreen> {
                       ),
                       child: Icon(
                         Icons.arrow_forward_ios,
-                        color: Theme.of(context).colorScheme.primary,
+                        color: Colors.white,
                         size: 18,
                       ),
                     ),

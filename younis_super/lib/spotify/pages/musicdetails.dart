@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:audio_video_progress_bar/audio_video_progress_bar.dart';
 import 'package:fuodz/constants/ui_data/home_card.dart';
@@ -488,7 +489,7 @@ class _MusicDetailsState extends State<MusicDetails>
                                 thumbRadius: 5.0,
                                 timeLabelPadding: 5.0,
                                 timeLabelType: TimeLabelType.totalTime,
-                                timeLabelTextStyle: GoogleFonts.inter(
+                                timeLabelTextStyle: GoogleFonts.nunito(
                                   fontSize: 12,
                                   fontStyle: FontStyle.normal,
                                   color: white,
@@ -899,16 +900,8 @@ class _MusicDetailsState extends State<MusicDetails>
                               : audioPlayer.pause();
                         }
                         return Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(30),
-                            // border: Border(
-                            //   top: BorderSide(width: 3.0, color: white),
-                            //   bottom: BorderSide(width: 3.0, color: white),
-                            // ),
-                          ),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(30),
-                            child: MyNetworkImage(
+                          decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
+                          child: ClipPath(clipper: const CutCardClipper(cut: 16), child: MyNetworkImage(
                               imgWidth:
                                   MediaQuery.of(context).size.width * 0.35,
                               imgHeight:
@@ -918,8 +911,7 @@ class _MusicDetailsState extends State<MusicDetails>
                                       ?.artUri)
                                   .toString(),
                               fit: BoxFit.fill,
-                            ),
-                          ),
+                            )),
                         );
                       },
                     ),
@@ -969,7 +961,7 @@ class _MusicDetailsState extends State<MusicDetails>
                             thumbRadius: 5.0,
                             timeLabelPadding: 5.0,
                             timeLabelType: TimeLabelType.totalTime,
-                            timeLabelTextStyle: GoogleFonts.inter(
+                            timeLabelTextStyle: GoogleFonts.nunito(
                               fontSize: 12,
                               fontStyle: FontStyle.normal,
                               color: white,
@@ -1146,9 +1138,7 @@ class _MusicDetailsState extends State<MusicDetails>
                     Container(
                       width: MediaQuery.of(context).size.width,
                       height: 55,
-                      decoration: BoxDecoration(
-                          color: colorAccent.withOpacity(0.2),
-                          borderRadius: BorderRadius.circular(30)),
+                      decoration: ShapeDecoration(color: colorAccent.withOpacity(0.2), shape: CutBorder(cut: 16)),
                       margin:
                           const EdgeInsets.only(top: 15, left: 10, right: 10),
                       padding: const EdgeInsets.fromLTRB(0, 5, 0, 5),
@@ -1381,9 +1371,7 @@ class _MusicDetailsState extends State<MusicDetails>
                         height: dynamicPanelHeight,
                         padding: const EdgeInsets.fromLTRB(10, 3, 5, 3),
                         margin: const EdgeInsets.only(right: 8),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(8),
-                          child: MyNetworkImage(
+                        child: ClipPath(clipper: const CutCardClipper(cut: 9), child: MyNetworkImage(
                             imgWidth: MediaQuery.of(context).size.width,
                             imgHeight: MediaQuery.of(context).size.height,
                             imageUrl: ((audioPlayer.sequenceState?.currentSource
@@ -1391,8 +1379,7 @@ class _MusicDetailsState extends State<MusicDetails>
                                     ?.artUri)
                                 .toString(),
                             fit: kIsWeb ? BoxFit.fill : BoxFit.fill,
-                          ),
-                        ),
+                          )),
                       );
                     },
                   ),
@@ -1870,8 +1857,8 @@ class _MusicDetailsState extends State<MusicDetails>
           MyText(
               color: white,
               text:
-                  (audioPlayer.sequenceState?.currentSource?.tag as MediaItem?)
-                      ?.extras?['name'],
+                  Safe.str((audioPlayer.sequenceState?.currentSource?.tag as MediaItem?)
+                      ?.extras?['name']),
               multilanguage: false,
               textalign: TextAlign.left,
               fontsizeNormal: Dimens.textBig,
@@ -1885,8 +1872,8 @@ class _MusicDetailsState extends State<MusicDetails>
           MyText(
               color: white,
               text:
-                  (audioPlayer.sequenceState?.currentSource?.tag as MediaItem?)
-                      ?.extras?['description'],
+                  Safe.str((audioPlayer.sequenceState?.currentSource?.tag as MediaItem?)
+                      ?.extras?['description']),
               multilanguage: false,
               textalign: TextAlign.left,
               fontsizeNormal: Dimens.textMedium,
@@ -1901,8 +1888,8 @@ class _MusicDetailsState extends State<MusicDetails>
               fontsizeWeb: Dimens.textTitle,
               color: white,
               text:
-                  (audioPlayer.sequenceState?.currentSource?.tag as MediaItem?)
-                      ?.extras?['podcasts_name'],
+                  Safe.str((audioPlayer.sequenceState?.currentSource?.tag as MediaItem?)
+                      ?.extras?['podcasts_name']),
               multilanguage: false,
               textalign: TextAlign.left,
               fontsizeNormal: Dimens.textTitle,
@@ -1926,8 +1913,8 @@ class _MusicDetailsState extends State<MusicDetails>
           MyText(
               color: white,
               text:
-                  (audioPlayer.sequenceState?.currentSource?.tag as MediaItem?)
-                      ?.extras?['title'],
+                  Safe.str((audioPlayer.sequenceState?.currentSource?.tag as MediaItem?)
+                      ?.extras?['title']),
               multilanguage: false,
               textalign: TextAlign.left,
               fontsizeNormal: Dimens.textBig,
@@ -1941,8 +1928,8 @@ class _MusicDetailsState extends State<MusicDetails>
           MyText(
               color: white,
               text:
-                  (audioPlayer.sequenceState?.currentSource?.tag as MediaItem?)
-                      ?.extras?['description'],
+                  Safe.str((audioPlayer.sequenceState?.currentSource?.tag as MediaItem?)
+                      ?.extras?['description']),
               multilanguage: false,
               textalign: TextAlign.left,
               fontsizeNormal: Dimens.textMedium,
@@ -1957,9 +1944,9 @@ class _MusicDetailsState extends State<MusicDetails>
                   "playlist"
               ? MyText(
                   color: white,
-                  text: (audioPlayer.sequenceState?.currentSource?.tag
+                  text: Safe.str((audioPlayer.sequenceState?.currentSource?.tag
                           as MediaItem?)
-                      ?.extras?['channel_name'],
+                      ?.extras?['channel_name']),
                   multilanguage: false,
                   textalign: TextAlign.left,
                   fontsizeNormal: Dimens.textMedium,

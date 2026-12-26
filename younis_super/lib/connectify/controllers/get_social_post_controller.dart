@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'package:fuodz/connectify/models/social_post.dart';
 import 'package:fuodz/constants/api.dart';
@@ -236,7 +237,7 @@ class GetSocialPostController extends GetxController {
       if (response.statusCode == 200) {
         var jsonResponse = jsonDecode(response.body);
         comments.clear();
-        comments.addAll(jsonResponse);
+        comments.addAll(Safe.list(jsonResponse));
         print('Comments: $comments');
         update();
       }

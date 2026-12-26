@@ -1,7 +1,8 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 GetLawyerProfileModel getLawyerProfileModelFromJson(String str) =>
-    GetLawyerProfileModel.fromJson(json.decode(str));
+    GetLawyerProfileModel.fromJson(Safe.map(json.decode(str)));
 String getLawyerProfileModelToJson(GetLawyerProfileModel data) =>
     json.encode(data.toJson());
 
@@ -57,7 +58,7 @@ class GetLawyerProfileModel {
   }
 }
 
-Data dataFromJson(String str) => Data.fromJson(json.decode(str));
+Data dataFromJson(String str) => Data.fromJson(Safe.map(json.decode(str)));
 String dataToJson(Data data) => json.encode(data.toJson());
 
 class Data {
@@ -148,7 +149,7 @@ class Data {
     if (json['lawyer_categories'] != null) {
       _lawyerCategories = [];
       json['lawyer_categories'].forEach((v) {
-        _lawyerCategories?.add(LawyerCategories.fromJson(v));
+        _lawyerCategories?.add(LawyerCategories.fromJson(Safe.map(v)));
       });
     }
     _createdAt = json['created_at'];
@@ -301,7 +302,7 @@ class Data {
 }
 
 LawyerCategories lawyerCategoriesFromJson(String str) =>
-    LawyerCategories.fromJson(json.decode(str));
+    LawyerCategories.fromJson(Safe.map(json.decode(str)));
 String lawyerCategoriesToJson(LawyerCategories data) =>
     json.encode(data.toJson());
 
@@ -404,7 +405,7 @@ class LawyerCategories {
 }
 
 LawyerSettings lawyerSettingsFromJson(String str) =>
-    LawyerSettings.fromJson(json.decode(str));
+    LawyerSettings.fromJson(Safe.map(json.decode(str)));
 String lawyerSettingsToJson(LawyerSettings data) => json.encode(data.toJson());
 
 class LawyerSettings {

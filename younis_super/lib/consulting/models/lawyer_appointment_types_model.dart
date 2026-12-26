@@ -1,7 +1,8 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 GetLawyerAppointmentTypesModel getLawyerAppointmentTypesFromJson(String str) =>
-    GetLawyerAppointmentTypesModel.fromJson(json.decode(str));
+    GetLawyerAppointmentTypesModel.fromJson(Safe.map(json.decode(str)));
 String getLawyerAppointmentTypesToJson(GetLawyerAppointmentTypesModel data) =>
     json.encode(data.toJson());
 
@@ -22,7 +23,7 @@ class GetLawyerAppointmentTypesModel {
     if (json['data'] != null) {
       _data = [];
       json['data'].forEach((v) {
-        _data?.add(GetLawyerAppointmentTypesDataModel.fromJson(v));
+        _data?.add(GetLawyerAppointmentTypesDataModel.fromJson(Safe.map(v)));
       });
     }
     _success = json['success'];
@@ -63,7 +64,7 @@ class GetLawyerAppointmentTypesModel {
 }
 
 GetLawyerAppointmentTypesDataModel dataFromJson(String str) =>
-    GetLawyerAppointmentTypesDataModel.fromJson(json.decode(str));
+    GetLawyerAppointmentTypesDataModel.fromJson(Safe.map(json.decode(str)));
 String dataToJson(GetLawyerAppointmentTypesDataModel data) =>
     json.encode(data.toJson());
 

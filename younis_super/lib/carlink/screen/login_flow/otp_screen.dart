@@ -414,8 +414,8 @@
 //           children: [
 //             SizedBox(height: 15,),
 //             Image.asset(Appcontent.accountsucess, height: 96, width: 96),
-//             Text('Account Successfully\nCreated!'.tr, style: TextStyle(fontSize: 24, fontFamily: 'gilroyBold', fontWeight: FontWeight.w700, color: notifire.getwhiteblackcolor), textAlign: TextAlign.center),
-//             Text('Awesome. Your account is\nready to use.'.tr, style: TextStyle(fontSize: 16, fontFamily: 'gilroy Medium', fontWeight: FontWeight.w500, color: greyScale), textAlign: TextAlign.center),
+//             Text('Account Successfully\nCreated!'.tr, style: TextStyle(fontSize: 24, fontFamily: 'Nunito_regular', fontWeight: FontWeight.w700, color: notifire.getwhiteblackcolor), textAlign: TextAlign.center),
+//             Text('Awesome. Your account is\nready to use.'.tr, style: TextStyle(fontSize: 16, fontFamily: 'Nunito_regular', fontWeight: FontWeight.w500, color: greyScale), textAlign: TextAlign.center),
 //             GestButton(
 //               height: 50,
 //               Width: Get.size.width,

@@ -133,7 +133,7 @@
 //                 showCountryFlag: false,
 //                 showDropdownIcon: false,
 //                 initialCountryCode: 'IN',
-//                 dropdownTextStyle: GoogleFonts.montserrat(
+//                 dropdownTextStyle: GoogleFonts.nunito(
 //                   color: white,
 //                   fontSize: 14,
 //                   fontWeight: FontWeight.w500,
@@ -144,7 +144,7 @@
 //                   contentPadding: EdgeInsets.zero,
 //                   isCollapsed: true,
 //                   border: InputBorder.none,
-//                   hintStyle: GoogleFonts.montserrat(
+//                   hintStyle: GoogleFonts.nunito(
 //                     color: otherColor,
 //                     fontSize: 14,
 //                     fontWeight: FontWeight.w500,

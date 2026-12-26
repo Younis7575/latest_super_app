@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/client/models/user.dart';
 
 import '../../model/api_meta_data.dart';
@@ -78,7 +79,7 @@ class ChatApi {
     var url = NetworkConstantsUtil.getChatRooms;
     ApiWrapper().getApi(url: url).then((result) {
       if (result?.success == true) {
-        var room = result!.data['room'] as List<dynamic>;
+        var room = Safe.list(result!.data['room']);
         room = room.toList();
         resultCallback(List<ChatRoomModel>.from(
             room.map((x) => ChatRoomModel.fromJson(x))));
@@ -94,12 +95,12 @@ class ChatApi {
 
     await ApiWrapper().getApi(url: url).then((result) {
       if (result?.success == true) {
-        var room = result!.data['room']['items'] as List<dynamic>;
+        var room = Safe.list(result!.data['room']['items']);
         room = room.toList();
         resultCallback(
             List<ChatRoomModel>.from(
                 room.map((x) => ChatRoomModel.fromJson(x))),
-            APIMetaData.fromJson(result.data['room']['_meta']));
+            APIMetaData.fromJson(Safe.map(result.data['room']['_meta'])));
       }
     });
   }
@@ -132,7 +133,7 @@ class ChatApi {
       if (result?.success == true) {
         var items = result!.data['chatMessage']['items'];
         resultCallback(List<ChatMessageModel>.from(
-            items.map((x) => ChatMessageModel.fromJson(x))));
+            Safe.list(items).map((x) => ChatMessageModel.fromJson(x))));
       }
     });
   }
@@ -150,8 +151,8 @@ class ChatApi {
 
         resultCallback(
             List<CallHistoryModel>.from(
-                items.map((x) => CallHistoryModel.fromJson(x))),
-            APIMetaData.fromJson(result.data['callHistory']['_meta']));
+                Safe.list(items).map((x) => CallHistoryModel.fromJson(x))),
+            APIMetaData.fromJson(Safe.map(result.data['callHistory']['_meta'])));
       }
     });
   }
@@ -165,7 +166,7 @@ class ChatApi {
 
     ApiWrapper().getApi(url: url).then((result) {
       if (result?.success == true) {
-        List items = result!.data['user'];
+        List items = Safe.list(result!.data['user']);
 
         if (items.isEmpty) {
           getRandomOnlineUsers(profileCategoryType,

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/E-School/data/models/subject.dart';
 
 class TimeTableSlot {
@@ -19,13 +20,13 @@ class TimeTableSlot {
   late final String teacherLastName;
 
   TimeTableSlot.fromJson(Map<String, dynamic> json) {
-    startTime = json['start_time'] ?? "";
-    teacherLastName = json['teacher_last_name'] ?? "";
-    endTime = json['end_time'] ?? "";
-    day = json['day'] ?? 0;
-    dayName = json['day_name'] ?? "";
-    subject = Subject.fromJson(Map.from(json['subject'] ?? {}));
-    teacherFirstName = json['teacher_first_name'] ?? "";
+    startTime = Safe.str(json['start_time'] ?? "");
+    teacherLastName = Safe.str(json['teacher_last_name'] ?? "");
+    endTime = Safe.str(json['end_time'] ?? "");
+    day = Safe.integer(json['day'] ?? 0);
+    dayName = Safe.str(json['day_name'] ?? "");
+    subject = Subject.fromJson(Map.from(Safe.map(json['subject'] ?? {})));
+    teacherFirstName = Safe.str(json['teacher_first_name'] ?? "");
   }
 
   Map<String, dynamic> toJson() {

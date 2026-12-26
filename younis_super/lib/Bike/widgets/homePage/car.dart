@@ -49,7 +49,7 @@ Padding buildCar(
                   child: Text(
                     bike.carType ?? '',
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.nunito(
                       color: themeData.secondaryHeaderColor,
                       fontSize: size.width * 0.05,
                       fontWeight: FontWeight.bold,
@@ -59,7 +59,7 @@ Padding buildCar(
                 Text(
                   bike.carName ?? '',
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     color: themeData.secondaryHeaderColor,
                     fontSize: size.width * 0.03,
                     fontWeight: FontWeight.bold,
@@ -69,7 +69,7 @@ Padding buildCar(
                   children: [
                     Text(
                       '${bike.rentPrice}\$',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.nunito(
                         color: themeData.secondaryHeaderColor,
                         fontSize: size.width * 0.06,
                         fontWeight: FontWeight.bold,
@@ -77,7 +77,7 @@ Padding buildCar(
                     ),
                     Text(
                       '/per day',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.nunito(
                         color: themeData.primaryColor.withOpacity(0.8),
                         fontSize: size.width * 0.03,
                         fontWeight: FontWeight.bold,
@@ -93,7 +93,7 @@ Padding buildCar(
                         width: size.width * 0.1,
                         child: Container(
                           decoration: const BoxDecoration(
-                            color: Color(0xff3b22a1),
+                            color: Color(0xFF353C4C),
                             borderRadius: BorderRadius.all(
                               Radius.circular(10),
                             ),

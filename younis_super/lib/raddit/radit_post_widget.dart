@@ -208,15 +208,12 @@ class RaditPostWidget extends StatelessWidget {
                 SizedBox(height: 8),
                 // Post Image (if available)
                 if (post.imageUrl != null && post.imageUrl!.isNotEmpty)
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: Image.network(
+                  ClipPath(clipper: const CutCardClipper(cut: 9), child: Image.network(
                       post.imageUrl!,
                       height: 200,
                       width: double.infinity,
                       fit: BoxFit.cover,
-                    ),
-                  ),
+                    )),
                 SizedBox(height: 16),
                 // Like, Dislike, and Comment Buttons
                 Row(

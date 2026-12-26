@@ -1,3 +1,5 @@
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -272,7 +274,7 @@ class _CallsTabState extends State<CallsTab> with Every {
     final r = await h.get('calls');
     if (!mounted || inCall) return;
     setState(() => rows = Hub.list(r['data']));
-    if (r['incoming'] != null) await open(CallPage(h, Json.from(r['incoming']['person']), video: r['incoming']['video'] == true, incoming: Json.from(r['incoming'])));
+    if (r['incoming'] != null) await open(CallPage(h, Json.from(Safe.map(r['incoming']['person'])), video: r['incoming']['video'] == true, incoming: Json.from(r['incoming'])));
   }
 
   Future<void> open(CallPage page) async {
@@ -502,7 +504,7 @@ class _CallPageState extends State<CallPage> {
                 Text(connected ? 'Connected' : state, style: TextStyle(color: h.faint)),
               ])),
             if (stream != null && widget.video)
-              Positioned(right: 16, top: 60, child: ClipRRect(borderRadius: BorderRadius.circular(16), child: SizedBox(width: 104, height: 150, child: RTCVideoView(mine, mirror: true, objectFit: RTCVideoViewObjectFit.RTCVideoViewObjectFitCover)))),
+              Positioned(right: 16, top: 60, child: ClipPath(clipper: const CutCardClipper(cut: 16), child: SizedBox(width: 104, height: 150, child: RTCVideoView(mine, mirror: true, objectFit: RTCVideoViewObjectFit.RTCVideoViewObjectFitCover)))),
             if (connected) Positioned(left: 20, top: 66, child: Tag('${seconds ~/ 60}:${'${seconds % 60}'.padLeft(2, '0')}', Colors.black54, solid: true)),
             Align(
               alignment: Alignment.bottomCenter,

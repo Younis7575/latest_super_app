@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class AllFavouriteModel {
   UserId? userId;
   int? totalFavorites;
@@ -11,7 +12,7 @@ class AllFavouriteModel {
     if (json['favorites'] != null) {
       favorites = <Favorites>[];
       json['favorites'].forEach((v) {
-        favorites!.add(Favorites.fromJson(v));
+        favorites!.add(Favorites.fromJson(Safe.map(v)));
       });
     }
   }

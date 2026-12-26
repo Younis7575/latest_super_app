@@ -2,10 +2,11 @@
 //
 //     final earncoinmodel = earncoinmodelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 Earncoinmodel earncoinmodelFromJson(String str) =>
-    Earncoinmodel.fromJson(json.decode(str));
+    Earncoinmodel.fromJson(Safe.map(json.decode(str)));
 
 String earncoinmodelToJson(Earncoinmodel data) => json.encode(data.toJson());
 
@@ -28,11 +29,11 @@ class Earncoinmodel {
         status: json["status"],
         message: json["message"],
         spinWheel: List<DailyLogin>.from(
-            json["spin_wheel"].map((x) => DailyLogin.fromJson(x))),
+            Safe.list(json["spin_wheel"]).map((x) => DailyLogin.fromJson(Safe.map(x)))),
         dailyLogin: List<DailyLogin>.from(
-            json["daily_login"].map((x) => DailyLogin.fromJson(x))),
+            Safe.list(json["daily_login"]).map((x) => DailyLogin.fromJson(Safe.map(x)))),
         freeCoin: List<DailyLogin>.from(
-            json["free_coin"].map((x) => DailyLogin.fromJson(x))),
+            Safe.list(json["free_coin"]).map((x) => DailyLogin.fromJson(Safe.map(x)))),
       );
 
   Map<String, dynamic> toJson() => {

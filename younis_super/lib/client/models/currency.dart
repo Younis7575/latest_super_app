@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class Currency {
   int? id;
   String code = "USD";
@@ -8,8 +9,8 @@ class Currency {
   factory Currency.fromJSON(dynamic json) {
     final currency = Currency();
     currency.id = json["id"];
-    currency.code = json["code"];
-    currency.symbol = json["symbol"];
+    currency.code = Safe.str(json["code"]);
+    currency.symbol = Safe.str(json["symbol"]);
     return currency;
   }
 

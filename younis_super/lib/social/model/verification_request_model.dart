@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:intl/intl.dart';
 
 class VerificationRequest {
@@ -20,11 +21,11 @@ class VerificationRequest {
 
   factory VerificationRequest.fromJson(Map<String, dynamic> json) =>
       VerificationRequest(
-        id: json["id"],
-        status: json["status"],
-        userMessage: json["user_message"],
+        id: Safe.integer(json["id"]),
+        status: Safe.integer(json["status"]),
+        userMessage: Safe.str(json["user_message"]),
         adminMessage: json["admin_message"],
-        createdAt: json["created_at"],
+        createdAt: Safe.integer(json["created_at"]),
         updatedAt: json["updated_at"],
       );
 

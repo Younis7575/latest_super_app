@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:get/get.dart';
 import 'package:fuodz/E-School/data/models/resultOnline.dart';
 import 'package:fuodz/E-School/data/repositories/resultRepository.dart';
@@ -37,7 +38,7 @@ class ResultsOnlineController extends GetxController {
         useParentApi: useParentApi,
       );
 
-      results.addAll(result['results']);
+      results.addAll(Safe.listOf<ResultOnline>(result['results']));
       currentPage.value = result['currentPage'] ?? 1;
       totalPage.value = result['totalPage'] ?? 1;
     } catch (e) {
@@ -70,7 +71,7 @@ class ResultsOnlineController extends GetxController {
         page: currentPage.value + 1,
       );
 
-      results.addAll(moreResultsOnline['results']);
+      results.addAll(Safe.listOf<ResultOnline>(moreResultsOnline['results']));
       currentPage.value = moreResultsOnline['currentPage'];
       totalPage.value = moreResultsOnline['totalPage'];
       moreResultsOnlineFetchError.value = false; // Reset error state

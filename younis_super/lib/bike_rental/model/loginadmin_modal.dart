@@ -2,9 +2,10 @@
 //
 //     final adminData = adminDataFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-AdminData adminDataFromJson(String str) => AdminData.fromJson(json.decode(str));
+AdminData adminDataFromJson(String str) => AdminData.fromJson(Safe.map(json.decode(str)));
 
 String adminDataToJson(AdminData data) => json.encode(data.toJson());
 
@@ -24,11 +25,11 @@ class AdminData {
   });
 
   factory AdminData.fromJson(Map<String, dynamic> json) => AdminData(
-    adminLogin: AdminLogin.fromJson(json["AdminLogin"]),
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
-    type: json["type"],
+    adminLogin: AdminLogin.fromJson(Safe.map(json["AdminLogin"])),
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
+    type: Safe.str(json["type"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -54,10 +55,10 @@ class AdminLogin {
   });
 
   factory AdminLogin.fromJson(Map<String, dynamic> json) => AdminLogin(
-    id: json["id"],
-    username: json["username"],
-    password: json["password"],
-    mobile: json["mobile"],
+    id: Safe.str(json["id"]),
+    username: Safe.str(json["username"]),
+    password: Safe.str(json["password"]),
+    mobile: Safe.str(json["mobile"]),
   );
 
   Map<String, dynamic> toJson() => {

@@ -1,4 +1,6 @@
 // ignore_for_file: empty_catches, prefer_typing_uninitialized_variables
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/carlink/utils/light_scaffold.dart';
 import 'dart:convert';
 import 'package:fuodz/carlink/model/mybookhistory_modal.dart';
@@ -106,9 +108,7 @@ class _MyBookScreenState extends State<MyBookScreen> {
               height: 40,
               width: 40,
               padding: const EdgeInsets.all(12),
-              child: Image.asset(Appcontent.back, 
-              // color: notifire.getwhiteblackcolor
-              ),
+              child: Image.asset(Appcontent.back, color: SuperLook.mark),
             ),
           ),
           centerTitle: true,
@@ -121,10 +121,7 @@ class _MyBookScreenState extends State<MyBookScreen> {
             TabBar(
                 indicatorColor: onbordingBlue,
                 padding: const EdgeInsets.all(10),
-                indicator: BoxDecoration(
-                  color: onbordingBlue,
-                  borderRadius: BorderRadius.circular(25),
-                ),
+                indicator: ShapeDecoration(color: SuperLook.raised, shape: CutBorder(cut: 16)),
                 labelColor: Colors.white,
                 // unselectedLabelColor: notifire.getgreycolor,
                 indicatorWeight: 3,
@@ -152,28 +149,20 @@ class _MyBookScreenState extends State<MyBookScreen> {
                             // height: 250,
                             width: Get.size.width,
                             margin: const EdgeInsets.symmetric(vertical: 10),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(20),
-                              // color: notifire.getCarColor,
-                            ),
+                            decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                             child: Column(
                               children: [
                                 Container(
                                   height: 204,
                                   width: Get.width,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(20),
-                                  ),
+                                  decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                                   child: Stack(
                                     children: [
                                       Container(
                                         height: 204,
                                         width: Get.width,
                                         // margin: const EdgeInsets.only(left: 5,right: 5,top: 5),
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(20),
-                                          image: DecorationImage(image: NetworkImage('${Config.imgUrl}${myBookingHistoryModal?.bookHistory[index2].carImg}'), fit: BoxFit.cover),
-                                        ),
+                                        decoration: ShapeDecoration(image: DecorationImage(image: NetworkImage('${Config.imgUrl}${myBookingHistoryModal?.bookHistory[index2].carImg}'), fit: BoxFit.cover), shape: CutBorder(cut: 16)),
                                       ),
                                       Container(
                                         decoration: BoxDecoration(
@@ -252,9 +241,7 @@ class _MyBookScreenState extends State<MyBookScreen> {
                                       const SizedBox(height: 10),
                                       Row(
                                         children: [
-                                          Image.asset(Appcontent.location, height: 20,width: 20,
-                                          // color: notifire.getwhiteblackcolor
-                                          ),
+                                          Image.asset(Appcontent.location, color: SuperLook.mark, height: 20, width: 20),
                                           const SizedBox(width: 8),
                                           Text(myBookingHistoryModal!.bookHistory[index2].cityTitle, style:  TextStyle(fontFamily: FontFamily.europaBold, 
                                           // color: notifire.getwhiteblackcolor,
@@ -264,9 +251,7 @@ class _MyBookScreenState extends State<MyBookScreen> {
                                       const SizedBox(height: 10),
                                       Row(
                                         children: [
-                                          Image.asset(Appcontent.calender, height: 20,width: 20,
-                                          // color: notifire.getwhiteblackcolor
-                                          ),
+                                          Image.asset(Appcontent.calender, color: SuperLook.mark, height: 20, width: 20),
                                           const SizedBox(width: 8),
                                           Expanded(child: Text("${myBookingHistoryModal!.bookHistory[index2].pickupDate.toString().split(" ").first} - ${DateFormat('hh:mm a').format(DateTime.parse('${myBookingHistoryModal!.bookHistory[index2].pickupDate.toString().split(" ").first} ${myBookingHistoryModal!.bookHistory[index2].pickupTime}'))} To ${myBookingHistoryModal!.bookHistory[index2].returnDate.toString().split(" ").first} - ${DateFormat('hh:mm a').format(DateTime.parse('${myBookingHistoryModal!.bookHistory[index2].returnDate.toString().split(" ").first} ${myBookingHistoryModal!.bookHistory[index2].returnTime}'))}", style: TextStyle(fontSize: 13,fontFamily: FontFamily.europaBold, 
                                           // color: notifire.getwhiteblackcolor
@@ -300,28 +285,20 @@ class _MyBookScreenState extends State<MyBookScreen> {
                             // height: 250,
                             width: Get.size.width,
                             margin: const EdgeInsets.symmetric(vertical: 10),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(20),
-                              // color: notifire.getCarColor,
-                            ),
+                            decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                             child: Column(
                               children: [
                                 Container(
                                   height: 204,
                                   width: Get.width,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(20),
-                                  ),
+                                  decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                                   child: Stack(
                                     children: [
                                       Container(
                                         height: 204,
                                         width: Get.width,
                                         // margin: const EdgeInsets.only(left: 5,right: 5,top: 5),
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(20),
-                                          image: DecorationImage(image: NetworkImage('${Config.imgUrl}${myBookingHistoryModal1?.bookHistory[index2].carImg}'), fit: BoxFit.cover),
-                                        ),
+                                        decoration: ShapeDecoration(image: DecorationImage(image: NetworkImage('${Config.imgUrl}${myBookingHistoryModal1?.bookHistory[index2].carImg}'), fit: BoxFit.cover), shape: CutBorder(cut: 16)),
                                       ),
                                       Container(
                                         decoration: BoxDecoration(
@@ -400,9 +377,7 @@ class _MyBookScreenState extends State<MyBookScreen> {
                                       const SizedBox(height: 10),
                                       Row(
                                         children: [
-                                          Image.asset(Appcontent.location, height: 20,width: 20,
-                                          // color: notifire.getwhiteblackcolor
-                                          ),
+                                          Image.asset(Appcontent.location, color: SuperLook.mark, height: 20, width: 20),
                                           const SizedBox(width: 8),
                                           Text(myBookingHistoryModal1!.bookHistory[index2].cityTitle, style:  TextStyle(fontFamily: FontFamily.europaBold,
                                           //  color: notifire.getwhiteblackcolor,
@@ -412,9 +387,7 @@ class _MyBookScreenState extends State<MyBookScreen> {
                                       const SizedBox(height: 10),
                                       Row(
                                         children: [
-                                          Image.asset(Appcontent.calender, height: 20,width: 20,
-                                          // color: notifire.getwhiteblackcolor
-                                          ),
+                                          Image.asset(Appcontent.calender, color: SuperLook.mark, height: 20, width: 20),
                                           const SizedBox(width: 8),
                                           Expanded(child: Text("${myBookingHistoryModal1!.bookHistory[index2].pickupDate.toString().split(" ").first} - ${DateFormat('hh:mm a').format(DateTime.parse('${myBookingHistoryModal1!.bookHistory[index2].pickupDate.toString().split(" ").first} ${myBookingHistoryModal1!.bookHistory[index2].pickupTime}'))} To ${myBookingHistoryModal1!.bookHistory[index2].returnDate.toString().split(" ").first} - ${DateFormat('hh:mm a').format(DateTime.parse('${myBookingHistoryModal1!.bookHistory[index2].returnDate.toString().split(" ").first} ${myBookingHistoryModal1!.bookHistory[index2].returnTime}'))}", style: TextStyle(fontSize: 13,fontFamily: FontFamily.europaBold, 
                                           // color: notifire.getwhiteblackcolor

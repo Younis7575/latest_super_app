@@ -1,9 +1,10 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 import 'package:fuodz/vendor/models/product.dart';
 import 'package:fuodz/vendor/models/vendor.dart';
 
-Coupon couponFromJson(String str) => Coupon.fromJson(json.decode(str));
+Coupon couponFromJson(String str) => Coupon.fromJson(Safe.map(json.decode(str)));
 
 String couponToJson(Coupon data) => json.encode(data.toJson());
 
@@ -39,26 +40,26 @@ class Coupon {
   List<Vendor> vendors;
 
   factory Coupon.fromJson(Map<String, dynamic> json) => Coupon(
-        id: json["id"] == null ? null : json["id"],
-        code: json["code"] == null ? null : json["code"],
-        description: json["description"] == null ? null : json["description"],
+        id: Safe.integer(json["id"] == null ? null : json["id"]),
+        code: Safe.str(json["code"] == null ? null : json["code"]),
+        description: Safe.str(json["description"] == null ? null : json["description"]),
         discount: double.tryParse(json["discount"].toString()) ?? 0,
-        percentage: json["percentage"] == null ? null : json["percentage"],
+        percentage: Safe.integer(json["percentage"] == null ? null : json["percentage"]),
         expiresOn: json["expires_on"] == null
             ? null
             : DateTime.parse(json["expires_on"]),
-        times: json["times"],
-        isActive: json["is_active"] == null ? null : json["is_active"],
-        createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
-        formattedExpiresOn: json["formatted_expires_on"],
+        times: Safe.integer(json["times"]),
+        isActive: Safe.integer(json["is_active"] == null ? null : json["is_active"]),
+        createdAt: Safe.date(Safe.str(json["created_at"])),
+        updatedAt: Safe.date(Safe.str(json["updated_at"])),
+        formattedExpiresOn: Safe.str(json["formatted_expires_on"]),
         products: json["products"] == null
             ? []
             : List<Product>.from(
-                json["products"].map((x) => Product.fromJson(x))),
+                json["products"].map((x) => Product.fromJson(Safe.map(x)))),
         vendors: json["vendors"] == null
             ? []
-            : List<Vendor>.from(json["vendors"].map((x) => Vendor.fromJson(x))),
+            : List<Vendor>.from(json["vendors"].map((x) => Vendor.fromJson(Safe.map(x)))),
       );
 
   Map<String, dynamic> toJson() => {

@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/streaming/common/common_ui.dart';
 import 'package:get/get.dart';
@@ -54,10 +55,7 @@ class _HomeBuyServicesListWidgetState extends State<HomeBuyServicesListWidget> {
                               child: Container(
                                 padding:
                                     EdgeInsets.fromLTRB(8.0, 8.0, 8.0, 8.0),
-                                decoration: BoxDecoration(
-                                    border: Border.all(
-                                        color: AppColors.primaryColor),
-                                    borderRadius: BorderRadius.circular(18)),
+                                decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: AppColors.primaryColor), cut: 16)),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [

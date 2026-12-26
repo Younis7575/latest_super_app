@@ -56,7 +56,7 @@ class CustomAppBar extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: UiUtils.screenTitleFontSize,
-                      color: Theme.of(context).scaffoldBackgroundColor,
+                      color: Colors.white,
                     ),
                   ),
                 ),
@@ -71,7 +71,7 @@ class CustomAppBar extends StatelessWidget {
                     subTitle ?? "",
                     style: TextStyle(
                       fontSize: UiUtils.screenSubTitleFontSize,
-                      color: Theme.of(context).scaffoldBackgroundColor,
+                      color: Colors.white,
                     ),
                   ),
                 ),

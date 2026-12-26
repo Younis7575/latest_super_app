@@ -48,7 +48,7 @@ class StoriesOverview extends StatelessWidget {
             backgroundColor: PaintColor.appBarColor,
             title: Text('Stories Overview',style: TextStyle(color: PaintColor.textColor),),
           ),
-          // floatingActionButton: FloatingActionButton(
+          // floatingActionButton: FloatingActionButton(heroTag: null,
           //   shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
           //   onPressed: () {
           //     Get.to(() => StoreStoryView());
@@ -56,7 +56,7 @@ class StoriesOverview extends StatelessWidget {
           //   child: Icon(Icons.add),
           //   backgroundColor: PaintColor.bgColor,
           // ),
-          floatingActionButton: FloatingActionButton(
+          floatingActionButton: FloatingActionButton(heroTag: null,
             onPressed: () {
               Get.to(() => StoreStoryView());
             },

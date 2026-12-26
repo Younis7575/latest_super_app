@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/hub/hub.dart';
 import 'package:fuodz/hub/orders.dart';
 import 'package:fuodz/hub/personal.dart';
@@ -64,7 +65,7 @@ class WalletTab extends StatelessWidget {
         return ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 90), children: [
           Container(
             padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(26), gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [h.color, Color.lerp(h.color, h.accent, .55)!])),
+            decoration: const ShapeDecoration(color: SuperLook.bar, shape: SuperLook.cardShape),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const Text('Free to spend', style: TextStyle(color: Colors.white70)),
               Text(h.money(h.balance), style: const TextStyle(color: Colors.white, fontSize: 38, fontWeight: FontWeight.w900)),

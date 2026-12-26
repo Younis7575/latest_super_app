@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'package:fuodz/client/models/user.dart';
 import 'package:fuodz/services/auth.service.dart';
@@ -22,13 +23,13 @@ class ChatRoomMember {
 
   factory ChatRoomMember.fromJson(Map<String, dynamic> jsonData) =>
       ChatRoomMember(
-          id: jsonData["id"],
-          roomId: jsonData["room_id"],
-          userId: jsonData["user_id"],
-          isAdmin: jsonData["is_admin"],
-          userDetail: User.fromJson(jsonData['user'] is String
+          id: Safe.integer(jsonData["id"]),
+          roomId: Safe.integer(jsonData["room_id"]),
+          userId: Safe.integer(jsonData["user_id"]),
+          isAdmin: Safe.integer(jsonData["is_admin"]),
+          userDetail: User.fromJson(Safe.map(jsonData['user'] is String
               ? json.decode(jsonData['user'])
-              : jsonData['user']));
+              : jsonData['user'])));
 
   Map<String, dynamic> toJson() => {
         "id": id,
@@ -86,32 +87,32 @@ class ChatRoomModel {
   });
 
   factory ChatRoomModel.fromJson(dynamic jsonData) => ChatRoomModel(
-      id: jsonData['id'],
+      id: Safe.integer(jsonData['id']),
       lastMessageId: jsonData['last_message_id'],
       name: jsonData['title'] ?? 'No Group name added',
-      status: jsonData['status'],
+      status: Safe.integer(jsonData['status']),
       createdAt:
-          jsonData['created_at'] ?? DateTime.now().millisecondsSinceEpoch,
+          Safe.integer(jsonData['created_at'] ?? DateTime.now().millisecondsSinceEpoch),
       updatedAt: jsonData['updated_at'],
-      createdBy: jsonData['created_by'],
+      createdBy: Safe.integer(jsonData['created_by']),
       isOnline: jsonData['is_chat_user_online'] == 1,
       isGroupChat: jsonData['type'] != 1,
-      type: jsonData['type'],
+      type: Safe.integer(jsonData['type']),
       image: jsonData['imageUrl'],
       description: jsonData['description'],
-      groupAccess: jsonData['chat_access_group'] ?? 1,
-      chatGroupOwner: User.fromJson(jsonData['createdByUser'] is String
+      groupAccess: Safe.integer(jsonData['chat_access_group'] ?? 1),
+      chatGroupOwner: User.fromJson(Safe.map(jsonData['createdByUser'] is String
           ? json.decode(jsonData['createdByUser'])
-          : jsonData['createdByUser']),
+          : jsonData['createdByUser'])),
       roomMembers: jsonData['chatRoomUser'] != null
           ? jsonData['chatRoomUser'] is String
-              ? (json.decode(jsonData['chatRoomUser']) as List<dynamic>)
+              ? (Safe.list(json.decode(jsonData['chatRoomUser'])))
                   .map((e) =>
-                      ChatRoomMember.fromJson(e is String ? json.decode(e) : e))
+                      ChatRoomMember.fromJson(Safe.map(e is String ? json.decode(e) : e)))
                   .toList()
               : (jsonData['chatRoomUser'] as List<dynamic>)
                   .map((e) =>
-                      ChatRoomMember.fromJson(e is String ? json.decode(e) : e))
+                      ChatRoomMember.fromJson(Safe.map(e is String ? json.decode(e) : e)))
                   .toList()
           : [],
       lastMessage: jsonData['lastMessage'] == null

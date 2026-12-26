@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/streaming/screen/shimmer_screen/shimmer_screen.dart';
 import 'package:fuodz/streaming/utils/font_res.dart';
@@ -34,9 +35,7 @@ class HomeShimmer extends StatelessWidget {
               child: ShimmerScreen.circular(
                 height: 10,
                 width: index == 0 ? 20 : 10,
-                shapeBorder: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
+                shapeBorder: CutBorder(cut: 9),
               ),
             );
           }),
@@ -77,9 +76,7 @@ class HomeShimmer extends StatelessWidget {
                   ShimmerScreen.rectangular(
                     height: 62,
                     width: 150,
-                    shapeBorder: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
+                    shapeBorder: CutBorder(cut: 9),
                   ),
                 ],
               );
@@ -106,8 +103,7 @@ class HomeShimmer extends StatelessWidget {
               ShimmerScreen.rectangular(
                 height: 180,
                 width: MediaQuery.of(context).size.width / 1.2,
-                shapeBorder: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10)),
+                shapeBorder: CutBorder(cut: 9),
               ),
             ],
           ),

@@ -1,7 +1,8 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 GetAgoraTokenModel getAgoraTokenModelFromJson(String str) =>
-    GetAgoraTokenModel.fromJson(json.decode(str));
+    GetAgoraTokenModel.fromJson(Safe.map(json.decode(str)));
 String getAgoraTokenModelToJson(GetAgoraTokenModel data) =>
     json.encode(data.toJson());
 

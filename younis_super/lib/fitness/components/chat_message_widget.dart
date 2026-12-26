@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/client/models/address.dart';
 import 'package:fuodz/client/models/coordinates.dart';
 import 'package:fuodz/client/models/address.dart';
@@ -65,7 +66,7 @@ class ChatMessageWidget extends StatelessWidget {
                     padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                     margin: EdgeInsets.only(top: 2, bottom: 4.0, left: 0, right: (500 * 0.14).toDouble()),
                     decoration: boxDecorationDefault(
-                      color: primaryColor,
+                      color: SuperLook.raised,
                       boxShadow: defaultBoxShadow(blurRadius: 0, shadowColor: Colors.transparent),
                       borderRadius: radiusOnly(topLeft: 16, bottomRight: 16, topRight: 16),
                     ),

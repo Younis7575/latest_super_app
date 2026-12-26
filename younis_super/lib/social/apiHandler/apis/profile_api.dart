@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:developer';
 import 'dart:typed_data';
 import 'package:fuodz/client/models/user.dart';
@@ -66,7 +67,7 @@ class ProfileApi {
         url: url,
         param: {"country_code": countryCode, "phone": phone}).then((result) {
       if (result?.success == true) {
-        resultCallback(result!.data['verify_token']);
+        resultCallback(Safe.str(result!.data['verify_token']));
       }
     });
   }
@@ -214,7 +215,7 @@ class ProfileApi {
         var items = result!.data['verification']['items'];
 
         resultCallback(List<VerificationRequest>.from(
-            items.map((x) => VerificationRequest.fromJson(x))));
+            Safe.list(items).map((x) => VerificationRequest.fromJson(x))));
       }
     });
   }

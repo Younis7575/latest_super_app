@@ -1,4 +1,5 @@
 
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/spotify/pages/musicdetails.dart';
 import 'package:fuodz/spotify/spotify_controller/musicdetail_controler.dart';
 import 'package:fuodz/spotify/spotify_controller/seall_controler.dart';
@@ -485,17 +486,13 @@ Widget buildItem() {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    clipBehavior: Clip.antiAliasWithSaveLayer,
-                    child: MyNetworkImage(
+                  ClipPath(clipper: const CutCardClipper(cut: 9), clipBehavior: Clip.antiAliasWithSaveLayer, child: MyNetworkImage(
                       imageUrl:
                           sectionDataList?[index].landscapeImg.toString() ?? "",
                       fit: BoxFit.fill,
                       imgHeight: Dimens.imgheightcontempory,
                       imgWidth: Dimens.imgwidthcontempory,
-                    ),
-                  ),
+                    )),
                   const SizedBox(
                     height: 5,
                   ),

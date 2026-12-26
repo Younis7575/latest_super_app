@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
@@ -106,9 +107,7 @@ class SearchAppBarState extends State<SearchAppBar> {
             : SizedBox(
                 height: 40,
                 child: Center(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: TextField(
+                  child: ClipPath(clipper: const CutCardClipper(cut: 9), child: TextField(
                       textAlignVertical: TextAlignVertical.center,
                       autofocus: _sheetProvider.initialExtent ==
                           SheetProvider.maxExtent,
@@ -136,8 +135,7 @@ class SearchAppBarState extends State<SearchAppBar> {
                         disabledBorder: InputBorder.none,
                       ),
                       autocorrect: false,
-                    ),
-                  ),
+                    )),
                 ),
               ),
       ],

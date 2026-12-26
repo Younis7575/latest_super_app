@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 // // To parse this JSON data, do
 // //
 // //     final vendorType = vendorTypeFromJson(jsonString);
@@ -29,7 +30,7 @@
 //   String logo;
 
 //   factory VendorType.fromJson(Map<String, dynamic> json) => VendorType(
-//         id: json["id"].toString().toInt(),
+//         id: Safe.integer(json["id"]),
 //         name: json["name"] == null ? null : json["name"],
 //         description: json["description"] == null ? null : json["description"],
 //         slug: json["slug"] == null ? null : json["slug"],

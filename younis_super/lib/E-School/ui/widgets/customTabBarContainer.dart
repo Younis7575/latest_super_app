@@ -43,7 +43,7 @@ class CustomTabBarContainer extends StatelessWidget {
               fontWeight: FontWeight.w600,
               color: isSelected
                   ? Theme.of(context).colorScheme.onBackground
-                  : Theme.of(context).scaffoldBackgroundColor,
+                  : Colors.white,
             ),
             child: Text(
               UiUtils.getTranslatedLabel(context, titleKey),

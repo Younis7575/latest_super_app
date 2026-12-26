@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 // import 'package:flutter_downloader/flutter_downloader.dart';
 
 class DownloadVideoModel {
@@ -78,7 +79,7 @@ class DownloadVideoModel {
         landscapeImg: json["landscapeImg"],
         thumbnailImg: json["thumbnailImg"],
         session: List<SessionItem>.from(
-            json["session"].map((x) => SessionItem.fromJson(x)) ?? []),
+            Safe.list(json["session"]).map((x) => SessionItem.fromJson(Safe.map(x)))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -146,7 +147,7 @@ class SessionItem {
         rentPrice: json["rent_price"],
         isBuy: json["is_buy"],
         episode: List<EpisodeItem>.from(
-            json["episode"]?.map((x) => EpisodeItem.fromJson(x)) ?? []),
+            Safe.list(json["episode"]?.map((x) => EpisodeItem.fromJson(Safe.map(x))) ?? [])),
       );
 
   Map<String, dynamic> toJson() => {

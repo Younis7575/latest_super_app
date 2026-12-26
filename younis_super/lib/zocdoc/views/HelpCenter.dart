@@ -68,7 +68,7 @@ class _HelpCenterState extends State<HelpCenter> {
               ),
               Text(
                 HELP_CENTER,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w600, color: WHITE, fontSize: 22),
               )
             ],

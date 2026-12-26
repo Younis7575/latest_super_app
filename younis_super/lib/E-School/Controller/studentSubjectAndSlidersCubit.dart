@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/E-School/data/models/electiveSubject.dart';
 import 'package:fuodz/E-School/data/models/sliderDetails.dart';
 import 'package:fuodz/E-School/data/models/subject.dart';
@@ -52,8 +53,8 @@ class StudentSubjectsAndSlidersController extends GetxController {
 
       state.value = StudentSubjectsAndSlidersFetchSuccess(
         doesClassHaveElectiveSubjects: subjects['doesClassHaveElectiveSubjects'],
-        coreSubjects: subjects['coreSubjects'],
-        electiveSubjects: subjects['electiveSubjects'],
+        coreSubjects: Safe.listOf<Subject>(subjects['coreSubjects']),
+        electiveSubjects: Safe.listOf<Subject>(subjects['electiveSubjects']),
         sliders: sliders,
       );
     } catch (e) {

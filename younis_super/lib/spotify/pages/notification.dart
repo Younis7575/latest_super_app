@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:expandable_text/expandable_text.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -141,9 +142,7 @@ class NotificationsState extends State<Notifications> {
                 margin: const EdgeInsets.fromLTRB(0, 0, 0, 10),
                 alignment: Alignment.center,
                 padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(5),
-                ),
+                decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -279,10 +278,7 @@ class NotificationsState extends State<Notifications> {
                       ),
                     ),
                     const SizedBox(width: 10),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(5),
-                      child:
-                          notificationcontroler.notificationList[index].type ==
+                    ClipPath(clipper: const CutCardClipper(cut: 9), child: notificationcontroler.notificationList[index].type ==
                                   1
                               ? const SizedBox.shrink()
                               : MyNetworkImage(
@@ -291,8 +287,7 @@ class NotificationsState extends State<Notifications> {
                                   imageUrl: notificationcontroler
                                       .notificationList[index].contentImage
                                       .toString(),
-                                  fit: BoxFit.fill),
-                    ),
+                                  fit: BoxFit.fill)),
                   ],
                 ),
               );
@@ -318,9 +313,7 @@ class NotificationsState extends State<Notifications> {
           margin: const EdgeInsets.fromLTRB(0, 0, 0, 10),
           alignment: Alignment.center,
           padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(5),
-          ),
+          decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,

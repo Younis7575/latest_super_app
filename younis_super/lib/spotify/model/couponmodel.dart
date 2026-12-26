@@ -1,10 +1,11 @@
 // To parse this JSON data, do
 // final couponModel = couponModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 CouponModel couponModelFromJson(String str) =>
-    CouponModel.fromJson(json.decode(str));
+    CouponModel.fromJson(Safe.map(json.decode(str)));
 
 String couponModelToJson(CouponModel data) => json.encode(data.toJson());
 
@@ -22,7 +23,7 @@ class CouponModel {
   factory CouponModel.fromJson(Map<String, dynamic> json) => CouponModel(
         status: json["status"],
         message: json["message"],
-        result: Result.fromJson(json["result"] ?? {}),
+        result: Result.fromJson(Safe.map(json["result"] ?? {})),
       );
 
   Map<String, dynamic> toJson() => {

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/constants/app_colors.dart';
@@ -193,8 +194,8 @@ class _MyTicketState extends State<MyTicket> {
                                                                     .center,
                                                             children: <Widget>[
                                                               Text(
-                                                                tickets
-                                                                    .chair[ind],
+                                                                Safe.str(tickets
+                                                                    .chair[ind]),
                                                                 style:TextStyle(color:  Theme.of(context).textTheme.bodyMedium!.color),
                                                               ),
                                                             ],

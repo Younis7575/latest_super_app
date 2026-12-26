@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class SocialPost {
   List<PostData>? data;
 
@@ -5,11 +6,12 @@ class SocialPost {
 
   SocialPost.fromJson(Map<String, dynamic> json) {
     // The reels list comes in pages, the posts list does not.
-    final list = json['data'] is Map ? json['data']['data'] : json['data'];
+    final dynamic raw = json['data'];
+    final list = raw is Map ? raw['data'] : raw;
     if (list != null) {
       data = <PostData>[];
       list.forEach((v) {
-        data!.add(new PostData.fromJson(v));
+        data!.add(new PostData.fromJson(Safe.map(v)));
       });
     }
   }

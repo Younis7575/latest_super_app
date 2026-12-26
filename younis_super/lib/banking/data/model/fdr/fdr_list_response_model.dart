@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import '../auth/registration_response_model.dart';
 
 class FdrListResponseModel {
@@ -82,7 +83,7 @@ class Fdr {
     if (json['data'] != null) {
       _data = [];
       json['data'].forEach((v) {
-        _data?.add(FdrListData.fromJson(v));
+        _data?.add(FdrListData.fromJson(Safe.map(v)));
       });
     }
     _nextPageUrl = json['next_page_url'];

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/constants/api.dart';
 import 'package:fuodz/client/models/api_response.dart';
 import 'package:fuodz/client/models/category.dart';
@@ -181,7 +182,7 @@ class ProductRequest extends HttpService {
 
     final apiResponse = ApiResponse.fromResponse(apiResult);
     if (apiResponse.allGood) {
-      return ((apiResponse.body as Map)["products"] as List)
+      return (Safe.list((apiResponse.body as Map)["products"]))
           .map((jsonObject) => Product.fromJson(jsonObject))
           .toList();
     }

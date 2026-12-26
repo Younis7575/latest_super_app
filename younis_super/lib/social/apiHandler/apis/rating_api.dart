@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import '../../helper/imports/common_import.dart';
 import '../../model/api_meta_data.dart';
 import '../../model/rating_model.dart';
@@ -38,8 +39,8 @@ class RatingApi {
       if (result?.success == true) {
         var items = result!.data['rating']['items'];
         resultCallback(
-            List<RatingModel>.from(items.map((x) => RatingModel.fromJson(x))),
-            APIMetaData.fromJson(result.data['rating']['_meta']));
+            List<RatingModel>.from(Safe.list(items).map((x) => RatingModel.fromJson(x))),
+            APIMetaData.fromJson(Safe.map(result.data['rating']['_meta'])));
       }
     });
   }

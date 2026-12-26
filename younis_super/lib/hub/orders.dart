@@ -1,3 +1,5 @@
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -66,7 +68,7 @@ class OrderRow extends StatelessWidget {
             Text('${e['title']}${e['qty'] > 1 ? '  x${e['qty']}' : ''}', style: const TextStyle(fontWeight: FontWeight.w700)),
             Text(from == null ? dayTime(at(e['created_at'])!) : dayTime(from), style: TextStyle(fontSize: 12.5, color: h.faint)),
             const SizedBox(height: 5),
-            Tag(statusText(h, e, sells: sells), statusColor(h, e['status'])),
+            Tag(statusText(h, e, sells: sells), statusColor(h, Safe.str(e['status']))),
           ])),
           if (Hub.number(e['amount']) > 0) Text(h.money(e['amount']), style: const TextStyle(fontWeight: FontWeight.w800)),
         ]));
@@ -205,7 +207,7 @@ class _OrderPageState extends State<OrderPage> {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
                 Expanded(child: Text('${e['title']}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800))),
-                Tag(statusText(h, e, sells: widget.sells), statusColor(h, e['status'])),
+                Tag(statusText(h, e, sells: widget.sells), statusColor(h, Safe.str(e['status']))),
               ]),
               const SizedBox(height: 10),
               for (final l in Hub.list(d['lines'])) Line(h, '${l['qty']} x ${l['title']}${l['options'] is Map && (l['options'] as Map).isNotEmpty ? ' (${(l['options'] as Map).values.join(', ')})' : ''}', h.money(Hub.number(l['price']) * l['qty'])),
@@ -227,7 +229,7 @@ class _OrderPageState extends State<OrderPage> {
             ListTile(
                 contentPadding: EdgeInsets.zero,
                 dense: true,
-                leading: Icon(Icons.circle, size: 12, color: statusColor(h, s['status'])),
+                leading: Icon(Icons.circle, size: 12, color: statusColor(h, Safe.str(s['status']))),
                 title: Text(statusText(h, {...e, 'status': s['status'], 'status_label': '${s['status']}'.replaceFirstMapped(RegExp('^.'), (m) => m[0]!.toUpperCase())}, sells: widget.sells)),
                 trailing: Text('${s['at']}', style: TextStyle(color: h.faint))),
         ],
@@ -265,10 +267,10 @@ class AccountTab extends StatelessWidget {
         Widget page(String title, Widget body) => Scaffold(appBar: AppBar(title: Text(title)), body: body);
         return ListView(padding: const EdgeInsets.all(16), children: [
           Box(h,
-              color: h.strong,
+              color: h.color,
               pad: 20,
               child: DefaultTextStyle.merge(
-                style: TextStyle(color: Hub.on(h.strong)),
+                style: TextStyle(color: h.text),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('${m['name']}', style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800)),
                   Text([m['phone'], m['city']].where((x) => x != null && '$x'.isNotEmpty).join('  ')),
@@ -455,10 +457,7 @@ class _ItemEditorState extends State<ItemEditor> {
               final f = await pickPhoto();
               if (f != null && mounted) setState(() => photo = f);
             },
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(18),
-              child: photo != null ? Image.file(photo!, height: 170, width: double.infinity, fit: BoxFit.cover) : Pic(h, widget.item?['photo'], w: double.infinity, height: 170, icon: Icons.add_a_photo_outlined),
-            ),
+            child: ClipPath(clipper: const CutCardClipper(cut: 16), child: photo != null ? Image.file(photo!, height: 170, width: double.infinity, fit: BoxFit.cover) : Pic(h, widget.item?['photo'], w: double.infinity, height: 170, icon: Icons.add_a_photo_outlined)),
           ),
           const SizedBox(height: 14),
           field('title', k == 'job' ? 'Job title' : 'Title', must: true),

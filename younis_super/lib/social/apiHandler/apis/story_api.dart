@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:ui';
 import 'package:fuodz/social/apiHandler/api_wrapper.dart';
 import '../../model/api_meta_data.dart';
@@ -28,7 +29,7 @@ class StoryApi {
       if (result?.success == true) {
         var items = result!.data['story']['items'];
         resultCallback(List<StoryMediaModel>.from(
-            items.map((x) => StoryMediaModel.fromJson(x))));
+            Safe.list(items).map((x) => StoryMediaModel.fromJson(x))));
       }
     });
   }
@@ -41,7 +42,7 @@ class StoryApi {
       if (result?.success == true) {
         var items = result!.data['story'];
         resultCallback(
-            List<StoryModel>.from(items.map((x) => StoryModel.fromJson(x))));
+            List<StoryModel>.from(Safe.list(items).map((x) => StoryModel.fromJson(x))));
       }
     });
   }
@@ -55,7 +56,7 @@ class StoryApi {
         var items = result!.data['story']['items'];
 
         resultCallback(List<StoryMediaModel>.from(
-            items.map((x) => StoryMediaModel.fromJson(x))));
+            Safe.list(items).map((x) => StoryMediaModel.fromJson(x))));
 
         return;
       }
@@ -90,8 +91,8 @@ class StoryApi {
         var items = result!.data['story-view']['items'];
         resultCallback(
             List<StoryViewerModel>.from(
-                items.map((x) => StoryViewerModel.fromJson(x))),
-            APIMetaData.fromJson(result.data['story-view']['_meta']));
+                Safe.list(items).map((x) => StoryViewerModel.fromJson(x))),
+            APIMetaData.fromJson(Safe.map(result.data['story-view']['_meta'])));
       }
     });
   }

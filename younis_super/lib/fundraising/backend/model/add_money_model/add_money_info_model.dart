@@ -2,10 +2,11 @@
 //
 //     final addMoneyInfoModel = addMoneyInfoModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 AddMoneyInfoModel addMoneyInfoModelFromJson(String str) =>
-    AddMoneyInfoModel.fromJson(json.decode(str));
+    AddMoneyInfoModel.fromJson(Safe.map(json.decode(str)));
 
 String addMoneyInfoModelToJson(AddMoneyInfoModel data) =>
     json.encode(data.toJson());
@@ -21,8 +22,8 @@ class AddMoneyInfoModel {
 
   factory AddMoneyInfoModel.fromJson(Map<String, dynamic> json) =>
       AddMoneyInfoModel(
-        message: Message.fromJson(json["message"]),
-        data: Data.fromJson(json["data"]),
+        message: Message.fromJson(Safe.map(json["message"])),
+        data: Data.fromJson(Safe.map(json["data"])),
       );
 
   Map<String, dynamic> toJson() => {
@@ -53,16 +54,16 @@ class Data {
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-        baseCurr: json["base_curr"],
-        baseCurrRate: json["base_curr_rate"],
-        defaultImage: json["default_image"],
-        imagePath: json["image_path"],
-        userWallet: UserWallet.fromJson(json["userWallet"]),
+        baseCurr: Safe.str(json["base_curr"]),
+        baseCurrRate: Safe.integer(json["base_curr_rate"]),
+        defaultImage: Safe.str(json["default_image"]),
+        imagePath: Safe.str(json["image_path"]),
+        userWallet: UserWallet.fromJson(Safe.map(json["userWallet"])),
         gateways: List<Gateway>.from(
-            json["gateways"].map((x) => Gateway.fromJson(x))),
+            Safe.list(json["gateways"]).map((x) => Gateway.fromJson(Safe.map(x)))),
         transactions: List<Transaction>.from(
-            json["transactions"].map((x) => Transaction.fromJson(x))),
-        topHistory: TopHistory.fromJson(json["top_history"]),
+            Safe.list(json["transactions"]).map((x) => Transaction.fromJson(Safe.map(x)))),
+        topHistory: TopHistory.fromJson(Safe.map(json["top_history"])),
       );
 
   Map<String, dynamic> toJson() => {
@@ -101,17 +102,17 @@ class Gateway {
   });
 
   factory Gateway.fromJson(Map<String, dynamic> json) => Gateway(
-        id: json["id"],
-        image: json["image"],
-        slug: json["slug"],
-        code: json["code"],
-        type: json["type"],
-        alias: json["alias"],
+        id: Safe.integer(json["id"]),
+        image: Safe.str(json["image"]),
+        slug: Safe.str(json["slug"]),
+        code: Safe.integer(json["code"]),
+        type: Safe.str(json["type"]),
+        alias: Safe.str(json["alias"]),
         supportedCurrencies:
-            List<String>.from(json["supported_currencies"].map((x) => x)),
-        status: json["status"],
+            List<String>.from(Safe.list(json["supported_currencies"]).map((x) => x)),
+        status: Safe.integer(json["status"]),
         currencies: List<Currency>.from(
-            json["currencies"].map((x) => Currency.fromJson(x))),
+            Safe.list(json["currencies"]).map((x) => Currency.fromJson(Safe.map(x)))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -164,20 +165,20 @@ class Currency {
   });
 
   factory Currency.fromJson(Map<String, dynamic> json) => Currency(
-        id: json["id"],
-        paymentGatewayId: json["payment_gateway_id"],
-        type: json["type"],
-        name: json["name"],
-        alias: json["alias"],
-        currencyCode: json["currency_code"],
-        currencySymbol: json["currency_symbol"],
+        id: Safe.integer(json["id"]),
+        paymentGatewayId: Safe.integer(json["payment_gateway_id"]),
+        type: Safe.str(json["type"]),
+        name: Safe.str(json["name"]),
+        alias: Safe.str(json["alias"]),
+        currencyCode: Safe.str(json["currency_code"]),
+        currencySymbol: Safe.str(json["currency_symbol"]),
         image: json["image"],
-        minLimit: json["min_limit"],
-        maxLimit: json["max_limit"],
-        percentCharge: json["percent_charge"],
-        fixedCharge: json["fixed_charge"],
-        rate: json["rate"]?.toDouble(),
-        createdAt: DateTime.parse(json["created_at"]),
+        minLimit: Safe.integer(json["min_limit"]),
+        maxLimit: Safe.integer(json["max_limit"]),
+        percentCharge: Safe.integer(json["percent_charge"]),
+        fixedCharge: Safe.integer(json["fixed_charge"]),
+        rate: Safe.dbl(json["rate"]?.toDouble()),
+        createdAt: Safe.date(Safe.str(json["created_at"])),
         updatedAt: json["updated_at"],
       );
 
@@ -212,9 +213,9 @@ class TopHistory {
   });
 
   factory TopHistory.fromJson(Map<String, dynamic> json) => TopHistory(
-        balance: json["balance"],
-        allTimeRisede: json["all_time_risede"],
-        donationAmount: json["donation_amount"],
+        balance: Safe.str(json["balance"]),
+        allTimeRisede: Safe.str(json["all_time_risede"]),
+        donationAmount: Safe.str(json["donation_amount"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -256,19 +257,19 @@ class Transaction {
   });
 
   factory Transaction.fromJson(Map<String, dynamic> json) => Transaction(
-        id: json["id"],
-        trx: json["trx"],
-        gatewayName: json["gateway_name"],
-        transactinType: json["transactin_type"],
-        requestAmount: json["request_amount"],
-        payable: json["payable"],
-        exchangeRate: json["exchange_rate"],
-        totalCharge: json["total_charge"],
-        currentBalance: json["current_balance"],
-        status: json["status"],
-        dateTime: DateTime.parse(json["date_time"]),
-        statusInfo: StatusInfo.fromJson(json["status_info"]),
-        rejectionReason: json["rejection_reason"],
+        id: Safe.integer(json["id"]),
+        trx: Safe.str(json["trx"]),
+        gatewayName: Safe.str(json["gateway_name"]),
+        transactinType: Safe.str(json["transactin_type"]),
+        requestAmount: Safe.str(json["request_amount"]),
+        payable: Safe.str(json["payable"]),
+        exchangeRate: Safe.str(json["exchange_rate"]),
+        totalCharge: Safe.str(json["total_charge"]),
+        currentBalance: Safe.str(json["current_balance"]),
+        status: Safe.str(json["status"]),
+        dateTime: Safe.date(Safe.str(json["date_time"])),
+        statusInfo: StatusInfo.fromJson(Safe.map(json["status_info"])),
+        rejectionReason: Safe.str(json["rejection_reason"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -302,10 +303,10 @@ class StatusInfo {
   });
 
   factory StatusInfo.fromJson(Map<String, dynamic> json) => StatusInfo(
-        success: json["success"],
-        pending: json["pending"],
-        hold: json["hold"],
-        rejected: json["rejected"],
+        success: Safe.integer(json["success"]),
+        pending: Safe.integer(json["pending"]),
+        hold: Safe.integer(json["hold"]),
+        rejected: Safe.integer(json["rejected"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -326,8 +327,8 @@ class UserWallet {
   });
 
   factory UserWallet.fromJson(Map<String, dynamic> json) => UserWallet(
-        balance: json["balance"],
-        currency: json["currency"],
+        balance: Safe.integer(json["balance"]),
+        currency: Safe.str(json["currency"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -344,7 +345,7 @@ class Message {
   });
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
-        success: List<String>.from(json["success"].map((x) => x)),
+        success: List<String>.from(Safe.list(json["success"]).map((x) => x)),
       );
 
   Map<String, dynamic> toJson() => {

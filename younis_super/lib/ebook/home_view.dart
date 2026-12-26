@@ -70,15 +70,12 @@ class EbookHomeScreen extends StatelessWidget {
                         Expanded(
                           child: Padding(
                             padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(6),
-                              child: Image.network(
+                            child: ClipPath(clipper: const CutCardClipper(cut: 9), child: Image.network(
                                 controller.bookCategory.value.data![index].photo ?? "",
                                 width: double.infinity,
                                 fit: BoxFit.cover,
                                 errorBuilder: (_, __, ___) => const Icon(Icons.menu_book_outlined, size: 40),
-                              ),
-                            ),
+                              )),
                           ),
                         ),
                         SizedBox(height: 8),

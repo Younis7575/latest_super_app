@@ -2,13 +2,14 @@
 //
 //     final taxiOrder = taxiOrderFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'package:fuodz/driver/models/currency.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:intl/intl.dart';
 import 'package:supercharged/supercharged.dart';
 
-TaxiOrder taxiOrderFromJson(String str) => TaxiOrder.fromJson(json.decode(str));
+TaxiOrder taxiOrderFromJson(String str) => TaxiOrder.fromJson(Safe.map(json.decode(str)));
 
 String taxiOrderToJson(TaxiOrder data) => json.encode(data.toJson());
 
@@ -42,17 +43,17 @@ class TaxiOrder {
   Currency? currency;
 
   factory TaxiOrder.fromJson(Map<String, dynamic> json) => TaxiOrder(
-        id: json["id"].toString().toInt()!,
-        orderId: json["order_id"].toString().toInt()!,
-        vehicleTypeId: json["vehicle_type_id"].toString().toInt()!,
-        pickupLatitude: json["pickup_latitude"],
-        pickupLongitude: json["pickup_longitude"],
-        pickupAddress: json["pickup_address"],
-        dropoffLatitude: json["dropoff_latitude"],
-        dropoffLongitude: json["dropoff_longitude"],
-        dropoffAddress: json["dropoff_address"],
-        createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
+        id: Safe.integer(json["id"]),
+        orderId: Safe.integer(json["order_id"]),
+        vehicleTypeId: Safe.integer(json["vehicle_type_id"]),
+        pickupLatitude: Safe.str(json["pickup_latitude"]),
+        pickupLongitude: Safe.str(json["pickup_longitude"]),
+        pickupAddress: Safe.str(json["pickup_address"]),
+        dropoffLatitude: Safe.str(json["dropoff_latitude"]),
+        dropoffLongitude: Safe.str(json["dropoff_longitude"]),
+        dropoffAddress: Safe.str(json["dropoff_address"]),
+        createdAt: Safe.date(Safe.str(json["created_at"])),
+        updatedAt: Safe.date(Safe.str(json["updated_at"])),
         currency: json["currency"] != null
             ? Currency.fromJSON(json["currency"])
             : null,

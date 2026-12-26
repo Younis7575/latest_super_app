@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class WithdrawMethodModel {
   WithdrawMethodModel({
       String? pageTitle, 
@@ -13,7 +14,7 @@ class WithdrawMethodModel {
     if (json['gateways'] != null) {
       _gateways = [];
       json['gateways'].forEach((v) {
-        _gateways?.add(Gateways.fromJson(v));
+        _gateways?.add(Gateways.fromJson(Safe.map(v)));
       });
     }
     _success = json['success'];

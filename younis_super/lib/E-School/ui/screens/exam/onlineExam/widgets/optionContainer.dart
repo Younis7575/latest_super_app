@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/ui/screens/exam/onlineExam/models/answerOption.dart';
 import 'package:fuodz/E-School/utils/labelKeys.dart';
 import 'package:fuodz/E-School/utils/uiUtils.dart';
@@ -48,7 +49,7 @@ class _OptionContainerState extends State<OptionContainer>
   late TextSpan textSpan = TextSpan(
     text: widget.answerOption.option,
     style: TextStyle(
-      color: Theme.of(context).colorScheme.primary,
+      color: Colors.white,
       height: 1.0,
       fontSize: 16.0,
     ),
@@ -82,7 +83,7 @@ class _OptionContainerState extends State<OptionContainer>
       return Theme.of(context).colorScheme.onPrimary;
     }
 
-    return Theme.of(context).scaffoldBackgroundColor;
+    return Colors.white;
   }
 
   /// The chosen options; 0 stands for "nothing yet".
@@ -105,7 +106,7 @@ class _OptionContainerState extends State<OptionContainer>
       UiUtils.showCustomSnackBar(
         context: context,
         errorMessage: UiUtils.getTranslatedLabel(context, examMultipleAnsKey),
-        backgroundColor: UiUtils.getColorScheme(context).primary,
+        backgroundColor: Colors.white,
         delayDuration: const Duration(seconds: 5),
       );
       return;
@@ -135,9 +136,7 @@ class _OptionContainerState extends State<OptionContainer>
         margin: EdgeInsets.only(top: widget.constraints.maxHeight * (0.015)),
         height: widget.constraints.maxHeight * heightPercentage,
         width: optionWidth,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(15.0),
-          child: Stack(
+        child: ClipPath(clipper: const CutCardClipper(cut: 16), child: Stack(
             alignment: Alignment.center,
             children: [
               Container(
@@ -145,13 +144,7 @@ class _OptionContainerState extends State<OptionContainer>
                   horizontal: 15.0,
                   vertical: calculateMaxLines() > 2 ? 7.50 : 0,
                 ),
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: Theme.of(context).colorScheme.onSecondary,
-                  ),
-                  borderRadius: BorderRadius.circular(15),
-                  color: _buildOptionBackgroundColor(),
-                ),
+                decoration: ShapeDecoration(color: _buildOptionBackgroundColor(), shape: CutBorder(side: BorderSide(color: Theme.of(context).colorScheme.onSecondary), cut: 16)),
                 alignment: AlignmentDirectional.centerStart,
                 child: widget.quizType == 1
                     ? TeXView(
@@ -166,7 +159,7 @@ class _OptionContainerState extends State<OptionContainer>
                           id: widget.answerOption.id!.toString(),
                         ),
                         style: TeXViewStyle(
-                          contentColor: Theme.of(context).colorScheme.primary,
+                          contentColor: Colors.white,
                           backgroundColor: _buildOptionBackgroundColor(),
                           sizeUnit: TeXViewSizeUnit.pixels,
                           textAlign: TeXViewTextAlign.left,
@@ -183,8 +176,7 @@ class _OptionContainerState extends State<OptionContainer>
                       ),
               ),
             ],
-          ),
-        ),
+          )),
       ),
     );
   }
@@ -194,7 +186,7 @@ class _OptionContainerState extends State<OptionContainer>
     textSpan = TextSpan(
       text: widget.answerOption.option,
       style: TextStyle(
-        color: Theme.of(context).colorScheme.primary,
+        color: Colors.white,
         height: 1.0,
         fontSize: 16.0,
       ),

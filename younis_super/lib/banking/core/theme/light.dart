@@ -5,7 +5,7 @@ import '../utils/my_color.dart';
 import '../utils/style.dart';
 
 ThemeData light = ThemeData(
-    fontFamily: 'Inter',
+    fontFamily: 'Nunito_regular',
     primaryColor: MyColor.lPrimaryColor,
     brightness: Brightness.dark,
     scaffoldBackgroundColor: MyColor.colorGrey.withOpacity(0.3),

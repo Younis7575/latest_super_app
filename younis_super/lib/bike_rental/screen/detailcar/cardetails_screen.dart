@@ -1,4 +1,6 @@
 // ignore_for_file: prefer_const_literals_to_create_immutables, prefer_const_constructors, sort_child_properties_last, avoid_unnecessary_containers, unused_field, sized_box_for_whitespace, camel_case_types, empty_catches, unnecessary_null_comparison, prefer_typing_uninitialized_variables
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:convert';
 import 'package:fuodz/bike_rental/model/carinfo_modal.dart';
 import 'package:fuodz/bike_rental/model/review_modal.dart';
@@ -178,7 +180,7 @@ class _CarDetailsScreenState extends State<CarDetailsScreen> {
                 height: 50,
                 Width: 160,
                 margin: EdgeInsets.all(8),
-                buttoncolor: onbordingBlue,
+                buttoncolor: SuperLook.raised,
                 buttontext: "Book Now".tr,
                 style: TextStyle(
                   fontFamily: FontFamily.europaBold,
@@ -289,10 +291,7 @@ class _CarDetailsScreenState extends State<CarDetailsScreen> {
             Container(
               margin: EdgeInsets.symmetric(vertical: 15),
               padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-              decoration: BoxDecoration(
-                border: Border.all(color:  PaintColor.tranColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
+              decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color:  PaintColor.tranColor), cut: 9)),
               child: Column(
                 children: [
                   carTypeList(title: 'Car Number'.tr, brand: info.carinfo.carNumber),
@@ -326,12 +325,8 @@ class _CarDetailsScreenState extends State<CarDetailsScreen> {
             Container(
               height: 200,
               margin: const EdgeInsets.symmetric(vertical: 15),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(15),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(15),
-                child: GoogleMap(
+              decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
+              child: ClipPath(clipper: const CutCardClipper(cut: 16), child: GoogleMap(
                   markers: markers,
                   gestureRecognizers: {
                     Factory<OneSequenceGestureRecognizer>(() => EagerGestureRecognizer())
@@ -347,8 +342,7 @@ class _CarDetailsScreenState extends State<CarDetailsScreen> {
                       mapController = controller;
                     });
                   },
-                ),
-              ),
+                )),
             ),
           ],
         ),
@@ -389,10 +383,7 @@ class _CarDetailsScreenState extends State<CarDetailsScreen> {
                           Container(
                             height: 40,
                               width: 40,
-                              decoration: BoxDecoration(
-                                color: Colors.grey.withOpacity(0.10),
-                                borderRadius: BorderRadius.circular(10),
-                              ),
+                              decoration: ShapeDecoration(color: Colors.grey.withOpacity(0.10), shape: CutBorder(cut: 9)),
                               child: Image.network("${Config.imgUrl}${info.carinfo.facilityImg.toString().split(",").elementAt(index)}"),
                           ),
                           SizedBox(width: 15),
@@ -470,10 +461,7 @@ class _CarDetailsScreenState extends State<CarDetailsScreen> {
                     width: Get.width,
                     padding: EdgeInsets.symmetric(vertical: 10,horizontal: 10),
                     margin: EdgeInsets.only(bottom: 10),
-                    decoration: BoxDecoration(
-                      color:  PaintColor.tranColor,
-                      borderRadius: BorderRadius.circular(15),
-                    ),
+                    decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 16)),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -517,10 +505,7 @@ class _CarDetailsScreenState extends State<CarDetailsScreen> {
       width: 145,
       margin: EdgeInsets.symmetric(horizontal: 10),
       padding: EdgeInsets.symmetric(horizontal: 13),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color:  PaintColor.tranColor, width: 1),
-      ),
+      decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color:  PaintColor.tranColor, width: 1), cut: 9)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.center,
@@ -529,10 +514,7 @@ class _CarDetailsScreenState extends State<CarDetailsScreen> {
               height: 40,
               width: 40,
               padding: EdgeInsets.all(5),
-              decoration: BoxDecoration(
-                color:  PaintColor.tranColor,
-                borderRadius: BorderRadius.circular(5),
-              ),
+              decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
               child: Image.asset(image, color:   PaintColor.textColor)),
           SizedBox(height: 10),
           Text(title, style: TextStyle(fontFamily: FontFamily.europaWoff, fontSize: 11, color:   PaintColor.textColor)),

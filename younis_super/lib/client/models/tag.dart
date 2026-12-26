@@ -1,7 +1,8 @@
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-Tag tagFromJson(String str) => Tag.fromJson(json.decode(str));
+Tag tagFromJson(String str) => Tag.fromJson(Safe.map(json.decode(str)));
 
 String tagToJson(Tag data) => json.encode(data.toJson());
 
@@ -17,8 +18,8 @@ class Tag {
   int? inOrder;
 
   factory Tag.fromJson(Map<String, dynamic> json) => Tag(
-        id: json["id"],
-        name: json["name"],
+        id: Safe.integer(json["id"]),
+        name: Safe.str(json["name"]),
         inOrder: json["in_order"],
       );
 

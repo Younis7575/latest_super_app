@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'package:dartx/dartx.dart';
 import 'package:fuodz/client/extensions/dynamic.dart';
@@ -8,7 +9,7 @@ import 'package:fuodz/client/models/vendor.dart';
 import 'package:fuodz/client/models/option_group.dart';
 
 
-Product productFromJson(String str) => Product.fromJson(json.decode(str));
+Product productFromJson(String str) => Product.fromJson(Safe.map(json.decode(str)));
 
 String productToJson(Product data) => json.encode(data.toJson());
 
@@ -85,11 +86,11 @@ class Product {
 
   factory Product.fromJson(Map<String, dynamic> json) {
     return Product(
-      id: json["id"],
+      id: Safe.integer(json["id"]),
       name: json["name"].toString(),
       barcode: json["barcode"].toString(),
-      description: json["description"] == null ? "" : json["description"],
-      price: double.parse(json["price"].toString()),
+      description: Safe.str(json["description"] == null ? "" : json["description"]),
+      price: Safe.dbl(json["price"].toString()),
       discountPrice: json["discount_price"] == null
           ? 0.00
           : double.parse(json["discount_price"].toString()),
@@ -103,7 +104,7 @@ class Product {
       plusOption: json["plus_option"] == null
           ? 0
           : int.parse(json["plus_option"].toString()),
-      isFavourite: json["is_favourite"] ?? false,
+      isFavourite: Safe.flag(json["is_favourite"] ?? false),
       deliverable: json["deliverable"] == null
           ? 0
           : int.parse(json["deliverable"].toString()),
@@ -112,19 +113,19 @@ class Product {
       isActive: json["is_active"] == null
           ? 0
           : int.parse(json["is_active"].toString()),
-      vendorId: int.parse(json["vendor_id"].toString()),
+      vendorId: Safe.integer(json["vendor_id"].toString()),
       categoryId: json["category_id"],
-      photo: json["photo"],
-      vendor: Vendor.fromJson(json["vendor"]),
+      photo: Safe.str(json["photo"]),
+      vendor: Vendor.fromJson(Safe.map(json["vendor"])),
       optionGroups: json["option_groups"] == null
           ? []
           : List<OptionGroup>.from(
-              json["option_groups"].map((x) => OptionGroup.fromJson(x)),
+              json["option_groups"].map((x) => OptionGroup.fromJson(Safe.map(x))),
             ),
       digitalFiles: json["digital_files"] == null
           ? null
           : List<DigitalFile>.from(
-              json["digital_files"].map((x) => DigitalFile.fromJson(x)),
+              json["digital_files"].map((x) => DigitalFile.fromJson(Safe.map(x))),
             ),
 
       // photos
@@ -148,10 +149,10 @@ class Product {
           ? 0
           : int.parse(json["reviews_count"].toString()),
       ageRestricted:
-          json["age_restricted"] == null ? false : json["age_restricted"],
+          Safe.flag(json["age_restricted"] == null ? false : json["age_restricted"]),
       tags: json["tags"] == null
           ? []
-          : List<Tag>.from(json["tags"].map((x) => Tag.fromJson(x))),
+          : List<Tag>.from(json["tags"].map((x) => Tag.fromJson(Safe.map(x)))),
       //
       token: json["token"],
     );

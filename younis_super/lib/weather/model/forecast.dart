@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class Condition {
   String? text;
   String? icon;
@@ -74,7 +75,7 @@ class Forecast {
     if (json['forecastday'] != null) {
       forecastday = new List<Forecastday>.empty(growable: true);
       json['forecastday'].forEach((v) {
-        forecastday!.add(new Forecastday.fromJson(v));
+        forecastday!.add(new Forecastday.fromJson(Safe.map(v)));
       });
     }
   }
@@ -105,7 +106,7 @@ class Forecastday {
     if (json['hour'] != null) {
       hour = new List<Hour>.empty(growable: true);
       json['hour'].forEach((v) {
-        hour!.add(new Hour.fromJson(v));
+        hour!.add(new Hour.fromJson(Safe.map(v)));
       });
     }
   }

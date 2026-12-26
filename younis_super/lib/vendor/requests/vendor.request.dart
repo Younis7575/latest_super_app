@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -41,7 +42,7 @@ class VendorRequest extends HttpService {
     final apiResult = await get(VendorApi.myVendors);
     final apiResponse = ApiResponse.fromResponse(apiResult);
     if (apiResponse.allGood) {
-      return (apiResponse.body as List)
+      return (Safe.list(apiResponse.body))
           .map(
             (e) => Vendor.fromJson(e),
           )

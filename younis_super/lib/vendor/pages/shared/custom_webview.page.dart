@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:developer';
 import 'dart:io';
 
@@ -110,7 +111,7 @@ class _CustomWebviewPageState extends State<CustomWebviewPage> {
         }
 
         bool closePage = args[1] ?? true;
-        String url = args[0];
+        String url = Safe.str(args[0]);
         if (closePage) {
           this.closePage();
         }

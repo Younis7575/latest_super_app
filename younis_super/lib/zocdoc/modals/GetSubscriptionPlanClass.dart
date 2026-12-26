@@ -2,9 +2,10 @@
 //
 //     final getSubscriptionPlanClass = getSubscriptionPlanClassFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-GetSubscriptionPlanClass getSubscriptionPlanClassFromJson(String str) => GetSubscriptionPlanClass.fromJson(json.decode(str));
+GetSubscriptionPlanClass getSubscriptionPlanClassFromJson(String str) => GetSubscriptionPlanClass.fromJson(Safe.map(json.decode(str)));
 
 String getSubscriptionPlanClassToJson(GetSubscriptionPlanClass data) => json.encode(data.toJson());
 
@@ -22,7 +23,7 @@ class GetSubscriptionPlanClass {
   factory GetSubscriptionPlanClass.fromJson(Map<String, dynamic> json) => GetSubscriptionPlanClass(
     status: json["status"],
     msg: json["msg"],
-    data: Data.fromJson(json["data"]),
+    data: Data.fromJson(Safe.map(json["data"])),
   );
 
   Map<String, dynamic> toJson() => {
@@ -42,7 +43,7 @@ class Data {
   String? currency;
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-    data: List<Datum>.from(json["data"].map((x) => Datum.fromJson(x))),
+    data: List<Datum>.from(Safe.list(json["data"]).map((x) => Datum.fromJson(Safe.map(x)))),
     currency: json["currency"],
   );
 
@@ -71,8 +72,8 @@ class Datum {
     id: json["id"],
     month: json["month"],
     price: json["price"],
-    createdAt: DateTime.parse(json["created_at"]),
-    updatedAt: DateTime.parse(json["updated_at"]),
+    createdAt: Safe.date(Safe.str(json["created_at"])),
+    updatedAt: Safe.date(Safe.str(json["updated_at"])),
   );
 
   Map<String, dynamic> toJson() => {

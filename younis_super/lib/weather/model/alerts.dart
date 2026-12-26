@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class Alerts {
   List<Alert>? alert;
 
@@ -7,7 +8,7 @@ class Alerts {
     if (json['alert'] != null) {
       alert = new List<Alert>.empty(growable: true);
       json['alert'].forEach((v) {
-        alert!.add(new Alert.fromJson(v));
+        alert!.add(new Alert.fromJson(Safe.map(v)));
       });
     }
   }

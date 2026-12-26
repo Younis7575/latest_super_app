@@ -1,4 +1,7 @@
 // ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables, sort_child_properties_last, prefer_typing_uninitialized_variables, non_constant_identifier_names, empty_catches, avoid_print
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/carlink/utils/light_scaffold.dart';
 import 'dart:convert';
 import 'package:fuodz/carlink/model/favorite_modal.dart';
@@ -160,10 +163,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                                            Container(
                                              height: 80,
                                              width: 100,
-                                             decoration: BoxDecoration(
-                                                 borderRadius: BorderRadius.circular(10),
-                                                 image: DecorationImage(image: NetworkImage('${Config.imgUrl}${favo?.featureCar[index].carImg.toString().split("\$;").elementAt(0)}'), fit: BoxFit.cover)
-                                             ),
+                                             decoration: ShapeDecoration(image: DecorationImage(image: NetworkImage('${Config.imgUrl}${favo?.featureCar[index].carImg.toString().split("\$;").elementAt(0)}'), fit: BoxFit.cover), shape: CutBorder(cut: 9)),
                                            ),
                                            SizedBox(width: 10,),
                                            Column(
@@ -211,13 +211,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                                              ),
                                              SizedBox(width: 10),
                                              Expanded(
-                                               child: ElevatedButton(
-                                                 style: ElevatedButton.styleFrom(
-                                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(50)),
-                                                     fixedSize: Size(Get.width, 50),
-                                                     backgroundColor: onbordingBlue
-                                                 ),
-                                                   onPressed: () {
+                                               child: ElevatedButton(style: SuperLook.button.copyWith(fixedSize: WidgetStatePropertyAll(Size(Get.width, 50))), onPressed: () {
 
                                                      favorite(userId['id'], favo?.featureCar[index].id).then((value) {
                                                        if(value['ResponseCode'] == '200') {
@@ -226,14 +220,12 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                                                            isLike = !isLike;
                                                          });
                                                          Get.back();
-                                                         Fluttertoast.showToast(msg: value['ResponseMsg']);
+                                                         Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                                                        } else {
-                                                         Fluttertoast.showToast(msg: value['ResponseMsg']);
+                                                         Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                                                        }
                                                      });
-                                                   },
-                                                   child: Text('Yes, Remove'.tr,style: TextStyle(color: Colors.white,fontFamily: FontFamily.europaBold),),
-                                               ),
+                                                   }, child: Text('Yes, Remove'.tr,style: TextStyle(color: Colors.white,fontFamily: FontFamily.europaBold),)),
                                              ),
                                            ],
                                          ),
@@ -253,10 +245,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                                 Container(
                                   height: 204,
                                   width: Get.width,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(20),
-                                    image: DecorationImage(image: NetworkImage('${Config.imgUrl}${favo?.featureCar[index].carImg.toString().split("\$;").elementAt(0)}'), fit: BoxFit.cover)
-                                  ),
+                                  decoration: ShapeDecoration(image: DecorationImage(image: NetworkImage('${Config.imgUrl}${favo?.featureCar[index].carImg.toString().split("\$;").elementAt(0)}'), fit: BoxFit.cover), shape: CutBorder(cut: 16)),
                                   child: Stack(
                                     children: [
                                       Container(
@@ -284,13 +273,8 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                                         right: 10,
                                         child: Container(
                                           height: 30,
-                                          child: ClipRRect(
-                                            borderRadius: BorderRadius.circular(20),
-                                            child: blurRating(rating: favo!.featureCar[index].carRating, color: Colors.white, context: context),
-                                          ),
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(15),
-                                          ),
+                                          child: ClipPath(clipper: const CutCardClipper(cut: 16), child: blurRating(rating: favo!.featureCar[index].carRating, color: Colors.white, context: context)),
+                                          decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                                         ),
                                       ),
                                       Positioned(
@@ -326,10 +310,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                                 ),
                               ],
                             ),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(20),
-                              // color: notifire.getCarColor,
-                            ),
+                            decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                           ),
                         ) : 
                         carRecomendationShimmer();
@@ -357,9 +338,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
     return Row(
       children: [
         SizedBox(width: 10),
-        Image.asset(image, height: 20, width: 20, 
-        // color: notifire.getwhiteblackcolor
-        ),
+        Image.asset(image, color: SuperLook.mark, height: 20, width: 20),
         SizedBox(width: 4),
         Text(title?? '', style: TextStyle(fontFamily: FontFamily.europaWoff, 
         // color: notifire.getwhiteblackcolor, 

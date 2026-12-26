@@ -56,7 +56,7 @@ class MyBetScreenView extends GetView<MyBetScreenController> {
                       width: Get.width,
                       padding: const EdgeInsets.all(20.0),
                       decoration:
-                          BoxDecoration(color: Theme.of(context).primaryColor),
+                          BoxDecoration(color: PaintColor.appBarColor),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,14 +64,14 @@ class MyBetScreenView extends GetView<MyBetScreenController> {
                           InkWell(
                             onTap: () => homeLogic.currentIndex(0),
                             child: Icon(Icons.arrow_back,
-                                color: AppColor.shimmerBaseColor),
+                                color: Colors.white),
                           ),
                           Text(
                             'My Bet',
                             style: TextStyle(
-                                color: AppColor.shimmerBaseColor, fontSize: 18),
+                                color: Colors.white, fontSize: 18),
                           ),
-                          Icon(Icons.search, color: AppColor.shimmerBaseColor),
+                          Icon(Icons.search, color: Colors.white),
                         ],
                       ),
                     ),
@@ -82,7 +82,7 @@ class MyBetScreenView extends GetView<MyBetScreenController> {
                       color: Theme.of(context).cardColor,
                       child: TabBar(
                           indicator: BoxDecoration(
-                            color: Theme.of(context).primaryColor,
+                            color: PaintColor.appBarColor,
                           ),
                           indicatorSize: TabBarIndicatorSize.tab,
                           unselectedLabelColor: Theme.of(context).primaryColor,

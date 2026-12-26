@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 import 'all_lawyers_model.dart';
@@ -7,7 +8,7 @@ import 'all_lawyers_model.dart';
 /// errors : null
 
 GetAllFeaturedLawyersModel getAllFeaturedLawyersModelFromJson(String str) =>
-    GetAllFeaturedLawyersModel.fromJson(json.decode(str));
+    GetAllFeaturedLawyersModel.fromJson(Safe.map(json.decode(str)));
 String getAllFeaturedLawyersModelToJson(GetAllFeaturedLawyersModel data) =>
     json.encode(data.toJson());
 
@@ -28,7 +29,7 @@ class GetAllFeaturedLawyersModel {
     if (json['data'] != null) {
       _data = [];
       json['data'].forEach((v) {
-        _data?.add(LawyerModel.fromJson(v));
+        _data?.add(LawyerModel.fromJson(Safe.map(v)));
       });
     }
     _success = json['success'];
@@ -95,7 +96,7 @@ class GetAllFeaturedLawyersModel {
 /// updated_at : "2023-04-04T16:08:10.000000Z"
 
 GetAllFeaturedLawyersDataModel dataFromJson(String str) =>
-    GetAllFeaturedLawyersDataModel.fromJson(json.decode(str));
+    GetAllFeaturedLawyersDataModel.fromJson(Safe.map(json.decode(str)));
 String dataToJson(GetAllFeaturedLawyersDataModel data) =>
     json.encode(data.toJson());
 
@@ -188,7 +189,7 @@ class GetAllFeaturedLawyersDataModel {
     if (json['lawyer_categories'] != null) {
       _lawyerCategories = [];
       json['lawyer_categories'].forEach((v) {
-        _lawyerCategories?.add(LawyerCategories.fromJson(v));
+        _lawyerCategories?.add(LawyerCategories.fromJson(Safe.map(v)));
       });
     }
     _createdAt = json['created_at'];
@@ -352,7 +353,7 @@ class GetAllFeaturedLawyersDataModel {
 /// updated_at : "2023-03-16T11:13:22.000000Z"
 
 LawyerCategories lawyerCategoriesFromJson(String str) =>
-    LawyerCategories.fromJson(json.decode(str));
+    LawyerCategories.fromJson(Safe.map(json.decode(str)));
 String lawyerCategoriesToJson(LawyerCategories data) =>
     json.encode(data.toJson());
 
@@ -469,7 +470,7 @@ class LawyerCategories {
 /// calendly_link : "https://calendly.com/mbilalnaeem5/test"
 
 LawyerSettings lawyerSettingsFromJson(String str) =>
-    LawyerSettings.fromJson(json.decode(str));
+    LawyerSettings.fromJson(Safe.map(json.decode(str)));
 String lawyerSettingsToJson(LawyerSettings data) => json.encode(data.toJson());
 
 class LawyerSettings {

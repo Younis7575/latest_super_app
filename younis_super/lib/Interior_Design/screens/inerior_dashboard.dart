@@ -53,7 +53,7 @@ class _InteriorDashboardScreenState extends State<InteriorDashboardScreen> {
                     TextButton(
                       onPressed: () {},
                       child: Text("View All",
-                          style: TextStyle(color: Colors.yellow)),
+                          style: TextStyle(color: Colors.white)),
                     ),
                   ],
                 ),
@@ -218,15 +218,12 @@ class _InteriorDashboardScreenState extends State<InteriorDashboardScreen> {
                 height: 150,
                 width: 200,
                 clipBehavior: Clip.antiAlias,
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
-                foregroundDecoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  gradient: LinearGradient(
+                decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
+                foregroundDecoration: ShapeDecoration(gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                       colors: [Colors.transparent, Colors.black87],
-                      stops: [0.4, 0.85]),
-                ),
+                      stops: [0.4, 0.85]), shape: CutBorder(cut: 9)),
                 child: InteriorPicture(shop.imageUrl, fit: BoxFit.cover),
               ),
               Positioned(
@@ -338,7 +335,7 @@ class _InteriorDashboardScreenState extends State<InteriorDashboardScreen> {
             ),
             TextButton(
               onPressed: () {},
-              child: Text("View All", style: TextStyle(color: Colors.yellow)),
+              child: Text("View All", style: TextStyle(color: Colors.white)),
             ),
           ],
         ),
@@ -396,7 +393,7 @@ class _InteriorDashboardScreenState extends State<InteriorDashboardScreen> {
                   children: [
                     Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white)),
                     Text(price, style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                    // Text(price, style: TextStyle(color: Colors.yellow)),
+                    // Text(price, style: TextStyle(color: Colors.white)),
                   ],
                 ),
               ),
@@ -442,7 +439,7 @@ class ProductDetailScreen extends StatelessWidget {
             SizedBox(height: 20),
             Text(title, style: TextStyle(color: Colors.white, fontSize: 24)),
             SizedBox(height: 10),
-            Text(price, style: TextStyle(color: Colors.yellow, fontSize: 20)),
+            Text(price, style: TextStyle(color: Colors.white, fontSize: 20)),
             SizedBox(height: 10),
             Text(description,
                 style: TextStyle(color: Colors.grey, fontSize: 16)),

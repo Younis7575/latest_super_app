@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import '../../auth/registration_response_model.dart';
 
 class DepositMethodResponseModel {
@@ -47,7 +48,7 @@ class Data {
     if (json['methods'] != null) {
       _methods = [];
       json['methods'].forEach((v) {
-        _methods?.add(Methods.fromJson(v));
+        _methods?.add(Methods.fromJson(Safe.map(v)));
       });
     }
   }

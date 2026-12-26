@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 /// data : [{"id":1,"name":"Astrology","description":null,"slug":"astrology-1","is_active":1,"is_featured":0,"icon":null,"image":null,"created_at":"2023-03-16T11:13:22.000000Z","updated_at":"2023-03-16T11:13:22.000000Z"}]
@@ -6,7 +7,7 @@ import 'dart:convert';
 /// errors : null
 
 GetAllLawyerCategoriesModel getAllLawyerCategoriesFromJson(String str) =>
-    GetAllLawyerCategoriesModel.fromJson(json.decode(str));
+    GetAllLawyerCategoriesModel.fromJson(Safe.map(json.decode(str)));
 String getAllLawyerCategoriesToJson(GetAllLawyerCategoriesModel data) =>
     json.encode(data.toJson());
 
@@ -27,7 +28,7 @@ class GetAllLawyerCategoriesModel {
     if (json['data'] != null) {
       _data = [];
       json['data'].forEach((v) {
-        _data?.add(GetAllLawyerCategoriesDataModel.fromJson(v));
+        _data?.add(GetAllLawyerCategoriesDataModel.fromJson(Safe.map(v)));
       });
     }
 
@@ -80,7 +81,7 @@ class GetAllLawyerCategoriesModel {
 /// updated_at : "2023-03-16T11:13:22.000000Z"
 
 GetAllLawyerCategoriesDataModel dataFromJson(String str) =>
-    GetAllLawyerCategoriesDataModel.fromJson(json.decode(str));
+    GetAllLawyerCategoriesDataModel.fromJson(Safe.map(json.decode(str)));
 String dataToJson(GetAllLawyerCategoriesDataModel data) =>
     json.encode(data.toJson());
 

@@ -1,7 +1,8 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 PaymentMethod paymentMethodFromJson(String str) =>
-    PaymentMethod.fromJson(json.decode(str));
+    PaymentMethod.fromJson(Safe.map(json.decode(str)));
 
 String paymentMethodToJson(PaymentMethod data) => json.encode(data.toJson());
 
@@ -32,16 +33,16 @@ class PaymentMethod {
 
   factory PaymentMethod.fromJson(Map<String, dynamic> json) {
     return PaymentMethod(
-      id: json["id"],
-      name: json["name"],
-      slug: json["slug"],
+      id: Safe.integer(json["id"]),
+      name: Safe.str(json["name"]),
+      slug: Safe.str(json["slug"]),
       instruction: json["instruction"],
-      isActive: int.parse(json["is_active"].toString()),
-      isCash: int.parse(json["is_cash"].toString()),
-      createdAt: DateTime.parse(json["created_at"]),
-      updatedAt: DateTime.parse(json["updated_at"]),
-      formattedDate: json["formatted_date"],
-      photo: json["photo"],
+      isActive: Safe.integer(json["is_active"].toString()),
+      isCash: Safe.integer(json["is_cash"].toString()),
+      createdAt: Safe.date(Safe.str(json["created_at"])),
+      updatedAt: Safe.date(Safe.str(json["updated_at"])),
+      formattedDate: Safe.str(json["formatted_date"]),
+      photo: Safe.str(json["photo"]),
     );
   }
 

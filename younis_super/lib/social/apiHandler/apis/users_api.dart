@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/client/models/user.dart';
 import 'package:fuodz/services/auth.service.dart';
 import 'package:fuodz/social/apiHandler/api_wrapper.dart';
@@ -15,7 +16,7 @@ class UsersApi {
         var topUsers = result!.data['topUser'];
 
         resultCallback(
-          List<User>.from(topUsers.map((x) => User.fromJson(x))),
+          List<User>.from(Safe.list(topUsers).map((x) => User.fromJson(x))),
         );
       }
     });
@@ -39,8 +40,8 @@ class UsersApi {
     await ApiWrapper().getApi(url: url).then((result) {
       if (result?.success == true) {
         var topUsers = result!.data['user']['items'];
-        resultCallback(List<User>.from(topUsers.map((x) => User.fromJson(x))),
-            APIMetaData.fromJson(result.data['user']['_meta']));
+        resultCallback(List<User>.from(Safe.list(topUsers).map((x) => User.fromJson(x))),
+            APIMetaData.fromJson(Safe.map(result.data['user']['_meta'])));
       }
     });
   }
@@ -156,7 +157,7 @@ class UsersApi {
       if (result?.success == true) {
         var blockedUser = result!.data['blockedUser']['items'];
 
-        var items = (blockedUser as List<dynamic>)
+        var items = (Safe.list(blockedUser))
             .where((element) => element['blockedUserDetail'] != null)
             .map((e) => e['blockedUserDetail'])
             .toList();
@@ -166,7 +167,7 @@ class UsersApi {
         //     APIMetaData.fromJson(result.data['blockedUser']['_meta']));
 
         resultCallback(List<User>.from(items.map((x) => User.fromJson(x))),
-            APIMetaData.fromJson(result.data['blockedUser']['_meta']));
+            APIMetaData.fromJson(Safe.map(result.data['blockedUser']['_meta'])));
       }
     });
   }
@@ -182,11 +183,11 @@ class UsersApi {
 
     ApiWrapper().getApi(url: url).then((result) {
       if (result?.success == true) {
-        var items = (result!.data['follower']['items'] as List<dynamic>)
+        var items = (Safe.list(result!.data['follower']['items']))
             .map((e) => e['followerUserDetail'])
             .toList();
         resultCallback(List<User>.from(items.map((x) => User.fromJson(x))),
-            APIMetaData.fromJson(result.data['follower']['_meta']));
+            APIMetaData.fromJson(Safe.map(result.data['follower']['_meta'])));
       }
     });
   }
@@ -202,11 +203,11 @@ class UsersApi {
 
     ApiWrapper().getApi(url: url).then((result) {
       if (result?.success == true) {
-        var items = (result!.data['following']['items'] as List<dynamic>)
+        var items = (Safe.list(result!.data['following']['items']))
             .map((e) => e['followingUserDetail'])
             .toList();
         resultCallback(List<User>.from(items.map((x) => User.fromJson(x))),
-            APIMetaData.fromJson(result.data['following']['_meta']));
+            APIMetaData.fromJson(Safe.map(result.data['following']['_meta'])));
       }
     });
   }

@@ -245,7 +245,7 @@
 //                       showCountryFlag: false,
 //                       showDropdownIcon: false,
 //                       initialCountryCode: 'IN',
-//                       dropdownTextStyle: GoogleFonts.inter(
+//                       dropdownTextStyle: GoogleFonts.nunito(
 //                         color: white,
 //                         fontSize: 16,
 //                         fontWeight: FontWeight.w500,
@@ -255,7 +255,7 @@
 //                       decoration: InputDecoration(
 //                         border: InputBorder.none,
 //                         filled: false,
-//                         hintStyle: GoogleFonts.inter(
+//                         hintStyle: GoogleFonts.nunito(
 //                           color: otherColor,
 //                           fontSize: 14,
 //                           fontWeight: FontWeight.w500,

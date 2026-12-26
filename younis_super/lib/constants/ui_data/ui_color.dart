@@ -7,7 +7,7 @@ class PaintColor {
   static const Color NeonOutline = Color(0xff777777);
   static const Color selectedColor = Color(0xff777777);
   static const Color unselectedColor = Color(0xff777777);
-  static const Color NeonSelect = Color(0xfffc13e1);
+  static const Color NeonSelect = Color(0xFF2FE0A6);
   static const Color bgColor = Colors.black;
   static const Color iconColor = Colors.black;
   static const Color iconColor2 = Colors.white;

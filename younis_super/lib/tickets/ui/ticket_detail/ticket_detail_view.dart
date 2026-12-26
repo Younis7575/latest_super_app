@@ -35,9 +35,7 @@ getCurrentDate(int i) {
 }
 
 class _TicketDetailScreenState extends State<TicketDetailScreen> {
-  final BoxDecoration kRoundedFadedBorder = BoxDecoration(
-      border: Border.all(color: Colors.white54, width: .5),
-      borderRadius: BorderRadius.circular(15.0));
+  final Decoration kRoundedFadedBorder = ShapeDecoration(shape: CutBorder(side: BorderSide(color: Colors.white54, width: .5), cut: 16));
   final LikeButtonController controller = Get.put(LikeButtonController());
 
   List<String> savedWords = [];

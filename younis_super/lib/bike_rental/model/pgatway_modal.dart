@@ -2,9 +2,10 @@
 //
 //     final pGateway = pGatewayFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-PGateway pGatewayFromJson(String str) => PGateway.fromJson(json.decode(str));
+PGateway pGatewayFromJson(String str) => PGateway.fromJson(Safe.map(json.decode(str)));
 
 String pGatewayToJson(PGateway data) => json.encode(data.toJson());
 
@@ -22,10 +23,10 @@ class PGateway {
   });
 
   factory PGateway.fromJson(Map<String, dynamic> json) => PGateway(
-    paymentdata: List<Paymentdatum>.from(json["paymentdata"].map((x) => Paymentdatum.fromJson(x))),
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
+    paymentdata: List<Paymentdatum>.from(Safe.list(json["paymentdata"]).map((x) => Paymentdatum.fromJson(Safe.map(x)))),
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -56,13 +57,13 @@ class Paymentdatum {
   });
 
   factory Paymentdatum.fromJson(Map<String, dynamic> json) => Paymentdatum(
-    id: json["id"],
-    title: json["title"],
-    img: json["img"],
-    attributes: json["attributes"],
-    status: json["status"],
-    subtitle: json["subtitle"],
-    pShow: json["p_show"],
+    id: Safe.str(json["id"]),
+    title: Safe.str(json["title"]),
+    img: Safe.str(json["img"]),
+    attributes: Safe.str(json["attributes"]),
+    status: Safe.str(json["status"]),
+    subtitle: Safe.str(json["subtitle"]),
+    pShow: Safe.str(json["p_show"]),
   );
 
   Map<String, dynamic> toJson() => {

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class GetSettingResponse {
   List<SettingList>? data;
   CurrencySetting? currencySetting;
@@ -8,7 +9,7 @@ class GetSettingResponse {
     if (json['data'] != null) {
       data = <SettingList>[];
       json['data'].forEach((v) {
-        data!.add(new SettingList.fromJson(v));
+        data!.add(new SettingList.fromJson(Safe.map(v)));
       });
     }
     currencySetting = json['currency_setting'] != null

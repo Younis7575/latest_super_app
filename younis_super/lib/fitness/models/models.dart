@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:async';
 import 'package:fuodz/fitness/extensions/extension_util/string_extensions.dart';
 import 'package:flutter_tts/flutter_tts.dart';
@@ -27,10 +28,10 @@ class Tabata {
     sets = json['sets'];
     reps = json['reps'];
     status = json['status'];
-    exerciseTime = json['exerciseTime'].cast<String>();
-    restTime = json['restTime'].cast<String>();
-    breakTime = Duration(seconds: json['breakTime']);
-    startDelay = Duration(seconds: json['startDelay']);
+    exerciseTime = Safe.list(json['exerciseTime']).cast<String>();
+    restTime = Safe.list(json['restTime']).cast<String>();
+    breakTime = Duration(seconds: Safe.integer(json['breakTime']));
+    startDelay = Duration(seconds: Safe.integer(json['startDelay']));
   }
 
   Map<String, dynamic> toJson() {

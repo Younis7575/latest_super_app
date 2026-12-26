@@ -63,7 +63,7 @@ class ReportSubjectsContainerState extends State<ReportSubjectsContainer> {
           child: Text(
             UiUtils.getTranslatedLabel(context, subjectsKey),
             style: TextStyle(
-              color: Theme.of(context).scaffoldBackgroundColor,
+              color: Colors.white,
               fontSize: UiUtils.screenTitleFontSize,
             ),
           ),

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/services/auth.service.dart';
 import 'package:fuodz/driver/view_models/base.view_model.dart';
@@ -24,7 +25,7 @@ class AccountDeleteViewModel extends MyBaseViewModel {
       try {
         final formValue = formBuilderKey.currentState!.value;
         final apiResponse = await _authRequest.deleteProfile(
-          password: formValue["password"],
+          password: Safe.str(formValue["password"]),
         );
         if (apiResponse.allGood) {
           toastSuccessful("${apiResponse.message}");

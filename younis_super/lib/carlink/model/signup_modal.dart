@@ -2,9 +2,10 @@
 //
 //     final signUp = signUpFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-SignUp signUpFromJson(String str) => SignUp.fromJson(json.decode(str));
+SignUp signUpFromJson(String str) => SignUp.fromJson(Safe.map(json.decode(str)));
 
 String signUpToJson(SignUp data) => json.encode(data.toJson());
 
@@ -24,11 +25,11 @@ class SignUp {
   });
 
   factory SignUp.fromJson(Map<String, dynamic> json) => SignUp(
-    userLogin: UserLogin.fromJson(json["UserLogin"]),
-    currency: json["currency"],
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
+    userLogin: UserLogin.fromJson(Safe.map(json["UserLogin"])),
+    currency: Safe.str(json["currency"]),
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -68,17 +69,17 @@ class UserLogin {
   });
 
   factory UserLogin.fromJson(Map<String, dynamic> json) => UserLogin(
-    id: json["id"],
-    name: json["name"],
-    mobile: json["mobile"],
-    password: json["password"],
-    rdate: DateTime.parse(json["rdate"]),
-    status: json["status"],
-    ccode: json["ccode"],
-    code: json["code"],
+    id: Safe.str(json["id"]),
+    name: Safe.str(json["name"]),
+    mobile: Safe.str(json["mobile"]),
+    password: Safe.str(json["password"]),
+    rdate: Safe.date(Safe.str(json["rdate"])),
+    status: Safe.str(json["status"]),
+    ccode: Safe.str(json["ccode"]),
+    code: Safe.str(json["code"]),
     refercode: json["refercode"],
-    wallet: json["wallet"],
-    email: json["email"],
+    wallet: Safe.str(json["wallet"]),
+    email: Safe.str(json["email"]),
   );
 
   Map<String, dynamic> toJson() => {

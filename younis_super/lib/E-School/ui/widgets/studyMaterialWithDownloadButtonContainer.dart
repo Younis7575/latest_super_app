@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:fuodz/E-School/data/models/studyMaterial.dart';
 import 'package:fuodz/E-School/ui/widgets/downloadFileButton.dart';
@@ -33,7 +34,7 @@ class StudyMaterialWithDownloadButtonContainer extends StatelessWidget {
           child: Container(
             alignment: Alignment.center,
             padding: const EdgeInsets.symmetric(horizontal: 7.5, vertical: 7.5),
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
+            decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
             child: Row(
               children: [
                 SizedBox(

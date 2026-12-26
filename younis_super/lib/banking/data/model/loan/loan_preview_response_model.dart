@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import '../auth/registration_response_model.dart';
 import '../dynamic_form/form.dart';
 
@@ -57,7 +58,7 @@ class MainData {
   MainData.fromJson(dynamic json) {
     _plan = json['plan'] != null ? Plan.fromJson(json['plan']) : null;
     _amount = json['amount'];
-    _formData = json['form_data'] != null ? FormData.fromJson(json['form_data']['form_data']) : null;
+    _formData = json['form_data'] != null ? FormData.fromJson(Safe.map(json['form_data']?['form_data'])) : null;
   }
   Plan? _plan;
   String? _amount;

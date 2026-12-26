@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class DoctorSlotsDetails {
   String? success;
   String? register;
@@ -11,7 +12,7 @@ class DoctorSlotsDetails {
     if (json['data'] != null) {
       data = <SlotsData>[];
       json['data'].forEach((v) {
-        data!.add(new SlotsData.fromJson(v));
+        data!.add(new SlotsData.fromJson(Safe.map(v)));
       });
     }
   }
@@ -51,8 +52,8 @@ class SlotsData {
 
   SlotsData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    doctorId = int.parse(json['doctor_id'].toString());
-    dayId = int.parse(json['day_id'].toString());
+    doctorId = Safe.integerOrNull(json['doctor_id'].toString());
+    dayId = Safe.integerOrNull(json['day_id'].toString());
     startTime = json['start_time'].toString();
     endTime = json['end_time'].toString();
     duration = json['duration'].toString();
@@ -61,7 +62,7 @@ class SlotsData {
     if (json['getslotls'] != null) {
       getslotls = <Getslotls>[];
       json['getslotls'].forEach((v) {
-        getslotls!.add(new Getslotls.fromJson(v));
+        getslotls!.add(new Getslotls.fromJson(Safe.map(v)));
       });
     }
   }
@@ -95,7 +96,7 @@ class Getslotls {
 
   Getslotls.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    scheduleId = int.parse(json['schedule_id'].toString());
+    scheduleId = Safe.integerOrNull(json['schedule_id'].toString());
     slot = json['slot'].toString();
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];

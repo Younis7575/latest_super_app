@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/Youtube/plain_title.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -56,15 +57,12 @@ class CategoryVideosScreen extends StatelessWidget {
                 },
                 child: Row(
                   children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(10),
-                      child: Image.network(
+                    ClipPath(clipper: const CutCardClipper(cut: 9), child: Image.network(
                         thumbnailUrl,
                         width: 120,
                         height: 80,
                         fit: BoxFit.cover,
-                      ),
-                    ),
+                      )),
                     SizedBox(width: 10),
                     Expanded(
                       child: Text(

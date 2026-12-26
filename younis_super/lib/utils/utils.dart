@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -286,7 +287,7 @@ class Utils {
             "http://ip-api.com/json/?fields=countryCode",
           );
       //get the country code
-      countryCode = response.data["countryCode"];
+      countryCode = Safe.str(response.data["countryCode"]);
     } catch (e) {
       try {
         countryCode = AppStrings.countryCode

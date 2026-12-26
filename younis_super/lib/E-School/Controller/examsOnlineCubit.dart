@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/E-School/data/models/examsOnline.dart';
 import 'package:fuodz/E-School/data/repositories/examRepository.dart';
 import 'package:flutter/foundation.dart';
@@ -79,7 +80,7 @@ class ExamsOnlineController extends GetxController {
 
       state.value = ExamsOnlineFetchSuccess(
         subjectId: subjectId,
-        examList: value['examList'],
+        examList: Safe.listOf<ExamsOnline>(value['examList']),
         currentPage: value['currentPage'],
         totalPage: value['totalPage'],
         fetchMoreExamsInProgress: false,
@@ -113,7 +114,7 @@ class ExamsOnlineController extends GetxController {
         );
 
         List<ExamsOnline> exams = List.from(currentState.examList);
-        exams.addAll(moreExamsResult['examList']);
+        exams.addAll(Safe.listOf<ExamsOnline>(moreExamsResult['examList']));
 
         state.value = ExamsOnlineFetchSuccess(
           fetchMoreExamsInProgress: false,

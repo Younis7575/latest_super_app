@@ -243,7 +243,7 @@ class DonateNowScreen extends StatelessWidget {
       margin: EdgeInsets.only(
           top: Dimensions.marginSize, bottom: Dimensions.marginSize * 0.83),
       child: Text(text,
-          style: GoogleFonts.inter(
+          style: GoogleFonts.nunito(
             // color: PaintColor.appBarColor,
             fontSize: Dimensions.defaultTextSize,
             fontWeight: FontWeight.w700,

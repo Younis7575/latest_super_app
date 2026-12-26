@@ -1,4 +1,5 @@
 // Video Call Appointment Slots Widget
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -265,10 +266,7 @@ class _VideoCallAppointmentSlotsWidgetState
                                                 selectedDaysContains("saturday")),
                                       ],
                                       border: false,
-                                      boxDecoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(10.0),
-                                        gradient: AppColors.gradientOne,
-                                      ),
+                                      boxDecoration: BoxDecoration(gradient: AppColors.gradientOne, borderRadius: BorderRadius.circular(4)),
                                       onSelect: generatedSlots.isNotEmpty
                                           ? (values) {
                                               if (selectedDays.contains(values) ==
@@ -311,10 +309,7 @@ class _VideoCallAppointmentSlotsWidgetState
                         Container(
                           padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
                           margin: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-                          decoration: BoxDecoration(
-                            color: AppColors.offWhite,
-                            borderRadius: BorderRadius.circular(10),
-                          ),
+                          decoration: ShapeDecoration(color: AppColors.offWhite, shape: CutBorder(cut: 9)),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -342,10 +337,7 @@ class _VideoCallAppointmentSlotsWidgetState
                         Container(
                           padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
                           margin: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-                          decoration: BoxDecoration(
-                            color: AppColors.offWhite,
-                            borderRadius: BorderRadius.circular(10),
-                          ),
+                          decoration: ShapeDecoration(color: AppColors.offWhite, shape: CutBorder(cut: 9)),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -364,10 +356,7 @@ class _VideoCallAppointmentSlotsWidgetState
                                     child: Container(
                                       padding: EdgeInsets.fromLTRB(
                                           16.w, 12.h, 16.w, 12.h),
-                                      decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(10),
-                                          border: Border.all(
-                                              color: AppColors.primaryColor)),
+                                      decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: AppColors.primaryColor), cut: 9)),
                                       child: startTime == null
                                           ? const Text(
                                               "Start Time",
@@ -385,10 +374,7 @@ class _VideoCallAppointmentSlotsWidgetState
                                     child: Container(
                                       padding: EdgeInsets.fromLTRB(
                                           16.w, 12.h, 16.w, 12.h),
-                                      decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(10),
-                                          border: Border.all(
-                                              color: AppColors.primaryColor)),
+                                      decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: AppColors.primaryColor), cut: 9)),
                                       child: endTime == null
                                           ? const Text(
                                               "End Time",
@@ -489,16 +475,8 @@ class _VideoCallAppointmentSlotsWidgetState
                                                     slot['start_time'];
                                                 final endTime = slot['end_time'];
                                                 return Container(
-                                                  decoration: BoxDecoration(
-                                                      gradient:
-                                                          AppColors.gradientTwo,
-                                                      border: Border.all(
-                                                        color: AppColors
-                                                            .primaryColor,
-                                                      ),
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              8)),
+                                                  decoration: ShapeDecoration(gradient: AppColors.gradientTwo, shape: CutBorder(side: BorderSide(color: AppColors
+                                                            .primaryColor), cut: 9)),
                                                   child: Theme(
                                                     data: Theme.of(context)
                                                         .copyWith(

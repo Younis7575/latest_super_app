@@ -1,4 +1,6 @@
 
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:convert';
 import 'package:fuodz/bike_rental/utils/config.dart';
 import 'package:autocomplete_textfield/autocomplete_textfield.dart';
@@ -25,17 +27,17 @@ import '../utils/fontfameli_model.dart';
 
 
 class ColorController extends GetxController {
-  Rx<Color> bgcolor = Colors.white.obs; // Example of default color
-  Rx<Color> whiteblackcolor = Colors.black.obs;
-  Rx<Color> blackwhitecolor = Colors.white.obs;
+  Rx<Color> bgcolor = Colors.black.obs; // Example of default color
+  Rx<Color> whiteblackcolor = Colors.white.obs;
+  Rx<Color> blackwhitecolor = Colors.black.obs;
   Rx<Color> greycolor = Colors.grey.obs;
 
   // Add your color toggling logic here
   void toggleTheme(bool isDarkMode) {
-    bgcolor.value = isDarkMode ? Colors.black : Colors.white;
-    whiteblackcolor.value = isDarkMode ? Colors.white : Colors.black;
-    blackwhitecolor.value = isDarkMode ? Colors.black : Colors.white;
-    greycolor.value = isDarkMode ? Colors.grey : Colors.grey.shade700;
+    bgcolor.value = Colors.black;
+    whiteblackcolor.value = Colors.white;
+    blackwhitecolor.value = Colors.black;
+    greycolor.value = Colors.grey.shade700;
   }
 }
 
@@ -152,20 +154,16 @@ class LocationController extends GetxController {
                                   children: [
                                     Container(
                                       width: Get.width,
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(13),
-                                        border: Border.all(
-                                            color: Colors.grey.withOpacity(0.4)),
-                                      ),
+                                      decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: Colors.grey.withOpacity(0.4)), cut: 16)),
                                       child: SfDateRangePicker(
                                         enablePastDates: false,
-                                        rangeSelectionColor: onbordingBlue.withOpacity(0.15),
+                                        rangeSelectionColor: SuperLook.raised.withOpacity(0.15),
                                         rangeTextStyle: TextStyle(
                                             color: colorController.whiteblackcolor.value),
                                         yearCellStyle: DateRangePickerYearCellStyle(
                                             textStyle: TextStyle(color: colorController.whiteblackcolor.value, fontSize: 15)),
-                                        endRangeSelectionColor: onbordingBlue,
-                                        startRangeSelectionColor: onbordingBlue,
+                                        endRangeSelectionColor: SuperLook.raised,
+                                        startRangeSelectionColor: SuperLook.raised,
                                         selectionMode: DateRangePickerSelectionMode.range,
                                         monthCellStyle: DateRangePickerMonthCellStyle(
                                           disabledDatesTextStyle: TextStyle(
@@ -197,14 +195,7 @@ class LocationController extends GetxController {
                                 );
                               },
                             ),
-                            ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(50)),
-                                backgroundColor: onbordingBlue,
-                                fixedSize: Size(Get.width, 50),
-                              ),
-                              onPressed: () async {
+                            ElevatedButton(style: SuperLook.button.copyWith(fixedSize: WidgetStatePropertyAll(Size(Get.width, 50))), onPressed: () async {
                                 if (locationController.text.isEmpty &&
                                     sdate == null &&
                                     edate == null) {
@@ -236,13 +227,11 @@ class LocationController extends GetxController {
                                         msg: "You haven't selected city address".tr);
                                   }
                                 }
-                              },
-                              child: Text('Search'.tr,
+                              }, child: Text('Search'.tr,
                                   style: const TextStyle(
                                       fontFamily: FontFamily.europaBold,
                                       color: Colors.white,
-                                      fontSize: 18)),
-                            ),
+                                      fontSize: 18))),
                           ],
                         ),
                       ),

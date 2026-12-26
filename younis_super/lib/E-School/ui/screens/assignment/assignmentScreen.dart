@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/Controller/authCubit.dart';
 import 'package:fuodz/E-School/data/models/assignment.dart';
 import 'package:fuodz/E-School/data/models/studyMaterial.dart';
@@ -220,7 +221,7 @@ class _AssignmentScreenState extends State<AssignmentScreen> {
                   blurRadius: 10,
                   offset: const Offset(0, 5),
                   color:
-                      Theme.of(context).colorScheme.primary.withOpacity(0.275),
+                      Colors.transparent,
                 )
               ],
               color: Theme.of(context).colorScheme.primary,
@@ -229,7 +230,7 @@ class _AssignmentScreenState extends State<AssignmentScreen> {
             child:
                 SchoolIcon(
               UiUtils.getImagePath("file_upload_icon.svg"),
-              color: Theme.of(context).scaffoldBackgroundColor,
+              color: Colors.white,
             ),
           ),
         ),
@@ -243,10 +244,7 @@ class _AssignmentScreenState extends State<AssignmentScreen> {
         margin: const EdgeInsets.only(bottom: 30),
         width: MediaQuery.of(context).size.width * (0.85),
         padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 15.0),
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.background,
-          borderRadius: BorderRadius.circular(10.0),
-        ),
+        decoration: ShapeDecoration(color: Theme.of(context).colorScheme.background, shape: CutBorder(cut: 9)),
         child: child,
       ),
     );
@@ -457,7 +455,7 @@ class _AssignmentScreenState extends State<AssignmentScreen> {
                         child: Text(
                           UiUtils.getTranslatedLabel(context, undoKey),
                           style: TextStyle(
-                            color: Theme.of(context).colorScheme.primary,
+                            color: Colors.white,
                             fontWeight: FontWeight.w600,
                           ),
                         ),

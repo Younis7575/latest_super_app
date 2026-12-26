@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class LocationModel {
   double latitude;
   double longitude;
@@ -10,9 +11,9 @@ class LocationModel {
   });
 
   factory LocationModel.fromJson(Map<String, dynamic> json) => LocationModel(
-        latitude: json["latitude"],
-        longitude: json["longitude"],
-        name: json["name"],
+        latitude: Safe.dbl(json["latitude"]),
+        longitude: Safe.dbl(json["longitude"]),
+        name: Safe.str(json["name"]),
       );
 
   Map<String, dynamic> toJson() => {

@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:io';
 import 'dart:isolate';
 import 'dart:ui';
@@ -1236,9 +1237,7 @@ class NovelDetailsState extends State<NovelDetails> with RouteAware {
                   child: Container(
                       padding: const EdgeInsets.fromLTRB(5, 2, 5, 2),
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                          color: primaryDark,
-                          borderRadius: BorderRadius.circular(14)),
+                      decoration: ShapeDecoration(color: primaryDark, shape: CutBorder(cut: 16)),
                       child: MyText(
                           fontsizeNormal: 15,
                           fontweight: FontWeight.w600,
@@ -1384,7 +1383,7 @@ class NovelDetailsState extends State<NovelDetails> with RouteAware {
             backgroundColor: white,
             alignment: Alignment.center,
             shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                CutBorder(cut: 16),
             child: Wrap(
               children: [
                 _buildCommentDialog(),
@@ -1532,7 +1531,7 @@ class NovelDetailsState extends State<NovelDetails> with RouteAware {
                   fillColor: transparentColor,
                   border: InputBorder.none,
                   hintText: "Add comments...",
-                  hintStyle: GoogleFonts.inter(
+                  hintStyle: GoogleFonts.nunito(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                     fontStyle: FontStyle.normal,
@@ -1541,7 +1540,7 @@ class NovelDetailsState extends State<NovelDetails> with RouteAware {
                   contentPadding: const EdgeInsets.only(left: 10, right: 10),
                 ),
                 obscureText: false,
-                style: GoogleFonts.inter(
+                style: GoogleFonts.nunito(
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
                   fontStyle: FontStyle.normal,
@@ -2053,9 +2052,7 @@ class NovelDetailsState extends State<NovelDetails> with RouteAware {
                               clipBehavior: Clip.antiAliasWithSaveLayer,
                               elevation: 3,
                               color: subscriptionBG,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(8),
-                              ),
+                              shape: CutBorder(cut: 9),
                               child: Container(
                                 color: black1,
                                 width: MediaQuery.of(context).size.width,
@@ -2116,10 +2113,7 @@ class NovelDetailsState extends State<NovelDetails> with RouteAware {
                   margin: const EdgeInsets.all(10),
                   alignment: Alignment.center,
                   height: 100,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(15),
-                    color: black1,
-                  ),
+                  decoration: ShapeDecoration(color: black1, shape: CutBorder(cut: 16)),
                   child: Row(
                     children: [
                       Expanded(
@@ -2262,9 +2256,7 @@ class NovelDetailsState extends State<NovelDetails> with RouteAware {
                           margin: const EdgeInsets.all(10),
                           height: 60,
                           alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                              color: lightGreen,
-                              borderRadius: BorderRadius.circular(10)),
+                          decoration: ShapeDecoration(color: lightGreen, shape: CutBorder(cut: 9)),
                           child: MyText(
                             color: white,
                             text: "buythisepisode",
@@ -2297,9 +2289,7 @@ class NovelDetailsState extends State<NovelDetails> with RouteAware {
                           margin: const EdgeInsets.all(10),
                           height: 60,
                           alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                              color: lightGreen,
-                              borderRadius: BorderRadius.circular(10)),
+                          decoration: ShapeDecoration(color: lightGreen, shape: CutBorder(cut: 9)),
                           child: MyText(
                             color: white,
                             text: "getmorecoin",

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:io';
 import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/material.dart';
@@ -112,7 +113,7 @@ class EditServiceViewModel extends MyBaseViewModel {
         );
         //
         if (apiResponse.allGood) {
-          service = Service.fromJson(apiResponse.body["service"]);
+          service = Service.fromJson(Safe.map(apiResponse.body["service"]));
         }
         //show dialog to present state
         CoolAlert.show(

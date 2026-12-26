@@ -80,7 +80,7 @@ class ChatListController extends ChangeNotifier {
     } else {
       return Text(
         msg,
-        style: GoogleFonts.poppins(
+        style: GoogleFonts.nunito(
           fontWeight: count > 0 ? FontWeight.bold : FontWeight.w400,
           color: count > 0 ? Colors.green : Colors.grey.shade600,
         ),

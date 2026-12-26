@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:io';
 import 'package:basic_utils/basic_utils.dart';
 import 'package:flutter/foundation.dart';
@@ -614,9 +615,7 @@ class _VideoEpiosdeByContentState extends State<VideoEpiosdeByContent> {
                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                 elevation: 3,
                                 color: subscriptionBG,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
+                                shape: CutBorder(cut: 9),
                                 child: Container(
                                   color: black1,
                                   width: MediaQuery.of(context).size.width,
@@ -679,10 +678,7 @@ class _VideoEpiosdeByContentState extends State<VideoEpiosdeByContent> {
                   margin: const EdgeInsets.all(10),
                   alignment: Alignment.center,
                   height: 100,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(15),
-                    color: gray,
-                  ),
+                  decoration: ShapeDecoration(color: gray, shape: CutBorder(cut: 16)),
                   child: Row(
                     children: [
                       Expanded(
@@ -813,10 +809,7 @@ class _VideoEpiosdeByContentState extends State<VideoEpiosdeByContent> {
                         child: Container(
                           padding: const EdgeInsets.all(10),
                           margin: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(15),
-                            color: colorPrimary,
-                          ),
+                          decoration: ShapeDecoration(color: colorPrimary, shape: CutBorder(cut: 16)),
                           child: Center(
                             child: MyText(
                               color: white,
@@ -850,7 +843,7 @@ class _VideoEpiosdeByContentState extends State<VideoEpiosdeByContent> {
       builder: (BuildContext context) {
         return Dialog(
             shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                CutBorder(cut: 9),
             insetPadding: const EdgeInsets.fromLTRB(100, 25, 100, 25),
             clipBehavior: Clip.antiAliasWithSaveLayer,
             backgroundColor: lightBlack,
@@ -1023,9 +1016,7 @@ class _VideoEpiosdeByContentState extends State<VideoEpiosdeByContent> {
                                 clipBehavior: Clip.antiAliasWithSaveLayer,
                                 elevation: 3,
                                 color: subscriptionBG,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
+                                shape: CutBorder(cut: 9),
                                 child: Container(
                                   color: black1,
                                   width: MediaQuery.of(context).size.width,
@@ -1087,10 +1078,7 @@ class _VideoEpiosdeByContentState extends State<VideoEpiosdeByContent> {
                     margin: const EdgeInsets.all(10),
                     alignment: Alignment.center,
                     height: 100,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(15),
-                      color: gray,
-                    ),
+                    decoration: ShapeDecoration(color: gray, shape: CutBorder(cut: 16)),
                     child: Row(
                       children: [
                         Expanded(
@@ -1226,9 +1214,7 @@ class _VideoEpiosdeByContentState extends State<VideoEpiosdeByContent> {
                             margin: const EdgeInsets.all(10),
                             height: 60,
                             alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                                color: lightGreen,
-                                borderRadius: BorderRadius.circular(10)),
+                            decoration: ShapeDecoration(color: lightGreen, shape: CutBorder(cut: 9)),
                             child: MyText(
                               color: white,
                               text: "buythisepisode",
@@ -1261,9 +1247,7 @@ class _VideoEpiosdeByContentState extends State<VideoEpiosdeByContent> {
                             margin: const EdgeInsets.all(10),
                             height: 60,
                             alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                                color: lightGreen,
-                                borderRadius: BorderRadius.circular(10)),
+                            decoration: ShapeDecoration(color: lightGreen, shape: CutBorder(cut: 9)),
                             child: MyText(
                               color: white,
                               text: "getmorecoin",

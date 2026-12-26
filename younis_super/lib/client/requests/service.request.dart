@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'dart:developer';
 
@@ -40,7 +41,7 @@ class ServiceRequest extends HttpService {
       List<Service> services = [];
       List<dynamic> serviceJsonList;
       if (page == null || page == 0) {
-        serviceJsonList = (apiResponse.body as List);
+        serviceJsonList = (Safe.list(apiResponse.body));
       } else {
         serviceJsonList = apiResponse.data;
       }

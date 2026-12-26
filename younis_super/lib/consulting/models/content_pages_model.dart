@@ -1,7 +1,8 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 GetContentPagesModel contentPagesModelFromJson(String str) =>
-    GetContentPagesModel.fromJson(json.decode(str));
+    GetContentPagesModel.fromJson(Safe.map(json.decode(str)));
 String contentPagesModelToJson(GetContentPagesModel data) =>
     json.encode(data.toJson());
 
@@ -60,7 +61,7 @@ class GetContentPagesModel {
 }
 
 GetContentPagesDataModel dataFromJson(String str) =>
-    GetContentPagesDataModel.fromJson(json.decode(str));
+    GetContentPagesDataModel.fromJson(Safe.map(json.decode(str)));
 String dataToJson(GetContentPagesDataModel data) => json.encode(data.toJson());
 
 class GetContentPagesDataModel {

@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/carlink/utils/light_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/client/models/vendor_type.dart';
@@ -34,6 +35,21 @@ class _CalendardashboardScreenState extends State<CalendardashboardScreen> {
                 lastDay: DateTime.utc(2100, 12, 31),
                 focusedDay: _focusedDay,
                 calendarFormat: _format,
+                headerStyle: const HeaderStyle(
+                  leftChevronIcon: Icon(Icons.chevron_left, color: SuperLook.text),
+                  rightChevronIcon: Icon(Icons.chevron_right, color: SuperLook.text),
+                  formatButtonTextStyle: TextStyle(color: SuperLook.text),
+                  formatButtonDecoration: BoxDecoration(
+                      border: Border.fromBorderSide(BorderSide(color: SuperLook.line)), borderRadius: BorderRadius.all(Radius.circular(4))),
+                ),
+                calendarStyle: const CalendarStyle(
+                  weekendTextStyle: TextStyle(color: SuperLook.faint),
+                  outsideTextStyle: TextStyle(color: SuperLook.line),
+                  selectedDecoration: BoxDecoration(color: SuperLook.green, shape: BoxShape.circle),
+                  selectedTextStyle: TextStyle(color: Colors.black),
+                  todayDecoration: BoxDecoration(color: SuperLook.raised, shape: BoxShape.circle),
+                  todayTextStyle: TextStyle(color: SuperLook.text),
+                ),
                 selectedDayPredicate: (day) => isSameDay(day, _selectedDay),
                 onDaySelected: (selected, focused) => setState(() {
                   _selectedDay = selected;

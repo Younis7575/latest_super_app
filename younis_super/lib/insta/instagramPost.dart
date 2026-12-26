@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class InstagramPost{
   late int tweetId;
   int? linkedTweetId;
@@ -37,7 +38,7 @@ class InstagramPost{
   }
 
   InstagramPost.fromMap(Map map) {
-    tweetId = map["tweetId"];
+    tweetId = Safe.integer(map["tweetId"]);
     linkedTweetId = map['linkedTweetId'] ?? null;
     userShortName = map['userShortName'] ?? '';
     userLongName = map['userLongName'] ?? '';

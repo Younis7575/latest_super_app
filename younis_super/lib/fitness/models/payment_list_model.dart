@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'pagination_model.dart';
 
 class PaymentListModel {
@@ -8,7 +9,7 @@ class PaymentListModel {
 
   factory PaymentListModel.fromJson(Map<String, dynamic> json) {
     return PaymentListModel(
-      data: json['data'] != null ? (json['data'] as List).map((i) => PaymentModel.fromJson(i)).toList() : null,
+      data: json['data'] != null ? (json['data'] as List).map((i) => PaymentModel.fromJson(Safe.map(i))).toList() : null,
       pagination: json['pagination'] != null ? Pagination.fromJson(json['pagination']) : null,
     );
   }

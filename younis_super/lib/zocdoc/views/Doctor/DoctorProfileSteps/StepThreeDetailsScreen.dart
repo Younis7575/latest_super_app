@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -882,7 +883,7 @@ class _StepThreeDetailsScreenState extends State<StepThreeDetailsScreen> {
                     // color: Theme.of(context).primaryColor,
                     child: Text(
                       OK,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.nunito(
                         fontWeight: FontWeight.w500,
                         color: AppColor.shimmerBaseColor,
                       ),
@@ -895,7 +896,7 @@ class _StepThreeDetailsScreenState extends State<StepThreeDetailsScreen> {
         // Navigator.push(context, MaterialPageRoute(builder: (context)=>DoctorProfile()));
       } else {
         Navigator.pop(context);
-        messageDialog(ERROR, jsonResponse['register']);
+        messageDialog(ERROR, Safe.str(jsonResponse['register']));
       }
     }
   }
@@ -962,7 +963,7 @@ class _StepThreeDetailsScreenState extends State<StepThreeDetailsScreen> {
                 // color: Theme.of(context).primaryColor,
                 child: Text(
                   OK,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w500,
                     color: AppColor.primaryColor,
                   ),

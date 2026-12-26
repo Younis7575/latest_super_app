@@ -187,7 +187,7 @@ class _ChangePasswordBottomsheetState extends State<ChangePasswordBottomsheet> {
                     height: 40,
                     textSize: 16.0,
                     widthPercentage: 0.45,
-                    titleColor: Theme.of(context).scaffoldBackgroundColor,
+                    titleColor: Colors.white,
                     backgroundColor: Theme.of(context).colorScheme.primary,
                     buttonTitle: UiUtils.getTranslatedLabel(
                       context,

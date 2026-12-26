@@ -1,10 +1,11 @@
 // To parse this JSON data, do
 // final sectionTypeModel = sectionTypeModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 SectionTypeModel sectionTypeModelFromJson(String str) =>
-    SectionTypeModel.fromJson(json.decode(str));
+    SectionTypeModel.fromJson(Safe.map(json.decode(str)));
 
 String sectionTypeModelToJson(SectionTypeModel data) =>
     json.encode(data.toJson());
@@ -25,7 +26,7 @@ class SectionTypeModel {
         status: json["status"],
         message: json["message"],
         result:
-            List<Result>.from(json["result"].map((x) => Result.fromJson(x))),
+            List<Result>.from(Safe.list(json["result"]).map((x) => Result.fromJson(Safe.map(x)))),
       );
 
   Map<String, dynamic> toJson() => {

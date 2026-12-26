@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/utils/uiUtils.dart';
 import 'package:flutter/material.dart';
 
@@ -24,10 +25,7 @@ class CustomTextFieldContainer extends StatelessWidget {
       padding: const EdgeInsetsDirectional.only(
         start: 20.0,
       ),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: UiUtils.getColorScheme(context).secondary),
-      ),
+      decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: UiUtils.getColorScheme(context).secondary), cut: 9)),
       child: TextFormField(
         controller: textEditingController,
         obscureText: hideText,

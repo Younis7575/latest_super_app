@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_rx/src/rx_typedefs/rx_typedefs.dart';
@@ -33,11 +34,7 @@ class _FilterRowWidgetState extends State<FilterRowWidget> {
       child: Container(
         width: MediaQuery.of(context).size.width,
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(6),
-            color: widget.isFilterBtn ? MyColor.primaryColor : widget.bgColor,
-            border: Border.all(
-                color: MyColor.colorGrey, width: widget.isFilterBtn ? 0 : 0.5)),
+        decoration: ShapeDecoration(color: widget.isFilterBtn ? MyColor.primaryColor : widget.bgColor, shape: CutBorder(side: BorderSide(color: MyColor.colorGrey, width: widget.isFilterBtn ? 0 : 0.5), cut: 9)),
         child: Row(
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,

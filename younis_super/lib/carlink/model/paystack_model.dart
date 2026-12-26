@@ -1,6 +1,7 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-PayStackModel payStackModelFromJson(String str) => PayStackModel.fromJson(json.decode(str));
+PayStackModel payStackModelFromJson(String str) => PayStackModel.fromJson(Safe.map(json.decode(str)));
 
 String payStackModelToJson(PayStackModel data) => json.encode(data.toJson());
 
@@ -16,9 +17,9 @@ class PayStackModel {
   });
 
   factory PayStackModel.fromJson(Map<String, dynamic> json) => PayStackModel(
-    status: json["status"],
-    message: json["message"],
-    data: Data.fromJson(json["data"]),
+    status: Safe.flag(json["status"]),
+    message: Safe.str(json["message"]),
+    data: Data.fromJson(Safe.map(json["data"])),
   );
 
   Map<String, dynamic> toJson() => {
@@ -40,9 +41,9 @@ class Data {
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-    authorizationUrl: json["authorization_url"],
-    accessCode: json["access_code"],
-    reference: json["reference"],
+    authorizationUrl: Safe.str(json["authorization_url"]),
+    accessCode: Safe.str(json["access_code"]),
+    reference: Safe.str(json["reference"]),
   );
 
   Map<String, dynamic> toJson() => {

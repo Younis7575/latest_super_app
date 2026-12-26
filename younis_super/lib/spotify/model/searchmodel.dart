@@ -1,10 +1,11 @@
 // To parse this JSON data, do
 // final searchModel = searchModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 SearchModel searchModelFromJson(String str) =>
-    SearchModel.fromJson(json.decode(str));
+    SearchModel.fromJson(Safe.map(json.decode(str)));
 
 String searchModelToJson(SearchModel data) => json.encode(data.toJson());
 
@@ -30,11 +31,11 @@ class SearchModel {
         video: json["video"] == null
             ? []
             : List<Video>.from(
-                json["video"]?.map((x) => Video.fromJson(x)) ?? []),
+                Safe.list(json["video"]?.map((x) => Video.fromJson(Safe.map(x))) ?? [])),
         tvshow: json["tvshow"] == null
             ? []
             : List<Tvshow>.from(
-                json["tvshow"]?.map((x) => Tvshow.fromJson(x)) ?? []),
+                Safe.list(json["tvshow"]?.map((x) => Tvshow.fromJson(Safe.map(x))) ?? [])),
       );
 
   Map<String, dynamic> toJson() => {

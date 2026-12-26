@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:flutter/foundation.dart';
 import 'package:fuodz/banking/data/model/dynamic_form/form.dart';
 import '../../auth/registration_response_model.dart';
@@ -50,7 +51,7 @@ class MainData {
     if (json['banks'] != null) {
       banks = [];
       json['banks'].forEach((v) {
-        banks?.add(Banks.fromJson(v));
+        banks?.add(Banks.fromJson(Safe.map(v)));
       });
     }
   }

@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/constants/app_colors.dart';
 import 'package:get/get.dart';
@@ -64,10 +65,7 @@ class BetParticipantListScreenView
                       itemBuilder: (_, i) {
                         return Container(
                           margin: const EdgeInsets.all(10.0),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10.0),
-                            color: Theme.of(context).cardColor
-                          ),
+                          decoration: ShapeDecoration(color: Theme.of(context).cardColor, shape: CutBorder(cut: 9)),
                           child: ListTile(
                             leading: CircleAvatar(
                               backgroundColor: Theme.of(context).cardColor,

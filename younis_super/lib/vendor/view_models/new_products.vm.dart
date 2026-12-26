@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:developer';
 import 'dart:io';
 
@@ -82,7 +83,7 @@ class NewProductViewModel extends MyBaseViewModel {
 
     try {
       final response = await vendorRequest.getVendorDetails();
-      final vendor = Vendor.fromJson(response["vendor"]);
+      final vendor = Vendor.fromJson(Safe.map(response["vendor"]));
       menus = vendor.menus;
       print("$menus");
       clearErrors();

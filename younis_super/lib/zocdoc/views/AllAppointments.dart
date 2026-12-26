@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:convert';
 import 'package:fuodz/client/models/user.dart';
 import 'package:fuodz/constants/app_colors.dart';
@@ -180,9 +181,7 @@ class _AllAppointmentsState extends State<AllAppointments> {
                       : Container(
                           height: 180,
                           width: MediaQuery.of(context).size.width,
-                          decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.background,
-                              borderRadius: BorderRadius.circular(15)),
+                          decoration: ShapeDecoration(color: Theme.of(context).colorScheme.background, shape: CutBorder(cut: 16)),
                           child: Padding(
                             padding: const EdgeInsets.all(30.0),
                             child: Image.asset(
@@ -209,10 +208,7 @@ class _AllAppointmentsState extends State<AllAppointments> {
         height: 90,
         margin: EdgeInsets.fromLTRB(0, 5, 0, 5),
         padding: EdgeInsets.all(8),
-        decoration: BoxDecoration(
-          color: PaintColor.appBarColor,
-          borderRadius: BorderRadius.circular(10),
-        ),
+        decoration: ShapeDecoration(color: PaintColor.appBarColor, shape: CutBorder(cut: 9)),
         child: Row(
           children: [
             CachedNetworkImage(
@@ -256,14 +252,14 @@ class _AllAppointmentsState extends State<AllAppointments> {
                       children: [
                         Text(
                           data[index].name!,
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.nunito(
                               color: PaintColor.textColor,
                               fontSize: 13,
                               fontWeight: FontWeight.w500),
                         ),
                         Text(
                           data[index].departmentName!,
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.nunito(
                               color: Colors.white70,
                               fontSize: 11,
                               fontWeight: FontWeight.w400),
@@ -276,7 +272,7 @@ class _AllAppointmentsState extends State<AllAppointments> {
                       data[index].address!,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.nunito(
                           color: Colors.white70,
                           fontSize: 10,
                           fontWeight: FontWeight.w400),
@@ -303,14 +299,14 @@ class _AllAppointmentsState extends State<AllAppointments> {
                       data[index].date.toString().substring(5, 7) +
                       "-" +
                       data[index].date.toString().substring(0, 4),
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                       color: Colors.white70,
                       fontSize: 11,
                       fontWeight: FontWeight.w400),
                 ),
                 Text(
                   data[index].slot!,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                       color: PaintColor.textColor, fontSize: 15, fontWeight: FontWeight.w500),
                 ),
               ],

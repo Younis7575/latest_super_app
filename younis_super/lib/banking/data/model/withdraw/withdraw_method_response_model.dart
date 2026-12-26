@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import '../auth/registration_response_model.dart';
 
 class WithdrawMethodResponseModel {
@@ -53,7 +54,7 @@ class Data {
     if (json['withdraw_method'] != null) {
       _withdrawMethod = [];
       json['withdraw_method'].forEach((v) {
-        _withdrawMethod?.add(WithdrawMethod.fromJson(v));
+        _withdrawMethod?.add(WithdrawMethod.fromJson(Safe.map(v)));
       });
     }
   }

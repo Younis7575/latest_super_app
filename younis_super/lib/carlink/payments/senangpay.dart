@@ -106,7 +106,7 @@ class _SenangPayState extends State<SenangPay> {
                           textAlign: TextAlign.center,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                              color: Colors.black,
+                              color: Colors.white,
                               fontSize: 15,
                               fontWeight: FontWeight.w500,
                               letterSpacing: 0.5),

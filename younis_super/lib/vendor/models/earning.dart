@@ -2,11 +2,12 @@
 //
 //     final earning = earningFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 import 'package:dartx/dartx.dart';
 
-Earning earningFromJson(String str) => Earning.fromJson(json.decode(str));
+Earning earningFromJson(String str) => Earning.fromJson(Safe.map(json.decode(str)));
 
 String earningToJson(Earning data) => json.encode(data.toJson());
 
@@ -32,7 +33,7 @@ class Earning {
   String formattedUpdatedDate;
 
   factory Earning.fromJson(Map<String, dynamic> json) => Earning(
-        id: json["id"].toString().toInt(),
+        id: Safe.integer(json["id"]),
         amount: double.tryParse(json["amount"].toString()) ?? 0.0,
         userId: json["user_id"],
         vendorId: json["vendor_id"],
@@ -43,10 +44,10 @@ class Earning {
             ? DateTime.now()
             : DateTime.parse(json["updated_at"]),
         formattedDate:
-            json["formatted_date"] == null ? null : json["formatted_date"],
-        formattedUpdatedDate: json["formatted_updated_date"] == null
+            Safe.str(json["formatted_date"] == null ? null : json["formatted_date"]),
+        formattedUpdatedDate: Safe.str(json["formatted_updated_date"] == null
             ? null
-            : json["formatted_updated_date"],
+            : json["formatted_updated_date"]),
       );
 
   Map<String, dynamic> toJson() => {

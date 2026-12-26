@@ -2,11 +2,12 @@
 //
 //     final paymentAccount = paymentAccountFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'package:supercharged/supercharged.dart';
 
 PaymentAccount paymentAccountFromJson(String str) =>
-    PaymentAccount.fromJson(json.decode(str));
+    PaymentAccount.fromJson(Safe.map(json.decode(str)));
 
 String paymentAccountToJson(PaymentAccount data) => json.encode(data.toJson());
 
@@ -34,15 +35,15 @@ class PaymentAccount {
   String formattedUpdatedDate;
 
   factory PaymentAccount.fromJson(Map<String, dynamic> json) => PaymentAccount(
-        name: json["name"],
-        number: json["number"],
-        instructions: json["instructions"] == null ? '' : json["instructions"],
-        isActive: json["is_active"].toString().toInt() == 1,
-        updatedAt: DateTime.parse(json["updated_at"]),
-        createdAt: DateTime.parse(json["created_at"]),
-        id: json["id"],
-        formattedDate: json["formatted_date"],
-        formattedUpdatedDate: json["formatted_updated_date"],
+        name: Safe.str(json["name"]),
+        number: Safe.str(json["number"]),
+        instructions: Safe.str(json["instructions"] == null ? '' : json["instructions"]),
+        isActive: Safe.integer(json["is_active"]) == 1,
+        updatedAt: Safe.date(Safe.str(json["updated_at"])),
+        createdAt: Safe.date(Safe.str(json["created_at"])),
+        id: Safe.integer(json["id"]),
+        formattedDate: Safe.str(json["formatted_date"]),
+        formattedUpdatedDate: Safe.str(json["formatted_updated_date"]),
       );
 
   Map<String, dynamic> toJson() => {

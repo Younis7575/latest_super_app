@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:intl/intl.dart';
 
 class SupportRequestModel {
@@ -25,14 +26,14 @@ class SupportRequestModel {
 
   factory SupportRequestModel.fromJson(Map<String, dynamic> json) =>
       SupportRequestModel(
-        id: json["id"],
-        userId: json["user_id"],
-        name: json["name"],
-        email: json["email"],
-        phone: json["phone"],
-        message: json["request_message"],
+        id: Safe.integer(json["id"]),
+        userId: Safe.integer(json["user_id"]),
+        name: Safe.str(json["name"]),
+        email: Safe.str(json["email"]),
+        phone: Safe.str(json["phone"]),
+        message: Safe.str(json["request_message"]),
         reply: json["reply_message"],
-        createdAt: json["created_at"],
+        createdAt: Safe.integer(json["created_at"]),
         updatedAt: json["updated_at"],
       );
 

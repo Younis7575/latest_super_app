@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class ErrorResponse {
   ErrorResponse({
     required this.message,
@@ -6,7 +7,7 @@ class ErrorResponse {
   late final Message message;
 
   ErrorResponse.fromJson(Map<String, dynamic> json) {
-    message = Message.fromJson(json['message']);
+    message = Message.fromJson(Safe.map(json['message']));
   }
 
   Map<String, dynamic> toJson() {
@@ -24,7 +25,7 @@ class Message {
   late final List<String> error;
 
   Message.fromJson(Map<String, dynamic> json) {
-    error = List.castFrom<dynamic, String>(json['error']);
+    error = List.castFrom<dynamic, String>(Safe.list(json['error']));
   }
 
   Map<String, dynamic> toJson() {

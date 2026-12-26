@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class AttendanceDay {
   AttendanceDay({
     required this.id,
@@ -15,11 +16,11 @@ class AttendanceDay {
   late final String remark;
 
   AttendanceDay.fromJson(Map<String, dynamic> json) {
-    id = json['id'] ?? 0;
-    studentId = json['student_id'] ?? 0;
-    sessionYearId = json['session_year_id'] ?? 0;
-    type = json['type'] ?? -1;
+    id = Safe.integer(json['id'] ?? 0);
+    studentId = Safe.integer(json['student_id'] ?? 0);
+    sessionYearId = Safe.integer(json['session_year_id'] ?? 0);
+    type = Safe.integer(json['type'] ?? -1);
     date = json['date'] == null ? DateTime.now() : DateTime.parse(json['date']);
-    remark = json['remark'] ?? "";
+    remark = Safe.str(json['remark'] ?? "");
   }
 }

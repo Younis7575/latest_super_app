@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:fuodz/E-School/data/models/studyMaterial.dart';
 import 'package:fuodz/E-School/ui/screens/playVideo/widgets/videoControlsContainer.dart';
@@ -232,7 +233,7 @@ class _PlayVideoScreenState extends State<PlayVideoScreen>
                             ),
                             child: CustomCircularProgressIndicator(
                               indicatorColor:
-                                  Theme.of(context).scaffoldBackgroundColor,
+                                  Colors.white,
                             ),
                           ),
               ),
@@ -281,17 +282,13 @@ class _PlayVideoScreenState extends State<PlayVideoScreen>
         },
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 15.0),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            color: Theme.of(context).scaffoldBackgroundColor,
-            boxShadow: [
+          decoration: ShapeDecoration(color: Theme.of(context).scaffoldBackgroundColor, shadows: [
               BoxShadow(
-                color: Theme.of(context).colorScheme.secondary.withOpacity(0.1),
+                color: Colors.transparent,
                 offset: const Offset(5, 5),
                 blurRadius: 10,
               )
-            ],
-          ),
+            ], shape: CutBorder(cut: 9)),
           child: LayoutBuilder(
             builder: (context, boxConstraints) {
               return Row(
@@ -299,16 +296,12 @@ class _PlayVideoScreenState extends State<PlayVideoScreen>
                   Stack(
                     children: [
                       Container(
-                        decoration: BoxDecoration(
-                          image: DecorationImage(
+                        decoration: ShapeDecoration(image: DecorationImage(
                             fit: BoxFit.cover,
                             image: CachedNetworkImageProvider(
                               studyMaterial.fileThumbnail,
                             ),
-                          ),
-                          color: Theme.of(context).colorScheme.primary,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
+                          ), color: Theme.of(context).colorScheme.primary, shape: CutBorder(cut: 9)),
                         height: 65,
                         width: boxConstraints.maxWidth * (0.3),
                       ),
@@ -316,10 +309,7 @@ class _PlayVideoScreenState extends State<PlayVideoScreen>
                           ? Container(
                               height: 65,
                               width: boxConstraints.maxWidth * (0.3),
-                              decoration: BoxDecoration(
-                                color: const Color(0xff212121).withOpacity(0.5),
-                                borderRadius: BorderRadius.circular(10),
-                              ),
+                              decoration: ShapeDecoration(color: const Color(0xff212121).withOpacity(0.5), shape: CutBorder(cut: 9)),
                               child: Lottie.asset(
                                 "assets/animations/music_playing.json",
                                 animate: true,
@@ -412,7 +402,7 @@ class _PlayVideoScreenState extends State<PlayVideoScreen>
                   color: Colors.black45,
                   child: Center(
                     child: CustomCircularProgressIndicator(
-                      indicatorColor: Theme.of(context).scaffoldBackgroundColor,
+                      indicatorColor: Colors.white,
                     ),
                   ),
                 ),

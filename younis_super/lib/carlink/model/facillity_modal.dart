@@ -2,9 +2,10 @@
 //
 //     final facilitylistModal = facilitylistModalFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-FacilitylistModal facilitylistModalFromJson(String str) => FacilitylistModal.fromJson(json.decode(str));
+FacilitylistModal facilitylistModalFromJson(String str) => FacilitylistModal.fromJson(Safe.map(json.decode(str)));
 
 String facilitylistModalToJson(FacilitylistModal data) => json.encode(data.toJson());
 
@@ -22,10 +23,10 @@ class FacilitylistModal {
   });
 
   factory FacilitylistModal.fromJson(Map<String, dynamic> json) => FacilitylistModal(
-    facilitylist: List<Facilitylist>.from(json["facilitylist"].map((x) => Facilitylist.fromJson(x))),
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
+    facilitylist: List<Facilitylist>.from(Safe.list(json["facilitylist"]).map((x) => Facilitylist.fromJson(Safe.map(x)))),
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -48,9 +49,9 @@ class Facilitylist {
   });
 
   factory Facilitylist.fromJson(Map<String, dynamic> json) => Facilitylist(
-    id: json["id"],
-    title: json["title"],
-    img: json["img"],
+    id: Safe.str(json["id"]),
+    title: Safe.str(json["title"]),
+    img: Safe.str(json["img"]),
   );
 
   Map<String, dynamic> toJson() => {

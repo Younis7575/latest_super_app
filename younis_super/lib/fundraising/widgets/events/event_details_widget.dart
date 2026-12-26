@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -81,7 +82,7 @@ class EventDetailsWidget extends StatelessWidget {
                   right: Dimensions.defaultPaddingSize * 0.2,
                 ),
                 decoration: BoxDecoration(
-                  color: CustomColor.primaryColor,
+                  color: SuperLook.raised,
                   borderRadius: BorderRadius.only(),
                 ),
                 child: Column(
@@ -90,7 +91,7 @@ class EventDetailsWidget extends StatelessWidget {
                   children: [
                     Text(
                       date,
-                      style: GoogleFonts.inter(
+                      style: GoogleFonts.nunito(
                         color: CustomColor.whiteColor,
                         fontSize: Dimensions.mediumTextSize,
                         fontWeight: FontWeight.w800,
@@ -98,7 +99,7 @@ class EventDetailsWidget extends StatelessWidget {
                     ),
                     Text(
                       year,
-                      style: GoogleFonts.inter(
+                      style: GoogleFonts.nunito(
                         color: CustomColor.whiteColor,
                         fontSize: Dimensions.smallestTextSize * 0.85,
                         fontWeight: FontWeight.w500,
@@ -118,7 +119,7 @@ class EventDetailsWidget extends StatelessWidget {
       children: [
         Text(
           tag,
-          style: GoogleFonts.inter(
+          style: GoogleFonts.nunito(
             color: CustomColor.primaryColor,
             fontSize: Dimensions.extraSmallTextSize,
             fontWeight: FontWeight.w600,

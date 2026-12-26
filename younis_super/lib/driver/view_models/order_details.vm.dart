@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:io';
 import 'package:fuodz/widgets/chat/order_chat.dart';
 import 'package:flutter/material.dart';
@@ -339,7 +340,7 @@ class OrderDetailsViewModel extends MyBaseViewModel {
       //
       order = Order.fromJson(apiResponse.body["order"]);
       notifyListeners();
-      toastSuccessful(apiResponse.body["message"]);
+      toastSuccessful(Safe.str(apiResponse.body["message"]));
     } catch (error) {
       print("Error ==> $error");
       toastError("$error");

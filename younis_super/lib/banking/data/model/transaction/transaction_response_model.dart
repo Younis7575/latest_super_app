@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import '../auth/registration_response_model.dart';
 
 class TransactionResponseModel {
@@ -56,7 +57,7 @@ class Data {
     if (json['remarks'] != null) {
       _remarks = [];
       json['remarks'].forEach((v) {
-        _remarks?.add(Remarks.fromJson(v));
+        _remarks?.add(Remarks.fromJson(Safe.map(v)));
       });
     }
   }
@@ -113,7 +114,7 @@ class Transactions {
     if (json['data'] != null) {
       _data = [];
       json['data'].forEach((v) {
-        _data?.add(TransactionData.fromJson(v));
+        _data?.add(TransactionData.fromJson(Safe.map(v)));
       });
     }
     _nextPageUrl = json['next_page_url'];

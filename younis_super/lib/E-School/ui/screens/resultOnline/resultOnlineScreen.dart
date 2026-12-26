@@ -1,3 +1,5 @@
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/ui/widgets/customAppbar.dart';
 import 'package:fuodz/E-School/Controller/authCubit.dart';
 import 'package:fuodz/E-School/ui/widgets/customShimmerContainer.dart';
@@ -42,8 +44,8 @@ class ResultOnlineScreen extends StatefulWidget {
 
         return ResultOnlineScreen(
           examId: arguments['examId'],
-          examName: arguments['examName'],
-          subjectName: arguments['subjectName'],
+          examName: Safe.str(arguments['examName']),
+          subjectName: Safe.str(arguments['subjectName']),
           childId: arguments['childId'] ?? 0,
         );
       },
@@ -81,7 +83,7 @@ class ResultOnlineScreenState extends State<ResultOnlineScreen> {
                     child: Text(
                       UiUtils.getTranslatedLabel(context, examResultKey),
                       style: setTextStyle(
-                        txtColor: Theme.of(context).scaffoldBackgroundColor,
+                        txtColor: Colors.white,
                         txtSize: UiUtils.screenTitleFontSize,
                       ),
                     ),
@@ -94,14 +96,14 @@ class ResultOnlineScreenState extends State<ResultOnlineScreen> {
                   Text(
                     widget.subjectName,
                     style: setTextStyle(
-                      txtColor: Theme.of(context).scaffoldBackgroundColor,
+                      txtColor: Colors.white,
                       txtSize: UiUtils.screenSubTitleFontSize,
                     ),
                   ),
                   Text(
                     widget.examName,
                     style: setTextStyle(
-                      txtColor: Theme.of(context).scaffoldBackgroundColor,
+                      txtColor: Colors.white,
                       txtSize: UiUtils.screenTitleFontSize,
                       fontWeight: FontWeight.bold,
                     ),
@@ -262,10 +264,7 @@ class ResultOnlineScreenState extends State<ResultOnlineScreen> {
         margin: const EdgeInsets.only(top: 10, bottom: 10),
         width: MediaQuery.of(context).size.width * (0.9),
         padding: const EdgeInsets.only(top: 15, left: 23, right: 23),
-        decoration: BoxDecoration(
-          color: UiUtils.getColorScheme(context).background,
-          borderRadius: BorderRadius.circular(20.0),
-        ),
+        decoration: ShapeDecoration(color: UiUtils.getColorScheme(context).background, shape: CutBorder(cut: 16)),
         child: child,
       ),
     );
@@ -281,17 +280,14 @@ class ResultOnlineScreenState extends State<ResultOnlineScreen> {
         margin: const EdgeInsets.only(top: 10, bottom: 10),
         width: MediaQuery.of(context).size.width * (0.42),
         padding: const EdgeInsets.symmetric(vertical: 15.0),
-        decoration: BoxDecoration(
-          color: bgColor,
-          borderRadius: BorderRadius.circular(20.0),
-        ),
+        decoration: ShapeDecoration(color: bgColor, shape: CutBorder(cut: 16)),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
               questionsCount,
               style: setTextStyle(
-                txtColor: Theme.of(context).scaffoldBackgroundColor,
+                txtColor: Colors.white,
                 txtSize: 18,
                 fontWeight: FontWeight.bold,
               ),
@@ -299,7 +295,7 @@ class ResultOnlineScreenState extends State<ResultOnlineScreen> {
             Text(
               questionTypeTxt,
               style: setTextStyle(
-                txtColor: Theme.of(context).scaffoldBackgroundColor,
+                txtColor: Colors.white,
                 txtSize: 12,
               ),
             )

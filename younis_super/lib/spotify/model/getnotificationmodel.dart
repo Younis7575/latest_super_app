@@ -2,10 +2,11 @@
 //
 //     final getNotificationModel = getNotificationModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 GetNotificationModel getNotificationModelFromJson(String str) =>
-    GetNotificationModel.fromJson(json.decode(str));
+    GetNotificationModel.fromJson(Safe.map(json.decode(str)));
 
 String getNotificationModelToJson(GetNotificationModel data) =>
     json.encode(data.toJson());
@@ -34,7 +35,7 @@ class GetNotificationModel {
         status: json["status"],
         message: json["message"],
         result: List<Result>.from(
-            json["result"]?.map((x) => Result.fromJson(x)) ?? []),
+            Safe.list(json["result"]?.map((x) => Result.fromJson(Safe.map(x))) ?? [])),
         totalRows: json["total_rows"],
         totalPage: json["total_page"],
         currentPage: json["current_page"],

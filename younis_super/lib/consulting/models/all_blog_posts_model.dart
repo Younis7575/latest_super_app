@@ -1,7 +1,8 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 GetAllBlogPostsModel allBlogPostsModelFromJson(String str) =>
-    GetAllBlogPostsModel.fromJson(json.decode(str));
+    GetAllBlogPostsModel.fromJson(Safe.map(json.decode(str)));
 String allBlogPostsModelToJson(GetAllBlogPostsModel data) =>
     json.encode(data.toJson());
 
@@ -60,7 +61,7 @@ class GetAllBlogPostsModel {
 }
 
 GetAllBlogPostsDataModel dataFromJson(String str) =>
-    GetAllBlogPostsDataModel.fromJson(json.decode(str));
+    GetAllBlogPostsDataModel.fromJson(Safe.map(json.decode(str)));
 String dataToJson(GetAllBlogPostsDataModel data) => json.encode(data.toJson());
 
 class GetAllBlogPostsDataModel {
@@ -78,7 +79,7 @@ class GetAllBlogPostsDataModel {
     if (json['data'] != null) {
       _data = [];
       json['data'].forEach((v) {
-        _data?.add(BlogModel.fromJson(v));
+        _data?.add(BlogModel.fromJson(Safe.map(v)));
       });
     }
     _links = json['links'] != null ? Links.fromJson(json['links']) : null;
@@ -116,7 +117,7 @@ class GetAllBlogPostsDataModel {
   }
 }
 
-Meta metaFromJson(String str) => Meta.fromJson(json.decode(str));
+Meta metaFromJson(String str) => Meta.fromJson(Safe.map(json.decode(str)));
 String metaToJson(Meta data) => json.encode(data.toJson());
 
 class Meta {
@@ -147,7 +148,7 @@ class Meta {
     if (json['links'] != null) {
       _links = [];
       json['links'].forEach((v) {
-        _links?.add(Links.fromJson(v));
+        _links?.add(Links.fromJson(Safe.map(v)));
       });
     }
     _path = json['path'];
@@ -208,7 +209,7 @@ class Meta {
   }
 }
 
-Links linksFromJson(String str) => Links.fromJson(json.decode(str));
+Links linksFromJson(String str) => Links.fromJson(Safe.map(json.decode(str)));
 String linksToJson(Links data) => json.encode(data.toJson());
 
 class Links {
@@ -253,7 +254,7 @@ class Links {
   }
 }
 
-BlogModel blogFromJson(String str) => BlogModel.fromJson(json.decode(str));
+BlogModel blogFromJson(String str) => BlogModel.fromJson(Safe.map(json.decode(str)));
 String blogToJson(BlogModel data) => json.encode(data.toJson());
 
 class BlogModel {
@@ -307,7 +308,7 @@ class BlogModel {
     if (json['tags'] != null) {
       _tags = [];
       json['tags'].forEach((v) {
-        _tags?.add(Tags.fromJson(v));
+        _tags?.add(Tags.fromJson(Safe.map(v)));
       });
     }
     _blogCategoryId = json['blog_category_id'];
@@ -425,7 +426,7 @@ class BlogModel {
   }
 }
 
-Tags tagsFromJson(String str) => Tags.fromJson(json.decode(str));
+Tags tagsFromJson(String str) => Tags.fromJson(Safe.map(json.decode(str)));
 String tagsToJson(Tags data) => json.encode(data.toJson());
 
 class Tags {

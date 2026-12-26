@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 
 class DoctorProfileStepThree extends StatefulWidget {
@@ -39,9 +40,7 @@ class _DoctorProfileStepThreeState extends State<DoctorProfileStepThree> {
     return Container(
       padding: EdgeInsets.all(10),
       margin: EdgeInsets.fromLTRB(16, 5, 16, 5),
-      decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.background,
-          borderRadius: BorderRadius.circular(15)),
+      decoration: ShapeDecoration(color: Theme.of(context).colorScheme.background, shape: CutBorder(cut: 16)),
       child: Row(
         children: [
           Expanded(

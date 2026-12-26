@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:async';
 
 import 'package:extended_image/extended_image.dart';
@@ -87,10 +88,7 @@ class _GiphyGifWidgetState extends State<GiphyGifWidget> {
             opacity: _showMenu ? 1 : 0,
             child: Container(
               height: 35,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                color: Colors.black.withOpacity(0.8),
-              ),
+              decoration: ShapeDecoration(color: Colors.black.withOpacity(0.8), shape: CutBorder(cut: 9)),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [

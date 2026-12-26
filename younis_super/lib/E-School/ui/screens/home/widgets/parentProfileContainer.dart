@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/Controller/studentParentDetailsCubit.dart';
 import 'package:fuodz/E-School/ui/styles/colors.dart';
 import 'package:fuodz/E-School/ui/widgets/customShimmerContainer.dart';
@@ -62,7 +63,7 @@ class _ParentProfileContainerState extends State<ParentProfileContainer> {
   Widget _buildParentDetailsShimmerLoading() {
     return Container(
       width: MediaQuery.of(context).size.width * (0.8),
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(15.0)),
+      decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
       child: LayoutBuilder(
         builder: (context, boxConstraints) {
           return Stack(
@@ -124,7 +125,7 @@ class _ParentProfileContainerState extends State<ParentProfileContainer> {
             child: Text(
               UiUtils.getTranslatedLabel(context, parentProfileKey),
               style: TextStyle(
-                color: Theme.of(context).scaffoldBackgroundColor,
+                color: Colors.white,
                 fontSize: UiUtils.screenTitleFontSize,
               ),
             ),

@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fuodz/banking/core/utils/dimensions.dart';
@@ -95,9 +96,7 @@ class _CustomAmountTextFieldState extends State<CustomAmountTextField> {
               Container(
                 width: 48,
                 padding: const EdgeInsets.all(Dimensions.space5),
-                decoration: BoxDecoration(
-                    color: MyColor.transparentColor,
-                    borderRadius: BorderRadius.circular(5)),
+                decoration: ShapeDecoration(color: MyColor.transparentColor, shape: CutBorder(cut: 9)),
                 alignment: Alignment.center,
                 child: Text(widget.currency.tr,
                     textAlign: TextAlign.center,

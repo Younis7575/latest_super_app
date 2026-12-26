@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/constants/app_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -24,6 +25,9 @@ class AppTheme {
         bodyLarge: TextStyle(color: Colors.grey[50]),
       ),
       appBarTheme: AppBarTheme(iconTheme: IconThemeData(color: Colors.white)),
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(backgroundColor: SuperLook.raised, foregroundColor: Colors.white),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(color: SuperLook.green),
+      textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: SuperLook.green)),
       checkboxTheme: CheckboxThemeData(
         side: BorderSide(color: Colors.grey, width: 2),
       ),
@@ -44,6 +48,9 @@ class AppTheme {
   ThemeData darkTheme() {
     return ThemeData(
       appBarTheme: AppBarTheme(iconTheme: IconThemeData(color: Colors.white)),
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(backgroundColor: SuperLook.raised, foregroundColor: Colors.white),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(color: SuperLook.green),
+      textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: SuperLook.green)),
       checkboxTheme: CheckboxThemeData(
         side: BorderSide(color: Colors.grey, width: 2),
       ),

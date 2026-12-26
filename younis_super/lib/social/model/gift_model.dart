@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/social/helper/imports/common_import.dart';
 
 class GiftModel {
@@ -15,10 +16,10 @@ class GiftModel {
   });
 
   factory GiftModel.fromJson(Map<String, dynamic> json) => GiftModel(
-        id: json["id"],
-        logo: json["imageUrl"],
-        name: json["name"],
-        coins: json["coin"],
+        id: Safe.integer(json["id"]),
+        logo: Safe.str(json["imageUrl"]),
+        name: Safe.str(json["name"]),
+        coins: Safe.integer(json["coin"]),
       );
 }
 
@@ -35,7 +36,7 @@ class ReceivedGiftModel {
 
   factory ReceivedGiftModel.fromJson(Map<String, dynamic> json) =>
       ReceivedGiftModel(
-        giftDetail: GiftModel.fromJson(json["giftDetail"]),
-        sender: User.fromJson(json["senderDetail"]),
+        giftDetail: GiftModel.fromJson(Safe.map(json["giftDetail"])),
+        sender: User.fromJson(Safe.map(json["senderDetail"])),
       );
 }

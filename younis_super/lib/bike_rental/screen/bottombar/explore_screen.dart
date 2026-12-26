@@ -1,3 +1,5 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:convert';
 import 'package:fuodz/bike_rental/controller/home_controller.dart';
 import 'package:fuodz/bike_rental/model/explore_modal.dart';
@@ -182,10 +184,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                           width: Get.size.width,
                                           padding: const EdgeInsets.symmetric(horizontal: 8),
                                           margin: const EdgeInsets.only(right: 5),
-                                          decoration: BoxDecoration(
-                                            color: PaintColor.appBarColor,
-                                            borderRadius: BorderRadius.circular(15),
-                                          ),
+                                          decoration: ShapeDecoration(color: PaintColor.appBarColor, shape: CutBorder(cut: 16)),
                                           child: Column(
                                             children: [
                                               const SizedBox(height: 10),
@@ -194,13 +193,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                                                   Container(
                                                     height: 90,
                                                     width: 140,
-                                                    decoration: BoxDecoration(
-                                                      borderRadius: BorderRadius.circular(10),
-                                                      image: DecorationImage(
+                                                    decoration: ShapeDecoration(image: DecorationImage(
                                                         image: NetworkImage(Config.imgUrl + exploreModal!.featureCar[index].carImg.split("\$;").elementAt(0)),
                                                         fit: BoxFit.cover,
-                                                      ),
-                                                    ),
+                                                      ), shape: CutBorder(cut: 9)),
                                                   ),
                                                   const SizedBox(width: 10),
                                                   Expanded(
@@ -287,14 +283,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
       itemBuilder: (context, index) {
         return Shimmer.fromColors(
           baseColor: Colors.grey[400]!,
-          highlightColor: Colors.white,
+          highlightColor: SuperLook.raised,
           child: Container(
             height: 90,
             margin: const EdgeInsets.only(bottom: 10),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(15),
-              color: Colors.grey,
-            ),
+            decoration: ShapeDecoration(color: Colors.grey, shape: CutBorder(cut: 16)),
           ),
         );
       },
@@ -345,12 +338,7 @@ Widget carTool({String? image, String? number, String? text, String? title}) {
     child: Row(
       children: [
         if (image != null)
-          Image.asset(
-            image,
-            height: 30,
-            width: 30,
-            fit: BoxFit.cover,
-          ),
+          Image.asset(image, color: SuperLook.mark, height: 30, width: 30, fit: BoxFit.cover),
         if (number != null && text != null)
           Padding(
             padding: const EdgeInsets.only(left: 5),

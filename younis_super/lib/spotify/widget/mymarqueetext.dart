@@ -20,7 +20,7 @@ class MyMarqueeText extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text ?? "",
-      style: GoogleFonts.inter(
+      style: GoogleFonts.nunito(
         fontSize: fontsize,
         fontStyle: fontstyle,
         color: color,

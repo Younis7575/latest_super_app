@@ -44,7 +44,7 @@ class _AssignmentFilterBottomsheetContainerState
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: Theme.of(context).colorScheme.primary,
+                  color: Colors.white,
                   width: 1.75,
                 ),
               ),

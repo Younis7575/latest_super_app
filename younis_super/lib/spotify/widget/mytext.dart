@@ -61,7 +61,7 @@ class MyText extends StatelessWidget {
         // textAlign: textalign,
         overflow: overflow,
         // maxLines: maxline,
-        style: GoogleFonts.montserrat(
+        style: GoogleFonts.nunito(
           fontSize: getAdaptiveTextSize(context,
               (kIsWeb || Constant.isTV) ? fontsizeWeb : fontsizeNormal),
           fontStyle: fontstyle,
@@ -75,7 +75,7 @@ class MyText extends StatelessWidget {
         textAlign: textalign,
         overflow: overflow,
         maxLines: maxline,
-        style: GoogleFonts.montserrat(
+        style: GoogleFonts.nunito(
           fontSize: getAdaptiveTextSize(context,
               (kIsWeb || Constant.isTV) ? fontsizeWeb : fontsizeNormal),
           fontStyle: fontstyle,

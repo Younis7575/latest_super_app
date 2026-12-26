@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/consulting/lawyer/screens/appointment_detail_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/betting/app/components/extension.dart';
@@ -191,15 +192,13 @@ class _AppointmentHistoryScreenState extends State<AppointmentHistoryScreen> {
                                                                           2,
                                                                           5,
                                                                           2),
-                                                                      decoration: BoxDecoration(
-                                                                          color: lawyerAppointmentHistoryController.lawyerAllAppointmentHistoryListForPagination[index].appointmentStatusName! == "Pending"
-                                                                              ? AppColors.primaryColor
+                                                                      decoration: ShapeDecoration(color: lawyerAppointmentHistoryController.lawyerAllAppointmentHistoryListForPagination[index].appointmentStatusName! == "Pending"
+                                                                              ? AppColors.fill
                                                                               : lawyerAppointmentHistoryController.lawyerAllAppointmentHistoryListForPagination[index].appointmentStatusName! == "Completed"
                                                                                   ? AppColors.green.withOpacity(0.5)
                                                                                   : lawyerAppointmentHistoryController.lawyerAllAppointmentHistoryListForPagination[index].appointmentStatusName! == "Accepted"
                                                                                       ? AppColors.orange.withOpacity(0.5)
-                                                                                      : AppColors.primaryColor,
-                                                                          borderRadius: BorderRadius.circular(5)),
+                                                                                      : AppColors.fill, shape: CutBorder(cut: 9)),
                                                                       child:
                                                                           Text(
                                                                         // "Pending",
@@ -476,8 +475,7 @@ class _AppointmentHistoryScreenState extends State<AppointmentHistoryScreen> {
                                         Container(
                                           padding: const EdgeInsets.fromLTRB(
                                               5, 2, 5, 2),
-                                          decoration: BoxDecoration(
-                                              color: lawyerAppointmentHistoryController
+                                          decoration: ShapeDecoration(color: lawyerAppointmentHistoryController
                                                           .lawyerAllAppointmentHistoryListForPagination
                                                           .where((i) =>
                                                               i.appointmentStatusCode ==
@@ -485,7 +483,7 @@ class _AppointmentHistoryScreenState extends State<AppointmentHistoryScreen> {
                                                           .toList()[index]
                                                           .appointmentStatusCode! ==
                                                       1
-                                                  ? AppColors.primaryColor
+                                                  ? AppColors.fill
                                                   : lawyerAppointmentHistoryController
                                                               .lawyerAllAppointmentHistoryListForPagination
                                                               .where((i) =>
@@ -505,8 +503,7 @@ class _AppointmentHistoryScreenState extends State<AppointmentHistoryScreen> {
                                                                   .appointmentStatusCode! ==
                                                               2
                                                           ? AppColors.orange.withOpacity(0.5)
-                                                          : AppColors.primaryColor,
-                                              borderRadius: BorderRadius.circular(5)),
+                                                          : AppColors.fill, shape: CutBorder(cut: 9)),
                                           child: Text(
                                             // statusCode,
                                             lawyerAppointmentHistoryController

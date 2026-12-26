@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart'; // Correct import
 import 'package:fuodz/constants/ui_data/custom_super_formfield.dart';
@@ -69,8 +70,8 @@ class _SearchDashboardScreenState extends State<SearchDashboardScreen> {
                   itemBuilder: (context, index) {
                     final result = searchController.searchResults[index];
                     return ListTile(
-                      title: Text(result['title'],style: TextStyle(color: Colors.white),),
-                      subtitle: Text(result['snippet'],style: TextStyle(color: Colors.white),),
+                      title: Text(Safe.str(result['title']),style: TextStyle(color: Colors.white),),
+                      subtitle: Text(Safe.str(result['snippet']),style: TextStyle(color: Colors.white),),
                       onTap: () {
                         Get.to(
                           () => WebViewPage(

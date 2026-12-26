@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/fitness/models/pagination_model.dart';
 
 class ProductCategoryResponse {
@@ -13,7 +14,7 @@ class ProductCategoryResponse {
     if (json['data'] != null) {
       data = <ProductCategoryModel>[];
       json['data'].forEach((v) {
-        data!.add(new ProductCategoryModel.fromJson(v));
+        data!.add(new ProductCategoryModel.fromJson(Safe.map(v)));
       });
     }
   }

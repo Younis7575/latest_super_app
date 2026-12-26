@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class DonationHistoryModel {
   DonationHistoryModel({
     required this.data,
@@ -6,7 +7,7 @@ class DonationHistoryModel {
   Data data;
 
   factory DonationHistoryModel.fromJson(json) => DonationHistoryModel(
-        data: Data.fromJson(json["data"]),
+        data: Data.fromJson(Safe.map(json["data"])),
       );
 
   Map<String, dynamic> toJson() => {
@@ -26,10 +27,10 @@ class Data {
   List<DonationHistory> donationHistories;
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-        defaultImage: json["default_image"],
-        imagePath: json["image_path"],
+        defaultImage: Safe.str(json["default_image"]),
+        imagePath: Safe.str(json["image_path"]),
         donationHistories: List<DonationHistory>.from(
-            json["donation_histories"].map((x) => DonationHistory.fromJson(x))),
+            Safe.list(json["donation_histories"]).map((x) => DonationHistory.fromJson(Safe.map(x)))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -59,12 +60,12 @@ class DonationHistory {
 
   factory DonationHistory.fromJson(Map<String, dynamic> json) =>
       DonationHistory(
-        image: json["image"],
-        title: json["title"],
-        desc: json["desc"],
+        image: Safe.str(json["image"]),
+        title: Safe.str(json["title"]),
+        desc: Safe.str(json["desc"]),
         currency: '\$',
-        amount: json["amount"],
-        createdAt: DateTime.parse(json["created_at"]),
+        amount: Safe.str(json["amount"]),
+        createdAt: Safe.date(Safe.str(json["created_at"])),
       );
 
   Map<String, dynamic> toJson() => {
@@ -85,7 +86,7 @@ class Message {
   List<String> success;
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
-        success: List<String>.from(json["success"].map((x) => x)),
+        success: List<String>.from(Safe.list(json["success"]).map((x) => x)),
       );
 
   Map<String, dynamic> toJson() => {

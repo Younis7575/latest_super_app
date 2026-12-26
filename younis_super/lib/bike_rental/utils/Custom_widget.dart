@@ -1,4 +1,6 @@
 // ignore_for_file: non_constant_identifier_names, prefer_const_constructors, prefer_const_literals_to_create_immutables, file_names, sort_child_properties_last
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/bike_rental/utils/Colors.dart';
 import 'package:fuodz/bike_rental/utils/Dark_lightmode.dart';
 import 'package:fuodz/bike_rental/utils/fontfameli_model.dart';
@@ -29,10 +31,7 @@ GestButton({
       // margin: EdgeInsets.only(top: 15, left: 30, right: 30),
       margin: margin,
       alignment: Alignment.center,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(15),
-        color: buttoncolor,
-        boxShadow: [
+      decoration: ShapeDecoration(color: buttoncolor == SuperLook.raised ? SuperLook.green : buttoncolor, shadows: [
           BoxShadow(
             color: Colors.black12,
             offset: const Offset(
@@ -40,10 +39,9 @@ GestButton({
               0.5,
             ),
             blurRadius: 1,
-          ), //BoxShadow
-        ],
-      ),
-      child: Text(buttontext!, style: style),
+          ), 
+        ], shape: CutBorder(cut: 16)),
+      child: Text(buttontext!, style: buttoncolor == SuperLook.raised ? (style ?? const TextStyle()).copyWith(color: Colors.black) : style),
     ),
   );
 }
@@ -142,9 +140,7 @@ textFormFild(
   TextInputType? keyboardType,
 }) {
   return Container(
-    decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(15),
-        color:  PaintColor.tranColor),
+    decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 16)),
     child: TextFormField(
       controller: controller,
       obscureText: obscureText ?? false,
@@ -154,18 +150,9 @@ textFormFild(
       validator: validator,
       keyboardType: keyboardType,
       decoration: InputDecoration(
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15),
-          borderSide: BorderSide(color: onbordingBlue),
-        ),
-        border: OutlineInputBorder(
-          borderSide: BorderSide.none,
-          borderRadius: BorderRadius.circular(15),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide.none,
-          borderRadius: BorderRadius.circular(15),
-        ),
+        focusedBorder: CutInputBorder(borderSide: BorderSide(color: onbordingBlue)),
+        border: CutInputBorder(),
+        enabledBorder: CutInputBorder(),
         suffixIcon: suffixIcon,
         prefixIcon: prefixIcon,
         labelText: labelText,
@@ -196,7 +183,7 @@ carRecomendationShimmer(ColorNotifire notifire) {
     margin: EdgeInsets.symmetric(vertical: 10),
     padding: EdgeInsets.symmetric(horizontal: 15),
     child: Shimmer.fromColors(
-      baseColor: notifire.isDark ? Colors.black45 : Colors.grey.shade100,
+      baseColor: notifire.isDark ? Colors.black45 : SuperLook.bar,
       highlightColor: notifire.isDark ? Color(0xFF475569) : Color(0xFFeaeff4),
       enabled: true,
       child: Column(
@@ -211,10 +198,7 @@ carRecomendationShimmer(ColorNotifire notifire) {
                 width: 30,
                 padding: EdgeInsets.symmetric(horizontal: 10),
                 alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(5),
-                  color:  PaintColor.tranColor,
-                ),
+                decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
               ),
               Spacer(),
               Container(
@@ -222,10 +206,7 @@ carRecomendationShimmer(ColorNotifire notifire) {
                 width: 100,
                 padding: EdgeInsets.symmetric(horizontal: 10),
                 alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(5),
-                  color:  PaintColor.tranColor,
-                ),
+                decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
               ),
             ],
           ),
@@ -235,10 +216,7 @@ carRecomendationShimmer(ColorNotifire notifire) {
           Container(
             height: 110,
             width: Get.size.width,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(5),
-              color:  PaintColor.tranColor,
-            ),
+            decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
           ),
           SizedBox(
             height: 10,
@@ -248,19 +226,13 @@ carRecomendationShimmer(ColorNotifire notifire) {
               Container(
                 height: 20,
                 width: 120,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(5),
-                  color:  PaintColor.tranColor,
-                ),
+                decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
               ),
               Spacer(),
               Container(
                 height: 25,
                 width: 25,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(5),
-                  color:  PaintColor.tranColor,
-                ),
+                decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
               ),
               SizedBox(
                 width: 2,
@@ -268,10 +240,7 @@ carRecomendationShimmer(ColorNotifire notifire) {
               Container(
                 height: 20,
                 width: 50,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(5),
-                  color:  PaintColor.tranColor,
-                ),
+                decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
               ),
             ],
           ),
@@ -281,10 +250,7 @@ carRecomendationShimmer(ColorNotifire notifire) {
               Container(
                 height: 30,
                 width: 30,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(5),
-                  color:  PaintColor.tranColor,
-                ),
+                decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
               ),
               SizedBox(
                 width: 4,
@@ -292,10 +258,7 @@ carRecomendationShimmer(ColorNotifire notifire) {
               Container(
                 height: 30,
                 width: 50,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(5),
-                  color:  PaintColor.tranColor,
-                ),
+                decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
               ),
               SizedBox(
                 width: 10,
@@ -303,10 +266,7 @@ carRecomendationShimmer(ColorNotifire notifire) {
               Container(
                 height: 30,
                 width: 30,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(5),
-                  color:  PaintColor.tranColor,
-                ),
+                decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
               ),
               SizedBox(
                 width: 4,
@@ -314,29 +274,19 @@ carRecomendationShimmer(ColorNotifire notifire) {
               Container(
                 height: 30,
                 width: 50,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(5),
-                  color:  PaintColor.tranColor,
-                ),
+                decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
               ),
               Spacer(),
               Container(
                 height: 30,
                 width: 100,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(5),
-                  color:  PaintColor.tranColor,
-                ),
+                decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
               ),
             ],
           )
         ],
       ),
     ),
-    decoration: BoxDecoration(
-      border: Border.all(color:  PaintColor.tranColor),
-      borderRadius: BorderRadius.circular(20),
-      color:  PaintColor.tranColor,
-    ),
+    decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(side: BorderSide(color:  PaintColor.tranColor), cut: 16)),
   );
 }

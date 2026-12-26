@@ -2,10 +2,11 @@
 //
 //     final orderStatus = orderStatusFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 OrderStatus orderStatusFromJson(String str) =>
-    OrderStatus.fromJson(json.decode(str));
+    OrderStatus.fromJson(Safe.map(json.decode(str)));
 
 String orderStatusToJson(OrderStatus data) => json.encode(data.toJson());
 

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class Subject {
   Subject({
     required this.id,
@@ -22,13 +23,13 @@ class Subject {
   bool get showType => type == "Practical";
 
   Subject.fromJson(Map<String, dynamic> json) {
-    id = json['id'] ?? 0;
-    name = json['name'] ?? "";
-    code = json['code'] ?? "";
-    bgColor = json['bg_color'] ?? "";
-    image = json['image'] ?? "";
-    mediumId = json['medium_id'] ?? 0;
-    type = json['type'] ?? "";
+    id = Safe.integer(json['id'] ?? 0);
+    name = Safe.str(json['name'] ?? "");
+    code = Safe.str(json['code'] ?? "");
+    bgColor = Safe.str(json['bg_color'] ?? "");
+    image = Safe.str(json['image'] ?? "");
+    mediumId = Safe.integer(json['medium_id'] ?? 0);
+    type = Safe.str(json['type'] ?? "");
     final imageUrlParts = image.split(".");
     isSubjectImageSvg = imageUrlParts.last.toLowerCase() == "svg";
   }

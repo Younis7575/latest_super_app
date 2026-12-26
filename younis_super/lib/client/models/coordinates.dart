@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class Coordinates {
   /// The geographic coordinate that specifies the north–south position of a point on the Earth's surface.
   final double latitude;
@@ -9,10 +10,10 @@ class Coordinates {
 
   /// Creates coordinates from a map containing its properties.
   Coordinates.fromMap(Map map)
-      : this.latitude = double.parse(
+      : this.latitude = Safe.dbl(
             (map.containsKey("latitude") ? map["latitude"] : map["lat"])
                 .toString()),
-        this.longitude = double.parse(
+        this.longitude = Safe.dbl(
             (map.containsKey("longitude") ? map["longitude"] : map["lng"])
                 .toString());
 

@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:convert';
 
 import 'package:carousel_slider/carousel_slider.dart';
@@ -426,9 +427,7 @@ class _WebMusicState extends State<WebMusic> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(10),
-                      child: MyNetworkImage(
+                    child: ClipPath(clipper: const CutCardClipper(cut: 9), child: MyNetworkImage(
                         imgWidth: 90,
                         imgHeight: 90,
                         fit: BoxFit.fill,
@@ -437,8 +436,7 @@ class _WebMusicState extends State<WebMusic> {
                                 .portraitImg
                                 .toString() ??
                             "",
-                      ),
-                    ),
+                      )),
                   ),
                   const SizedBox(height: 10),
                   Row(
@@ -516,9 +514,7 @@ class _WebMusicState extends State<WebMusic> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(5),
-                    child: MyNetworkImage(
+                  ClipPath(clipper: const CutCardClipper(cut: 9), child: MyNetworkImage(
                       imgWidth: 150,
                       imgHeight: 140,
                       fit: BoxFit.fill,
@@ -527,8 +523,7 @@ class _WebMusicState extends State<WebMusic> {
                               .landscapeImg
                               .toString() ??
                           "",
-                    ),
-                  ),
+                    )),
                   const SizedBox(height: 10),
                   Row(
                     children: [
@@ -581,9 +576,7 @@ class _WebMusicState extends State<WebMusic> {
                   margin: const EdgeInsets.fromLTRB(20, 7, 20, 7),
                   child: Row(
                     children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(5),
-                        child: MyNetworkImage(
+                      ClipPath(clipper: const CutCardClipper(cut: 9), child: MyNetworkImage(
                             fit: BoxFit.fill,
                             imgWidth: 55,
                             imgHeight: 55,
@@ -591,8 +584,7 @@ class _WebMusicState extends State<WebMusic> {
                                     .data?[index]
                                     .portraitImg
                                     .toString() ??
-                                ""),
-                      ),
+                                "")),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Column(
@@ -820,13 +812,8 @@ class _WebMusicState extends State<WebMusic> {
                       width: 90,
                       height: 50,
                       margin: const EdgeInsets.fromLTRB(20, 0, 20, 5),
-                      foregroundDecoration: BoxDecoration(
-                        color: colorAccent.withOpacity(0.35),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(10),
-                        child: MyNetworkImage(
+                      foregroundDecoration: ShapeDecoration(color: colorAccent.withOpacity(0.35), shape: CutBorder(cut: 9)),
+                      child: ClipPath(clipper: const CutCardClipper(cut: 9), child: MyNetworkImage(
                             imgWidth: MediaQuery.of(context).size.width,
                             imgHeight: MediaQuery.of(context).size.height,
                             imageUrl: sectionList?[sectionindex]
@@ -834,8 +821,7 @@ class _WebMusicState extends State<WebMusic> {
                                     .portraitImg
                                     .toString() ??
                                 "",
-                            fit: BoxFit.fill),
-                      ),
+                            fit: BoxFit.fill)),
                     ),
                     Positioned.fill(
                       child: Align(
@@ -1073,9 +1059,7 @@ class _WebMusicState extends State<WebMusic> {
               padding: const EdgeInsets.fromLTRB(15, 0, 15, 10),
               child: Stack(
                 children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(15),
-                    child: MyNetworkImage(
+                  ClipPath(clipper: const CutCardClipper(cut: 16), child: MyNetworkImage(
                       imgWidth: MediaQuery.of(context).size.width,
                       imgHeight: MediaQuery.of(context).size.height,
                       fit: BoxFit.fill,
@@ -1084,8 +1068,7 @@ class _WebMusicState extends State<WebMusic> {
                               .portraitImg
                               .toString() ??
                           "",
-                    ),
-                  ),
+                    )),
                   Positioned.fill(
                     left: 15,
                     right: 15,
@@ -1209,9 +1192,7 @@ class _WebMusicState extends State<WebMusic> {
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(10),
-                        child: MyNetworkImage(
+                      ClipPath(clipper: const CutCardClipper(cut: 9), child: MyNetworkImage(
                             imgWidth: MediaQuery.of(context).size.width,
                             imgHeight: 120,
                             imageUrl: sectionList?[sectionindex]
@@ -1219,8 +1200,7 @@ class _WebMusicState extends State<WebMusic> {
                                     .portraitImg
                                     .toString() ??
                                 "",
-                            fit: BoxFit.fill),
-                      ),
+                            fit: BoxFit.fill)),
                       const SizedBox(height: 15),
                       Expanded(
                         child: Padding(
@@ -1453,18 +1433,13 @@ class _WebMusicState extends State<WebMusic> {
               height: MediaQuery.of(context).size.height,
               margin: const EdgeInsets.fromLTRB(20, 0, 20, 0),
               padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: colorPrimaryDark,
-                borderRadius: BorderRadius.circular(15),
-              ),
+              decoration: ShapeDecoration(color: colorPrimaryDark, shape: CutBorder(cut: 16)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
-                        child: MyNetworkImage(
+                      ClipPath(clipper: const CutCardClipper(cut: 9), child: MyNetworkImage(
                           imgWidth: 100,
                           imgHeight: 100,
                           imageUrl: sectionList?[sectionindex]
@@ -1473,8 +1448,7 @@ class _WebMusicState extends State<WebMusic> {
                                   .toString() ??
                               "",
                           fit: BoxFit.fill,
-                        ),
-                      ),
+                        )),
                       const SizedBox(width: 15),
                       Expanded(
                         child: Column(
@@ -1545,9 +1519,7 @@ class _WebMusicState extends State<WebMusic> {
                           margin: const EdgeInsets.fromLTRB(0, 5, 0, 5),
                           child: Row(
                             children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(5),
-                                child: MyNetworkImage(
+                              ClipPath(clipper: const CutCardClipper(cut: 9), child: MyNetworkImage(
                                     fit: BoxFit.fill,
                                     imgWidth: 55,
                                     imgHeight: 55,
@@ -1555,8 +1527,7 @@ class _WebMusicState extends State<WebMusic> {
                                             .data?[index]
                                             .portraitImg
                                             .toString() ??
-                                        ""),
-                              ),
+                                        "")),
                               const SizedBox(width: 10),
                               Expanded(
                                 child: Column(
@@ -1650,13 +1621,10 @@ class _WebMusicState extends State<WebMusic> {
                     margin: const EdgeInsets.fromLTRB(20, 7, 20, 7),
                     child: Row(
                       children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(5),
-                          child: const ShimmerWidget.roundrectborder(
+                        ClipPath(clipper: const CutCardClipper(cut: 9), child: const ShimmerWidget.roundrectborder(
                             width: 55,
                             height: 55,
-                          ),
-                        ),
+                          )),
                         const SizedBox(width: 10),
                         const Column(
                           mainAxisAlignment: MainAxisAlignment.center,

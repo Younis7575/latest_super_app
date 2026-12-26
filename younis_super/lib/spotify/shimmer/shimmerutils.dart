@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:carousel_indicator/carousel_indicator.dart';
 
 import 'package:flutter/foundation.dart';
@@ -1765,9 +1766,7 @@ class ShimmerUtils {
                           height: Dimens.heightContiLand,
                           alignment: Alignment.center,
                           child: ShimmerWidget.roundcorner(
-                            shapeBorder: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
+                            shapeBorder: CutBorder(cut: 9),
                             height: MediaQuery.of(context).size.height,
                             width: MediaQuery.of(context).size.width,
                           ),
@@ -1800,9 +1799,7 @@ class ShimmerUtils {
                       height: 10,
                     ),
                     ShimmerWidget.roundcorner(
-                      shapeBorder: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+                      shapeBorder: CutBorder(cut: 9),
                       height: 15,
                       width: 45,
                     ),
@@ -1810,9 +1807,7 @@ class ShimmerUtils {
                       height: 5,
                     ),
                     ShimmerWidget.roundcorner(
-                      shapeBorder: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+                      shapeBorder: CutBorder(cut: 9),
                       height: 15,
                       width: 45,
                     ),
@@ -1846,8 +1841,7 @@ class ShimmerUtils {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 ShimmerWidget.roundcorner(
-                  shapeBorder: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8)),
+                  shapeBorder: CutBorder(cut: 9),
                   height: Dimens.imgheightcontempory,
                   width: Dimens.imgwidthcontempory,
                 ),
@@ -1855,8 +1849,7 @@ class ShimmerUtils {
                   height: 5,
                 ),
                 ShimmerWidget.roundcorner(
-                  shapeBorder: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8)),
+                  shapeBorder: CutBorder(cut: 9),
                   height: 15,
                   width: 50,
                 ),
@@ -1864,8 +1857,7 @@ class ShimmerUtils {
                   height: 5,
                 ),
                 ShimmerWidget.roundcorner(
-                  shapeBorder: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8)),
+                  shapeBorder: CutBorder(cut: 9),
                   height: 13,
                   width: 50,
                 ),
@@ -1914,12 +1906,8 @@ class ShimmerUtils {
               Positioned.fill(
                 child: Align(
                   alignment: Alignment.center,
-                  child: ClipRRect(
-                      borderRadius: BorderRadius.circular(5),
-                      clipBehavior: Clip.antiAliasWithSaveLayer,
-                      child: ShimmerWidget.roundcorner(
-                        shapeBorder: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8)),
+                  child: ClipPath(clipper: const CutCardClipper(cut: 9), clipBehavior: Clip.antiAliasWithSaveLayer, child: ShimmerWidget.roundcorner(
+                        shapeBorder: CutBorder(cut: 9),
                         height: Dimens.top10imgHeight,
                         width: Dimens.top10imgwidth,
                       )),
@@ -2084,9 +2072,7 @@ class ShimmerUtils {
                                   padding:
                                       const EdgeInsets.fromLTRB(5, 2, 5, 2),
                                   alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                      color: primaryDark,
-                                      borderRadius: BorderRadius.circular(14)),
+                                  decoration: ShapeDecoration(color: primaryDark, shape: CutBorder(cut: 16)),
                                   child: const ShimmerWidget.roundrectborder(
                                     height: 10,
                                     width: 50,
@@ -3393,9 +3379,7 @@ class ShimmerUtils {
                   clipBehavior: Clip.antiAliasWithSaveLayer,
                   elevation: 5,
                   color: black,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
+                  shape: CutBorder(cut: 9),
                   child: Column(
                     children: [
                       Container(
@@ -3557,9 +3541,7 @@ class ShimmerUtils {
                   clipBehavior: Clip.antiAliasWithSaveLayer,
                   elevation: 5,
                   color: black,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
+                  shape: CutBorder(cut: 9),
                   child: Column(
                     children: [
                       Container(
@@ -3721,9 +3703,7 @@ class ShimmerUtils {
                   clipBehavior: Clip.antiAliasWithSaveLayer,
                   elevation: 5,
                   color: black,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
+                  shape: CutBorder(cut: 9),
                   child: Column(
                     children: [
                       Container(

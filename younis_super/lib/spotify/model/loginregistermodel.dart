@@ -1,10 +1,11 @@
 // To parse this JSON data, do
 // final loginRegisterModel = loginRegisterModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 LoginRegisterModel profileModelFromJson(String str) =>
-    LoginRegisterModel.fromJson(json.decode(str));
+    LoginRegisterModel.fromJson(Safe.map(json.decode(str)));
 
 String profileModelToJson(LoginRegisterModel data) =>
     json.encode(data.toJson());
@@ -25,7 +26,7 @@ class LoginRegisterModel {
         status: json["status"],
         message: json["message"],
         result: List<Result>.from(
-            json["result"]?.map((x) => Result.fromJson(x)) ?? []),
+            Safe.list(json["result"]?.map((x) => Result.fromJson(Safe.map(x))) ?? [])),
       );
 
   Map<String, dynamic> toJson() => {

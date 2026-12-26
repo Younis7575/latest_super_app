@@ -2,13 +2,14 @@
 //
 //     final Service = ServiceFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 import 'package:fuodz/client/extensions/dynamic.dart';
 import 'package:fuodz/vendor/models/category.dart';
 import 'package:fuodz/vendor/models/vendor.dart';
 
-Service ServiceFromJson(String str) => Service.fromJson(json.decode(str));
+Service ServiceFromJson(String str) => Service.fromJson(Safe.map(json.decode(str)));
 
 String ServiceToJson(Service data) => json.encode(data.toJson());
 
@@ -54,14 +55,14 @@ class Service {
 
   factory Service.fromJson(Map<String, dynamic> json) {
     return Service(
-      id: json["id"] == null ? null : json["id"],
-      name: json["name"] == null ? null : json["name"],
+      id: Safe.integer(json["id"] == null ? null : json["id"]),
+      name: Safe.str(json["name"] == null ? null : json["name"]),
       description: json["description"] == null ? "" : json["description"],
       price: double.tryParse(json["price"].toString()) ?? 0,
       discountPrice: json["discount_price"] == null
           ? 0
           : double.parse(json["discount_price"].toString()),
-      duration: json["duration"],
+      duration: Safe.str(json["duration"]),
       location: json["location"] == null
           ? 0
           : (json["location"] is bool)
@@ -76,7 +77,7 @@ class Service {
           json["subcategory_id"] == null ? null : json["subcategory_id"],
 
       formattedDate:
-          json["formatted_date"] == null ? null : json["formatted_date"],
+          Safe.str(json["formatted_date"] == null ? null : json["formatted_date"]),
       vendor: json["vendor"] == null ? null : Vendor.fromJson(json["vendor"]),
       category:
           json["category"] == null ? null : Category.fromJson(json["category"]),

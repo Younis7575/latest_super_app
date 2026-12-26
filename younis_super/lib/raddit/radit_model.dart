@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 // // // lib/models/post_model.dart
 // // class RaditPostModel {
 // //   final String id;
@@ -117,10 +118,10 @@ class RaditPostModel {
   factory RaditPostModel.fromServer(Map<String, dynamic> json, List<String> comments) {
     return RaditPostModel(
       id: '${json['tweetId']}',
-      title: json['userLongName'],
-      author: json['userShortName'],
+      title: Safe.str(json['userLongName']),
+      author: Safe.str(json['userShortName']),
       subreddit: '',
-      content: json['description'],
+      content: Safe.str(json['description']),
       imageUrl: json['imageURL'],
       authorPhoto: json['userPhoto'] ?? '',
       createdAt: DateTime.tryParse('${json['timeString']}'),

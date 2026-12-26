@@ -41,16 +41,16 @@ class ColorNotifireController extends GetxController {
 
   // Get background color based on the dark mode state
   Color getBackgroundColor() {
-    return isDark.value ? Colors.black : Colors.white;
+    return Colors.black;
   }
 
   // Get the appropriate color for text or icons based on dark mode
   Color getTextColor() {
-    return isDark.value ? Colors.white : Colors.black;
+    return Colors.white;
   }
 
   // Get border color based on dark mode
   Color getBorderColor() {
-    return isDark.value ? Colors.white24 : Colors.black12;
+    return Colors.white24;
   }
 }

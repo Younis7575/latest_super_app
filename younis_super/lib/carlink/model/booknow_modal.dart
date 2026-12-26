@@ -2,9 +2,10 @@
 //
 //     final bookNowModal = bookNowModalFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-BookNowModal bookNowModalFromJson(String str) => BookNowModal.fromJson(json.decode(str));
+BookNowModal bookNowModalFromJson(String str) => BookNowModal.fromJson(Safe.map(json.decode(str)));
 
 String bookNowModalToJson(BookNowModal data) => json.encode(data.toJson());
 
@@ -20,9 +21,9 @@ class BookNowModal {
   });
 
   factory BookNowModal.fromJson(Map<String, dynamic> json) => BookNowModal(
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
   );
 
   Map<String, dynamic> toJson() => {

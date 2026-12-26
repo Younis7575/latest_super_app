@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/constants/ui_data/cut_card.dart';
 import '../utils/musicmanager.dart';
 import 'dart:convert';
@@ -482,9 +483,7 @@ class _MusicState extends State<Music> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: MyNetworkImage(
+                        child: ClipPath(clipper: const CutCardClipper(cut: 9), child: MyNetworkImage(
                             imgWidth: 90,
                             imgHeight: 90,
                             fit: BoxFit.fill,
@@ -493,8 +492,7 @@ class _MusicState extends State<Music> {
                                     .portraitImg
                                     .toString() ??
                                 "",
-                          ),
-                        ),
+                          )),
                       ),
                       const SizedBox(height: 10),
                       Row(
@@ -585,9 +583,7 @@ class _MusicState extends State<Music> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(5),
-                        child: MyNetworkImage(
+                      ClipPath(clipper: const CutCardClipper(cut: 9), child: MyNetworkImage(
                           imgWidth: 110,
                           imgHeight: 100,
                           fit: BoxFit.fill,
@@ -596,8 +592,7 @@ class _MusicState extends State<Music> {
                                   .landscapeImg
                                   .toString() ??
                               "",
-                        ),
-                      ),
+                        )),
                       const SizedBox(height: 10),
                       Row(
                         children: [
@@ -646,7 +641,7 @@ class _MusicState extends State<Music> {
               (index) => Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: CustomOutline(
-                  // color: Colors.amber,
+                  // color: SuperLook.bar,
                   child: InkWell(
                     onTap: () {
                       AdHelper.showFullscreenAd(context, Constant.rewardAdType, () {
@@ -690,9 +685,7 @@ class _MusicState extends State<Music> {
                       margin: const EdgeInsets.fromLTRB(20, 7, 20, 7),
                       child: Row(
                         children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(5),
-                            child: MyNetworkImage(
+                          ClipPath(clipper: const CutCardClipper(cut: 9), child: MyNetworkImage(
                                 fit: BoxFit.fill,
                                 imgWidth: 55,
                                 imgHeight: 55,
@@ -700,8 +693,7 @@ class _MusicState extends State<Music> {
                                         .data?[index]
                                         .portraitImg
                                         .toString() ??
-                                    ""),
-                          ),
+                                    "")),
                           const SizedBox(width: 10),
                           Expanded(
                             child: Column(
@@ -935,13 +927,8 @@ class _MusicState extends State<Music> {
                       width: 90,
                       height: 50,
                       margin: const EdgeInsets.fromLTRB(20, 0, 20, 5),
-                      foregroundDecoration: BoxDecoration(
-                        color: colorAccent.withOpacity(0.35),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(10),
-                        child: MyNetworkImage(
+                      foregroundDecoration: ShapeDecoration(color: colorAccent.withOpacity(0.35), shape: CutBorder(cut: 9)),
+                      child: ClipPath(clipper: const CutCardClipper(cut: 9), child: MyNetworkImage(
                             imgWidth: MediaQuery.of(context).size.width,
                             imgHeight: MediaQuery.of(context).size.height,
                             imageUrl: sectionList?[sectionindex]
@@ -949,8 +936,7 @@ class _MusicState extends State<Music> {
                                     .portraitImg
                                     .toString() ??
                                 "",
-                            fit: BoxFit.fill),
-                      ),
+                            fit: BoxFit.fill)),
                     ),
                     Positioned.fill(
                       child: Align(
@@ -1153,7 +1139,7 @@ class _MusicState extends State<Music> {
         ),
         itemBuilder: (BuildContext context, int index, int pageViewIndex) {
           return Container(
-            color: Colors.amber,
+            color: SuperLook.bar,
             child: InkWell(
               onTap: () {
                 playAudio(
@@ -1190,9 +1176,7 @@ class _MusicState extends State<Music> {
                 padding: const EdgeInsets.fromLTRB(15, 0, 15, 10),
                 child: Stack(
                   children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(15),
-                      child: MyNetworkImage(
+                    ClipPath(clipper: const CutCardClipper(cut: 16), child: MyNetworkImage(
                         imgWidth: MediaQuery.of(context).size.width,
                         imgHeight: MediaQuery.of(context).size.height,
                         fit: BoxFit.fill,
@@ -1201,8 +1185,7 @@ class _MusicState extends State<Music> {
                                 .portraitImg
                                 .toString() ??
                             "",
-                      ),
-                    ),
+                      )),
                     Positioned.fill(
                       left: 15,
                       right: 15,
@@ -1331,9 +1314,7 @@ class _MusicState extends State<Music> {
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(10),
-                              child: MyNetworkImage(
+                            ClipPath(clipper: const CutCardClipper(cut: 9), child: MyNetworkImage(
                                   imgWidth: MediaQuery.of(context).size.width,
                                   imgHeight: 80,
                                   imageUrl: sectionList?[sectionindex]
@@ -1341,8 +1322,7 @@ class _MusicState extends State<Music> {
                                           .portraitImg
                                           .toString() ??
                                       "",
-                                  fit: BoxFit.fill),
-                            ),
+                                  fit: BoxFit.fill)),
                             const SizedBox(height: 6),
                             Expanded(
                               child: Padding(
@@ -1432,18 +1412,13 @@ class _MusicState extends State<Music> {
                 height: MediaQuery.of(context).size.height,
                 margin: const EdgeInsets.fromLTRB(20, 0, 20, 0),
                 padding: const EdgeInsets.all(18),
-                decoration: BoxDecoration(
-                  color: colorPrimaryDark,
-                  borderRadius: BorderRadius.circular(15),
-                ),
+                decoration: ShapeDecoration(color: colorPrimaryDark, shape: CutBorder(cut: 16)),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
                       children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(8),
-                          child: MyNetworkImage(
+                        ClipPath(clipper: const CutCardClipper(cut: 9), child: MyNetworkImage(
                             imgWidth: 100,
                             imgHeight: 100,
                             imageUrl: sectionList?[sectionindex]
@@ -1452,8 +1427,7 @@ class _MusicState extends State<Music> {
                                     .toString() ??
                                 "",
                             fit: BoxFit.fill,
-                          ),
-                        ),
+                          )),
                         const SizedBox(width: 15),
                         Expanded(
                           child: Column(
@@ -1526,9 +1500,7 @@ class _MusicState extends State<Music> {
                             margin: const EdgeInsets.fromLTRB(0, 5, 0, 5),
                             child: Row(
                               children: [
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(5),
-                                  child: MyNetworkImage(
+                                ClipPath(clipper: const CutCardClipper(cut: 9), child: MyNetworkImage(
                                       fit: BoxFit.fill,
                                       imgWidth: 55,
                                       imgHeight: 55,
@@ -1536,8 +1508,7 @@ class _MusicState extends State<Music> {
                                               .data?[index]
                                               .portraitImg
                                               .toString() ??
-                                          ""),
-                                ),
+                                          "")),
                                 const SizedBox(width: 10),
                                 Expanded(
                                   child: Column(
@@ -1630,13 +1601,10 @@ class _MusicState extends State<Music> {
                     margin: const EdgeInsets.fromLTRB(20, 7, 20, 7),
                     child: Row(
                       children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(5),
-                          child: const ShimmerWidget.roundrectborder(
+                        ClipPath(clipper: const CutCardClipper(cut: 9), child: const ShimmerWidget.roundrectborder(
                             width: 55,
                             height: 55,
-                          ),
-                        ),
+                          )),
                         const SizedBox(width: 10),
                         const Column(
                           mainAxisAlignment: MainAxisAlignment.center,

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/services/auth.service.dart';
 import 'package:fuodz/social/helper/date_extension.dart';
 import 'package:fuodz/social/helper/enum.dart';
@@ -163,7 +164,7 @@ class User {
 
   factory User.fromJson(json) {
     return User(
-      id: json['id'] ?? 0,
+      id: Safe.integer(json['id'] ?? 0),
       code: json['code'],
       name: json['name'].toString(),
       balance: json['balance'].toString().toDouble() ?? 0.00,
@@ -174,20 +175,20 @@ class User {
       hasMultipleVendors: json['has_multiple_vendors'] != null
           ? (json['has_multiple_vendors'] ?? false)
           : false,
-      phone: json['phone'] ?? "",
+      phone: Safe.str(json['phone'] ?? ""),
       rawPhone: json['raw_phone'],
       type: json['type'],
       walletAddress: json['wallet_address'] ?? "",
       countryCode: json['country_code'],
-      photo: json['photo'] ?? "",
-      role: json['role_name'] ?? "client",
+      photo: Safe.str(json['photo'] ?? ""),
+      role: Safe.str(json['role_name'] ?? "client"),
       isTaxiDriver: (json['is_taxi_driver'].toString().toInt() ?? 0) == 1,
-      documentRequested: json["document_requested"] == null
+      documentRequested: Safe.flag(json["document_requested"] == null
           ? false
-          : json["document_requested"],
-      pendingDocumentApproval: json["pending_document_approval"] == null
+          : json["document_requested"]),
+      pendingDocumentApproval: Safe.flag(json["pending_document_approval"] == null
           ? false
-          : json["pending_document_approval"],
+          : json["pending_document_approval"]),
       bio: json['bio'],
       followingStatus: json['isFollowing'] == 0
           ? FollowingStatus.notFollowing
@@ -211,7 +212,7 @@ class User {
       totalMentions: json['totalMention'] ?? 0,
       totalFollower: json['totalFollower'] ?? 0,
       totalFollowing: json['totalFollowing'] ?? 0,
-      coins: json['available_coin'] ?? 0,
+      coins: Safe.integer(json['available_coin'] ?? 0),
       totalWinnerPost: json['totalWinnerPost'] ?? 0,
       isReported: json['is_reported'] == 1,
       isPrivate: json['profile_visibility'] == 2,
@@ -242,14 +243,14 @@ class User {
       experienceYear: json['work_experience_year'],
       interests: json['interest'] != null
           ? List<InterestModel>.from(
-              json['interest'].map((x) => InterestModel.fromJson(x)))
+              json['interest'].map((x) => InterestModel.fromJson(Safe.map(x))))
           : null,
 
       profileCategoryTypeId: json['profile_category_type'] ?? 0,
       profileCategoryTypeName: json['profileCategoryName'] ?? 'Other',
       userSetting: json['userSetting'] != null
           ? List<UserSetting>.from(
-              json['userSetting'].map((x) => UserSetting.fromJson(x)))
+              json['userSetting'].map((x) => UserSetting.fromJson(Safe.map(x))))
           : null,
     );
   }

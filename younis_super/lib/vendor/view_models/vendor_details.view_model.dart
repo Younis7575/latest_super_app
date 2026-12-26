@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:cool_alert/cool_alert.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/gestures.dart';
@@ -60,7 +61,7 @@ class VendorDetailsViewModel extends MyBaseViewModel {
       //
       totalEarning = double.parse(response["total_earnig"].toString());
       totalOrders = response["total_orders"];
-      vendor = Vendor.fromJson(response["vendor"]);
+      vendor = Vendor.fromJson(Safe.map(response["vendor"]));
       weeklySales = (response["report"] as List)
           .map((e) => double.parse(e["value"].toString()))
           .toList();

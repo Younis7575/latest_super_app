@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:fuodz/E-School/Controller/uploadAssignmentCubit.dart';
 import 'package:fuodz/E-School/data/models/assignment.dart';
@@ -79,10 +80,7 @@ class _UploadAssignmentFilesBottomsheetContainerState
   Widget _buildUploadedFileContainer(int fileIndex) {
     return Container(
       margin: const EdgeInsets.only(bottom: 10.0),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(15),
-        color: Theme.of(context).colorScheme.background,
-      ),
+      decoration: ShapeDecoration(color: Theme.of(context).colorScheme.background, shape: CutBorder(cut: 16)),
       padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10.0),
       child: LayoutBuilder(
         builder: (context, boxConstraints) {
@@ -196,10 +194,7 @@ class _UploadAssignmentFilesBottomsheetContainerState
                               BoxShadow(
                                 blurRadius: 15,
                                 offset: const Offset(0, 1.5),
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .primary
-                                    .withOpacity(0.3),
+                                color: Colors.transparent,
                               )
                             ],
                           ),
@@ -208,7 +203,7 @@ class _UploadAssignmentFilesBottomsheetContainerState
                           child: Icon(
                             Icons.add,
                             size: 15,
-                            color: Theme.of(context).scaffoldBackgroundColor,
+                            color: Colors.white,
                           ),
                         ),
                         SizedBox(

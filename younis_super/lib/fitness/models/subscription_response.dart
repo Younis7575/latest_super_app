@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/fitness/models/pagination_model.dart';
 
 class SubscriptionResponse {
@@ -11,7 +12,7 @@ class SubscriptionResponse {
     if (json['data'] != null) {
       data = <SubscriptionModel>[];
       json['data'].forEach((v) {
-        data!.add(new SubscriptionModel.fromJson(v));
+        data!.add(new SubscriptionModel.fromJson(Safe.map(v)));
       });
     }
   }

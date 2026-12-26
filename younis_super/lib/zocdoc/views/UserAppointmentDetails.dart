@@ -550,9 +550,7 @@ class _UserAppointmentDetailsState extends State<UserAppointmentDetails> {
                               ),
                               Stack(
                                 children: [
-                                  ClipRRect(
-                                    borderRadius: BorderRadius.circular(15),
-                                    child: CachedNetworkImage(
+                                  ClipPath(clipper: const CutCardClipper(cut: 16), child: CachedNetworkImage(
                                       imageUrl: list.prescription!,
                                       errorWidget: (context, rsn, err) {
                                         return Center(
@@ -565,8 +563,7 @@ class _UserAppointmentDetailsState extends State<UserAppointmentDetails> {
                                       height: 200,
                                       width: double.maxFinite,
                                       fit: BoxFit.cover,
-                                    ),
-                                  ),
+                                    )),
                                   Positioned.fill(
                                       child: Padding(
                                     padding: const EdgeInsets.symmetric(

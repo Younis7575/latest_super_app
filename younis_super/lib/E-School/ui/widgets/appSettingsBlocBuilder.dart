@@ -46,7 +46,7 @@ class AppSettingsBlocBuilder extends StatelessWidget {
         }
         return Center(
           child: CustomCircularProgressIndicator(
-            indicatorColor: Theme.of(context).colorScheme.primary,
+            indicatorColor: Colors.white,
           ),
         );
       },

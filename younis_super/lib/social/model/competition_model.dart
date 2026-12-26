@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/social/helper/imports/common_import.dart';
 import 'package:collection/collection.dart';
 import 'package:fuodz/social/model/post_model.dart';
@@ -18,10 +19,10 @@ class CompetitionPositionModel {
 
   factory CompetitionPositionModel.fromJson(dynamic json) {
     CompetitionPositionModel model = CompetitionPositionModel();
-    model.id = json['id'];
-    model.title = json['title'];
-    model.competitionId = json['competition_id'];
-    model.awardValue = json['award_value'];
+    model.id = Safe.integer(json['id']);
+    model.title = Safe.str(json['title']);
+    model.competitionId = Safe.integer(json['competition_id']);
+    model.awardValue = Safe.integer(json['award_value']);
     model.winnerUserId = json['winner_user_id'];
     model.winnerPostId = json['winner_post_id'];
     model.awardedAt = json['awarded_at'];
@@ -59,22 +60,22 @@ class CompetitionModel {
 
   factory CompetitionModel.fromJson(dynamic json) {
     CompetitionModel model = CompetitionModel();
-    model.id = json['id'];
-    model.title = json['title'];
-    model.photo = json['imageUrl'];
-    model.description = json['description'] ?? '';
+    model.id = Safe.integer(json['id']);
+    model.title = Safe.str(json['title']);
+    model.photo = Safe.str(json['imageUrl']);
+    model.description = Safe.str(json['description'] ?? '');
 
-    model.awardType = json['award_type'];
+    model.awardType = Safe.integer(json['award_type']);
     // model.awardPrice = json['award_type'] == 1 ? json['price'] : 0;
     // model.awardCoin = json['award_type'] == 1 ? 0 : json['coin'];
-    model.joiningFee = json['joining_fee'] ?? 0;
-    model.isJoined = json['is_joined'];
-    model.competitionMediaType = json['competition_media_type'];
+    model.joiningFee = Safe.integer(json['joining_fee'] ?? 0);
+    model.isJoined = Safe.integer(json['is_joined']);
+    model.competitionMediaType = Safe.integer(json['competition_media_type']);
 
     var startDate =
-        DateTime.fromMillisecondsSinceEpoch(json['start_date'] * 1000).toUtc();
+        DateTime.fromMillisecondsSinceEpoch(Safe.integer(Safe.integer(json['start_date']) * 1000)).toUtc();
     var endDate =
-        DateTime.fromMillisecondsSinceEpoch(json['end_date'] * 1000).toUtc();
+        DateTime.fromMillisecondsSinceEpoch(Safe.integer(Safe.integer(json['end_date']) * 1000)).toUtc();
 
     // model.isUpcoming = startDate.isAfter(DateTime.now());
 
@@ -92,7 +93,7 @@ class CompetitionModel {
     model.posts = [];
     if (json['post'] != null && json['post'].length > 0) {
       model.posts =
-          List<PostModel>.from(json['post'].map((x) => PostModel.fromJson(x)));
+          List<PostModel>.from(json['post'].map((x) => PostModel.fromJson(Safe.map(x))));
     }
 
     model.competitionPositions = [];
@@ -100,7 +101,7 @@ class CompetitionModel {
         json['competitionPosition'].length > 0) {
       model.competitionPositions = List<CompetitionPositionModel>.from(
           json['competitionPosition']
-              .map((x) => CompetitionPositionModel.fromJson(x)));
+              .map((x) => CompetitionPositionModel.fromJson(Safe.map(x))));
     }
 
     model.isOngoing =
@@ -121,7 +122,7 @@ class CompetitionModel {
     model.winnerPost = [];
     if (json['winnerPost'] != null && json['winnerPost'].length > 0) {
       model.winnerPost = List<PostModel>.from(
-          json['winnerPost'].map((x) => PostModel.fromJson(x)));
+          json['winnerPost'].map((x) => PostModel.fromJson(Safe.map(x))));
     }
     return model;
   }

@@ -282,7 +282,7 @@ class _InAppWebViewScreenState extends State<InAppWebViewScreen> {
               children: [
                 Text(
                   s2,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontSize: 14,
                   ),
                 )
@@ -311,7 +311,7 @@ class _InAppWebViewScreenState extends State<InAppWebViewScreen> {
                 // color: Theme.of(context).primaryColor,
                 child: Text(
                   OK,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w500,
                     color: BLACK,
                   ),

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class MakeAppointmentClass {
   String? success;
   String? register;
@@ -11,7 +12,7 @@ class MakeAppointmentClass {
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(new Data.fromJson(v));
+        data!.add(new Data.fromJson(Safe.map(v)));
       });
     }
   }
@@ -38,7 +39,7 @@ class Data {
     if (json['slottime'] != null) {
       slottime = <Slottime>[];
       json['slottime'].forEach((v) {
-        slottime!.add(new Slottime.fromJson(v));
+        slottime!.add(new Slottime.fromJson(Safe.map(v)));
       });
     }
   }

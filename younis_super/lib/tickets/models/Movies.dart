@@ -1,4 +1,5 @@
 
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/constants/api.dart';
 
 class Movies {
@@ -29,7 +30,7 @@ class Movies {
   static Movies fromJson(Map<String, dynamic> json) => Movies(
   id: json['id'].toString(),
   name: json['name']?.toString() ?? '',
-  room_name: json['rooms']['name']?.toString() ?? '',
+  room_name: json['rooms']?['name']?.toString() ?? '',
   detail: json['details']?.toString() ?? '',
   image: Api.webURL + '/assets/uploads/movies/' + json['image'],
   room: json['room']?.toString() ?? '',

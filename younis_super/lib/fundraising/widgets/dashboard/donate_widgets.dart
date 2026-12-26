@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:fuodz/constants/app_colors.dart';
@@ -28,7 +29,7 @@ import '../../utils/strings.dart';
 //         left: 13,
 //         child: Text(
 //           '#$tag',
-//           style: GoogleFonts.inter(
+//           style: GoogleFonts.nunito(
 //             fontSize: Dimensions.extraSmallTextSize,
 //             color: CustomColor.whiteColor,
 //             fontWeight: FontWeight.w600,
@@ -84,7 +85,7 @@ Widget progressIndicator(BuildContext context, var amount) {
           width: (300 * mainValue) / 100,
           height: 4,
           decoration:  BoxDecoration(
-            color: CustomColor.primaryColor,
+            color: SuperLook.green,
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(100),
               bottomLeft: Radius.circular(100),
@@ -95,7 +96,7 @@ Widget progressIndicator(BuildContext context, var amount) {
           left: (285 * mainValue) / 100,
           child:  CircleAvatar(
             radius: 8,
-            backgroundColor: CustomColor.primaryColor,
+            backgroundColor: SuperLook.green,
             child: CircleAvatar(
               radius: 4,
               backgroundColor: CustomColor.whiteColor,
@@ -155,7 +156,7 @@ _labelWidget(String title, String amount) {
       ),
       Text(
         '\$$amount',
-        style: GoogleFonts.inter(
+        style: GoogleFonts.nunito(
           fontSize: 10,
           fontWeight: FontWeight.w800,
           color: AppColor.shimmerBaseColor,

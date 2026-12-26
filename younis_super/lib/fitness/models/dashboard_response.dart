@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/fitness/models/workout_detail_response.dart';
 
 import 'body_part_response.dart';
@@ -21,49 +22,49 @@ class DashboardResponse {
     if (json['bodypart'] != null) {
       bodypart = <BodyPartModel>[];
       json['bodypart'].forEach((v) {
-        bodypart!.add(new BodyPartModel.fromJson(v));
+        bodypart!.add(new BodyPartModel.fromJson(Safe.map(v)));
       });
     }
     if (json['level'] != null) {
       level = <LevelModel>[];
       json['level'].forEach((v) {
-        level!.add(new LevelModel.fromJson(v));
+        level!.add(new LevelModel.fromJson(Safe.map(v)));
       });
     }
     if (json['equipment'] != null) {
       equipment = <EquipmentModel>[];
       json['equipment'].forEach((v) {
-        equipment!.add(new EquipmentModel.fromJson(v));
+        equipment!.add(new EquipmentModel.fromJson(Safe.map(v)));
       });
     }
     if (json['exercise'] != null) {
       exercise = <ExerciseModel>[];
       json['exercise'].forEach((v) {
-        exercise!.add(new ExerciseModel.fromJson(v));
+        exercise!.add(new ExerciseModel.fromJson(Safe.map(v)));
       });
     }
     if (json['diet'] != null) {
       diet = <Diet>[];
       json['diet'].forEach((v) {
-        diet!.add(new Diet.fromJson(v));
+        diet!.add(new Diet.fromJson(Safe.map(v)));
       });
     }
     if (json['workouttype'] != null) {
       workouttype = <Workouttype>[];
       json['workouttype'].forEach((v) {
-        workouttype!.add(new Workouttype.fromJson(v));
+        workouttype!.add(new Workouttype.fromJson(Safe.map(v)));
       });
     }
     if (json['workout'] != null) {
       workout = <WorkoutDetailModel>[];
       json['workout'].forEach((v) {
-        workout!.add(new WorkoutDetailModel.fromJson(v));
+        workout!.add(new WorkoutDetailModel.fromJson(Safe.map(v)));
       });
     }
     if (json['featured_diet'] != null) {
       featuredDiet = <Diet>[];
       json['featured_diet'].forEach((v) {
-        featuredDiet!.add(new Diet.fromJson(v));
+        featuredDiet!.add(new Diet.fromJson(Safe.map(v)));
       });
     }
   }

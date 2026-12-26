@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class ResultOnlineDetails {
   ResultOnlineDetails({
     this.totalQuestions,
@@ -37,7 +38,7 @@ class ResultAnswers {
     if (json['question_data'] != null) {
       questionData = <QuestionData>[];
       json['question_data'].forEach((v) {
-        questionData!.add(QuestionData.fromJson(v));
+        questionData!.add(QuestionData.fromJson(Safe.map(v)));
       });
     }
   }

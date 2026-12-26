@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class CampaignModel {
   CampaignModel({
     // required this.message,
@@ -9,7 +10,7 @@ class CampaignModel {
 
   factory CampaignModel.fromJson(Map<String, dynamic> json) => CampaignModel(
         // message: Message.fromJson(json["message"]),
-        data: Data.fromJson(json["data"]),
+        data: Data.fromJson(Safe.map(json["data"])),
       );
 
   Map<String, dynamic> toJson() => {
@@ -30,10 +31,10 @@ class Data {
   List<Campaign> campaigns;
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-        defaultImage: json["default_image"],
-        imagePath: json["image_path"],
+        defaultImage: Safe.str(json["default_image"]),
+        imagePath: Safe.str(json["image_path"]),
         campaigns: List<Campaign>.from(
-            json["campaigns"].map((x) => Campaign.fromJson(x))),
+            Safe.list(json["campaigns"]).map((x) => Campaign.fromJson(Safe.map(x)))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -73,18 +74,18 @@ class Campaign {
   DateTime updatedAt;
 
   factory Campaign.fromJson(Map<String, dynamic> json) => Campaign(
-        id: json["id"],
+        id: Safe.integer(json["id"]),
         // adminId: json["admin_id"],
-        slug: json["slug"],
-        title: json["title"],
-        desc: json["desc"],
-        ourGoal: json["our_goal"],
-        raised: json["raised"],
-        toGo: json["to_go"],
-        image: json["image"],
-        status: json["status"],
-        createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
+        slug: Safe.str(json["slug"]),
+        title: Safe.str(json["title"]),
+        desc: Safe.str(json["desc"]),
+        ourGoal: Safe.str(json["our_goal"]),
+        raised: Safe.str(json["raised"]),
+        toGo: Safe.str(json["to_go"]),
+        image: Safe.str(json["image"]),
+        status: Safe.integer(json["status"]),
+        createdAt: Safe.date(Safe.str(json["created_at"])),
+        updatedAt: Safe.date(Safe.str(json["updated_at"])),
       );
 
   Map<String, dynamic> toJson() => {
@@ -111,7 +112,7 @@ class Message {
   List<String> success;
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
-        success: List<String>.from(json["success"].map((x) => x)),
+        success: List<String>.from(Safe.list(json["success"]).map((x) => x)),
       );
 
   Map<String, dynamic> toJson() => {

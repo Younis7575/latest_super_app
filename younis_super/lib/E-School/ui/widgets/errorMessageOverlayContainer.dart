@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/utils/constants.dart';
 import 'package:flutter/material.dart';
 
@@ -66,15 +67,12 @@ class _ErrorMessageOverlayContainerState
                 width: MediaQuery.of(context).size.width * (0.8),
                 padding:
                     const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8),
-                decoration: BoxDecoration(
-                  color: widget.backgroundColor,
-                  borderRadius: BorderRadius.circular(10.0),
-                ),
+                decoration: ShapeDecoration(color: widget.backgroundColor, shape: CutBorder(cut: 9)),
                 child: Text(
                   widget.errorMessage,
                   style: TextStyle(
                     fontSize: 13.5,
-                    color: Theme.of(context).scaffoldBackgroundColor,
+                    color: Colors.white,
                   ),
                 ),
               ),

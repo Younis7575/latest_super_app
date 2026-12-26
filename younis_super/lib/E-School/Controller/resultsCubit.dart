@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:get/get.dart';
 import 'package:fuodz/E-School/data/models/result.dart';
 import 'package:fuodz/E-School/data/repositories/studentRepository.dart';
@@ -31,7 +32,7 @@ class ResultsController extends GetxController {
         useParentApi: useParentApi,
       );
 
-      results.addAll(result['results']);
+      results.addAll(Safe.listOf<Result>(result['results']));
       currentPage.value = result['currentPage'] ?? 1;
       totalPage.value = result['totalPage'] ?? 1;
     } catch (e) {
@@ -63,7 +64,7 @@ class ResultsController extends GetxController {
         page: currentPage.value + 1,
       );
 
-      results.addAll(moreResults['results']);
+      results.addAll(Safe.listOf<Result>(moreResults['results']));
       currentPage.value = moreResults['currentPage'];
       totalPage.value = moreResults['totalPage'];
       fetchMoreResultsInProgress.value = false;

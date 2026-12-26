@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/hub/catalog.dart';
 import 'package:fuodz/hub/hub.dart';
@@ -191,9 +192,7 @@ class _ItemPageState extends State<ItemPage> {
                                 ])),
                         ],
                         if (i['lat'] != null)
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(18),
-                            child: SizedBox(
+                          ClipPath(clipper: const CutCardClipper(cut: 16), child: SizedBox(
                               height: 180,
                               child: GoogleMap(
                                 initialCameraPosition: CameraPosition(
@@ -208,8 +207,7 @@ class _ItemPageState extends State<ItemPage> {
                                           Hub.number(i['lng'])))
                                 },
                               ),
-                            ),
-                          ),
+                            )),
                         if ((i['review_list'] as List).isNotEmpty || _maySay(mine)) ...[
                           Row(children: [
                             const Expanded(child: Heading('Reviews')),

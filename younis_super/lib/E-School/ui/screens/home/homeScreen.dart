@@ -1,3 +1,5 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/Controller/appConfigurationCubit.dart';
 import 'package:fuodz/E-School/Controller/assignmentsCubit.dart';
 import 'package:fuodz/E-School/Controller/attendanceCubit.dart';
@@ -263,18 +265,14 @@ class HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           margin: EdgeInsets.only(
             bottom: UiUtils.bottomNavigationBottomMargin,
           ),
-          decoration: BoxDecoration(
-            boxShadow: [
+          decoration: ShapeDecoration(color: SuperLook.bar, shadows: [
               BoxShadow(
                 color:
-                    UiUtils.getColorScheme(context).secondary.withOpacity(0.15),
+                    Colors.transparent,
                 offset: const Offset(2.5, 2.5),
                 blurRadius: 20,
               )
-            ],
-            color: Theme.of(context).scaffoldBackgroundColor,
-            borderRadius: BorderRadius.circular(10.0),
-          ),
+            ], shape: CutBorder(cut: 9)),
           width: MediaQuery.of(context).size.width * (0.85),
           height: MediaQuery.of(context).size.height *
               UiUtils.bottomNavigationHeightPercentage,
@@ -313,7 +311,7 @@ class HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       child: Container(
         width: MediaQuery.of(context).size.width,
         height: MediaQuery.of(context).size.height,
-        color: Theme.of(context).colorScheme.secondary.withOpacity(0.75),
+        color: Colors.black87,
       ),
     );
   }

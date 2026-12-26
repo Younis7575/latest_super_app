@@ -46,7 +46,7 @@ class MyTextFormField extends StatelessWidget {
       readOnly: mReadOnly ?? false,
       decoration: InputDecoration(
         hintText: mHint,
-        hintStyle: GoogleFonts.montserrat(
+        hintStyle: GoogleFonts.nunito(
           // fontSize: 15,
           color: mHintTextColor,
           fontWeight: FontWeight.w500,
@@ -57,7 +57,7 @@ class MyTextFormField extends StatelessWidget {
         fillColor: appBgColor,
         isCollapsed: true,
       ),
-      style: GoogleFonts.montserrat(
+      style: GoogleFonts.nunito(
         textStyle: TextStyle(
           // fontSize: 15,
           color: mTextColor,

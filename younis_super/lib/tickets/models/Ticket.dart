@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 // class Ticket {
 //   final String filmId;
 //   final String session;
@@ -112,12 +113,12 @@ class TicketMovie {
   String name;
   TicketMovie({required this.name});
   static TicketMovie fromJson(Map<String, dynamic> json) =>
-      TicketMovie(name: json['name']);
+      TicketMovie(name: Safe.str(json['name']));
 }
 
 class TicketChair {
   String name;
   TicketChair({required this.name});
   static TicketChair fromJson(Map<String, dynamic> json) =>
-      TicketChair(name: json['name']);
+      TicketChair(name: Safe.str(json['name']));
 }

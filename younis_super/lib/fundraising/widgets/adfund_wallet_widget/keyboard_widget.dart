@@ -57,7 +57,7 @@
 //                 SizedBox(width: Dimensions.widthSize * 0.7),
 //                 Expanded(
 //                   child: TextFormField(
-//                     style: GoogleFonts.inter(
+//                     style: GoogleFonts.nunito(
 //                       color: CustomColor.primaryColor,
 //                       fontSize: Dimensions.defaultTextSize * 2,
 //                       fontWeight: FontWeight.w700,
@@ -165,7 +165,7 @@
 //                     EdgeInsets.only(right: Dimensions.defaultPaddingSize * 0.6),
 //                 child: Text(
 //                   controller.selectedCurrencyName.value,
-//                   style: GoogleFonts.inter(
+//                   style: GoogleFonts.nunito(
 //                     fontSize: Dimensions.defaultTextSize,
 //                     color: CustomColor.whiteColor,
 //                     fontWeight: FontWeight.w500,
@@ -182,7 +182,7 @@
 //                   value: value,
 //                   child: Text(
 //                     value.name,
-//                     style: GoogleFonts.inter(
+//                     style: GoogleFonts.nunito(
 //                       color: CustomColor.primaryColor,
 //                       fontSize: Dimensions.smallTextSize,
 //                       fontWeight: FontWeight.w500,
@@ -237,7 +237,7 @@
 //           ),
 //           Text(
 //             controller.addMoneyInfoModel.data.baseCurr.toString(),
-//             style: GoogleFonts.inter(
+//             style: GoogleFonts.nunito(
 //               fontSize: Dimensions.defaultTextSize,
 //               color: CustomColor.whiteColor,
 //               fontWeight: FontWeight.w500,

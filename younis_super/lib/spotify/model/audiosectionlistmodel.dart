@@ -2,10 +2,11 @@
 //
 //     final audioSectionListModel = audioSectionListModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 AudioSectionListModel audioSectionListModelFromJson(String str) =>
-    AudioSectionListModel.fromJson(json.decode(str));
+    AudioSectionListModel.fromJson(Safe.map(json.decode(str)));
 
 String audioSectionListModelToJson(AudioSectionListModel data) =>
     json.encode(data.toJson());
@@ -35,7 +36,7 @@ class AudioSectionListModel {
         message: json["message"],
         result: json['result'] == null
             ? null
-            : List<Result>.from(json["result"].map((x) => Result.fromJson(x))),
+            : List<Result>.from(json["result"].map((x) => Result.fromJson(Safe.map(x)))),
         totalRows: json["total_rows"],
         totalPage: json["total_page"],
         currentPage: json["current_page"],
@@ -118,7 +119,7 @@ class Result {
         status: json["status"],
         createdAt: json["created_at"],
         updatedAt: json["updated_at"],
-        data: List<Datum>.from(json["data"].map((x) => Datum.fromJson(x))),
+        data: List<Datum>.from(Safe.list(json["data"]).map((x) => Datum.fromJson(Safe.map(x)))),
       );
 
   Map<String, dynamic> toJson() => {

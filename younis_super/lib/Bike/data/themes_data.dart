@@ -10,7 +10,7 @@ ThemeData lightModeTheme = ThemeData(
   primaryColor: Colors.black,
   secondaryHeaderColor: const Color(0xff3b22a1),
   textTheme: TextTheme(
-    bodyMedium: GoogleFonts.poppins(color: Colors.black),
+    bodyMedium: GoogleFonts.nunito(color: Colors.black),
   ),
   // cardColor: Colors.white, colorScheme: ColorScheme(background: const Color(0xfff8f8f8)),
 );
@@ -19,7 +19,7 @@ ThemeData darkModeTheme = ThemeData(
   primaryColor: Colors.white,
   secondaryHeaderColor: Colors.white,
   textTheme: TextTheme(
-    bodyMedium: GoogleFonts.poppins(color: Colors.white),
+    bodyMedium: GoogleFonts.nunito(color: Colors.white),
   ),
   // cardColor: const Color(0xff070606), colorScheme: ColorScheme(background: const Color(0xff06090d)),
 );

@@ -1,4 +1,5 @@
 // ignore_for_file: empty_catches, prefer_typing_uninitialized_variables
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:convert';
 import 'package:fuodz/bike_rental/model/typecar_modal.dart';
 import 'package:fuodz/bike_rental/screen/detailcar/cardetails_screen.dart';
@@ -16,10 +17,10 @@ import '../../utils/config.dart';
 import '../../utils/fontfameli_model.dart';
  
 class ColorController extends GetxController {
-  var bgcolor = Colors.white.obs; // Example default background color
-  var whiteblackcolor = Colors.black.obs; // Example default text color
+  var bgcolor = Colors.black.obs; // Example default background color
+  var whiteblackcolor = Colors.white.obs; // Example default text color
   var greycolor = Colors.grey.obs; // Example default grey color
-  var carColor = Colors.white.obs; // Example car color
+  var carColor = Colors.black.obs; // Example car color
 
   // You can add methods to update these colors as needed
   void updateBackgroundColor(Color color) {
@@ -134,22 +135,16 @@ class _TypeWiseScreenState extends State<TypeWiseScreen> {
                                   height: 250,
                                   width: Get.size.width,
                                   margin: const EdgeInsets.symmetric(vertical: 10),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(20),
-                                    color: colorController.getCarColor,
-                                  ),
+                                  decoration: ShapeDecoration(color: colorController.getCarColor, shape: CutBorder(cut: 16)),
                                   child: Column(
                                     children: [
                                       Container(
                                         height: 204,
                                         width: Get.width,
-                                        decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(20),
-                                            image: DecorationImage(
+                                        decoration: ShapeDecoration(image: DecorationImage(
                                                 image: NetworkImage(
                                                     '${Config.imgUrl}${tCar?.featureCar[index].carImg.toString().split("\$;").elementAt(0)}'),
-                                                fit: BoxFit.cover)),
+                                                fit: BoxFit.cover), shape: CutBorder(cut: 16)),
                                         child: Stack(
                                           children: [
                                             Container(

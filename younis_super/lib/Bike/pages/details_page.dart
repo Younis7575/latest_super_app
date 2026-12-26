@@ -105,7 +105,7 @@ import 'package:flutter/material.dart';
 //                           Text(
 //                             widget.carClass,
 //                             textAlign: TextAlign.center,
-//                             style: GoogleFonts.poppins(
+//                             style: GoogleFonts.nunito(
 //                               color: themeData.primaryColor,
 //                               fontSize: size.width * 0.04,
 //                               fontWeight: FontWeight.bold,
@@ -120,7 +120,7 @@ import 'package:flutter/material.dart';
 //                           Text(
 //                             widget.carRating,
 //                             textAlign: TextAlign.center,
-//                             style: GoogleFonts.poppins(
+//                             style: GoogleFonts.nunito(
 //                               color: Colors.yellow[800],
 //                               fontSize: size.width * 0.04,
 //                               fontWeight: FontWeight.bold,
@@ -133,7 +133,7 @@ import 'package:flutter/material.dart';
 //                           Text(
 //                             widget.carName,
 //                             textAlign: TextAlign.left,
-//                             style: GoogleFonts.poppins(
+//                             style: GoogleFonts.nunito(
 //                               color: themeData.primaryColor,
 //                               fontSize: size.width * 0.05,
 //                               fontWeight: FontWeight.bold,
@@ -142,7 +142,7 @@ import 'package:flutter/material.dart';
 //                           const Spacer(),
 //                           Text(
 //                             '${widget.carPrice}\$',
-//                             style: GoogleFonts.poppins(
+//                             style: GoogleFonts.nunito(
 //                               color: themeData.primaryColor,
 //                               fontSize: size.width * 0.04,
 //                               fontWeight: FontWeight.bold,
@@ -150,7 +150,7 @@ import 'package:flutter/material.dart';
 //                           ),
 //                           Text(
 //                             '/per day',
-//                             style: GoogleFonts.poppins(
+//                             style: GoogleFonts.nunito(
 //                               color: themeData.primaryColor.withOpacity(0.8),
 //                               fontSize: size.width * 0.025,
 //                               fontWeight: FontWeight.bold,
@@ -195,7 +195,7 @@ import 'package:flutter/material.dart';
 //                         ),
 //                         child: Text(
 //                           'Select Location',
-//                           style: GoogleFonts.poppins(
+//                           style: GoogleFonts.nunito(
 //                             color: themeData.primaryColor,
 //                             fontSize: size.width * 0.055,
 //                             fontWeight: FontWeight.bold,
@@ -234,7 +234,7 @@ import 'package:flutter/material.dart';
 //                                       Text(
 //                                         'Katowice Airport',
 //                                         textAlign: TextAlign.center,
-//                                         style: GoogleFonts.poppins(
+//                                         style: GoogleFonts.nunito(
 //                                           color: themeData.primaryColor,
 //                                           fontSize: size.width * 0.05,
 //                                           fontWeight: FontWeight.bold,
@@ -243,7 +243,7 @@ import 'package:flutter/material.dart';
 //                                       Text(
 //                                         'Wolności 90, 42-625 Pyrzowice',
 //                                         textAlign: TextAlign.center,
-//                                         style: GoogleFonts.poppins(
+//                                         style: GoogleFonts.nunito(
 //                                           color: themeData.primaryColor
 //                                               .withOpacity(0.6),
 //                                           fontSize: size.width * 0.032,
@@ -267,7 +267,7 @@ import 'package:flutter/material.dart';
 //                                       child: Text(
 //                                         'Map Preview',
 //                                         textAlign: TextAlign.center,
-//                                         style: GoogleFonts.poppins(
+//                                         style: GoogleFonts.nunito(
 //                                           color: Colors.white,
 //                                           fontSize: size.width * 0.04,
 //                                           fontWeight: FontWeight.bold,
@@ -333,7 +333,7 @@ import 'package:flutter/material.dart';
 //                   ),
 //                   child: Text(
 //                     title,
-//                     style: GoogleFonts.poppins(
+//                     style: GoogleFonts.nunito(
 //                       color: themeData.primaryColor,
 //                       fontSize: size.width * 0.05,
 //                       fontWeight: FontWeight.bold,
@@ -342,7 +342,7 @@ import 'package:flutter/material.dart';
 //                 ),
 //                 Text(
 //                   desc,
-//                   style: GoogleFonts.poppins(
+//                   style: GoogleFonts.nunito(
 //                     color: themeData.primaryColor.withOpacity(0.7),
 //                     fontSize: size.width * 0.04,
 //                     fontWeight: FontWeight.bold,
@@ -380,7 +380,7 @@ import 'package:flutter/material.dart';
 //               child: Text(
 //                 'Select',
 //                 textAlign: TextAlign.center,
-//                 style: GoogleFonts.lato(
+//                 style: GoogleFonts.nunito(
 //                   fontSize: size.height * 0.025,
 //                   fontWeight: FontWeight.bold,
 //                   color: Colors.white,

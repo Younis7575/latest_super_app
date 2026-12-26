@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/constants/keys.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
@@ -33,7 +34,7 @@ class PodcastVideoController extends GetxController {
       final response = await http.get(Uri.parse(searchUrl));
       if (response.statusCode == 200) {
         var data = json.decode(response.body);
-        podcastVideos.value = data['items'];
+        podcastVideos.value = Safe.list(data['items']);
       } else {
         throw Exception('Failed to load podcast videos');
       }

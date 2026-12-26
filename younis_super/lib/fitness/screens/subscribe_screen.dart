@@ -223,18 +223,13 @@ class SubscribeScreen extends StatelessWidget {
                           );
                         },
                       ),
-                      AppButton(
-                        text:  "Subscribe",
-                        // width: context.width(),
-                        color: primaryColor,
-                        onTap: () {
+                      AppButton(text:  "Subscribe", onTap: () {
                           if (controller.selectedIndex.value == -1) {
                             toast( "SelectPlanToContinue");
                           } else {
                             PaymentScreen(mSubscriptionModel: controller.mSubscriptionListNew[controller.selectedIndex.value]).launch(context);
                           }
-                        },
-                      ).paddingSymmetric(horizontal: 16, vertical: 16),
+                        }).paddingSymmetric(horizontal: 16, vertical: 16),
                     ],
                   )
                       : Column(

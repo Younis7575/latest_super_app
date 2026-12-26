@@ -1,5 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/hub/hub.dart';
 import 'package:intl/intl.dart';
 
@@ -46,8 +48,8 @@ class Pic extends StatelessWidget {
     );
     // The backend's own line icons (hub-bills-0.png and so on) are shown whole, with air around them; photos fill the box.
     final lineIcon = RegExp(r'/hub-[^/]*\.png$').hasMatch(url ?? '');
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(radius),
+    return ClipPath(
+      clipper: radius == 0 ? null : CutCardClipper(cut: radius),
       child: (url ?? '').isEmpty
           ? empty
           : lineIcon
@@ -78,7 +80,7 @@ class Pic extends StatelessWidget {
   }
 }
 
-/// White or dark box used everywhere; the corners follow the look of the app.
+/// The outlined card with cut corners, as in E Commerce and Eats.
 class Box extends StatelessWidget {
   const Box(this.h,
       {super.key,
@@ -98,8 +100,8 @@ class Box extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: margin,
         child: Material(
-          color: color ?? h.card,
-          borderRadius: BorderRadius.circular(h.style == 'lookbook' ? 4 : 18),
+          color: color ?? h.page,
+          shape: SuperLook.cardShape,
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: onTap,
@@ -120,7 +122,7 @@ class Tag extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
         decoration: BoxDecoration(
             color: solid ? color : color.withOpacity(.14),
-            borderRadius: BorderRadius.circular(20)),
+            borderRadius: BorderRadius.circular(4)),
         child: Text(text,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,

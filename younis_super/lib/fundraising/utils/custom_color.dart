@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class CustomColor {
   // All Colors
-  static const int one = 0xFF4A8FCA;
+  static const int one = 0xFFD9DAE0;
   static const int two = 0xff1D1D1D;
   static const int three = 0xFF858687;
 

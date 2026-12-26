@@ -2,10 +2,11 @@
 //
 //     final searchListModel = searchListModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 SearchListModel searchListModelFromJson(String str) =>
-    SearchListModel.fromJson(json.decode(str));
+    SearchListModel.fromJson(Safe.map(json.decode(str)));
 
 String searchListModelToJson(SearchListModel data) =>
     json.encode(data.toJson());
@@ -35,7 +36,7 @@ class SearchListModel {
         message: json["message"],
         result: json["result"] == null
             ? null
-            : List<Result>.from(json["result"].map((x) => Result.fromJson(x))),
+            : List<Result>.from(json["result"].map((x) => Result.fromJson(Safe.map(x)))),
         totalRows: json["total_rows"],
         totalPage: json["total_page"],
         currentPage: json["current_page"],

@@ -2,10 +2,11 @@
 //
 //     final sectionBannerModel = sectionBannerModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 SectionBannerModel sectionBannerModelFromJson(String str) =>
-    SectionBannerModel.fromJson(json.decode(str));
+    SectionBannerModel.fromJson(Safe.map(json.decode(str)));
 
 String sectionBannerModelToJson(SectionBannerModel data) =>
     json.encode(data.toJson());
@@ -27,7 +28,7 @@ class SectionBannerModel {
         message: json["message"],
         result: json['result'] == null
             ? null
-            : List<Result>.from(json["result"].map((x) => Result.fromJson(x))),
+            : List<Result>.from(json["result"].map((x) => Result.fromJson(Safe.map(x)))),
       );
 
   Map<String, dynamic> toJson() => {

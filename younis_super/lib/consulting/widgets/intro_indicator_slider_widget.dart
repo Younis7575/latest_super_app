@@ -52,7 +52,7 @@ class _IndicatorSliderWidgetState extends State<IndicatorSliderWidget> {
                         ? BoxShape.rectangle
                         : BoxShape.circle,
                     color: _current == entry.key
-                        ? AppColors.primaryColor
+                        ? AppColors.fill
                         : AppColors.white,
                   )),
             );

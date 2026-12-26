@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class UserAppointmentsClass {
   String? success;
   String? register;
@@ -57,7 +58,7 @@ class Data {
     if (json['data'] != null) {
       appointmentData = <AppointmentData>[];
       json['data'].forEach((v) {
-        appointmentData!.add(new AppointmentData.fromJson(v));
+        appointmentData!.add(new AppointmentData.fromJson(Safe.map(v)));
       });
     }
     firstPageUrl = json['first_page_url'];
@@ -67,7 +68,7 @@ class Data {
     if (json['links'] != null) {
       links = <Links>[];
       json['links'].forEach((v) {
-        links!.add(new Links.fromJson(v));
+        links!.add(new Links.fromJson(Safe.map(v)));
       });
     }
     nextPageUrl = json['next_page_url'].toString();

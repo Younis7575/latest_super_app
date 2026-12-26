@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class NewLatestTransactionModel {
   NewLatestTransactionModel({
     required this.data,
@@ -9,7 +10,7 @@ class NewLatestTransactionModel {
     return NewLatestTransactionModel(
       data: json["data"] == null
           ? []
-          : List<Datum>.from(json["data"]!.map((x) => Datum.fromJson(x))),
+          : List<Datum>.from(json["data"]!.map((x) => Datum.fromJson(Safe.map(x)))),
     );
   }
 }
@@ -47,16 +48,16 @@ class Datum {
       isCredit: json["is_credit"]?.toString(),
       isDebit: json["is_debit"]?.toString(),
       status: json["status"]?.toString(),
-      createdAt: DateTime.tryParse(json["created_at"]),
-      updatedAt: DateTime.tryParse(json["updated_at"]),
+      createdAt: DateTime.tryParse(Safe.str(json["created_at"])),
+      updatedAt: DateTime.tryParse(Safe.str(json["updated_at"])),
       usersender: json["usersender"] == null
           ? []
           : List<Usersender>.from(
-              json["usersender"]!.map((x) => Usersender.fromJson(x))),
+              json["usersender"]!.map((x) => Usersender.fromJson(Safe.map(x)))),
       usersreciver: json["usersreciver"] == null
           ? []
           : List<Usersreciver>.from(
-              json["usersreciver"]!.map((x) => Usersreciver.fromJson(x))),
+              json["usersreciver"]!.map((x) => Usersreciver.fromJson(Safe.map(x)))),
     );
   }
 
@@ -155,8 +156,8 @@ class Usersender {
       isOnline: json["is_online"].toString(),
       creatorId: json["creator_id"],
       language: json["language"].toString(),
-      createdAt: DateTime.tryParse(json["created_at"]),
-      updatedAt: DateTime.tryParse(json["updated_at"]),
+      createdAt: DateTime.tryParse(Safe.str(json["created_at"])),
+      updatedAt: DateTime.tryParse(Safe.str(json["updated_at"])),
       deletedAt: json["deleted_at"],
       roleName: json["role_name"].toString(),
       roleId: json["role_id"].toString(),
@@ -257,8 +258,8 @@ class Usersreciver {
       isOnline: json["is_online"].toString(),
       creatorId: json["creator_id"],
       language: json["language"],
-      createdAt: DateTime.tryParse(json["created_at"]),
-      updatedAt: DateTime.tryParse(json["updated_at"]),
+      createdAt: DateTime.tryParse(Safe.str(json["created_at"])),
+      updatedAt: DateTime.tryParse(Safe.str(json["updated_at"])),
       deletedAt: json["deleted_at"],
       roleName: json["role_name"].toString(),
       roleId: json["role_id"],
@@ -272,7 +273,7 @@ class Usersreciver {
       pendingDocumentApproval: json["pending_document_approval"],
       roles: json["roles"] == null
           ? []
-          : List<Role>.from(json["roles"]!.map((x) => Role.fromJson(x))),
+          : List<Role>.from(json["roles"]!.map((x) => Role.fromJson(Safe.map(x)))),
       media: json["media"] == null
           ? []
           : List<dynamic>.from(json["media"]!.map((x) => x)),
@@ -302,8 +303,8 @@ class Role {
       id: json["id"],
       name: json["name"],
       guardName: json["guard_name"],
-      createdAt: DateTime.tryParse(json["created_at"] ?? ""),
-      updatedAt: DateTime.tryParse(json["updated_at"] ?? ""),
+      createdAt: DateTime.tryParse(Safe.str(json["created_at"] ?? "")),
+      updatedAt: DateTime.tryParse(Safe.str(json["updated_at"] ?? "")),
       pivot: json["pivot"] == null ? null : Pivot.fromJson(json["pivot"]),
     );
   }

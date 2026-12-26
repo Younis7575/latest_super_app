@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
@@ -338,7 +339,7 @@ class MyBaseViewModel extends BaseViewModel with UpdateService {
 
   toastError(String msg, {Toast? length}) {
     Fluttertoast.showToast(
-      msg: msg,
+      msg: Safe.message(msg),
       toastLength: length ?? Toast.LENGTH_SHORT,
       gravity: ToastGravity.BOTTOM,
       timeInSecForIosWeb: 2,

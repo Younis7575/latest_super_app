@@ -1,5 +1,6 @@
 // ignore_for_file: prefer_const_constructors, unused_field, unnecessary_null_comparison, unnecessary_new, library_private_types_in_public_api
 
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/carlink/utils/light_scaffold.dart';
 import 'package:fuodz/carlink/utils/Colors.dart';
 import 'package:fuodz/carlink/utils/Dark_lightmode.dart';
@@ -53,10 +54,7 @@ class _DetailsViewAllState extends State<DetailsViewAll>
             height: 40,
             width: 40,
             padding: EdgeInsets.all(12),
-            child: Image.asset(
-              "assets/back.png",
-              // color: notifire.getwhiteblackcolor,
-            ),
+            child: Image.asset("assets/back.png", color: SuperLook.mark),
           ),
         ),
         title: Text(

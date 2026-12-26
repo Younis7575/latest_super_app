@@ -58,7 +58,7 @@ import 'package:fuodz/E-School/utils/uiUtils.dart';
 import 'package:fuodz/constants/app_routes.dart';
 import 'package:fuodz/services/auth.service.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 /// E-School inside the super app: same set-up as `initializeApp()` / `MyApp` in
@@ -185,7 +185,7 @@ class _SchoolAppState extends State<SchoolApp> {
       ),
       body: Center(
         child: _loading
-            ? const CircularProgressIndicator(color: primaryColor)
+            ? const CircularProgressIndicator()
             : SingleChildScrollView(
                 child: _signedIn
                     ? ErrorContainer(
@@ -200,7 +200,7 @@ class _SchoolAppState extends State<SchoolApp> {
                             const Icon(
                               Icons.school,
                               size: 110,
-                              color: primaryColor,
+                              color: SuperLook.mark,
                             ),
                             const SizedBox(height: 20),
                             const Text(
@@ -237,13 +237,7 @@ class _SchoolAppState extends State<SchoolApp> {
 
   @override
   Widget build(BuildContext context) {
-    // The school's pages are light. The super app's theme writes in white, so
-    // the school starts from a light theme of its own, as it did when it was a
-    // separate app.
-    final theme = ThemeData(
-      brightness: Brightness.light,
-      useMaterial3: Theme.of(context).useMaterial3,
-    );
+    final theme = SuperLook.theme();
     final ready = !_loading && _signedIn && _error == null;
     return PopScope(
       // iOS: keep the swipe-back gesture on the first school page.
@@ -253,7 +247,7 @@ class _SchoolAppState extends State<SchoolApp> {
       },
       child: Theme(
         data: theme.copyWith(
-          textTheme: GoogleFonts.poppinsTextTheme(theme.textTheme).apply(
+          textTheme: theme.textTheme.apply(
             bodyColor: secondaryColor,
             displayColor: secondaryColor,
           ),

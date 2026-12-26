@@ -1,4 +1,6 @@
 // ignore_for_file: avoid_print, depend_on_referenced_packages, camel_case_types, prefer_typing_uninitialized_variables, no_leading_underscores_for_local_identifiers, non_constant_identifier_names, sort_child_properties_last, unnecessary_const, use_build_context_synchronously, unnecessary_import, empty_catches
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/carlink/utils/light_scaffold.dart';
 import 'dart:convert';
 import 'package:fuodz/carlink/model/walletUpdate_modal.dart';
@@ -135,23 +137,15 @@ class _My_WalletState extends State<My_Wallet> {
                     child: Row(
                       children: [
                         Expanded(
-                          child: ElevatedButton(
-                            style:  ButtonStyle(fixedSize: const MaterialStatePropertyAll(Size(0, 50)),backgroundColor: const MaterialStatePropertyAll(Colors.white),side: MaterialStatePropertyAll(BorderSide(color: onbordingBlue)),shape: const MaterialStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(30))))),
-                            onPressed: () {
+                          child: ElevatedButton(style:  ButtonStyle(fixedSize: const MaterialStatePropertyAll(Size(0, 50)),backgroundColor: const MaterialStatePropertyAll(Colors.black),side: MaterialStatePropertyAll(BorderSide(color: onbordingBlue)),shape: const MaterialStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(30))))), onPressed: () {
                               Get.back();
-                            },
-                            child:  Text('Done For Now'.tr,style:  TextStyle(color: onbordingBlue,fontFamily: FontFamily.europaBold)),
-                          ),
+                            }, child:  Text('Done For Now'.tr,style:  TextStyle(color: onbordingBlue,fontFamily: FontFamily.europaBold))),
                         ),
                         const SizedBox(width: 10,),
                         Expanded(
-                          child: ElevatedButton(
-                            style:  ButtonStyle(fixedSize: const MaterialStatePropertyAll(Size(0, 50)),backgroundColor: MaterialStatePropertyAll(onbordingBlue),side: const MaterialStatePropertyAll(BorderSide(color: Colors.transparent)),shape: const MaterialStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(30))))),
-                            onPressed: () {
+                          child: ElevatedButton(style:  ButtonStyle(fixedSize: const MaterialStatePropertyAll(Size(0, 50)),backgroundColor: MaterialStatePropertyAll(SuperLook.raised),side: const MaterialStatePropertyAll(BorderSide(color: Colors.transparent)),shape: const MaterialStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(30))))), onPressed: () {
                               Get.back();
-                            },
-                            child:  Text('Another Top Up'.tr,style:  const TextStyle(color: Colors.white,fontFamily: FontFamily.europaBold)),
-                          ),
+                            }, child:  Text('Another Top Up'.tr,style:  const TextStyle(color: Colors.white,fontFamily: FontFamily.europaBold))),
                         ),
                       ],
                     ),
@@ -251,7 +245,7 @@ class _My_WalletState extends State<My_Wallet> {
     return LightScaffold(
       // backgroundColor: notifire.getbgcolor,
       appBar: AppBar(
-        backgroundColor: onbordingBlue,
+        backgroundColor: SuperLook.bar,
         elevation: 0,
         centerTitle: true,
         title:  Text('Wallet'.tr,style: const TextStyle(color: Colors.white,fontSize: 18,fontFamily: FontFamily.europaBold),),
@@ -266,7 +260,7 @@ class _My_WalletState extends State<My_Wallet> {
           ),
         ],
       ),
-      body: isloading ?  Center(child: CircularProgressIndicator(color: onbordingBlue),) : Column(
+      body: isloading ?  Center(child: CircularProgressIndicator(color: SuperLook.green),) : Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Stack(
@@ -274,16 +268,13 @@ class _My_WalletState extends State<My_Wallet> {
             children: [
               Container(
                 height: 120,
-                color: onbordingBlue,
+                color: SuperLook.raised,
               ),
               Padding(
                 padding: const EdgeInsets.only(top: 25,left: 20,right: 20),
                 child: Container(
                   height: 150,
-                  decoration: BoxDecoration(
-                    // color: notifire.getbgcolor,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
+                  decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
                   child: Column(
                     children: [
                       ListTile(
@@ -309,13 +300,7 @@ class _My_WalletState extends State<My_Wallet> {
                       const Spacer(),
                       Padding(
                         padding: const EdgeInsets.only(left: 15,right: 15, bottom: 3),
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: onbordingBlue,
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(35)),
-                            fixedSize: Size(Get.width, 46),
-                          ),
-                          onPressed: () {
+                        child: ElevatedButton(style: SuperLook.button.copyWith(fixedSize: WidgetStatePropertyAll(Size(Get.width, 46))), onPressed: () {
                             Get.bottomSheet(
                                 isScrollControlled: true,
                                 lightText(context, Padding(
@@ -324,7 +309,7 @@ class _My_WalletState extends State<My_Wallet> {
                                     builder: (context, setState) {
                                       return Container(
                                         decoration: BoxDecoration(
-                                          // color: notifire.getbgcolor,
+                                          
                                           borderRadius: const BorderRadius.only(topRight: Radius.circular(15),topLeft: Radius.circular(15)),
                                         ),
                                         child:  Padding(
@@ -338,7 +323,7 @@ class _My_WalletState extends State<My_Wallet> {
                                               Padding(
                                                 padding: const EdgeInsets.only(left: 6,right: 6),
                                                 child: Text('Add Wallet Amount'.tr,style: TextStyle(
-                                                  // color: notifire.getwhiteblackcolor,
+                                                  
                                                   fontSize: 15,fontWeight: FontWeight.bold)),
                                               ),
                                               const SizedBox(height: 10,),
@@ -348,36 +333,27 @@ class _My_WalletState extends State<My_Wallet> {
                                                   height: 45,
                                                   child: TextFormField(
                                                     controller: walletController,
-                                                    // cursorColor: notifire.getwhiteblackcolor,
+                                                    
                                                     keyboardType: TextInputType.number,
                                                     style:  TextStyle(
                                                       fontSize: 14,
-                                                      // color: notifire.getwhiteblackcolor,
+                                                      
                                                     ),
                                                     decoration: InputDecoration(
                                                       contentPadding: const EdgeInsets.only(top: 15),
-                                                      focusedBorder: OutlineInputBorder(
-                                                        borderRadius: BorderRadius.circular(10),
-                                                        borderSide: BorderSide(
+                                                      focusedBorder: CutInputBorder(borderSide: BorderSide(
                                                           color: Colors.grey.withOpacity(0.4),
-                                                        ),
-                                                      ),
-                                                      border: OutlineInputBorder(
-                                                        borderRadius: BorderRadius.circular(10),
-                                                        borderSide: BorderSide(
+                                                        )),
+                                                      border: CutInputBorder(borderSide: BorderSide(
                                                           color: Colors.grey.withOpacity(0.4),
-                                                        ),
-                                                      ),
-                                                      enabledBorder: OutlineInputBorder(
-                                                        borderRadius: BorderRadius.circular(10),
-                                                        borderSide: BorderSide(
+                                                        )),
+                                                      enabledBorder: CutInputBorder(borderSide: BorderSide(
                                                           color: Colors.grey.withOpacity(0.4),
-                                                        ),
-                                                      ),
+                                                        )),
                                                       prefixIcon:  SizedBox(
                                                         height: 20,
                                                         child: Icon(Icons.wallet,
-                                                        // color: notifire.getwhiteblackcolor,
+                                                        
                                                         ),
                                                       ),
                                                       hintText: "Enter Amount".tr,
@@ -416,21 +392,21 @@ class _My_WalletState extends State<My_Wallet> {
                                                           } else if(gPayment.paymentdata[payment].title == "Paypal"){
                                                             List ids = gPayment.paymentdata[1].attributes.toString().split(",");
                                                             print('++++++++++ids:------$ids');
-                                                            // paypalPayment(
-                                                            //   context: context,
-                                                            //   function: (otid){
-                                                            //     if (otid != null) {
-                                                            //       WalletUpdateApi(uId['id']);
-                                                            //     } else {
-                                                            //       Get.back();
-                                                            //     }
-                                                            //   },
-                                                            //   amt: walletController.text,
-                                                            //   // clientId: from12.paymentdata[1].attributes.toString().split(",").first,
-                                                            //   // secretKey: from12.paymentdata[1].attributes.toString().split(",").last,
-                                                            //   clientId: ids[0],
-                                                            //   secretKey: ids[1],
-                                                            // );
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
                                                           } else if(gPayment.paymentdata[payment].title == "Stripe"){
                                                             Get.back();
                                                             stripePayment();
@@ -511,7 +487,7 @@ class _My_WalletState extends State<My_Wallet> {
                                                                 Get.back();
                                                               }
                                                             });
-                                                            // Fluttertoast.showToast(msg: 'Not valid'.tr);
+                                                            
                                                           } else if(gPayment.paymentdata[payment].title == "Midtrans"){
                                                             Get.to(MidTrans(
                                                                 email: uId['email'],
@@ -558,15 +534,10 @@ class _My_WalletState extends State<My_Wallet> {
                                                           height: 90,
                                                           margin: const EdgeInsets.only(left: 10, right: 10, top: 6, bottom: 7),
                                                           padding: const EdgeInsets.all(5),
-                                                          decoration: BoxDecoration(
-                                                            border: Border.all(
-                                                                color: payment == index
+                                                          decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: payment == index
                                                                     ? onbordingBlue
                                                                     : Colors.grey
-                                                                    .withOpacity(0.4)),
-                                                            borderRadius:
-                                                            BorderRadius.circular(15),
-                                                          ),
+                                                                    .withOpacity(0.4)), cut: 16)),
                                                           child: Center(
                                                             child: ListTile(
                                                               leading: Transform.translate(
@@ -597,7 +568,7 @@ class _My_WalletState extends State<My_Wallet> {
                                                                       fontSize: 16,
                                                                       fontWeight:
                                                                       FontWeight.bold,
-                                                                      // color: notifire.getwhiteblackcolor
+                                                                      
                                                                       ),
                                                                   maxLines: 2,
                                                                 ),
@@ -612,28 +583,28 @@ class _My_WalletState extends State<My_Wallet> {
                                                                       fontSize: 12,
                                                                       fontWeight:
                                                                       FontWeight.bold,
-                                                                      // color: notifire
-                                                                      //     .getwhiteblackcolor
+                                                                      
+                                                                      
                                                                           ),
                                                                   maxLines: 2,
                                                                 ),
                                                               ),
-                                                              // trailing: Radio(
-                                                              //   value: payment == index
-                                                              //       ? true
-                                                              //       : false,
-                                                              //   fillColor:
-                                                              //   WidgetStatePropertyAll(
-                                                              //       onbordingBlue),
-                                                              //   groupValue: true,
-                                                              //   onChanged: (value) {
-                                                              //     payment = index;
-                                                              //     setState(() {
-                                                              //       // selectedOption = value.toString();
-                                                              //       // selectBoring = from12.paymentdata[index].img;
-                                                              //     });
-                                                              //   },
-                                                              // ),
+                                                              
+                                                              
+                                                              
+                                                              
+                                                              
+                                                              
+                                                              
+                                                              
+                                                              
+                                                              
+                                                              
+                                                              
+                                                              
+                                                              
+                                                              
+                                                              
                                                             ),
                                                           ),
                                                         ),
@@ -648,9 +619,7 @@ class _My_WalletState extends State<My_Wallet> {
                                     },
                                   ),
                                 )));
-                          },
-                          child:  Text("Top Up".tr, style: const TextStyle(color: Colors.white, fontSize: 15, fontFamily: FontFamily.europaBold)),
-                        ),
+                          }, child:  Text("Top Up".tr, style: const TextStyle(color: Colors.white, fontSize: 15, fontFamily: FontFamily.europaBold))),
                       ),
                       const SizedBox(height: 20),
                     ],
@@ -726,18 +695,9 @@ class _My_WalletState extends State<My_Wallet> {
           hintText: labelText,
           hintStyle: const TextStyle(
               color: Colors.grey, fontFamily: FontFamily.europaWoff, fontSize: 16),
-          focusedBorder: OutlineInputBorder(
-            borderSide: const BorderSide(color: Color(0xff7D2AFF)),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(color: Colors.grey),
-          ),
-          border: OutlineInputBorder(
-            borderSide: const BorderSide(color: Colors.grey),
-            borderRadius: BorderRadius.circular(10),
-          ),
+          focusedBorder: CutInputBorder(borderSide: const BorderSide(color: Color(0xff7D2AFF))),
+          enabledBorder: CutInputBorder(borderSide: const BorderSide(color: Colors.grey)),
+          border: CutInputBorder(borderSide: const BorderSide(color: Colors.grey)),
         ),
         validator: validator,
       ),
@@ -868,26 +828,18 @@ class _My_WalletState extends State<My_Wallet> {
                                             child: CardUtils.getCardIcon(_paymentCard.type,),
                                           ),
                                         ),
-                                        focusedErrorBorder:  OutlineInputBorder(
-                                          borderSide: BorderSide(
+                                        focusedErrorBorder:  CutInputBorder(borderSide: BorderSide(
                                             color: Colors.grey.withOpacity(0.4),
-                                          ),
-                                        ),
-                                        errorBorder:  OutlineInputBorder(
-                                          borderSide: BorderSide(
+                                          )),
+                                        errorBorder:  CutInputBorder(borderSide: BorderSide(
                                             color: Colors.grey.withOpacity(0.4),
-                                          ),
-                                        ),
-                                        enabledBorder:  OutlineInputBorder(
-                                          borderSide: BorderSide(
+                                          )),
+                                        enabledBorder:  CutInputBorder(borderSide: BorderSide(
                                             color: Colors.grey.withOpacity(0.4),
-                                          ),
-                                        ),
-                                        focusedBorder:  OutlineInputBorder(
-                                          borderSide: BorderSide(
+                                          )),
+                                        focusedBorder:  CutInputBorder(borderSide: BorderSide(
                                             color: Colors.grey.withOpacity(0.4),
-                                          ),
-                                        ),
+                                          )),
                                         hintText:
                                         "What number is written on card?".tr,
                                         hintStyle: const TextStyle(color: Colors.grey),
@@ -920,23 +872,16 @@ class _My_WalletState extends State<My_Wallet> {
                                                   ),
                                                 ),
                                                 focusedErrorBorder:
-                                                OutlineInputBorder(
-                                                  borderSide: BorderSide(
+                                                CutInputBorder(borderSide: BorderSide(
                                                     color: Colors.grey.withOpacity(0.4),
-                                                  ),
-                                                ),
-                                                errorBorder:  OutlineInputBorder(
-                                                  borderSide: BorderSide(
+                                                  )),
+                                                errorBorder:  CutInputBorder(borderSide: BorderSide(
                                                     color: Colors.grey.withOpacity(0.4),
-                                                  ),
-                                                ),
-                                                enabledBorder:  OutlineInputBorder(
-                                                  borderSide: BorderSide(
+                                                  )),
+                                                enabledBorder:  CutInputBorder(borderSide: BorderSide(
                                                     color: Colors.grey.withOpacity(0.4),
-                                                  ),
-                                                ),
-                                                focusedBorder:  OutlineInputBorder(
-                                                    borderSide: BorderSide(
+                                                  )),
+                                                focusedBorder:  CutInputBorder(borderSide: BorderSide(
                                                         color:
                                                         Colors.grey.withOpacity(0.4))),
                                                 hintText: "Number behind the card".tr,
@@ -974,27 +919,19 @@ class _My_WalletState extends State<My_Wallet> {
                                                   child: Icon(Icons.calendar_month,color: Color(0xff7D2AFF)),
                                                 ),
                                               ),
-                                              errorBorder:  OutlineInputBorder(
-                                                borderSide: BorderSide(
+                                              errorBorder:  CutInputBorder(borderSide: BorderSide(
                                                   color: Colors.grey.withOpacity(0.4),
-                                                ),
-                                              ),
+                                                )),
                                               focusedErrorBorder:
-                                              OutlineInputBorder(
-                                                borderSide: BorderSide(
+                                              CutInputBorder(borderSide: BorderSide(
                                                   color: Colors.grey.withOpacity(0.4),
-                                                ),
-                                              ),
-                                              enabledBorder:  OutlineInputBorder(
-                                                borderSide: BorderSide(
+                                                )),
+                                              enabledBorder:  CutInputBorder(borderSide: BorderSide(
                                                   color: Colors.grey.withOpacity(0.4),
-                                                ),
-                                              ),
-                                              focusedBorder:  OutlineInputBorder(
-                                                borderSide: BorderSide(
+                                                )),
+                                              focusedBorder:  CutInputBorder(borderSide: BorderSide(
                                                   color: Colors.grey.withOpacity(0.4),
-                                                ),
-                                              ),
+                                                )),
                                               hintText: 'MM/YY',
                                               hintStyle:  const TextStyle(color: Colors.grey),
                                               labelStyle: const TextStyle(color: Colors.grey),

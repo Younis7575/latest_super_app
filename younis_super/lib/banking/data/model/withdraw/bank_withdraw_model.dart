@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:flutter/material.dart';
 
 class BankWithdrawModel {
@@ -9,7 +10,7 @@ class BankWithdrawModel {
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(new Data.fromJson(v));
+        data!.add(new Data.fromJson(Safe.map(v)));
       });
     }
   }

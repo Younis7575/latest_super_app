@@ -1,7 +1,8 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 CustomerBookAppointment customerBookAppointmentFromJson(String str) =>
-    CustomerBookAppointment.fromJson(json.decode(str));
+    CustomerBookAppointment.fromJson(Safe.map(json.decode(str)));
 String customerBookAppointmentToJson(CustomerBookAppointment data) =>
     json.encode(data.toJson());
 
@@ -57,7 +58,7 @@ class CustomerBookAppointment {
   }
 }
 
-Data dataFromJson(String str) => Data.fromJson(json.decode(str));
+Data dataFromJson(String str) => Data.fromJson(Safe.map(json.decode(str)));
 String dataToJson(Data data) => json.encode(data.toJson());
 
 class Data {

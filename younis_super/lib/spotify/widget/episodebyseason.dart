@@ -1,5 +1,6 @@
 // ignore_for_file: unnecessary_null_comparison
 
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'package:carousel_slider/carousel_slider.dart';
@@ -719,9 +720,7 @@ class _EpisodeBySeasonState extends State<EpisodeBySeason> {
                               clipBehavior: Clip.antiAliasWithSaveLayer,
                               elevation: 3,
                               color: subscriptionBG,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(8),
-                              ),
+                              shape: CutBorder(cut: 9),
                               child: Container(
                                 color: black1,
                                 width: MediaQuery.of(context).size.width,
@@ -782,10 +781,7 @@ class _EpisodeBySeasonState extends State<EpisodeBySeason> {
                   margin: const EdgeInsets.all(10),
                   alignment: Alignment.center,
                   height: 100,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(15),
-                    color: gray,
-                  ),
+                  decoration: ShapeDecoration(color: gray, shape: CutBorder(cut: 16)),
                   child: Row(
                     children: [
                       Expanded(
@@ -970,9 +966,7 @@ class _EpisodeBySeasonState extends State<EpisodeBySeason> {
                           margin: const EdgeInsets.all(10),
                           height: 60,
                           alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                              color: lightGreen,
-                              borderRadius: BorderRadius.circular(10)),
+                          decoration: ShapeDecoration(color: lightGreen, shape: CutBorder(cut: 9)),
                           child: MyText(
                             color: white,
                             text: "getmorecoin",
@@ -1003,8 +997,7 @@ class _EpisodeBySeasonState extends State<EpisodeBySeason> {
         barrierDismissible: true,
         builder: (BuildContext context) {
           return Dialog(
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8)),
+              shape: CutBorder(cut: 9),
               insetPadding: const EdgeInsets.fromLTRB(100, 25, 100, 25),
               clipBehavior: Clip.antiAliasWithSaveLayer,
               backgroundColor: lightBlack,
@@ -1183,9 +1176,7 @@ class _EpisodeBySeasonState extends State<EpisodeBySeason> {
                                     clipBehavior: Clip.antiAliasWithSaveLayer,
                                     elevation: 3,
                                     color: subscriptionBG,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(8),
-                                    ),
+                                    shape: CutBorder(cut: 9),
                                     child: Container(
                                       color: black1,
                                       width: MediaQuery.of(context).size.width,
@@ -1247,10 +1238,7 @@ class _EpisodeBySeasonState extends State<EpisodeBySeason> {
                         margin: const EdgeInsets.all(10),
                         alignment: Alignment.center,
                         height: 100,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(15),
-                          color: gray,
-                        ),
+                        decoration: ShapeDecoration(color: gray, shape: CutBorder(cut: 16)),
                         child: Row(
                           children: [
                             Expanded(
@@ -1439,9 +1427,7 @@ class _EpisodeBySeasonState extends State<EpisodeBySeason> {
                                 margin: const EdgeInsets.all(10),
                                 height: 60,
                                 alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                    color: lightGreen,
-                                    borderRadius: BorderRadius.circular(10)),
+                                decoration: ShapeDecoration(color: lightGreen, shape: CutBorder(cut: 9)),
                                 child: MyText(
                                   color: white,
                                   text: "getmorecoin",

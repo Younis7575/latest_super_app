@@ -1,5 +1,5 @@
 class AppFont {
   AppFont._();
 
-  static const primaryFontFamily = 'Montserrat';
+  static const primaryFontFamily = 'Nunito_regular';
 }

@@ -88,7 +88,7 @@ class _HubPageState extends State<HubPage> {
       builder: (context, _) {
         if (h.info.isEmpty) {
           return Theme(
-            data: ThemeData(useMaterial3: true),
+            data: h.theme,
             child: Scaffold(
               appBar: AppBar(title: Text(widget.name)),
               body: error == null ? const Center(child: CircularProgressIndicator()) : Empty(h, error!, icon: Icons.cloud_off, action: 'Try again', onAction: load),
@@ -96,22 +96,16 @@ class _HubPageState extends State<HubPage> {
           );
         }
         final all = tabs;
-        // The coloured heads continue behind the title.
-        final painted = tab == 0 && const {'grid', 'coupon'}.contains(h.style) && const {'cart', 'deal', 'slot', 'bill', 'game', 'lingo', 'ai'}.contains(h.kind);
         return Theme(
           data: h.theme,
           child: Scaffold(
             appBar: AppBar(
-              backgroundColor: painted ? h.color : null,
-              foregroundColor: painted ? Hub.on(h.color) : null,
-              title: Text(h.style == 'lookbook' ? h.name.toUpperCase() : h.name, style: h.style == 'lookbook' ? const TextStyle(letterSpacing: 5, fontWeight: FontWeight.w300) : const TextStyle(fontWeight: FontWeight.w800)),
+              title: Text(h.name),
               actions: [if (h.kind == 'cart') CartButton(h)],
             ),
             // Only the tab decides here: logging in or registering must not close the page that asked for it.
             body: KeyedSubtree(key: ValueKey(tab), child: all[tab].$3()),
             bottomNavigationBar: NavigationBar(
-              backgroundColor: h.card,
-              indicatorColor: h.strong.withOpacity(.2),
               selectedIndex: tab,
               onDestinationSelected: (n) => setState(() => tab = n),
               destinations: [for (final t in all) NavigationDestination(icon: Icon(t.$1), label: t.$2)],

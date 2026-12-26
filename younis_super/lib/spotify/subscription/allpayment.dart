@@ -482,7 +482,7 @@
 //                           textAlign: TextAlign.start,
 //                           text: TextSpan(
 //                             text: payableAmountIs,
-//                             style: GoogleFonts.montserrat(
+//                             style: GoogleFonts.nunito(
 //                               textStyle: const TextStyle(
 //                                 color: lightBlack,
 //                                 fontSize: 16,
@@ -495,7 +495,7 @@
 //                               TextSpan(
 //                                 text:
 //                                     "${Constant.currencySymbol}${paymentController.finalAmount ?? ""}",
-//                                 style: GoogleFonts.montserrat(
+//                                 style: GoogleFonts.nunito(
 //                                   textStyle: const TextStyle(
 //                                     color: black,
 //                                     fontSize: 20,

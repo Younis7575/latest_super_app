@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:flutter/material.dart' show Colors;
 import 'dart:convert';
 import 'dart:developer';
@@ -32,12 +33,12 @@ class ApiResponse {
         model.message?.isEmpty == true) {
       var errors = model.data['errors'];
       if (errors != null) {
-        var messages = model.data['errors']['message'];
+        var messages = model.data['errors']?['message'];
         if (messages != null) {
           model.message = (messages as List).first;
         } else {
           if (model.data['errors'] is Map) {
-            List errors = (model.data['errors'] as Map).values.first;
+            List errors = Safe.list((model.data['errors'] as Map).values.first);
             model.message = errors.first;
           }
         }

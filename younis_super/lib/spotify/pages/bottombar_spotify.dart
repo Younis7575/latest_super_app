@@ -114,13 +114,13 @@ class SpotifyBottomBarState extends State<SpotifyBottomBar> {
         elevation: 5,
         child: BottomNavigationBar(
           backgroundColor: appBgColor,
-          selectedLabelStyle: GoogleFonts.montserrat(
+          selectedLabelStyle: GoogleFonts.nunito(
             fontSize: 10,
             fontStyle: FontStyle.normal,
             fontWeight: FontWeight.w500,
             color: primaryDark,
           ),
-          unselectedLabelStyle: GoogleFonts.montserrat(
+          unselectedLabelStyle: GoogleFonts.nunito(
             fontSize: 10,
             fontStyle: FontStyle.normal,
             fontWeight: FontWeight.w500,

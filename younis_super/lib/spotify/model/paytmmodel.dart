@@ -1,10 +1,11 @@
 // To parse this JSON data, do
 // final payTmModel = payTmModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 PayTmModel payTmModelFromJson(String str) =>
-    PayTmModel.fromJson(json.decode(str));
+    PayTmModel.fromJson(Safe.map(json.decode(str)));
 
 String payTmModelToJson(PayTmModel data) => json.encode(data.toJson());
 
@@ -22,7 +23,7 @@ class PayTmModel {
   factory PayTmModel.fromJson(Map<String, dynamic> json) => PayTmModel(
         status: json["status"],
         message: json["message"],
-        result: Result.fromJson(json["result"]),
+        result: Result.fromJson(Safe.map(json["result"])),
       );
 
   Map<String, dynamic> toJson() => {

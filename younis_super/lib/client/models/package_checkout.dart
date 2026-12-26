@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/client/models/coupon.dart';
 import 'package:fuodz/client/models/delivery_address.dart';
 import 'package:fuodz/client/models/order_stop.dart';
@@ -77,7 +78,7 @@ class PackageCheckout {
       distance: json["distance"] == null
           ? null
           : double.parse(json["distance"].toString()),
-      deliveryFee: double.parse(json["delivery_fee"].toString()),
+      deliveryFee: Safe.dbl(json["delivery_fee"].toString()),
       packageTypeFee: json["package_type_fee"] == null
           ? null
           : double.parse(json["package_type_fee"].toString()),

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/E-School/data/models/subject.dart';
 import 'package:fuodz/E-School/data/repositories/parentRepository.dart';
 import 'package:get/get.dart';
@@ -43,8 +44,8 @@ class ChildSubjectsController extends GetxController {
     try {
       final result = await _parentRepository.fetchChildSubjects(childId: childId);
       state.value = ChildSubjectsFetchSuccess(
-        coreSubjects: result['coreSubjects'],
-        electiveSubjects: result['electiveSubjects'],
+        coreSubjects: Safe.listOf<Subject>(result['coreSubjects']),
+        electiveSubjects: Safe.listOf<Subject>(result['electiveSubjects']),
         doesClassHaveElectiveSubjects: result['doesClassHaveElectiveSubjects'],
       );
     } catch (e) {

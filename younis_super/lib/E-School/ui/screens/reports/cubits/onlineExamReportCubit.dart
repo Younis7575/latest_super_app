@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/E-School/ui/screens/reports/models/examList.dart';
 import 'package:fuodz/E-School/ui/screens/reports/repositories/reportRepository.dart';
 import 'package:get/get.dart';
@@ -27,9 +28,9 @@ class OnlineExamReportController extends GetxController {
     totalExams.value = report['totalExams'];
     attempted.value = report['attempted'];
     missedExams.value = report['missedExams'];
-    totalObtainedMarks.value = report['totalObtainedMarks'];
-    totalMarks.value = report['totalMarks'];
-    percentage.value = report['percentage'];
+    totalObtainedMarks.value = Safe.str(report['totalObtainedMarks']);
+    totalMarks.value = Safe.str(report['totalMarks']);
+    percentage.value = Safe.str(report['percentage']);
     final ExamList list = report['examList'];
     currentPage.value = list.currentPage!;
     totalPage.value = list.lastPage!;

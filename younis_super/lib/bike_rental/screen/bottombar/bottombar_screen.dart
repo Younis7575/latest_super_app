@@ -1,4 +1,5 @@
 // ignore_for_file: prefer_const_constructors, use_build_context_synchronously, no_leading_underscores_for_local_identifiers, avoid_print, prefer_typing_uninitialized_variables
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'package:fuodz/bike_rental/screen/bottombar/carinfo_screeen.dart';
@@ -23,13 +24,13 @@ import 'explore_screen.dart';
  
 class ColorNotifier extends GetxController {
   var isDark = false.obs;
-  var bgColor = Colors.white.obs;
+  var bgColor = Colors.black.obs;
   
   Color get getbgcolor => isDark.value ? Colors.black : bgColor.value;
   
   set setIsDark(bool value) {
     isDark.value = value;
-    bgColor.value = isDark.value ? Colors.black : Colors.white;
+    bgColor.value = Colors.black;
   }
 }
 
@@ -132,7 +133,7 @@ class _CarRentalBottomBarScreenState extends State<CarRentalBottomBarScreen> {
   Widget build(BuildContext context) {
     return RefreshIndicator(
       onRefresh: _refresh,
-      color: onbordingBlue,
+      color: SuperLook.green,
       child: Scaffold(
         resizeToAvoidBottomInset: false,
         backgroundColor:  PaintColor.bgColor,
@@ -142,7 +143,7 @@ class _CarRentalBottomBarScreenState extends State<CarRentalBottomBarScreen> {
             : FloatingActionButton(
                 heroTag: null,
                 elevation: 0,
-                backgroundColor: onbordingBlue,
+                backgroundColor: SuperLook.raised,
                 onPressed: () {
                   Get.to(CarInfoScreen());
                 },
@@ -154,7 +155,7 @@ class _CarRentalBottomBarScreenState extends State<CarRentalBottomBarScreen> {
                 type: BottomNavigationBarType.fixed, 
                 elevation: 0,
                 selectedLabelStyle: const TextStyle(color: PaintColor.NeonSelect, fontFamily: FontFamily.europaBold, fontSize: 12),
-                fixedColor: onbordingBlue,
+                fixedColor: Colors.white,
                 unselectedLabelStyle: const TextStyle(color: Color.fromARGB(255, 194, 41, 41),fontFamily: FontFamily.europaWoff),
                 currentIndex: currentIndex,
                 landscapeLayout: BottomNavigationBarLandscapeLayout.centered,
@@ -167,7 +168,7 @@ class _CarRentalBottomBarScreenState extends State<CarRentalBottomBarScreen> {
                     label: 'Home'.tr,
                   ),
                   BottomNavigationBarItem(
-                    icon: Image.asset("assets/location-pin.png", height: MediaQuery.of(context).size.height / 35),
+                    icon: Image.asset("assets/location-pin.png", color: greyScale1, height: MediaQuery.of(context).size.height / 35),
                     activeIcon: Image.asset("assets/location-pin.png", color: onbordingBlue, height: MediaQuery.of(context).size.height / 35),
                     label: 'Explore'.tr,
                   ),
@@ -190,7 +191,7 @@ class _CarRentalBottomBarScreenState extends State<CarRentalBottomBarScreen> {
               )
             : BottomAppBar(
                 elevation: 0,
-                // color:  PaintColor.Bottom,
+                color: PaintColor.appBarColor,
                 notchMargin: 8,
                 clipBehavior: Clip.antiAlias,
                 shape: const CircularNotchedRectangle(),

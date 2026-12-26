@@ -1,4 +1,6 @@
  
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'dart:convert';
 import 'package:fuodz/bike_rental/utils/fontfameli_model.dart';
 import 'package:fuodz/bike_rental/model/referData_modal.dart';
@@ -60,7 +62,7 @@ class ReferFriendController extends GetxController {
     userData = jsonDecode(_prefs.getString('UserLogin')!);
     currencies = jsonDecode(_prefs.getString('bannerData')!);
 
-    referAndEarn(userData['id']);
+    referAndEarn(Safe.str(userData['id']));
   }
 
   Future<void> referAndEarn(String uid) async {
@@ -91,7 +93,7 @@ class ReferFriendScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: colorController.getBgColor,
       appBar: AppBar(
-        backgroundColor: onbordingBlue,
+        backgroundColor: SuperLook.bar,
         elevation: 0,
         iconTheme: IconThemeData(color: Colors.white),
         centerTitle: true,

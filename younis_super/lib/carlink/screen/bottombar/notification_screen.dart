@@ -1,4 +1,5 @@
 // ignore_for_file: empty_catches
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/carlink/utils/light_scaffold.dart';
 import 'dart:convert';
 import 'package:fuodz/carlink/utils/Colors.dart';
@@ -116,9 +117,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                       ),
                       child: Padding(
                         padding: const EdgeInsets.all(8),
-                        child: Image.asset(Appcontent.notification,
-                        //  color: notifire.getwhiteblackcolor
-                         ),
+                        child: Image.asset(Appcontent.notification, color: SuperLook.mark),
                       ),
                     ),
                     title: Text(notificatonListModal!.notificationData[index].title, style: TextStyle(fontSize: 18, fontFamily: FontFamily.europaBold, 

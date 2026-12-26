@@ -1,8 +1,10 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:fuodz/hub/catalog.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/hub/hub.dart';
 import 'package:fuodz/hub/order.dart';
 import 'package:fuodz/hub/orders.dart';
@@ -188,7 +190,7 @@ class NotesTab extends StatefulWidget {
   const NotesTab(this.h, {super.key});
   final Hub h;
 
-  static const colors = [Color(0xFFFFFFFF), Color(0xFFFFF1B8), Color(0xFFFFD6CC), Color(0xFFD3F0D8), Color(0xFFD0E8FF), Color(0xFFE6DAFF)];
+  static const colors = [Color(0xFF212122), Color(0xFF3A3420), Color(0xFF40282A), Color(0xFF20382C), Color(0xFF203247), Color(0xFF322A45)];
   static Color of(Json e) => colors[(int.tryParse('${e['data']['color']}') ?? 1).clamp(0, 5)];
 
   @override
@@ -211,8 +213,8 @@ class _NotesTabState extends State<NotesTab> {
             padding: const EdgeInsets.only(bottom: 12),
             child: Material(
               color: NotesTab.of(e),
-              elevation: 1,
-              borderRadius: BorderRadius.circular(6),
+              shape: SuperLook.cardShape,
+              clipBehavior: Clip.antiAlias,
               child: InkWell(
                 onTap: () async {
                   await h.open(context, _NotePage(h, e));
@@ -222,20 +224,20 @@ class _NotesTabState extends State<NotesTab> {
                   padding: const EdgeInsets.all(14),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Expanded(child: Text('${e['title']}', style: const TextStyle(color: Colors.black87, fontWeight: FontWeight.w800, fontSize: 16))),
-                      if (e['data']['pinned'] == true) const Icon(Icons.push_pin, size: 16, color: Colors.black54),
+                      Expanded(child: Text('${e['title']}', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 16))),
+                      if (e['data']['pinned'] == true) const Icon(Icons.push_pin, size: 16, color: Colors.white70),
                     ]),
                     const SizedBox(height: 4),
-                    Text('${e['data']['text'] ?? ''}', maxLines: 7, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.black87)),
+                    Text('${e['data']['text'] ?? ''}', maxLines: 7, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white)),
                     const SizedBox(height: 6),
-                    Text(dayTime(at(e['updated_at'])!), style: const TextStyle(fontSize: 11, color: Colors.black45)),
+                    Text(dayTime(at(e['updated_at'])!), style: const TextStyle(fontSize: 11, color: Colors.white60)),
                   ]),
                 ),
               ),
             ),
           );
       return ListView(padding: _pad, children: [
-        TextField(onChanged: (v) => setState(() => q = v), decoration: const InputDecoration(hintText: 'Search my notes', prefixIcon: Icon(Icons.search))),
+        TextField(onChanged: (v) => setState(() => q = v), decoration: const InputDecoration(hintText: 'Search my notes', contentPadding: EdgeInsets.symmetric(vertical: 13), prefixIcon: Icon(Icons.search))),
         const SizedBox(height: 14),
         if (rows.isEmpty) Empty(h, q.isEmpty ? '${h.info['tagline']}' : 'Nothing found', icon: Icons.sticky_note_2_outlined),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -308,12 +310,12 @@ class _NotePageState extends State<_NotePage> {
           body: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(children: [
-              TextField(controller: title, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: Colors.black87), decoration: const InputDecoration(hintText: 'Title', filled: false, border: InputBorder.none, enabledBorder: InputBorder.none, focusedBorder: InputBorder.none)),
-              Expanded(child: TextField(controller: text, expands: true, maxLines: null, textAlignVertical: TextAlignVertical.top, style: const TextStyle(fontSize: 17, height: 1.5, color: Colors.black87), decoration: const InputDecoration(hintText: 'Write here', filled: false, border: InputBorder.none, enabledBorder: InputBorder.none, focusedBorder: InputBorder.none))),
+              TextField(controller: title, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: Colors.white), decoration: const InputDecoration(hintText: 'Title', filled: false, border: InputBorder.none, enabledBorder: InputBorder.none, focusedBorder: InputBorder.none)),
+              Expanded(child: TextField(controller: text, expands: true, maxLines: null, textAlignVertical: TextAlignVertical.top, style: const TextStyle(fontSize: 17, height: 1.5, color: Colors.white), decoration: const InputDecoration(hintText: 'Write here', filled: false, border: InputBorder.none, enabledBorder: InputBorder.none, focusedBorder: InputBorder.none))),
               SafeArea(
                 child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                   for (final (n, c) in NotesTab.colors.indexed)
-                    IconButton(tooltip: 'Colour ${n + 1}', onPressed: () => setState(() => color = n), icon: CircleAvatar(radius: 14, backgroundColor: Colors.black26, child: CircleAvatar(radius: 13, backgroundColor: c, child: n == color ? const Icon(Icons.check, size: 16, color: Colors.black87) : null))),
+                    IconButton(tooltip: 'Colour ${n + 1}', onPressed: () => setState(() => color = n), icon: CircleAvatar(radius: 14, backgroundColor: Colors.white54, child: CircleAvatar(radius: 13, backgroundColor: c, child: n == color ? const Icon(Icons.check, size: 16, color: Colors.white) : null))),
                 ]),
               ),
             ]),
@@ -451,16 +453,16 @@ class _HealthTabState extends State<HealthTab> {
                 padding: const EdgeInsets.only(right: 10, bottom: 10),
                 child: Material(
                   color: kind == e.key ? h.strong : h.card,
-                  borderRadius: BorderRadius.circular(18),
+                  shape: SuperLook.smallShape,
+                  clipBehavior: Clip.antiAlias,
                   child: InkWell(
-                    borderRadius: BorderRadius.circular(18),
                     onTap: () => setState(() => kind = kind == e.key ? null : e.key),
                     child: SizedBox(
                         width: 104,
                         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                          Icon(e.value.$1, color: kind == e.key ? Colors.white : h.strong),
+                          Icon(e.value.$1, color: kind == e.key ? Hub.on(h.strong) : h.strong),
                           const SizedBox(height: 6),
-                          Text(e.value.$2, textAlign: TextAlign.center, style: TextStyle(fontSize: 12.5, color: kind == e.key ? Colors.white : h.text)),
+                          Text(e.value.$2, textAlign: TextAlign.center, style: TextStyle(fontSize: 12.5, color: kind == e.key ? Hub.on(h.strong) : h.text)),
                         ])),
                   ),
                 ),
@@ -605,7 +607,7 @@ class MoodTab extends StatelessWidget {
                       Expanded(
                           child: Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 3),
-                              child: Container(height: score(e) * 22, decoration: BoxDecoration(color: Color.lerp(h.color, h.accent, score(e) / 5), borderRadius: BorderRadius.circular(8))))),
+                              child: Container(height: score(e) * 22, decoration: ShapeDecoration(color: Color.lerp(h.color, h.accent, score(e) / 5), shape: CutBorder(cut: 9))))),
                   ]),
                 )),
           ],
@@ -992,9 +994,9 @@ class _RoomPageState extends State<RoomPage> {
                   padding: const EdgeInsets.only(right: 8),
                   child: Material(
                     color: h.card,
-                    borderRadius: BorderRadius.circular(14),
+                    shape: SuperLook.smallShape,
+                    clipBehavior: Clip.antiAlias,
                     child: InkWell(
-                        borderRadius: BorderRadius.circular(14),
                         onTap: () => add(i),
                         child: SizedBox(width: 92, child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [Icon(iconOf(i['meta']['icon']), color: h.strong, size: 30), Text('${i['title']}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12)), Text(h.money(i['price']), style: TextStyle(fontSize: 12, color: h.faint))]))),
                   ),

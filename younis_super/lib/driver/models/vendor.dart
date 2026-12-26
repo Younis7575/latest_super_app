@@ -2,6 +2,7 @@
 //
 //     final vendor = vendorFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 import 'package:dartx/dartx.dart';
@@ -89,12 +90,12 @@ class Vendor {
 
   factory Vendor.fromJson(Map<String, dynamic> json) {
     return Vendor(
-      id: json["id"] == null ? null : json["id"],
+      id: Safe.integer(json["id"] == null ? null : json["id"]),
       vendorType: json["vendor_type"] == null
           ? null
           : VendorType.fromJson(json["vendor_type"]),
-      name: json["name"] == null ? null : json["name"],
-      description: json["description"] == null ? null : json["description"],
+      name: Safe.str(json["name"] == null ? null : json["name"]),
+      description: Safe.str(json["description"] == null ? null : json["description"]),
       baseDeliveryFee: json["base_delivery_fee"] == null
           ? 0.00
           : double.parse(json["base_delivery_fee"].toString()),
@@ -104,12 +105,12 @@ class Vendor {
       deliveryRange: json["delivery_range"] == null
           ? null
           : double.parse(json["delivery_range"].toString()),
-      tax: json["tax"] == null ? null : json["tax"],
-      phone: json["phone"] == null ? null : json["phone"],
-      email: json["email"] == null ? null : json["email"],
-      address: json["address"] == null ? null : json["address"],
-      latitude: json["latitude"] == null ? null : json["latitude"],
-      longitude: json["longitude"] == null ? null : json["longitude"],
+      tax: Safe.str(json["tax"] == null ? null : json["tax"]),
+      phone: Safe.str(json["phone"] == null ? null : json["phone"]),
+      email: Safe.str(json["email"] == null ? null : json["email"]),
+      address: Safe.str(json["address"] == null ? null : json["address"]),
+      latitude: Safe.str(json["latitude"] == null ? null : json["latitude"]),
+      longitude: Safe.str(json["longitude"] == null ? null : json["longitude"]),
       comission: json["comission"] == null
           ? null
           : double.parse(json["comission"].toString()),
@@ -119,22 +120,22 @@ class Vendor {
       rating:
           json["rating"] == null ? null : int.parse(json["rating"].toString()),
       chargePerKm: int.tryParse(json["charge_per_km"].toString()) ?? 0,
-      isOpen: json["is_open"] == null ? true : json["is_open"],
+      isOpen: Safe.flag(json["is_open"] == null ? true : json["is_open"]),
 
-      logo: json["logo"] == null ? null : json["logo"],
+      logo: Safe.str(json["logo"] == null ? null : json["logo"]),
       featureImage:
-          json["feature_image"] == null ? null : json["feature_image"],
+          Safe.str(json["feature_image"] == null ? null : json["feature_image"]),
       menus: json["menus"] == null
           ? []
-          : List<Menu>.from(json["menus"].map((x) => Menu.fromJson(x))),
+          : List<Menu>.from(json["menus"].map((x) => Menu.fromJson(Safe.map(x)))),
       categories: json["categories"] == null
           ? []
           : List<Category>.from(
-              json["categories"].map((x) => Category.fromJson(x))),
+              json["categories"].map((x) => Category.fromJson(Safe.map(x)))),
       packageTypesPricing: json["package_types_pricing"] == null
           ? []
           : List<PackageTypePricing>.from(json["package_types_pricing"]
-              .map((x) => PackageTypePricing.fromJson(x))),
+              .map((x) => PackageTypePricing.fromJson(Safe.map(x)))),
       //cities
       cities: json["cities"] == null
           ? []
@@ -144,21 +145,21 @@ class Vendor {
           : List<String>.from(json["states"].map((e) => e["name"])),
       countries: json["cities"] == null
           ? []
-          : List<String>.from(json["countries"].map((e) => e["name"])),
+          : List<String>.from(Safe.list(json["countries"]).map((e) => e["name"])),
       //
       deliverySlots: json["slots"] == null
           ? []
           : List<DeliverySlot>.from(
-              json["slots"].map((x) => DeliverySlot.fromJson(x))),
+              json["slots"].map((x) => DeliverySlot.fromJson(Safe.map(x)))),
 
       //
-      canRate: json["can_rate"] == null ? null : json["can_rate"],
-      hasSubcategories: json["has_sub_categories"] == null
+      canRate: Safe.flag(json["can_rate"] == null ? null : json["can_rate"]),
+      hasSubcategories: Safe.flag(json["has_sub_categories"] == null
           ? false
-          : json["has_sub_categories"],
-      allowScheduleOrder: json["allow_schedule_order"] == null
+          : json["has_sub_categories"]),
+      allowScheduleOrder: Safe.flag(json["allow_schedule_order"] == null
           ? false
-          : json["allow_schedule_order"],
+          : json["allow_schedule_order"]),
     );
   }
 

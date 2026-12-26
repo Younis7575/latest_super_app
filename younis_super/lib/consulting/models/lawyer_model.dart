@@ -1,7 +1,8 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 GetLoggedInLawyerModel getLoggedInLawyerModelFromJson(String str) =>
-    GetLoggedInLawyerModel.fromJson(json.decode(str));
+    GetLoggedInLawyerModel.fromJson(Safe.map(json.decode(str)));
 String getLoggedInLawyerModelToJson(GetLoggedInLawyerModel data) =>
     json.encode(data.toJson());
 
@@ -60,7 +61,7 @@ class GetLoggedInLawyerModel {
 }
 
 GetLoggedInLawyerDataModel dataFromJson(String str) =>
-    GetLoggedInLawyerDataModel.fromJson(json.decode(str));
+    GetLoggedInLawyerDataModel.fromJson(Safe.map(json.decode(str)));
 String dataToJson(GetLoggedInLawyerDataModel data) =>
     json.encode(data.toJson());
 
@@ -241,7 +242,7 @@ class GetLoggedInLawyerDataModel {
   }
 }
 
-LoginInfo loginInfoFromJson(String str) => LoginInfo.fromJson(json.decode(str));
+LoginInfo loginInfoFromJson(String str) => LoginInfo.fromJson(Safe.map(json.decode(str)));
 String loginInfoToJson(LoginInfo data) => json.encode(data.toJson());
 
 class LoginInfo {
@@ -340,7 +341,7 @@ class LoginInfo {
     if (json['lawyer_categories'] != null) {
       _lawyerCategories = [];
       json['lawyer_categories'].forEach((v) {
-        _lawyerCategories?.add(LawyerCategories.fromJson(v));
+        _lawyerCategories?.add(LawyerCategories.fromJson(Safe.map(v)));
       });
     }
     _createdAt = json['created_at'];
@@ -505,7 +506,7 @@ class LoginInfo {
 }
 
 LawyerCategories lawyerCategoriesFromJson(String str) =>
-    LawyerCategories.fromJson(json.decode(str));
+    LawyerCategories.fromJson(Safe.map(json.decode(str)));
 String lawyerCategoriesToJson(LawyerCategories data) =>
     json.encode(data.toJson());
 
@@ -608,7 +609,7 @@ class LawyerCategories {
 }
 
 AppointmentTypes appointmentTypesFromJson(String str) =>
-    AppointmentTypes.fromJson(json.decode(str));
+    AppointmentTypes.fromJson(Safe.map(json.decode(str)));
 String appointmentTypesToJson(AppointmentTypes data) =>
     json.encode(data.toJson());
 
@@ -660,7 +661,7 @@ class AppointmentTypes {
   }
 }
 
-Audio audioFromJson(String str) => Audio.fromJson(json.decode(str));
+Audio audioFromJson(String str) => Audio.fromJson(Safe.map(json.decode(str)));
 String audioToJson(Audio data) => json.encode(data.toJson());
 
 class Audio {
@@ -813,7 +814,7 @@ class Audio {
 }
 
 AppointmentType appointmentTypeFromJson(String str) =>
-    AppointmentType.fromJson(json.decode(str));
+    AppointmentType.fromJson(Safe.map(json.decode(str)));
 String appointmentTypeToJson(AppointmentType data) =>
     json.encode(data.toJson());
 
@@ -907,7 +908,7 @@ class AppointmentType {
   }
 }
 
-Video videoFromJson(String str) => Video.fromJson(json.decode(str));
+Video videoFromJson(String str) => Video.fromJson(Safe.map(json.decode(str)));
 String videoToJson(Video data) => json.encode(data.toJson());
 
 class Video {
@@ -1059,7 +1060,7 @@ class Video {
   }
 }
 
-Chat chatFromJson(String str) => Chat.fromJson(json.decode(str));
+Chat chatFromJson(String str) => Chat.fromJson(Safe.map(json.decode(str)));
 String chatToJson(Chat data) => json.encode(data.toJson());
 
 class Chat {
@@ -1212,7 +1213,7 @@ class Chat {
 }
 
 LawyerSettings lawyerSettingsFromJson(String str) =>
-    LawyerSettings.fromJson(json.decode(str));
+    LawyerSettings.fromJson(Safe.map(json.decode(str)));
 String lawyerSettingsToJson(LawyerSettings data) => json.encode(data.toJson());
 
 class LawyerSettings {

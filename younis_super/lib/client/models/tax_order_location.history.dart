@@ -1,8 +1,9 @@
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 TaxiOrderLocationHistory taxiOrderLocationHistoryFromJson(String str) =>
-    TaxiOrderLocationHistory.fromJson(json.decode(str));
+    TaxiOrderLocationHistory.fromJson(Safe.map(json.decode(str)));
 
 String taxiOrderLocationHistoryToJson(TaxiOrderLocationHistory data) =>
     json.encode(data.toJson());
@@ -22,11 +23,11 @@ class TaxiOrderLocationHistory {
 
   factory TaxiOrderLocationHistory.fromJson(Map<String, dynamic> json) =>
       TaxiOrderLocationHistory(
-        latitude: json["latitude"] == null ? null : json["latitude"].toDouble(),
+        latitude: Safe.dbl(json["latitude"] == null ? null : json["latitude"].toDouble()),
         longitude:
-            json["longitude"] == null ? null : json["longitude"].toDouble(),
-        address: json["address"] == null ? null : json["address"],
-        name: json["name"] == null ? null : json["name"],
+            Safe.dbl(json["longitude"] == null ? null : json["longitude"].toDouble()),
+        address: Safe.str(json["address"] == null ? null : json["address"]),
+        name: Safe.str(json["name"] == null ? null : json["name"]),
       );
 
   Map<String, dynamic> toJson() => {

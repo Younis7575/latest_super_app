@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class ApiResponse {
   int get totalDataCount => body["meta"]["total"];
   int get totalPageCount => body["pagination"]["total_pages"];
@@ -20,7 +21,7 @@ class ApiResponse {
 
   factory ApiResponse.fromResponse(dynamic response) {
     //
-    int code = response.statusCode;
+    int code = Safe.integer(response.statusCode);
     dynamic body = response.data ?? null; // Would mostly be a Map
     List errors = [];
     String message = "";
@@ -35,8 +36,8 @@ class ApiResponse {
 
         break;
       default:
-        message = body["message"] ??
-            "Whoops! Something went wrong, please contact support.";
+        message = Safe.str(body["message"] ??
+            "Whoops! Something went wrong, please contact support.");
         errors.add(message);
         break;
     }

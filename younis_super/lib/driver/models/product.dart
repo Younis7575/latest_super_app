@@ -2,6 +2,7 @@
 //
 //     final product = productFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 import 'package:fuodz/client/extensions/dynamic.dart';
@@ -9,7 +10,7 @@ import 'package:fuodz/driver/models/vendor.dart';
 import 'package:fuodz/client/models/option_group.dart';
 import 'package:supercharged/supercharged.dart';
 
-Product productFromJson(String str) => Product.fromJson(json.decode(str));
+Product productFromJson(String str) => Product.fromJson(Safe.map(json.decode(str)));
 
 String productToJson(Product data) => json.encode(data.toJson());
 
@@ -69,9 +70,9 @@ class Product {
 
   factory Product.fromJson(Map<String, dynamic> json) {
     return Product(
-      id: json["id"].toString().toInt()!,
-      name: json["name"] == null ? null : json["name"],
-      description: json["description"] == null ? "" : json["description"],
+      id: Safe.integer(json["id"]),
+      name: Safe.str(json["name"] == null ? null : json["name"]),
+      description: Safe.str(json["description"] == null ? "" : json["description"]),
       price: double.tryParse(json["price"].toString()) ?? 0.00,
       discountPrice: double.tryParse(json["discount_price"].toString()) ?? 0.00,
       capacity: json["capacity"] == null ? null : json["capacity"].toString(),
@@ -80,23 +81,23 @@ class Product {
           ? null
           : json["package_count"].toString(),
       featured: int.tryParse(json["featured"].toString()) ?? 0,
-      isFavourite: json["is_favourite"] == null ? null : json["is_favourite"],
+      isFavourite: Safe.flag(json["is_favourite"] == null ? null : json["is_favourite"]),
       deliverable: int.tryParse(json["deliverable"].toString()) ?? 0,
       isActive: int.tryParse(json["is_active"].toString()) ?? 0,
       vendorId: json["vendor_id"] == null
           ? null
           : int.parse(json["vendor_id"].toString()),
       categoryId: json["category_id"] == null ? null : json["category_id"],
-      createdAt: DateTime.parse(json["created_at"]),
-      updatedAt: DateTime.parse(json["updated_at"]),
+      createdAt: Safe.date(Safe.str(json["created_at"])),
+      updatedAt: Safe.date(Safe.str(json["updated_at"])),
       formattedDate:
-          json["formatted_date"] == null ? null : json["formatted_date"],
-      photo: json["photo"] == null ? null : json["photo"],
+          Safe.str(json["formatted_date"] == null ? null : json["formatted_date"]),
+      photo: Safe.str(json["photo"] == null ? null : json["photo"]),
       vendor: json["vendor"] == null ? null : Vendor.fromJson(json["vendor"]),
       optionGroups: json["option_groups"] == null
           ? []
           : List<OptionGroup>.from(
-              json["option_groups"].map((x) => OptionGroup.fromJson(x)),
+              json["option_groups"].map((x) => OptionGroup.fromJson(Safe.map(x))),
             ),
       //
       availableQty: json["available_qty"] == null

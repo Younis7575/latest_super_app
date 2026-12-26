@@ -2,11 +2,12 @@
 //
 //     final menu = menuFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 import 'package:fuodz/vendor/models/product.dart';
 
-Menu menuFromJson(String str) => Menu.fromJson(json.decode(str));
+Menu menuFromJson(String str) => Menu.fromJson(Safe.map(json.decode(str)));
 
 String menuToJson(Menu data) => json.encode(data.toJson());
 
@@ -26,8 +27,8 @@ class Menu {
   List<Product> products;
 
   factory Menu.fromJson(Map<String, dynamic> json) => Menu(
-        id: json["id"],
-        name: json["name"],
+        id: Safe.integer(json["id"]),
+        name: Safe.str(json["name"]),
         vendorId: json["vendor_id"] != null
             ? int.parse(json["vendor_id"].toString())
             : null,
@@ -35,7 +36,7 @@ class Menu {
         products: json["products"] == null
             ? []
             : List<Product>.from(
-                json["products"].map((x) => Product.fromJson(x))),
+                json["products"].map((x) => Product.fromJson(Safe.map(x)))),
       );
 
   Map<String, dynamic> toJson() => {

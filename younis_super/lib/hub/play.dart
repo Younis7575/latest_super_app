@@ -272,9 +272,9 @@ class _LingoPageState extends State<LingoPage> {
                                       color: chosen == null
                                           ? null
                                           : o == cards[order[n]].$2
-                                              ? const Color(0xFFBFE8CB)
+                                              ? const Color(0xFF1E5A3C)
                                               : o == chosen
-                                                  ? const Color(0xFFF6C6C6)
+                                                  ? const Color(0xFF6A2A2A)
                                                   : null,
                                       onTap: chosen != null
                                           ? null
@@ -371,7 +371,7 @@ class _ExercisePageState extends State<ExercisePage> {
                 height: big ? 290 : 190,
                 alignment: Alignment.center,
                 padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(colors: [h.color, h.accent])),
+                decoration: BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(colors: [h.color, Color(0xFF353C4C)])),
                 child: Text(second >= total ? 'Well done' : running ? text : 'Ready?', textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w700)),
               ),
             ),
@@ -420,9 +420,9 @@ class _CoursePageState extends State<CoursePage> {
         appBar: AppBar(title: Text('${widget.i['title']}')),
         body: ListView(padding: const EdgeInsets.all(16), children: [
           Box(h,
-              color: h.strong,
+              color: h.color,
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(e['status'] == 'done' ? 'Finished. Well done!' : '${done.length} of ${all.length} lessons', style: TextStyle(color: Hub.on(h.strong), fontSize: 18, fontWeight: FontWeight.w800)),
+                Text(e['status'] == 'done' ? 'Finished. Well done!' : '${done.length} of ${all.length} lessons', style: TextStyle(color: h.text, fontSize: 18, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 10),
                 LinearProgressIndicator(value: all.isEmpty ? 0 : done.length / all.length, minHeight: 8, color: h.accent, backgroundColor: Colors.white24, borderRadius: BorderRadius.circular(8)),
               ])),

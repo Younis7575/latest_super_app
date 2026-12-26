@@ -1,8 +1,9 @@
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 DigitalFile digitalFileFromJson(String str) =>
-    DigitalFile.fromJson(json.decode(str));
+    DigitalFile.fromJson(Safe.map(json.decode(str)));
 
 String digitalFileToJson(DigitalFile data) => json.encode(data.toJson());
 

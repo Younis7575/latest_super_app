@@ -1,3 +1,5 @@
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:convert';
 import 'dart:ui';
 import 'package:fuodz/bike_rental/utils/App_content.dart';
@@ -184,17 +186,14 @@ class _CollapsingAppBarPageState extends State<CollapsingAppBarPage> with Single
             decoration: const BoxDecoration(
               shape: BoxShape.circle,
             ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(20),
-              child: Container(
+            child: ClipPath(clipper: const CutCardClipper(cut: 16), child: Container(
                 alignment: Alignment.center,
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(20)),
+                decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                 child: BackdropFilter(
                   filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                   child: const Icon(Icons.arrow_back, color: Colors.white),
                 ),
-              ),
-            ),
+              )),
           ),
         ),
         actions: [
@@ -206,9 +205,9 @@ class _CollapsingAppBarPageState extends State<CollapsingAppBarPage> with Single
                     isLike = !isLike;
                   });
                   _controller.reverse().then((value) => _controller.forward());
-                  Fluttertoast.showToast(msg: value['ResponseMsg']);
+                  Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                 } else {
-                  Fluttertoast.showToast(msg: value['ResponseMsg']);
+                  Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                 }
               });
             },
@@ -217,12 +216,10 @@ class _CollapsingAppBarPageState extends State<CollapsingAppBarPage> with Single
               width: 40,
               margin: const EdgeInsets.all(10),
               decoration: const BoxDecoration(shape: BoxShape.circle),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(20),
-                child: Container(
+              child: ClipPath(clipper: const CutCardClipper(cut: 16), child: Container(
                   alignment: Alignment.center,
                   padding: const EdgeInsets.all(3),
-                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(20)),
+                  decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                   child: BackdropFilter(
                     filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                     child: ScaleTransition(
@@ -233,8 +230,7 @@ class _CollapsingAppBarPageState extends State<CollapsingAppBarPage> with Single
                           : Image.asset(Appcontent.favorite, color: greyScale),
                     ),
                   ),
-                ),
-              ),
+                )),
             ),
           ),
         ],

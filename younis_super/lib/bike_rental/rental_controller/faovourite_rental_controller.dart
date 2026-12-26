@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'package:fuodz/bike_rental/model/favorite_modal.dart';
 import 'package:fuodz/bike_rental/utils/config.dart';
@@ -82,9 +83,9 @@ class FavoriteRentalController extends GetxController {
       if (data['ResponseCode'] == '200') {
         await favCar(userId, cId);
         isLike.toggle();
-        Fluttertoast.showToast(msg: data['ResponseMsg']);
+        Fluttertoast.showToast(msg: Safe.str(data['ResponseMsg']));
       } else {
-        Fluttertoast.showToast(msg: data['ResponseMsg']);
+        Fluttertoast.showToast(msg: Safe.str(data['ResponseMsg']));
       }
     } catch (e) {
       print("Error removing favorite: $e");

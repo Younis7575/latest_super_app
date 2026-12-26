@@ -1,3 +1,5 @@
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:basic_utils/basic_utils.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
@@ -168,10 +170,7 @@ class _MoreDetailsState extends State<MoreDetails> {
               width: MediaQuery.of(context).size.width,
               margin: const EdgeInsets.all(10),
               padding: const EdgeInsets.all(8.0),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                color: darkappbgcolor,
-              ),
+              decoration: ShapeDecoration(color: darkappbgcolor, shape: CutBorder(cut: 16)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -311,10 +310,7 @@ class _MoreDetailsState extends State<MoreDetails> {
               width: MediaQuery.of(context).size.width,
               margin: const EdgeInsets.all(10),
               padding: const EdgeInsets.all(8.0),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                color: darkappbgcolor,
-              ),
+              decoration: ShapeDecoration(color: darkappbgcolor, shape: CutBorder(cut: 16)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -455,16 +451,13 @@ class _MoreDetailsState extends State<MoreDetails> {
                 pressElevation: 0.0,
                 selectedColor: colorPrimary,
                 backgroundColor: appBgColor,
-                shape: RoundedRectangleBorder(
-                  side: const BorderSide(color: moreLikeTxt, width: 0.5),
-                  borderRadius: BorderRadius.circular(20),
-                ),
+                shape: CutBorder(side: const BorderSide(color: moreLikeTxt, width: 0.5), cut: 16),
                 label: Container(
                   alignment: Alignment.center,
                   padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
                   child: MyText(
                     color: moreLikeTxt,
-                    text: moreLikeItems[index],
+                    text: Safe.str(moreLikeItems[index]),
                     fontsizeNormal: 12,
                     fontweight: FontWeight.w400,
                     maxline: 1,
@@ -498,7 +491,7 @@ class _MoreDetailsState extends State<MoreDetails> {
             backgroundColor: white,
             alignment: Alignment.center,
             shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                CutBorder(cut: 16),
             child: Container(
                 constraints: BoxConstraints(
                   maxWidth: 600,
@@ -530,10 +523,7 @@ class _MoreDetailsState extends State<MoreDetails> {
               width: MediaQuery.of(context).size.width,
               margin: const EdgeInsets.all(10),
               padding: const EdgeInsets.all(8.0),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                color: darkappbgcolor,
-              ),
+              decoration: ShapeDecoration(color: darkappbgcolor, shape: CutBorder(cut: 16)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -724,10 +714,7 @@ class _MoreDetailsState extends State<MoreDetails> {
               width: MediaQuery.of(context).size.width,
               margin: const EdgeInsets.all(10),
               padding: const EdgeInsets.all(8.0),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                color: darkappbgcolor,
-              ),
+              decoration: ShapeDecoration(color: darkappbgcolor, shape: CutBorder(cut: 16)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -1106,7 +1093,7 @@ class _MoreDetailsState extends State<MoreDetails> {
                     fillColor: transparentColor,
                     border: InputBorder.none,
                     hintText: "Add comments...",
-                    hintStyle: GoogleFonts.inter(
+                    hintStyle: GoogleFonts.nunito(
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
                       fontStyle: FontStyle.normal,
@@ -1115,7 +1102,7 @@ class _MoreDetailsState extends State<MoreDetails> {
                     contentPadding: const EdgeInsets.only(left: 10, right: 10),
                   ),
                   obscureText: false,
-                  style: GoogleFonts.inter(
+                  style: GoogleFonts.nunito(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                     fontStyle: FontStyle.normal,
@@ -1204,7 +1191,7 @@ class _MoreDetailsState extends State<MoreDetails> {
             backgroundColor: white,
             alignment: Alignment.center,
             shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                CutBorder(cut: 16),
             child: Container(
                 constraints: BoxConstraints(
                   maxWidth: 600,
@@ -1364,7 +1351,7 @@ class _MoreDetailsState extends State<MoreDetails> {
                       fillColor: transparentColor,
                       border: InputBorder.none,
                       hintText: "Add comments...",
-                      hintStyle: GoogleFonts.inter(
+                      hintStyle: GoogleFonts.nunito(
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
                         fontStyle: FontStyle.normal,
@@ -1374,7 +1361,7 @@ class _MoreDetailsState extends State<MoreDetails> {
                           const EdgeInsets.only(left: 10, right: 10),
                     ),
                     obscureText: false,
-                    style: GoogleFonts.inter(
+                    style: GoogleFonts.nunito(
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
                       fontStyle: FontStyle.normal,

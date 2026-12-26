@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class SessionYear {
   SessionYear({
     required this.id,
@@ -19,9 +20,9 @@ class SessionYear {
 
   // Existing fromJson constructor
   SessionYear.fromJson(Map<String, dynamic> json) {
-    id = json['id'] ?? 0;
-    name = json['name'] ?? "";
-    defaultValue = json['default'] ?? -1;
+    id = Safe.integer(json['id'] ?? 0);
+    name = Safe.str(json['name'] ?? "");
+    defaultValue = Safe.integer(json['default'] ?? -1);
     startDate = json['start_date'] == null
         ? DateTime.now()
         : DateTime.parse(json['start_date'].toString());

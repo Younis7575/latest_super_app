@@ -152,16 +152,11 @@ class _SearchCategoryBottomSheetState extends State<SearchCategoryBottomSheet> {
                         });
                       }),
                     ),
-                    AppButton(
-                      text:  "ShowResult",
-                      width: context.width(),
-                      color: primaryColor,
-                      onTap: () {
+                    AppButton(text:  "ShowResult", width: context.width(), onTap: () {
                         widget.onCall!.call(mEquipmentIdList);
                         print(mEquipmentIdList);
                         finish(context);
-                      },
-                    ).paddingSymmetric(horizontal: 16, vertical: 16),
+                      }).paddingSymmetric(horizontal: 16, vertical: 16),
                   ],
                 ),
               ],
@@ -219,15 +214,10 @@ class _SearchCategoryBottomSheetState extends State<SearchCategoryBottomSheet> {
                         });
                       },
                     ),
-                    AppButton(
-                      text:  "ShowResult",
-                      width: context.width(),
-                      color: primaryColor,
-                      onTap: () {
+                    AppButton(text:  "ShowResult", width: context.width(), onTap: () {
                         widget.onCall!.call(mLevelIdList);
                         finish(context);
-                      },
-                    ).paddingAll(16),
+                      }).paddingAll(16),
                   ],
                 ),
               ],

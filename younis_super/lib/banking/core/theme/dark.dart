@@ -3,7 +3,7 @@ import 'package:fuodz/banking/core/utils/my_color.dart';
 import 'package:fuodz/banking/core/utils/style.dart';
 
 ThemeData dark = ThemeData(
-    fontFamily: 'Inter',
+    fontFamily: 'Nunito_regular',
     primaryColor: MyColor.getPrimaryColor(),
     brightness: Brightness.light,
     scaffoldBackgroundColor: MyColor.getScreenBgColor(),

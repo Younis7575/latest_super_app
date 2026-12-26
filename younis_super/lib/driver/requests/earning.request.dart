@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/constants/driver_api.dart';
 import 'package:fuodz/client/models/api_response.dart';
 import 'package:fuodz/driver/models/currency.dart';
@@ -14,7 +15,7 @@ class EarningRequest extends HttpService {
     if (apiResponse.allGood) {
       return [
         Currency.fromJSON(apiResponse.body["currency"]),
-        Earning.fromJson(apiResponse.body["earning"]),
+        Earning.fromJson(Safe.map(apiResponse.body["earning"])),
       ];
     } else {
       throw "${apiResponse.message}";

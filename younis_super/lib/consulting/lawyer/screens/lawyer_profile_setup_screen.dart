@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/constants/ui_data/custom_elevated_button.dart';
 import 'package:fuodz/consulting/widgets/text_form_field_widget.dart';
@@ -75,7 +76,7 @@ class LawyerProfileSetupScreenState extends State<LawyerProfileSetupScreen> {
                         width: 21,
                         decoration: const BoxDecoration(
                           shape: BoxShape.circle,
-                          color: AppColors.primaryColor,
+                          color: AppColors.fill,
                         ),
                       ),
                       Expanded(
@@ -95,7 +96,7 @@ class LawyerProfileSetupScreenState extends State<LawyerProfileSetupScreen> {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: indexPage >= 1
-                              ? AppColors.primaryColor
+                              ? AppColors.fill
                               : AppColors.lightGrey,
                         ),
                       ),
@@ -116,7 +117,7 @@ class LawyerProfileSetupScreenState extends State<LawyerProfileSetupScreen> {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: indexPage >= 2
-                              ? AppColors.primaryColor
+                              ? AppColors.fill
                               : AppColors.lightGrey,
                         ),
                       ),
@@ -137,7 +138,7 @@ class LawyerProfileSetupScreenState extends State<LawyerProfileSetupScreen> {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: indexPage >= 3
-                              ? AppColors.primaryColor
+                              ? AppColors.fill
                               : AppColors.lightGrey,
                         ),
                       ),
@@ -220,26 +221,10 @@ class LawyerProfileSetupScreenState extends State<LawyerProfileSetupScreen> {
               labelStyle: AppTextStyles.hintTextStyle1,
               contentPadding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
               isDense: true,
-              border: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              errorBorder: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
+              border: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
+              enabledBorder: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
+              errorBorder: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
+              focusedBorder: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
             ),
           ),
           const SizedBox(height: 14),
@@ -252,26 +237,10 @@ class LawyerProfileSetupScreenState extends State<LawyerProfileSetupScreen> {
               labelStyle: AppTextStyles.hintTextStyle1,
               contentPadding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
               isDense: true,
-              border: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              errorBorder: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
+              border: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
+              enabledBorder: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
+              errorBorder: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
+              focusedBorder: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
             ),
           ),
           const SizedBox(height: 14),
@@ -284,26 +253,10 @@ class LawyerProfileSetupScreenState extends State<LawyerProfileSetupScreen> {
               labelStyle: AppTextStyles.hintTextStyle1,
               contentPadding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
               isDense: true,
-              border: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              errorBorder: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
+              border: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
+              enabledBorder: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
+              errorBorder: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
+              focusedBorder: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
             ),
           ),
           const SizedBox(height: 14),
@@ -316,26 +269,10 @@ class LawyerProfileSetupScreenState extends State<LawyerProfileSetupScreen> {
               labelStyle: AppTextStyles.hintTextStyle1,
               contentPadding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
               isDense: true,
-              border: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              errorBorder: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
+              border: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
+              enabledBorder: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
+              errorBorder: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
+              focusedBorder: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
             ),
           ),
           const SizedBox(height: 30),
@@ -372,35 +309,16 @@ class LawyerProfileSetupScreenState extends State<LawyerProfileSetupScreen> {
               labelStyle: AppTextStyles.hintTextStyle1,
               contentPadding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
               isDense: true,
-              border: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              errorBorder: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderSide:
-                    const BorderSide(width: 1, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(10),
-              ),
+              border: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
+              enabledBorder: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
+              errorBorder: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
+              focusedBorder: CutInputBorder(borderSide: const BorderSide(width: 1, color: AppColors.primaryColor)),
             ),
           ),
           Container(
             padding: const EdgeInsets.fromLTRB(0, 12, 0, 12),
             margin: const EdgeInsets.fromLTRB(0, 20, 0, 24),
-            decoration: BoxDecoration(
-                color: AppColors.offWhite,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AppColors.primaryColor)),
+            decoration: ShapeDecoration(color: AppColors.offWhite, shape: CutBorder(side: BorderSide(color: AppColors.primaryColor), cut: 9)),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -416,10 +334,7 @@ class LawyerProfileSetupScreenState extends State<LawyerProfileSetupScreen> {
           Container(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
             margin: const EdgeInsets.fromLTRB(0, 0, 0, 24),
-            decoration: BoxDecoration(
-              color: AppColors.offWhite,
-              borderRadius: BorderRadius.circular(10),
-            ),
+            decoration: ShapeDecoration(color: AppColors.offWhite, shape: CutBorder(cut: 9)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -499,14 +414,7 @@ class LawyerProfileSetupScreenState extends State<LawyerProfileSetupScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           DecoratedBox(
-            decoration: BoxDecoration(
-              color: AppColors.offWhite, //background color of dropdown button
-              border: Border.all(
-                  color: AppColors.primaryColor,
-                  width: 1), //border of dropdown button
-              borderRadius:
-                  BorderRadius.circular(10), //border raiuds of dropdown button
-            ),
+            decoration: ShapeDecoration(color: AppColors.offWhite, shape: CutBorder(side: BorderSide(color: AppColors.primaryColor, width: 1), cut: 9)),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
               child: DropdownButtonHideUnderline(
@@ -599,10 +507,7 @@ class LawyerProfileSetupScreenState extends State<LawyerProfileSetupScreen> {
           Container(
             padding: const EdgeInsets.fromLTRB(0, 12, 0, 12),
             margin: const EdgeInsets.fromLTRB(0, 20, 0, 24),
-            decoration: BoxDecoration(
-                color: AppColors.offWhite,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AppColors.primaryColor)),
+            decoration: ShapeDecoration(color: AppColors.offWhite, shape: CutBorder(side: BorderSide(color: AppColors.primaryColor), cut: 9)),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -618,10 +523,7 @@ class LawyerProfileSetupScreenState extends State<LawyerProfileSetupScreen> {
           Container(
             padding: const EdgeInsets.fromLTRB(0, 16, 0, 16),
             margin: const EdgeInsets.fromLTRB(0, 0, 0, 24),
-            decoration: BoxDecoration(
-              color: AppColors.offWhite,
-              borderRadius: BorderRadius.circular(10),
-            ),
+            decoration: ShapeDecoration(color: AppColors.offWhite, shape: CutBorder(cut: 9)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -698,18 +600,12 @@ class LawyerProfileSetupScreenState extends State<LawyerProfileSetupScreen> {
         children: [
           Container(
             padding: const EdgeInsets.fromLTRB(15, 15, 15, 15),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              gradient: AppColors.gradientOne,
-            ),
+            decoration: ShapeDecoration(gradient: AppColors.gradientOne, shape: CutBorder(cut: 9)),
             child: Row(
               children: [
                 Container(
                   padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
-                  decoration: BoxDecoration(
-                      color: AppColors.offWhite,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: AppColors.primaryColor)),
+                  decoration: ShapeDecoration(color: AppColors.offWhite, shape: CutBorder(side: BorderSide(color: AppColors.primaryColor), cut: 9)),
                   child: Column(
                     children: [
                       Icon(Icons.file_upload_outlined),
@@ -852,10 +748,7 @@ class LawyerProfileSetupScreenState extends State<LawyerProfileSetupScreen> {
 
   Widget header() {
     return Container(
-      decoration: BoxDecoration(
-        color: Colors.orange,
-        borderRadius: BorderRadius.circular(5),
-      ),
+      decoration: ShapeDecoration(color: Colors.orange, shape: CutBorder(cut: 9)),
       child: Row(
         children: [
           Padding(

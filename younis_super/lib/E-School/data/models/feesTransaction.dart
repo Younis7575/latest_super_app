@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/E-School/data/models/sessionYear.dart';
 import 'package:fuodz/E-School/utils/labelKeys.dart';
 import 'package:fuodz/E-School/utils/uiUtils.dart';
@@ -98,24 +99,24 @@ class FeesTransaction {
 
   factory FeesTransaction.fromJson(Map<String, dynamic> map) {
     return FeesTransaction(
-      id: map['id'] as int,
-      studentId: map['student_id'] as int,
-      studentFirstName: map['student']['user']['first_name'] as String,
-      studentLastName: map['student']['user']['last_name'] as String,
+      id: Safe.integer(map['id']),
+      studentId: Safe.integer(map['student_id']),
+      studentFirstName: Safe.str(map['student']?['user']?['first_name']),
+      studentLastName: Safe.str(map['student']?['user']?['last_name']),
       date: DateTime.tryParse(map['date'].toString()),
-      classId: map['class_id'] as int,
-      parentId: map['parent_id'] as int,
+      classId: Safe.integer(map['class_id']),
+      parentId: Safe.integer(map['parent_id']),
       chequeNo: map['cheque_no'],
-      mode: map['mode'] as int,
-      typeOfFee: map['type_of_fee'] as int,
-      paymentGateway: map['payment_gateway'] ?? 0,
+      mode: Safe.integer(map['mode']),
+      typeOfFee: Safe.integer(map['type_of_fee']),
+      paymentGateway: Safe.integer(map['payment_gateway'] ?? 0),
       orderId: map['order_id'],
       paymentId: map['payment_id'],
       paymentSignature: map['payment_signature'],
-      paymentStatus: map['payment_status'] as int,
-      totalAmount: double.parse(map['total_amount'].toString()),
+      paymentStatus: Safe.integer(map['payment_status']),
+      totalAmount: Safe.dbl(map['total_amount'].toString()),
       sessionYear:
-          SessionYear.fromJson(map['session_year'] as Map<String, dynamic>),
+          SessionYear.fromJson(Safe.map(map['session_year'])),
     );
   }
 }

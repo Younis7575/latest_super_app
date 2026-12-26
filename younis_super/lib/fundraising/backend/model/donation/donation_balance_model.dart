@@ -2,10 +2,11 @@
 //
 //     final donationBalanceModel = donationBalanceModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 DonationBalanceModel donationBalanceModelFromJson(String str) =>
-    DonationBalanceModel.fromJson(json.decode(str));
+    DonationBalanceModel.fromJson(Safe.map(json.decode(str)));
 
 String donationBalanceModelToJson(DonationBalanceModel data) =>
     json.encode(data.toJson());
@@ -19,7 +20,7 @@ class DonationBalanceModel {
 
   factory DonationBalanceModel.fromJson(json) =>
       DonationBalanceModel(
-        message: Message.fromJson(json["message"]),
+        message: Message.fromJson(Safe.map(json["message"])),
       );
 
   Map<String, dynamic> toJson() => {
@@ -35,7 +36,7 @@ class Message {
   List<String> success;
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
-        success: List<String>.from(json["success"].map((x) => x)),
+        success: List<String>.from(Safe.list(json["success"]).map((x) => x)),
       );
 
   Map<String, dynamic> toJson() => {

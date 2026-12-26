@@ -1,9 +1,10 @@
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'package:supercharged/supercharged.dart';
 
 ProductReviewStat productReviewStatFromJson(String str) =>
-    ProductReviewStat.fromJson(json.decode(str));
+    ProductReviewStat.fromJson(Safe.map(json.decode(str)));
 
 String productReviewStatToJson(ProductReviewStat data) =>
     json.encode(data.toJson());
@@ -21,7 +22,7 @@ class ProductReviewStat {
 
   factory ProductReviewStat.fromJson(Map<String, dynamic> json) =>
       ProductReviewStat(
-        count: json["count"],
+        count: Safe.integer(json["count"]),
         percentage: json["percentage"].toString().toDouble() ?? 0.0,
         rate: json["rate"].toString().toDouble() ?? 0.0,
       );

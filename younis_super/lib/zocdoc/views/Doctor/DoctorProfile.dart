@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'package:dio/dio.dart' as dio;
@@ -1462,7 +1463,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
           });
         } else {
           Navigator.pop(context);
-          messageDialog(ERROR, jsonResponse['register']);
+          messageDialog(ERROR, Safe.str(jsonResponse['register']));
         }
       }
     } else {
@@ -1512,7 +1513,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
           });
         } else {
           Navigator.pop(context);
-          messageDialog(ERROR, jsonResponse['register']);
+          messageDialog(ERROR, Safe.str(jsonResponse['register']));
         }
       }
     }

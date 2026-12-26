@@ -1,7 +1,8 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 DeliveryAddress deliveryAddressFromJson(String str) =>
-    DeliveryAddress.fromJson(json.decode(str));
+    DeliveryAddress.fromJson(Safe.map(json.decode(str)));
 
 String deliveryAddressToJson(DeliveryAddress data) =>
     json.encode(data.toJson());
@@ -46,13 +47,13 @@ class DeliveryAddress {
         city: json["city"],
         state: json["state"],
         country: json["country"],
-        latitude: double.parse(json["latitude"].toString()),
-        longitude: double.parse(json["longitude"].toString()),
+        latitude: Safe.dbl(json["latitude"].toString()),
+        longitude: Safe.dbl(json["longitude"].toString()),
         distance: json["distance"] == null
             ? null
             : double.parse(json["distance"].toString()),
-        isDefault: int.parse(json["is_default"].toString()),
-        userId: int.parse(json["user_id"].toString()),
+        isDefault: Safe.integer(json["is_default"].toString()),
+        userId: Safe.integer(json["user_id"].toString()),
         photo: json["photo"],
       );
 

@@ -1,3 +1,5 @@
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:convert';
 
 import 'package:fuodz/client/models/user.dart';
@@ -70,9 +72,7 @@ class _ReportIssuesScreenState extends State<ReportIssuesScreen> {
                       errorText: isDescriptionError
                           ? "Description is necessary"
                           : null,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(15),
-                      )),
+                      border: CutInputBorder()),
                   onChanged: (val) {
                     setState(() {
                       description = val;
@@ -97,10 +97,7 @@ class _ReportIssuesScreenState extends State<ReportIssuesScreen> {
       itemBuilder: (context, index) {
         return Container(
             margin: EdgeInsets.fromLTRB(15, 5, 15, 5),
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.background,
-              borderRadius: BorderRadius.circular(15),
-            ),
+            decoration: ShapeDecoration(color: Theme.of(context).colorScheme.background, shape: CutBorder(cut: 16)),
             child: ListTile(
               leading: Checkbox(
                 onChanged: (val) {
@@ -189,7 +186,7 @@ class _ReportIssuesScreenState extends State<ReportIssuesScreen> {
           setState(() {
             isIssuePublibshed = true;
           });
-          messageDialog(SUCCESSFUL, jsonResponse['register']);
+          messageDialog(SUCCESSFUL, Safe.str(jsonResponse['register']));
         } else {
           print("failure");
         }
@@ -210,7 +207,7 @@ class _ReportIssuesScreenState extends State<ReportIssuesScreen> {
             Center(
               child: Text(
                 REPORT,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w500, color: WHITE, fontSize: 18),
               ),
             )
@@ -227,7 +224,7 @@ class _ReportIssuesScreenState extends State<ReportIssuesScreen> {
           return AlertDialog(
             title: Text(
               PROCESSING,
-              style: GoogleFonts.poppins(),
+              style: GoogleFonts.nunito(),
             ),
             content: Container(
               margin: EdgeInsets.fromLTRB(0, 10, 0, 10),
@@ -240,7 +237,7 @@ class _ReportIssuesScreenState extends State<ReportIssuesScreen> {
                   Expanded(
                     child: Text(
                       PLEASE_WAIT_WHILE_REPORTING_ISSUE,
-                      style: GoogleFonts.poppins(fontSize: 12),
+                      style: GoogleFonts.nunito(fontSize: 12),
                     ),
                   )
                 ],
@@ -269,7 +266,7 @@ class _ReportIssuesScreenState extends State<ReportIssuesScreen> {
               children: [
                 Text(
                   s2,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontSize: 14,
                   ),
                 )
@@ -290,7 +287,7 @@ class _ReportIssuesScreenState extends State<ReportIssuesScreen> {
                 ),
                 child: Text(
                   OK,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w500,
                     color: BLACK,
                   ),

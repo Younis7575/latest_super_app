@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/utils/constants.dart';
 import 'package:fuodz/E-School/utils/uiUtils.dart';
 import 'package:flutter/material.dart';
@@ -47,19 +48,16 @@ class _ExamFiltersContainerState extends State<ExamFiltersContainer> {
             },
             child: Container(
               margin: const EdgeInsetsDirectional.only(end: 20.0),
-              decoration: BoxDecoration(
-                color: widget.selectedExamFilterIndex == index
+              decoration: ShapeDecoration(color: widget.selectedExamFilterIndex == index
                     ? Theme.of(context).colorScheme.primary
-                    : Colors.transparent,
-                borderRadius: BorderRadius.circular(10),
-              ),
+                    : Colors.transparent, shape: CutBorder(cut: 9)),
               padding: const EdgeInsets.symmetric(horizontal: 15),
               alignment: Alignment.center,
               child: Text(
                 UiUtils.getTranslatedLabel(context, examFilters[index]),
                 style: TextStyle(
                   color: widget.selectedExamFilterIndex == index
-                      ? Theme.of(context).scaffoldBackgroundColor
+                      ? Colors.white
                       : Theme.of(context).colorScheme.onBackground,
                 ),
               ),

@@ -1,4 +1,6 @@
 // ignore_for_file: prefer_const_constructors, prefer_const_literals_to_create_immutables, sort_child_properties_last, sized_box_for_whitespace, prefer_typing_uninitialized_variables, no_leading_underscores_for_local_identifiers, empty_catches, avoid_print
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:ui';
@@ -160,10 +162,7 @@ LocationController lController = Get.put(LocationController());
             padding: EdgeInsets.all(8),
             child: Image.asset(Appcontent.location, height: 25, width: 25, color:   PaintColor.textColor),
             margin: EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              border: Border.all(color:  PaintColor.NeonOutline),
-              borderRadius: BorderRadius.circular(8),
-            ),
+            decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color:  PaintColor.NeonOutline), cut: 9)),
           ),
         ),
         title: InkWell(
@@ -196,10 +195,7 @@ LocationController lController = Get.put(LocationController());
               padding: EdgeInsets.all(8),
               child: Image.asset(Appcontent.notification1, height: 25, width: 25, color:   PaintColor.textColor),
               margin: EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                border: Border.all(color:  PaintColor.tranColor),
-                borderRadius: BorderRadius.circular(8),
-              ),
+              decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color:  PaintColor.tranColor), cut: 9)),
             ),
           ),
         ],
@@ -229,10 +225,7 @@ LocationController lController = Get.put(LocationController());
                                 itemBuilder: (context, index, realIndex) {
                                   return Container( 
                                     width: Get.width,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(13),
-                                      image: DecorationImage(image: NetworkImage("${Config.imgUrl}${banner.banner[index].img}"),fit: BoxFit.fitWidth)
-                                    ),
+                                    decoration: ShapeDecoration(image: DecorationImage(image: NetworkImage("${Config.imgUrl}${banner.banner[index].img}"),fit: BoxFit.fitWidth), shape: CutBorder(cut: 16)),
                                   );
                                 },
                                 options: CarouselOptions(
@@ -269,10 +262,7 @@ LocationController lController = Get.put(LocationController());
                                               width: _current == index ? 24 : 6,
                                               height: 6,
                                               margin: EdgeInsets.symmetric(horizontal: 2),
-                                              decoration: BoxDecoration(
-                                                borderRadius: BorderRadius.circular(20),
-                                                color: _current == index ? onbordingBlue : Colors.grey,
-                                              ),
+                                              decoration: ShapeDecoration(color: _current == index ? SuperLook.raised : Colors.grey, shape: CutBorder(cut: 16)),
                                             ),
                                           );
                                         }),
@@ -303,10 +293,7 @@ LocationController lController = Get.put(LocationController());
                                             Text(banner.cartypelist[index].title, style: TextStyle(fontFamily: FontFamily.europaWoff, fontSize: 15, color:   PaintColor.textColor)),
                                           ],
                                         ),
-                                        decoration: BoxDecoration(
-                                          border: Border.all(color:  PaintColor.tranColor),
-                                          borderRadius: BorderRadius.circular(10),
-                                        ),
+                                        decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color:  PaintColor.tranColor), cut: 9)),
                                       ),
                                     );
                                   },
@@ -339,9 +326,7 @@ LocationController lController = Get.put(LocationController());
                                         height: 330,
                                         width: 266, 
                                         margin: EdgeInsets.only(right: 12),
-                                        child: ClipRRect(
-                                          borderRadius: BorderRadius.circular(16),
-                                          child: Stack(
+                                        child: ClipPath(clipper: const CutCardClipper(cut: 16), child: Stack(
                                             fit: StackFit.expand,
                                             children: [
                                               Image.network("${Config.imgUrl}${banner.featureCar[index].carImg}", fit: BoxFit.cover),
@@ -362,12 +347,10 @@ LocationController lController = Get.put(LocationController());
                                               Positioned(
                                                 top: 15,
                                                 right: 20,
-                                                child: ClipRRect(
-                                                  borderRadius: BorderRadius.circular(20),
-                                                  child: Container(
+                                                child: ClipPath(clipper: const CutCardClipper(cut: 16), child: Container(
                                                     alignment: Alignment.center,
                                                     padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
-                                                    decoration: BoxDecoration(color: Colors.black.withOpacity(0.45), borderRadius: BorderRadius.circular(20)),
+                                                    decoration: ShapeDecoration(color: Colors.black.withOpacity(0.45), shape: CutBorder(cut: 16)),
                                                     child: BackdropFilter(
                                                       filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                                                       child: Row(
@@ -381,8 +364,7 @@ LocationController lController = Get.put(LocationController());
                                                         ],
                                                       ),
                                                     ),
-                                                  ),
-                                                ),
+                                                  )),
                                               ),
                                               Positioned(
                                                 bottom: 0,
@@ -467,11 +449,8 @@ LocationController lController = Get.put(LocationController());
                                                 ),
                                               ),
                                             ],
-                                          ),
-                                        ),
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(16),
-                                        ),
+                                          )),
+                                        decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                                       ),
                                     );
                                   },
@@ -506,10 +485,7 @@ LocationController lController = Get.put(LocationController());
                                             Text(banner.carbrandlist[index].title, style: TextStyle(fontFamily: FontFamily.europaBold, color:   PaintColor.textColor, fontSize: 15,),)
                                           ],
                                         ),
-                                        decoration: BoxDecoration(
-                                          // border: Border.all(color:  PaintColor.tranColor),
-                                          borderRadius: BorderRadius.circular(20),
-                                        ),
+                                        decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                                       ),
                                     );
                                   },
@@ -548,9 +524,7 @@ LocationController lController = Get.put(LocationController());
                                           Container(
                                             height: 204,
                                             width: Get.width,
-                                            decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(20),
-                                            ),
+                                            decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                                             child: Stack(
                                               clipBehavior: Clip.none,
                                               children: [
@@ -559,10 +533,7 @@ LocationController lController = Get.put(LocationController());
                                                     Container(
                                                       height: 204,
                                                       width: Get.width,
-                                                      decoration: BoxDecoration(
-                                                        borderRadius: BorderRadius.circular(20),
-                                                        image: DecorationImage(image: NetworkImage('${Config.imgUrl}${banner.recommendCar[index2].carImg[0]}'), fit: BoxFit.cover),
-                                                      ),
+                                                      decoration: ShapeDecoration(image: DecorationImage(image: NetworkImage('${Config.imgUrl}${banner.recommendCar[index2].carImg[0]}'), fit: BoxFit.cover), shape: CutBorder(cut: 16)),
                                                     ),
                                                     Container(
                                                       height: 204,
@@ -590,10 +561,7 @@ LocationController lController = Get.put(LocationController());
                                                         Container(
                                                           height: 204,
                                                           width: Get.width,
-                                                          decoration: BoxDecoration(
-                                                            borderRadius: BorderRadius.circular(20),
-                                                            image: DecorationImage(image: NetworkImage('${Config.imgUrl}${banner.recommendCar[index2].carImg[index1]}'), fit: BoxFit.cover),
-                                                          ),
+                                                          decoration: ShapeDecoration(image: DecorationImage(image: NetworkImage('${Config.imgUrl}${banner.recommendCar[index2].carImg[index1]}'), fit: BoxFit.cover), shape: CutBorder(cut: 16)),
                                                         ),
                                                         Container(
                                                           height: 204,
@@ -637,24 +605,19 @@ LocationController lController = Get.put(LocationController());
                                                   child: Row(
                                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                     children: [
-                                                      ClipRRect(
-                                                        borderRadius: BorderRadius.circular(20),
-                                                        child: Container(
+                                                      ClipPath(clipper: const CutCardClipper(cut: 16), child: Container(
                                                           alignment: Alignment.center,
                                                           padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
-                                                          decoration: BoxDecoration(color: Colors.black.withOpacity(0.45), borderRadius: BorderRadius.circular(20)),
+                                                          decoration: ShapeDecoration(color: Colors.black.withOpacity(0.45), shape: CutBorder(cut: 16)),
                                                           child: BackdropFilter(
                                                             filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                                                             child: Text(banner.recommendCar[index2].carTitle, style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: Colors.white, fontSize: 12, fontFamily: FontFamily.europaBold)),
                                                           ),
-                                                        ),
-                                                      ),
-                                                      ClipRRect(
-                                                        borderRadius: BorderRadius.circular(20),
-                                                        child: Container(
+                                                        )),
+                                                      ClipPath(clipper: const CutCardClipper(cut: 16), child: Container(
                                                           alignment: Alignment.center,
                                                           padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
-                                                          decoration: BoxDecoration(color: Colors.black.withOpacity(0.45), borderRadius: BorderRadius.circular(20)),
+                                                          decoration: ShapeDecoration(color: Colors.black.withOpacity(0.45), shape: CutBorder(cut: 16)),
                                                           child: BackdropFilter(
                                                             filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                                                             child: Row(
@@ -668,8 +631,7 @@ LocationController lController = Get.put(LocationController());
                                                               ],
                                                             ),
                                                           ),
-                                                        ),
-                                                      ),
+                                                        )),
                                                     ],
                                                   ),
                                                 ),
@@ -692,12 +654,9 @@ LocationController lController = Get.put(LocationController());
                                                                 width: temp[index2] == e.key ? 24 : 6,
                                                                 height: 6,
                                                                 margin: EdgeInsets.symmetric( horizontal: 2),
-                                                                decoration: BoxDecoration(
-                                                                  borderRadius: BorderRadius.circular(10),
-                                                                    color: temp[index2] == e.key
-                                                                        ? onbordingBlue
-                                                                        : Colors.grey
-                                                                ),
+                                                                decoration: ShapeDecoration(color: temp[index2] == e.key
+                                                                        ? SuperLook.raised
+                                                                        : Colors.grey, shape: CutBorder(cut: 9)),
                                                               ),
                                                             );
                                                           }).toList(),
@@ -728,10 +687,7 @@ LocationController lController = Get.put(LocationController());
                                           ),
                                         ],
                                       ),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(20),
-                                        color: PaintColor.tranColor,
-                                      ),
+                                      decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 16)),
                                     ),
                                   );
                                 },
@@ -764,14 +720,11 @@ LocationController lController = Get.put(LocationController());
               alignment: Alignment.center,
               padding: EdgeInsets.only(left: 10, right: 15),
               child: Shimmer.fromColors(
-                baseColor: Colors.grey.shade100,
+                baseColor: SuperLook.bar,
                 highlightColor:  Color(0xFFeaeff4),
                 child: Container(
                   margin: EdgeInsets.only(bottom: 8),
-                  decoration: BoxDecoration(
-                      color:  PaintColor.tranColor,
-                      borderRadius: BorderRadius.circular(13)
-                  ),
+                  decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 16)),
                 ),
               ),
             ),
@@ -780,7 +733,7 @@ LocationController lController = Get.put(LocationController());
               margin: EdgeInsets.all(5),
               alignment: Alignment.center,
               child: Shimmer.fromColors(
-                baseColor:   Colors.grey.shade100,
+                baseColor:   SuperLook.bar,
                 highlightColor:  Color(0xFFeaeff4),
                 enabled: true,
                 child: ListView.builder(
@@ -792,29 +745,20 @@ LocationController lController = Get.put(LocationController());
                       height: 55,
                       margin: EdgeInsets.only(right: 10),
                       padding: EdgeInsets.all(5),
-                      decoration: BoxDecoration(
-                        border: Border.all(color:  PaintColor.tranColor),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+                      decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color:  PaintColor.tranColor), cut: 9)),
                       child: Row(
                         children: [
                           Container(
                             height: 50,
                             width: 50,
                             padding: EdgeInsets.all(15),
-                            decoration: BoxDecoration(
-                              color:  PaintColor.tranColor,
-                              borderRadius: BorderRadius.circular(10),
-                            ),
+                            decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
                           ),
                           SizedBox(width: 10),
                           Container(
                             height: 15,
                             width: 70,
-                            decoration: BoxDecoration(
-                              color:  PaintColor.tranColor,
-                              borderRadius: BorderRadius.circular(5),
-                            ),
+                            decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
                           ),
                         ],
                       ),
@@ -829,7 +773,7 @@ LocationController lController = Get.put(LocationController());
               width: Get.width,
               margin: EdgeInsets.only(top: 10),
               child: Shimmer.fromColors(
-                baseColor:  Colors.grey.shade100,
+                baseColor:  SuperLook.bar,
                 highlightColor:  Color(0xFFeaeff4),
                 child: ListView.builder(
                   itemCount: 2,
@@ -840,9 +784,7 @@ LocationController lController = Get.put(LocationController());
                       height: 330,
                       width: 266,
                       margin: EdgeInsets.only(right: 12),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(16),
-                        child: Stack(
+                      child: ClipPath(clipper: const CutCardClipper(cut: 16), child: Stack(
                           children: [
                             Container(
                               decoration: BoxDecoration(
@@ -864,10 +806,7 @@ LocationController lController = Get.put(LocationController());
                               child: Container(
                                 height: 30,
                                 width: 55,
-                                decoration: BoxDecoration(
-                                  color: Colors.white.withOpacity(0.80),
-                                  borderRadius: BorderRadius.circular(15),
-                                ),
+                                decoration: ShapeDecoration(color: SuperLook.bar.withOpacity(0.80), shape: CutBorder(cut: 16)),
                               ),
                             ),
                             Positioned(
@@ -884,10 +823,7 @@ LocationController lController = Get.put(LocationController());
                                       child: Container(
                                         height: 15,
                                         width: Get.width,
-                                        decoration: BoxDecoration(
-                                          color:  PaintColor.tranColor,
-                                          borderRadius: BorderRadius.circular(5),
-                                        ),
+                                        decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
                                       ),
                                     ),
                                     Padding(
@@ -895,10 +831,7 @@ LocationController lController = Get.put(LocationController());
                                       child: Container(
                                         height: 15,
                                         width: 35,
-                                        decoration: BoxDecoration(
-                                          color:  PaintColor.tranColor,
-                                          borderRadius: BorderRadius.circular(5),
-                                        ),
+                                        decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
                                       ),
                                     ),
                                     Row(
@@ -910,10 +843,7 @@ LocationController lController = Get.put(LocationController());
                                           child: Container(
                                             height: 15,
                                             width: 70,
-                                            decoration: BoxDecoration(
-                                              color:  PaintColor.tranColor,
-                                              borderRadius: BorderRadius.circular(5),
-                                            ),
+                                            decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
                                           ),
                                         ),
                                       ],
@@ -927,10 +857,7 @@ LocationController lController = Get.put(LocationController());
                                           Container(
                                             height: 20,
                                             width: 20,
-                                            decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(5),
-                                              color:  PaintColor.tranColor,
-                                            ),
+                                            decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
                                           ),
                                           SizedBox(
                                             width: 4,
@@ -938,10 +865,7 @@ LocationController lController = Get.put(LocationController());
                                           Container(
                                             height: 20,
                                             width: 40,
-                                            decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(5),
-                                              color:  PaintColor.tranColor,
-                                            ),
+                                            decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
                                           ),
                                           SizedBox(
                                             width: 10,
@@ -949,10 +873,7 @@ LocationController lController = Get.put(LocationController());
                                           Container(
                                             height: 20,
                                             width: 20,
-                                            decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(5),
-                                              color:  PaintColor.tranColor,
-                                            ),
+                                            decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
                                           ),
                                           SizedBox(
                                             width: 4,
@@ -960,10 +881,7 @@ LocationController lController = Get.put(LocationController());
                                           Container(
                                             height: 20,
                                             width: 40,
-                                            decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(5),
-                                              color:  PaintColor.tranColor,
-                                            ),
+                                            decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
                                           ),
                                           SizedBox(
                                             width: 10,
@@ -971,10 +889,7 @@ LocationController lController = Get.put(LocationController());
                                           Container(
                                             height: 20,
                                             width: 20,
-                                            decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(5),
-                                              color:  PaintColor.tranColor,
-                                            ),
+                                            decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
                                           ),
                                           SizedBox(
                                             width: 4,
@@ -982,10 +897,7 @@ LocationController lController = Get.put(LocationController());
                                           Container(
                                             height: 20,
                                             width: 40,
-                                            decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(5),
-                                              color:  PaintColor.tranColor,
-                                            ),
+                                            decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
                                           ),
                                         ],
                                       )
@@ -995,12 +907,8 @@ LocationController lController = Get.put(LocationController());
                               ),
                             ),
                           ],
-                        ),
-                      ),
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color:  PaintColor.tranColor)
-                      ),
+                        )),
+                      decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color:  PaintColor.tranColor), cut: 16)),
                     );
                   },
                 ),
@@ -1023,7 +931,7 @@ LocationController lController = Get.put(LocationController());
                     width: 93,
                     margin: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                     child: Shimmer.fromColors(
-                      baseColor:  Colors.grey.shade100,
+                      baseColor:  SuperLook.bar,
                       highlightColor:   Color(0xFFeaeff4),
                       enabled: true,
                       child: Column(
@@ -1033,28 +941,18 @@ LocationController lController = Get.put(LocationController());
                             height: 50,
                             width: 50,
                             padding: EdgeInsets.all(10),
-                            decoration: BoxDecoration(
-                              color:  PaintColor.tranColor,
-                              borderRadius: BorderRadius.circular(10),
-                            ),
+                            decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
                           ),
                           SizedBox(height: 10),
                           Container(
                             height: 15,
                             width: 70,
-                            decoration: BoxDecoration(
-                              color:  PaintColor.tranColor,
-                              borderRadius: BorderRadius.circular(5),
-                            ),
+                            decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 9)),
                           ),
                         ],
                       ),
                     ),
-                    decoration: BoxDecoration(
-                      border: Border.all(color:  PaintColor.tranColor),
-                      borderRadius: BorderRadius.circular(20),
-                      color:  PaintColor.tranColor,
-                    ),
+                    decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(side: BorderSide(color:  PaintColor.tranColor), cut: 16)),
                   );
                 },
               ),

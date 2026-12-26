@@ -1,4 +1,5 @@
 
+import 'package:fuodz/utils/safe.dart';
 import '../registration_response_model.dart';
 
 class EmailVerificationModel {
@@ -16,9 +17,9 @@ class EmailVerificationModel {
 }
 
   EmailVerificationModel.fromJson(dynamic json) {
-    _code = json['code']??0;
-    _redirectUrl = json['redirect_url'] ?? '';
-    _status = json['status']??'-';
+    _code = Safe.integer(json['code']??0);
+    _redirectUrl = Safe.str(json['redirect_url'] ?? '');
+    _status = Safe.str(json['status']??'-');
     _message = json['message'] != null ? Message.fromJson(json['message']) : null;
     _data = json['data'] != null ? Data.fromJson(json['data']) : null;
   }

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/client/models/user.dart';
 import 'package:fuodz/social/helper/date_extension.dart';
 import 'package:fuodz/social/helper/imports/common_import.dart';
@@ -27,15 +28,15 @@ class CallHistoryModel {
   });
 
   factory CallHistoryModel.fromJson(dynamic json) => CallHistoryModel(
-        id: json['id'],
-        status: json['status'],
-        startTime: json['start_time'],
-        endTime: json['end_time'] ?? 0,
-        callTime: json['total_time'] ?? 0,
-        callerId: json['caller_id'],
-        callType: json['call_type'],
-        callerDetail: User.fromJson(json['callerDetail']),
-        receiverDetail: User.fromJson(json['receiverDetail']),
+        id: Safe.integer(json['id']),
+        status: Safe.integer(json['status']),
+        startTime: Safe.integer(json['start_time']),
+        endTime: Safe.integer(json['end_time'] ?? 0),
+        callTime: Safe.integer(json['total_time'] ?? 0),
+        callerId: Safe.integer(json['caller_id']),
+        callType: Safe.integer(json['call_type']),
+        callerDetail: User.fromJson(Safe.map(json['callerDetail'])),
+        receiverDetail: User.fromJson(Safe.map(json['receiverDetail'])),
       );
 
   User get opponent {

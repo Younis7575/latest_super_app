@@ -27,7 +27,7 @@ class NoDataContainer extends StatelessWidget {
               child: SchoolIcon(
                 UiUtils.getImagePath("fileNotFound.svg"),
                 size: 110,
-                color: Theme.of(context).colorScheme.primary.withOpacity(0.4),
+                color: Colors.white.withOpacity(0.4),
               ),
             ),
             SizedBox(

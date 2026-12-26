@@ -153,7 +153,7 @@ class _VideoControlsContainerState extends State<VideoControlsContainer> {
                 activeColor: Colors.white,
                 inactiveColor: Colors.white38,
                 value: currentVideoDuration.inSeconds.toDouble(),
-                thumbColor: Theme.of(context).colorScheme.primary,
+                thumbColor: Colors.white,
                 onChanged: (value) {
                   if (_allowGesture()) {
                     setState(() {

@@ -2,10 +2,11 @@
 //
 //
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 DashboardModel dashboardModelFromJson(String str) =>
-    DashboardModel.fromJson(json.decode(str));
+    DashboardModel.fromJson(Safe.map(json.decode(str)));
 
 String dashboardModelToJson(DashboardModel data) => json.encode(data.toJson());
 
@@ -17,7 +18,7 @@ class DashboardModel {
   });
 
   factory DashboardModel.fromJson(json) => DashboardModel(
-        campaigns: Campaigns.fromJson(json["campaigns"]),
+        campaigns: Campaigns.fromJson(Safe.map(json["campaigns"])),
       );
 
   toJson() => {
@@ -37,10 +38,10 @@ class Campaigns {
   });
 
   factory Campaigns.fromJson(json) => Campaigns(
-        defaultImage: json["default_image"],
-        imagePath: json["image_path"],
+        defaultImage: Safe.str(json["default_image"]),
+        imagePath: Safe.str(json["image_path"]),
         data: List<CampaignsDatum>.from(
-            json["data"].map((x) => CampaignsDatum.fromJson(x))),
+            Safe.list(json["data"]).map((x) => CampaignsDatum.fromJson(Safe.map(x)))),
       );
 
   toJson() => {
@@ -80,18 +81,18 @@ class CampaignsDatum {
   });
 
   factory CampaignsDatum.fromJson(json) => CampaignsDatum(
-        id: json["id"],
+        id: Safe.integer(json["id"]),
         // adminId: json["admin_id"],
-        slug: json["slug"],
-        title: json["title"],
+        slug: Safe.str(json["slug"]),
+        title: Safe.str(json["title"]),
         desc: json["desc"].toString(),
-        ourGoal: json["our_goal"],
-        raised: json["raised"],
-        toGo: json["to_go"],
-        image: json["image"],
-        status: json["status"],
-        createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
+        ourGoal: Safe.str(json["our_goal"]),
+        raised: Safe.str(json["raised"]),
+        toGo: Safe.str(json["to_go"]),
+        image: Safe.str(json["image"]),
+        status: Safe.integer(json["status"]),
+        createdAt: Safe.date(Safe.str(json["created_at"])),
+        updatedAt: Safe.date(Safe.str(json["updated_at"])),
       );
 
   toJson() => {
@@ -122,10 +123,10 @@ class Galleries {
   });
 
   factory Galleries.fromJson(Map<String, dynamic> json) => Galleries(
-        defaultImage: json["default_image"],
-        imagePath: json["image_path"],
+        defaultImage: Safe.str(json["default_image"]),
+        imagePath: Safe.str(json["image_path"]),
         data: List<GalleriesDatum>.from(
-            json["data"].map((x) => GalleriesDatum.fromJson(x))),
+            Safe.list(json["data"]).map((x) => GalleriesDatum.fromJson(Safe.map(x)))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -149,10 +150,10 @@ class GalleriesDatum {
   });
 
   factory GalleriesDatum.fromJson(Map<String, dynamic> json) => GalleriesDatum(
-        id: json["id"],
-        title: json["title"],
-        tag: json["tag"],
-        image: json["image"],
+        id: Safe.str(json["id"]),
+        title: Safe.str(json["title"]),
+        tag: Safe.str(json["tag"]),
+        image: Safe.str(json["image"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -175,10 +176,10 @@ class Testimonials {
   });
 
   factory Testimonials.fromJson(Map<String, dynamic> json) => Testimonials(
-        defaultImage: json["default_image"],
-        imagePath: json["image_path"],
+        defaultImage: Safe.str(json["default_image"]),
+        imagePath: Safe.str(json["image_path"]),
         data: List<TestimonialsDatum>.from(
-            json["data"].map((x) => TestimonialsDatum.fromJson(x))),
+            Safe.list(json["data"]).map((x) => TestimonialsDatum.fromJson(Safe.map(x)))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -203,10 +204,10 @@ class TestimonialsDatum {
 
   factory TestimonialsDatum.fromJson(Map<String, dynamic> json) =>
       TestimonialsDatum(
-        id: json["id"],
-        name: json["name"],
-        details: json["details"],
-        image: json["image"],
+        id: Safe.str(json["id"]),
+        name: Safe.str(json["name"]),
+        details: Safe.str(json["details"]),
+        image: Safe.str(json["image"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -225,7 +226,7 @@ class Message {
   });
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
-        success: List<String>.from(json["success"].map((x) => x)),
+        success: List<String>.from(Safe.list(json["success"]).map((x) => x)),
       );
 
   Map<String, dynamic> toJson() => {

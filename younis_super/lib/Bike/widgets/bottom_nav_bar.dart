@@ -22,9 +22,9 @@ Widget buildBottomNavBar(int currIndex, Size size, ThemeData themeData) {
     backgroundColor: const Color(0x00ffffff),
     type: BottomNavigationBarType.fixed,
     selectedItemColor: themeData.brightness == Brightness.dark
-        ? Colors.indigoAccent
-        : Colors.black,
-    unselectedItemColor: const Color(0xff3b22a1),
+        ? Colors.white
+        : Colors.white,
+    unselectedItemColor: Colors.grey,
     onTap: (value) {
       if (value != currIndex) {
         if (value == 1) {

@@ -1,4 +1,6 @@
 // ignore_for_file: avoid_print, empty_catches, prefer_typing_uninitialized_variables, unused_import
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:convert';
 import 'package:fuodz/carlink/screen/bottombar/home_screen.dart';
 import 'package:fuodz/carlink/utils/config.dart';
@@ -204,15 +206,11 @@ class LocationController extends GetxController implements GetxService {
                               children: [
                                 Container(
                                   width: Get.width,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(13),
-                                    border: Border.all(
-                                        color: Colors.grey.withOpacity(0.4)),
-                                  ),
+                                  decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: Colors.grey.withOpacity(0.4)), cut: 16)),
                                   child: SfDateRangePicker(
                                     enablePastDates: false,
                                     rangeSelectionColor:
-                                    onbordingBlue.withOpacity(0.15),
+                                    SuperLook.raised.withOpacity(0.15),
                                     rangeTextStyle: TextStyle(
                                         // color: notifire.getwhiteblackcolor
                                         ),
@@ -221,8 +219,8 @@ class LocationController extends GetxController implements GetxService {
                                         textStyle: TextStyle(
                                           // color: notifire.getwhiteblackcolor, fontSize: 15
                                           )),
-                                    endRangeSelectionColor: onbordingBlue,
-                                    startRangeSelectionColor: onbordingBlue,
+                                    endRangeSelectionColor: SuperLook.raised,
+                                    startRangeSelectionColor: SuperLook.raised,
                                     selectionMode:
                                     DateRangePickerSelectionMode.range,
                                     monthCellStyle:
@@ -287,13 +285,7 @@ class LocationController extends GetxController implements GetxService {
                                             const EdgeInsets.symmetric(
                                                 vertical: 10),
                                             alignment: Alignment.center,
-                                            decoration: BoxDecoration(
-                                              // color:
-                                              // notifire.getblackwhitecolor,
-                                              borderRadius:
-                                              BorderRadius.circular(15),
-                                              border: Border.all(color:Colors.grey.withOpacity(0.4)),
-                                            ),
+                                            decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color:Colors.grey.withOpacity(0.4)), cut: 16)),
                                             child: Row(
                                               children: [
                                                 const SizedBox(width: 15),
@@ -340,13 +332,7 @@ class LocationController extends GetxController implements GetxService {
                                             const EdgeInsets.symmetric(
                                                 vertical: 10),
                                             alignment: Alignment.center,
-                                            decoration: BoxDecoration(
-                                              // color:
-                                              // notifire.getblackwhitecolor,
-                                              borderRadius:
-                                              BorderRadius.circular(15),
-                                              border: Border.all(color: Colors.grey.withOpacity(0.4)),
-                                            ),
+                                            decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: Colors.grey.withOpacity(0.4)), cut: 16)),
                                             child: Row(
                                               children: [
                                                 const SizedBox(width: 15),
@@ -379,14 +365,7 @@ class LocationController extends GetxController implements GetxService {
                           },
                         ),
                         const SizedBox(height: 10),
-                        ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(50)),
-                            backgroundColor: onbordingBlue,
-                            fixedSize: Size(Get.width, 50),
-                          ),
-                          onPressed: () async {
+                        ElevatedButton(style: SuperLook.button.copyWith(fixedSize: WidgetStatePropertyAll(Size(Get.width, 50))), onPressed: () async {
                             if (locationController.text.isEmpty &&
                                 sdate.toString() == "null" &&
                                 edate.toString() == "null") {
@@ -419,13 +398,11 @@ class LocationController extends GetxController implements GetxService {
                                     msg: "You haven't selected city address".tr);
                               }
                             }
-                          },
-                          child: Text('Search'.tr,
+                          }, child: Text('Search'.tr,
                               style: const TextStyle(
                                   fontFamily: FontFamily.europaBold,
                                   color: Colors.white,
-                                  fontSize: 18)),
-                        ),
+                                  fontSize: 18))),
                         const SizedBox(height: 10),
 
                       ],

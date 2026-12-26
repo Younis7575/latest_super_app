@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -24,7 +25,7 @@ class ServiceRequest extends HttpService {
     final apiResponse = ApiResponse.fromResponse(apiResult);
     if (apiResponse.allGood) {
       if (page == null || page == 0) {
-        return (apiResponse.body as List)
+        return (Safe.list(apiResponse.body))
             .map((jsonObject) => Service.fromJson(jsonObject))
             .toList();
       } else {
@@ -115,7 +116,7 @@ class ServiceRequest extends HttpService {
 
     final apiResponse = ApiResponse.fromResponse(apiResult);
     if (apiResponse.allGood) {
-      return (apiResponse.body as List).map((e) => e.toString()).toList();
+      return (Safe.list(apiResponse.body)).map((e) => e.toString()).toList();
     }
 
     throw apiResponse.message!;

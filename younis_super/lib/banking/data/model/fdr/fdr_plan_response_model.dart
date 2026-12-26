@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import '../auth/registration_response_model.dart';
 
 class FdrPlanResponseModel {
@@ -53,7 +54,7 @@ class Data {
     if (json['fdr_plans'] != null) {
       _fdrPlans = [];
       json['fdr_plans'].forEach((v) {
-        _fdrPlans?.add(FdrPlans.fromJson(v));
+        _fdrPlans?.add(FdrPlans.fromJson(Safe.map(v)));
       });
     }
   }

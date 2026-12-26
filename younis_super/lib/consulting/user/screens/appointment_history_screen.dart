@@ -1,4 +1,5 @@
 
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/constants/ui_data/ui_color.dart';
 import 'package:fuodz/streaming/common/common_ui.dart';
@@ -204,15 +205,13 @@ class _AppointmentHistoryScreenState extends State<AppointmentHistoryScreen> {
                                                                 const EdgeInsets
                                                                     .fromLTRB(
                                                                     5, 2, 5, 2),
-                                                            decoration: BoxDecoration(
-                                                                color: customerAppointmentHistoryController.customerAllAppointmentHistoryListForPagination[index].appointmentStatusCode! == 1
-                                                                    ? AppColors.primaryColor
+                                                            decoration: ShapeDecoration(color: customerAppointmentHistoryController.customerAllAppointmentHistoryListForPagination[index].appointmentStatusCode! == 1
+                                                                    ? AppColors.fill
                                                                     : customerAppointmentHistoryController.customerAllAppointmentHistoryListForPagination[index].appointmentStatusCode! == 5
                                                                         ? AppColors.green.withOpacity(0.5)
                                                                         : customerAppointmentHistoryController.customerAllAppointmentHistoryListForPagination[index].appointmentStatusCode! == 2
                                                                             ? AppColors.orange.withOpacity(0.5)
-                                                                            : AppColors.primaryColor,
-                                                                borderRadius: BorderRadius.circular(5)),
+                                                                            : AppColors.fill, shape: CutBorder(cut: 9)),
                                                             child: Text(
                                                               // "Pending",
                                                               customerAppointmentHistoryController
@@ -483,8 +482,7 @@ class _AppointmentHistoryScreenState extends State<AppointmentHistoryScreen> {
                                         Container(
                                           padding: const EdgeInsets.fromLTRB(
                                               5, 2, 5, 2),
-                                          decoration: BoxDecoration(
-                                              color: customerAppointmentHistoryController
+                                          decoration: ShapeDecoration(color: customerAppointmentHistoryController
                                                           .customerAllAppointmentHistoryListForPagination
                                                           .where((i) =>
                                                               i.appointmentStatusCode ==
@@ -492,7 +490,7 @@ class _AppointmentHistoryScreenState extends State<AppointmentHistoryScreen> {
                                                           .toList()[index]
                                                           .appointmentStatusCode! ==
                                                       1
-                                                  ? AppColors.primaryColor
+                                                  ? AppColors.fill
                                                   : customerAppointmentHistoryController
                                                               .customerAllAppointmentHistoryListForPagination
                                                               .where((i) =>
@@ -512,8 +510,7 @@ class _AppointmentHistoryScreenState extends State<AppointmentHistoryScreen> {
                                                                   .appointmentStatusCode! ==
                                                               2
                                                           ? AppColors.orange.withOpacity(0.5)
-                                                          : AppColors.primaryColor,
-                                              borderRadius: BorderRadius.circular(5)),
+                                                          : AppColors.fill, shape: CutBorder(cut: 9)),
                                           child: Text(
                                             // statusCode,
                                             customerAppointmentHistoryController

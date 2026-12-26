@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/client/models/product.dart';
 import 'package:fuodz/client/models/vendor_type.dart';
 
@@ -24,11 +25,11 @@ class Category {
 
   factory Category.fromJson(dynamic jsonObject) {
     final category = Category(
-      id: jsonObject["id"],
-      name: jsonObject["name"],
+      id: Safe.integer(jsonObject["id"]),
+      name: Safe.str(jsonObject["name"]),
     );
-    category.id = jsonObject["id"];
-    category.name = jsonObject["name"];
+    category.id = Safe.integer(jsonObject["id"]);
+    category.name = Safe.str(jsonObject["name"]);
     category.imageUrl = jsonObject["photo"];
     category.color = jsonObject["color"];
     category.hasSubcategories = jsonObject["has_subcategories"] != null
@@ -38,14 +39,14 @@ class Category {
         ? []
         : List<Product>.from(
             jsonObject["products"].map(
-              (x) => Product.fromJson(x),
+              (x) => Product.fromJson(Safe.map(x)),
             ),
           );
     category.subcategories = jsonObject["sub_categories"] == null
         ? []
         : List<Category>.from(
             jsonObject["sub_categories"].map(
-              (x) => Category.fromJson(x),
+              (x) => Category.fromJson(Safe.map(x)),
             ),
           );
     category.vendorType = jsonObject["vendor_type"] == null

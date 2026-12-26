@@ -1,9 +1,10 @@
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 import 'package:fuodz/client/models/product.dart';
 
-FlashSale flashSaleFromJson(String str) => FlashSale.fromJson(json.decode(str));
+FlashSale flashSaleFromJson(String str) => FlashSale.fromJson(Safe.map(json.decode(str)));
 
 String flashSaleToJson(FlashSale data) => json.encode(data.toJson());
 
@@ -26,7 +27,7 @@ class FlashSale {
         id: json["id"],
         name: json["name"],
         vendorTypeId: json["vendor_type_id"],
-        expiresAt: DateTime.parse(json["expires_at"]),
+        expiresAt: Safe.date(Safe.str(json["expires_at"])),
       );
 
   Map<String, dynamic> toJson() => {

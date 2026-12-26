@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/E-School/data/models/announcement.dart';
 import 'package:fuodz/E-School/utils/api.dart';
 
@@ -42,7 +43,7 @@ class AnnouncementRepository {
       );
 
       return {
-        "announcements": (result['data']['data'] as List)
+        "announcements": (Safe.list(result['data']['data']))
             .map((e) => Announcement.fromJson(Map.from(e)))
             .toList(),
         "totalPage": result['data']['last_page'] as int,

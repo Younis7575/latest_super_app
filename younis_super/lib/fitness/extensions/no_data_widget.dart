@@ -59,15 +59,9 @@ class NoDataWidget extends StatelessWidget {
               textAlign: TextAlign.center),
         16.height,
         if (onRetry != null)
-          AppButton(
-            onTap: () {
+          AppButton(onTap: () {
               onRetry?.call();
-            },
-            text: retryText ?? 'Try again',
-            textColor: white,
-            padding: EdgeInsets.zero,
-            color: context.primaryColor,
-          ),
+            }, text: retryText ?? 'Try again', textColor: white, padding: EdgeInsets.zero, color: context.primaryColor),
       ],
     ).center();
   }

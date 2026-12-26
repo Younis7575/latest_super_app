@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/data/models/parent.dart';
 import 'package:fuodz/E-School/ui/widgets/customUserProfileImageWidget.dart';
 import 'package:fuodz/E-School/utils/labelKeys.dart';
@@ -54,10 +55,7 @@ class ParentProfileDetailsContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: MediaQuery.of(context).size.width * (0.8),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(15.0),
-        color: Theme.of(context).colorScheme.background,
-      ),
+      decoration: ShapeDecoration(color: Theme.of(context).colorScheme.background, shape: CutBorder(cut: 16)),
       child: Stack(
         clipBehavior: Clip.none,
         children: [

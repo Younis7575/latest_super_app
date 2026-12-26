@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fuodz/banking/core/utils/dimensions.dart';
@@ -27,9 +28,7 @@ class ChooseFileItem extends StatelessWidget {
         children: [
           Container(
             padding: const EdgeInsets.all(Dimensions.space5),
-            decoration: BoxDecoration(
-                color: MyColor.primaryColor600,
-                borderRadius: BorderRadius.circular(5)),
+            decoration: ShapeDecoration(color: MyColor.primaryColor600, shape: CutBorder(cut: 9)),
             alignment: Alignment.center,
             child: Text(MyStrings.chooseFile.tr,
                 textAlign: TextAlign.center,

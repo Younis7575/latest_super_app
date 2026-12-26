@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class NearbyDoctorsClass {
   int? status;
   String? msg;
@@ -57,7 +58,7 @@ class Data {
     if (json['data'] != null) {
       nearbyData = <NearbyData>[];
       json['data'].forEach((v) {
-        nearbyData!.add(new NearbyData.fromJson(v));
+        nearbyData!.add(new NearbyData.fromJson(Safe.map(v)));
       });
     }
     firstPageUrl = json['first_page_url'];
@@ -67,7 +68,7 @@ class Data {
     if (json['links'] != null) {
       links = <Links>[];
       json['links'].forEach((v) {
-        links!.add(new Links.fromJson(v));
+        links!.add(new Links.fromJson(Safe.map(v)));
       });
     }
     nextPageUrl = json['next_page_url'].toString();

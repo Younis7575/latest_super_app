@@ -2,9 +2,10 @@
 //
 //     final faqData = faqDataFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-FaqData faqDataFromJson(String str) => FaqData.fromJson(json.decode(str));
+FaqData faqDataFromJson(String str) => FaqData.fromJson(Safe.map(json.decode(str)));
 
 String faqDataToJson(FaqData data) => json.encode(data.toJson());
 
@@ -22,10 +23,10 @@ class FaqData {
   });
 
   factory FaqData.fromJson(Map<String, dynamic> json) => FaqData(
-    faqData: List<FaqDatum>.from(json["FaqData"].map((x) => FaqDatum.fromJson(x))),
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
+    faqData: List<FaqDatum>.from(Safe.list(json["FaqData"]).map((x) => FaqDatum.fromJson(Safe.map(x)))),
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -50,10 +51,10 @@ class FaqDatum {
   });
 
   factory FaqDatum.fromJson(Map<String, dynamic> json) => FaqDatum(
-    id: json["id"],
-    question: json["question"],
-    answer: json["answer"],
-    status: json["status"],
+    id: Safe.str(json["id"]),
+    question: Safe.str(json["question"]),
+    answer: Safe.str(json["answer"]),
+    status: Safe.str(json["status"]),
   );
 
   Map<String, dynamic> toJson() => {

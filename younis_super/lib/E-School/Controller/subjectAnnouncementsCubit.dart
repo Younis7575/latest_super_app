@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/E-School/data/models/announcement.dart';
 import 'package:fuodz/E-School/data/models/subject.dart';
 import 'package:fuodz/E-School/data/repositories/announcementRepository.dart';
@@ -71,7 +72,7 @@ class SubjectAnnouncementController extends GetxController {
         useParentApi: useParentApi,
       );
       state.value = SubjectAnnouncementFetchSuccess(
-        announcements: result['announcements'],
+        announcements: Safe.listOf<Announcement>(result['announcements']),
         fetchMoreAnnouncementsInProgress: false,
         moreAnnouncementsFetchError: false,
         currentPage: result['currentPage'],
@@ -113,7 +114,7 @@ class SubjectAnnouncementController extends GetxController {
         );
 
         List<Announcement> announcements = List.from(currentState.announcements);
-        announcements.addAll(moreAssignmentsResult['announcements']);
+        announcements.addAll(Safe.listOf<Announcement>(moreAssignmentsResult['announcements']));
 
         state.value = SubjectAnnouncementFetchSuccess(
           fetchMoreAnnouncementsInProgress: false,

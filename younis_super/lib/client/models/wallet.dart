@@ -1,6 +1,7 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-Wallet walletFromJson(String str) => Wallet.fromJson(json.decode(str));
+Wallet walletFromJson(String str) => Wallet.fromJson(Safe.map(json.decode(str)));
 
 String walletToJson(Wallet data) => json.encode(data.toJson());
 

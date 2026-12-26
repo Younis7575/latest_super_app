@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/E-School/data/models/announcement.dart';
 import 'package:fuodz/E-School/data/repositories/announcementRepository.dart';
 import 'package:get/get.dart';
@@ -70,7 +71,7 @@ class NoticeBoardController extends GetxController {
         useParentApi: useParentApi,
       );
       state.value = NoticeBoardFetchSuccess(
-        announcements: result['announcements'],
+        announcements: Safe.listOf<Announcement>(result['announcements']),
         fetchMoreAnnouncementsInProgress: false,
         moreAnnouncementsFetchError: false,
         currentPage: result['currentPage'],
@@ -110,7 +111,7 @@ class NoticeBoardController extends GetxController {
         List<Announcement> announcements = currentState.announcements;
 
         // Add more announcements into original announcements list
-        announcements.addAll(moreAssignmentsResult['announcements']);
+        announcements.addAll(Safe.listOf<Announcement>(moreAssignmentsResult['announcements']));
 
         state.value = NoticeBoardFetchSuccess(
           fetchMoreAnnouncementsInProgress: false,

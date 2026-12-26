@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fuodz/banking/core/utils/my_color.dart';
@@ -29,10 +30,7 @@ class _PreviewWidgetState extends State<PreviewWidget> {
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.only(top: 12),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        color: widget.bgColor,
-      ),
+      decoration: ShapeDecoration(color: widget.bgColor, shape: CutBorder(cut: 9)),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,

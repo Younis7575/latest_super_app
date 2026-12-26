@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
@@ -40,8 +41,7 @@ class StudentRepository {
 
   List<CoreSubject> getLocalCoreSubjects() {
     final coreSubjects =
-        (Hive.box(studentSubjectsBoxKey).get(coreSubjectsHiveKey) ?? [])
-            as List;
+        Safe.list((Hive.box(studentSubjectsBoxKey).get(coreSubjectsHiveKey) ?? []));
 
     return coreSubjects
         .map((e) => CoreSubject.fromJson(json: Map.from(e)))
@@ -50,8 +50,7 @@ class StudentRepository {
 
   List<ElectiveSubject> getLocalElectiveSubjects() {
     final electiveSubjects =
-        (Hive.box(studentSubjectsBoxKey).get(electiveSubjectsHiveKey) ?? [])
-            as List;
+        Safe.list((Hive.box(studentSubjectsBoxKey).get(electiveSubjectsHiveKey) ?? []));
 
     return electiveSubjects
         .map(
@@ -68,7 +67,7 @@ class StudentRepository {
       final result =
           await Api.get(url: Api.studentSubjects, useAuthToken: true);
 
-      final coreSubjects = (result['data']['core_subject'] as List)
+      final coreSubjects = (Safe.list(result['data']['core_subject']))
           .map((e) => CoreSubject.fromJson(json: Map.from(e ?? {})))
           .toList();
 
@@ -79,11 +78,11 @@ class StudentRepository {
       //If there is not electvie subjects key in result means no elective subjects
       //in given class
       final electiveSubjects =
-          ((result['data']['elective_subject'] ?? []) as List)
+          (Safe.list((result['data']['elective_subject'] ?? [])))
               .map(
                 (e) => ElectiveSubject.fromJson(
                   electiveSubjectGroupId: 0,
-                  json: Map.from(e['subject']),
+                  json: Map.from(Safe.map(e['subject'])),
                 ),
               )
               .toList();
@@ -126,9 +125,9 @@ class StudentRepository {
       );
 
       return {
-        "mother": Parent.fromJson(Map.from(result['data']['mother'])),
-        "father": Parent.fromJson(Map.from(result['data']['father'])),
-        "guardian": Parent.fromJson(Map.from(result['data']['guardian'])),
+        "mother": Parent.fromJson(Map.from(Safe.map(result['data']['mother']))),
+        "father": Parent.fromJson(Map.from(Safe.map(result['data']['father']))),
+        "guardian": Parent.fromJson(Map.from(Safe.map(result['data']['guardian']))),
       };
     } catch (e) {
       throw ApiException(e.toString());
@@ -147,7 +146,7 @@ class StudentRepository {
         queryParameters: useParentApi ? {"child_id": childId} : null,
       );
 
-      return (result['data'] as List)
+      return (Safe.list(result['data']))
           .map((e) => TimeTableSlot.fromJson(Map.from(e)))
           .toList();
     } catch (e) {
@@ -175,7 +174,7 @@ class StudentRepository {
       );
 
       return {
-        "results": ((result['data'] ?? []) as List)
+        "results": (Safe.list((result['data'] ?? [])))
             .map((result) => Result.fromJson(Map.from(result)))
             .toList(),
         "currentPage": result['current_page'],
@@ -211,7 +210,7 @@ class StudentRepository {
       );
 
       return {
-        "attendanceDays": (result['data']['attendance'] as List)
+        "attendanceDays": (Safe.list(result['data']['attendance']))
             .map((attendance) => AttendanceDay.fromJson(Map.from(attendance)))
             .toList(),
         "sessionYear":
@@ -238,7 +237,7 @@ class StudentRepository {
             : {'status': examStatus},
       );
 
-      return (result['data'] as List)
+      return (Safe.list(result['data']))
           .map((e) => Exam.fromExamJson(Map.from(e)))
           .toList();
     } catch (e) {
@@ -264,7 +263,7 @@ class StudentRepository {
             : {"exam_id": examId},
       );
 
-      return (result['data'] as List)
+      return (Safe.list(result['data']))
           .map((e) => ExamTimeTable.fromJson(Map.from(e)))
           .toList();
     } catch (e) {
@@ -282,9 +281,9 @@ class StudentRepository {
         },
       );
       if (kDebugMode) {
-        print("response -- ${result['data'] as List}");
+        print("response -- ${Safe.list(result['data'])}");
       }
-      return (result['data'] as List)
+      return (Safe.list(result['data']))
           .map((e) => PaidFees.fromJson(Map.from(e)))
           .toList();
     } catch (e) {
@@ -303,7 +302,7 @@ class StudentRepository {
           "fees_paid_id": feesPaidId,
         },
       );
-      return base64Decode(result['pdf']);
+      return base64Decode(Safe.str(result['pdf']));
     } catch (e) {
       throw ApiException(e.toString());
     }
@@ -434,7 +433,7 @@ class StudentRepository {
       for (int i = 0; i < response['data']['transaction-data'].length; i++) {
         fetchedTransactions.add(
           FeesTransaction.fromJson(
-            response['data']['transaction-data'][i],
+            Safe.map(response['data']['transaction-data'][i]),
           ),
         );
       }

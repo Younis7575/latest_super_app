@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/constants/api.dart';
 import 'package:fuodz/client/models/api_response.dart';
 import 'package:fuodz/client/models/order.dart';
@@ -116,7 +117,7 @@ class OrderRequest extends HttpService {
     //
     final apiResponse = ApiResponse.fromResponse(apiResult);
     if (apiResponse.allGood) {
-      return (apiResponse.body as List).map((e) {
+      return (Safe.list(apiResponse.body)).map((e) {
         return e['reason'].toString();
       }).toList();
     } else {

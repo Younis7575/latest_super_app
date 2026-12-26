@@ -1,5 +1,6 @@
 // ignore_for_file: library_private_types_in_public_api, use_key_in_widget_constructors, prefer_const_constructors_in_immutables
 
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/client/models/address.dart';
 import 'package:fuodz/client/models/coordinates.dart';
 import 'package:fuodz/client/models/address.dart';
@@ -100,11 +101,7 @@ class _BirdWidgetState extends State<BirdWidget> {
             child: Container(
               width: ConstantDimensions.exceptions[1],
               height: ConstantDimensions.exceptions[1],
-              decoration: BoxDecoration(
-                border: Border.all(color: Colors.black),
-                borderRadius: BorderRadius.circular(8.0),
-                color: bird.backgroundColor,
-              ),
+              decoration: ShapeDecoration(color: bird.backgroundColor, shape: CutBorder(side: BorderSide(color: Colors.black), cut: 9)),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

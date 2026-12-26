@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import '../auth/registration_response_model.dart';
 
 
@@ -52,7 +53,7 @@ class Data {
     if (json['referrals'] != null) {
       referrals = [];
       json['referrals'].forEach((v) {
-        referrals.add(Referrals.fromJson(v));
+        referrals.add(Referrals.fromJson(Safe.map(v)));
       });
     }
   }
@@ -74,8 +75,8 @@ class Referrals {
     required this.level,});
 
   Referrals.fromJson(dynamic json) {
-    id = json['id'];
-    username = json['username'];
+    id = Safe.integer(json['id']);
+    username = Safe.str(json['username']);
     level = json['level'].toString();
   }
   late int id;

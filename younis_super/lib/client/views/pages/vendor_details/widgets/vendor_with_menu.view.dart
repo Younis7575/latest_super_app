@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/constants/app_colors.dart';
 import 'package:fuodz/client/models/vendor.dart';
@@ -95,7 +96,7 @@ class _VendorDetailsWithMenuPageState extends State<VendorDetailsWithMenuPage>
                   ),
                 ),
                 SliverAppBar(
-                  backgroundColor: context.theme.primaryColor,
+                  backgroundColor: SuperLook.bar,
                   title: "".text.make(),
                   floating: false,
                   pinned: true,
@@ -104,7 +105,10 @@ class _VendorDetailsWithMenuPageState extends State<VendorDetailsWithMenuPage>
                   automaticallyImplyLeading: false,
                   flexibleSpace: TabBar(
                     isScrollable: true,
-                    indicatorColor: Colors.white,
+                    indicatorColor: SuperLook.green,
+                    labelColor: Colors.white,
+                    unselectedLabelColor: SuperLook.faint,
+                    dividerColor: SuperLook.line,
                     indicatorWeight: 2,
                     controller: model.tabBarController,
                     tabs: model.vendor!.menus.map(

@@ -1,5 +1,6 @@
 // ignore_for_file: library_private_types_in_public_api
 
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/client/models/address.dart';
 import 'package:fuodz/client/models/coordinates.dart';
 import 'package:fuodz/client/models/address.dart';
@@ -172,11 +173,7 @@ class _PlanetsTestPageState extends State<PlanetsTestPage> {
               Container(
                 width: 200,
                 height: 200,
-                decoration: BoxDecoration(
-                  border: Border.all(color: Colors.black),
-                  borderRadius: BorderRadius.circular(10),
-                  color: Colors.amberAccent,
-                ),
+                decoration: ShapeDecoration(color: Colors.amberAccent, shape: CutBorder(side: BorderSide(color: Colors.black), cut: 9)),
                 child: SvgPicture.asset(
                   currentQuestion.imageAsset,
                 ),

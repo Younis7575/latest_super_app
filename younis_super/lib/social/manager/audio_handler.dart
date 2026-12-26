@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:audio_service/audio_service.dart';
 import 'package:just_audio/just_audio.dart';
 
@@ -45,7 +46,7 @@ class MyAudioHandler extends BaseAudioHandler {
 
   UriAudioSource _createAudioSource(MediaItem mediaItem) {
     return AudioSource.uri(
-      Uri.parse(mediaItem.extras!['file']),
+      Uri.parse(Safe.str(mediaItem.extras!['file'])),
       tag: mediaItem,
     );
   }

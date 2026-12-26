@@ -1,4 +1,7 @@
 // ignore_for_file: empty_catches, prefer_typing_uninitialized_variables
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/carlink/utils/light_scaffold.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -225,7 +228,7 @@ class _MyBookingDetailScreenState extends State<MyBookingDetailScreen> {
               InkWell(
                 onTap: () {
                   showModalBottomSheet(
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                      shape: CutBorder(cut: 16),
                       isDismissible: false,
                       isScrollControlled: true,
                       backgroundColor: notifire.getbgcolor,
@@ -238,13 +241,10 @@ class _MyBookingDetailScreenState extends State<MyBookingDetailScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Center(child: Image.asset(Appcontent.drop,height: 96)),
+                                  Center(child: Image.asset(Appcontent.drop, height: 96)),
                                   const SizedBox(height: 10),
                                   Container(
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(16),
-                                      border: Border.all(color: const Color(0xffEEF2F6), width: 1),
-                                    ),
+                                    decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: const Color(0xffEEF2F6), width: 1), cut: 16)),
                                     child: Center(
                                       child: ListTile(
                                         leading: Container(
@@ -255,7 +255,7 @@ class _MyBookingDetailScreenState extends State<MyBookingDetailScreen> {
                                             borderRadius: BorderRadius.circular(100),
                                           ),
                                           child: Center(
-                                            child: Image.asset(Appcontent.mappin1, height: 22, width: 22,),
+                                            child: Image.asset(Appcontent.mappin1, color: SuperLook.mark, height: 22, width: 22),
                                           ),
                                         ),
                                         title: Text('Drop Location'.tr, style: TextStyle(fontFamily: FontFamily.europaBold, fontWeight: FontWeight.w700, fontSize: 16, color: notifire.getwhiteblackcolor),),
@@ -266,12 +266,8 @@ class _MyBookingDetailScreenState extends State<MyBookingDetailScreen> {
                                   Container(
                                     height: 200,
                                     margin: const EdgeInsets.symmetric(vertical: 20),
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(15),
-                                    ),
-                                    child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(15),
-                                      child: GoogleMap(
+                                    decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
+                                    child: ClipPath(clipper: const CutCardClipper(cut: 16), child: GoogleMap(
                                         minMaxZoomPreference: MinMaxZoomPreference.unbounded,
                                         gestureRecognizers: {
                                           Factory<OneSequenceGestureRecognizer>(() => EagerGestureRecognizer())
@@ -284,8 +280,8 @@ class _MyBookingDetailScreenState extends State<MyBookingDetailScreen> {
                                           ),
                                         },
                                         initialCameraPosition:  CameraPosition(
-                                          target: LatLng(double.parse(myBookDetailModal!.bookDetails[0].pickLat), double.parse(myBookDetailModal!.bookDetails[0].pickLng)), //initial position
-                                          zoom: 15.0, //initial zoom level
+                                          target: LatLng(double.parse(myBookDetailModal!.bookDetails[0].pickLat), double.parse(myBookDetailModal!.bookDetails[0].pickLng)), 
+                                          zoom: 15.0, 
                                         ),
                                         mapType: MapType.normal,
                                         myLocationEnabled: true,
@@ -298,16 +294,9 @@ class _MyBookingDetailScreenState extends State<MyBookingDetailScreen> {
                                             mapController = controller;
                                           });
                                         },
-                                      ),
-                                    ),
+                                      )),
                                   ),
-                                  loading ? loader() : ElevatedButton(
-                                    style: ElevatedButton.styleFrom(
-                                      fixedSize: Size(Get.width, 56),
-                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                                      backgroundColor: onbordingBlue,
-                                    ),
-                                    onPressed: () {
+                                  loading ? loader() : ElevatedButton(style: SuperLook.button.copyWith(fixedSize: WidgetStatePropertyAll(Size(Get.width, 56))), onPressed: () {
                                       setState(() {
                                         loading = true;
                                       });
@@ -319,23 +308,21 @@ class _MyBookingDetailScreenState extends State<MyBookingDetailScreen> {
                                             loading = false;
                                           });
                                           Get.back();
-                                          Fluttertoast.showToast(msg: value['ResponseMsg']);
+                                          Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                                         } else{
                                           setState(() {
                                             loading = false;
                                           });
-                                          Fluttertoast.showToast(msg: value['ResponseMsg']);
+                                          Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                                         }
                                       });
-                                    },
-                                    child:  Text('Complete your Booking'.tr, style: const TextStyle(fontFamily: FontFamily.europaBold, color: Colors.white, fontSize: 15)),
-                                  ),
+                                    }, child:  Text('Complete your Booking'.tr, style: const TextStyle(fontFamily: FontFamily.europaBold, color: Colors.white, fontSize: 15))),
                                   const SizedBox(height: 10),
                                   OutlinedButton(
                                     style: OutlinedButton.styleFrom(
                                       fixedSize: Size(Get.width, 56),
                                       side: BorderSide(color: greyScale),
-                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16),side: const BorderSide(color: Colors.black)),
+                                      shape: CutBorder(side: const BorderSide(color: Colors.white), cut: 16),
                                     ),
                                     onPressed: () {
                                       Get.back();
@@ -353,10 +340,7 @@ class _MyBookingDetailScreenState extends State<MyBookingDetailScreen> {
                 child: Container(
                   height: 50,
                   width: Get.width,
-                  decoration: BoxDecoration(
-                    color: onbordingBlue,
-                    borderRadius: BorderRadius.circular(15),
-                  ),
+                  decoration: ShapeDecoration(color: SuperLook.raised, shape: CutBorder(cut: 16)),
                   child:   Center(child: Text('Got your car? Tap here to complete your booking.'.tr, style: const TextStyle(color: Colors.white, fontFamily: FontFamily.europaBold))),
                 ),
               ),
@@ -378,18 +362,13 @@ class _MyBookingDetailScreenState extends State<MyBookingDetailScreen> {
                       Container(
                         height: 245,
                         width: Get.size.width,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(20),
-                          color: notifire.getCarColor,
-                        ),
+                        decoration: ShapeDecoration(color: notifire.getCarColor, shape: CutBorder(cut: 16)),
                         child: Column(
                           children: [
                             Container(
                               height: 204,
                               width: Get.width,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(20),
-                              ),
+                              decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                               child: Stack(
                                 children: [
                                   image.length == 1 ? Stack(
@@ -398,10 +377,7 @@ class _MyBookingDetailScreenState extends State<MyBookingDetailScreen> {
                                         height: 200,
                                         width: Get.width,
                                         // margin: const EdgeInsets.only(right: 5, left: 5, top: 5),
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(15),
-                                          image: DecorationImage(image: NetworkImage('${Config.imgUrl}${image[index]}'), fit: BoxFit.cover),
-                                        ),
+                                        decoration: ShapeDecoration(image: DecorationImage(image: NetworkImage('${Config.imgUrl}${image[index]}'), fit: BoxFit.cover), shape: CutBorder(cut: 16)),
                                       ),
                                       Container(
                                         decoration: BoxDecoration(
@@ -429,10 +405,7 @@ class _MyBookingDetailScreenState extends State<MyBookingDetailScreen> {
                                             height: 200,
                                             width: Get.width,
                                             // margin: const EdgeInsets.only(right: 5, left: 5, top: 5),
-                                            decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(15),
-                                              image: DecorationImage(image: NetworkImage('${Config.imgUrl}${image[index]}'), fit: BoxFit.cover),
-                                            ),
+                                            decoration: ShapeDecoration(image: DecorationImage(image: NetworkImage('${Config.imgUrl}${image[index]}'), fit: BoxFit.cover), shape: CutBorder(cut: 16)),
                                           ),
                                           Container(
                                             decoration: BoxDecoration(
@@ -503,10 +476,7 @@ class _MyBookingDetailScreenState extends State<MyBookingDetailScreen> {
                                                         width: _current == index ? 24 : 6,
                                                         height: 6,
                                                         margin: const EdgeInsets.symmetric(horizontal: 2),
-                                                        decoration: BoxDecoration(
-                                                          borderRadius: BorderRadius.circular(20),
-                                                          color: _current == index ? onbordingBlue : Colors.grey,
-                                                        ),
+                                                        decoration: ShapeDecoration(color: _current == index ? SuperLook.raised : Colors.grey, shape: CutBorder(cut: 16)),
                                                       ),
                                                     );
                                                   }),
@@ -578,10 +548,7 @@ class _MyBookingDetailScreenState extends State<MyBookingDetailScreen> {
                         width: Get.width,
                         padding: const EdgeInsets.all(10),
                         margin: const EdgeInsets.symmetric(vertical: 8),
-                        decoration: BoxDecoration(
-                          border: Border.all(color: greyScale.withOpacity(0.30)),
-                          borderRadius:  BorderRadius.circular(15),
-                        ),
+                        decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: greyScale.withOpacity(0.30)), cut: 16)),
                         child: Row(
                           children: [
                             Image.asset(Appcontent.otpImage, height: 48),
@@ -597,39 +564,27 @@ class _MyBookingDetailScreenState extends State<MyBookingDetailScreen> {
                                       height: 40,
                                       width: 40,
                                       margin: const EdgeInsets.only(right: 8),
-                                      decoration: BoxDecoration(
-                                          color: onbordingBlue,
-                                          borderRadius: BorderRadius.circular(10)
-                                      ),
+                                      decoration: ShapeDecoration(color: SuperLook.raised, shape: CutBorder(cut: 9)),
                                       child:  Center(child: Text(myBookDetailModal!.bookDetails[index].pickOtp[0], style: const TextStyle(fontSize: 18,fontFamily: FontFamily.europaWoff, color: Colors.white))),
                                     ),
                                     Container(
                                       height: 40,
                                       width: 40,
                                       margin: const EdgeInsets.only(right: 8),
-                                      decoration: BoxDecoration(
-                                          color: onbordingBlue,
-                                          borderRadius: BorderRadius.circular(10)
-                                      ),
+                                      decoration: ShapeDecoration(color: SuperLook.raised, shape: CutBorder(cut: 9)),
                                       child:  Center(child: Text(myBookDetailModal!.bookDetails[index].pickOtp[1], style: const TextStyle(fontSize: 18,fontFamily: FontFamily.europaWoff, color: Colors.white))),
                                     ),
                                     Container(
                                       height: 40,
                                       width: 40,
                                       margin: const EdgeInsets.only(right: 8),
-                                      decoration: BoxDecoration(
-                                          color: onbordingBlue,
-                                          borderRadius: BorderRadius.circular(10)
-                                      ),
+                                      decoration: ShapeDecoration(color: SuperLook.raised, shape: CutBorder(cut: 9)),
                                       child:  Center(child: Text(myBookDetailModal!.bookDetails[index].pickOtp[2], style: const TextStyle(fontSize: 18,fontFamily: FontFamily.europaWoff, color: Colors.white))),
                                     ),
                                     Container(
                                       height: 40,
                                       width: 40,
-                                      decoration: BoxDecoration(
-                                          color: onbordingBlue,
-                                          borderRadius: BorderRadius.circular(10)
-                                      ),
+                                      decoration: ShapeDecoration(color: SuperLook.raised, shape: CutBorder(cut: 9)),
                                       child:  Center(child: Text(myBookDetailModal!.bookDetails[index].pickOtp[3], style: const TextStyle(fontSize: 18,fontFamily: FontFamily.europaWoff, color: Colors.white))),
                                     ),
                                   ],
@@ -641,10 +596,7 @@ class _MyBookingDetailScreenState extends State<MyBookingDetailScreen> {
                       ) : myBookDetailModal?.bookDetails[index].bookStatus == "Pick_up" ?  Container(
                         width: Get.width,
                         padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          border: Border.all(color: greyScale.withOpacity(0.30)),
-                          borderRadius:  BorderRadius.circular(15),
-                        ),
+                        decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: greyScale.withOpacity(0.30)), cut: 16)),
                         child: Row(
                           children: [
                             Image.asset(Appcontent.otpImage, height: 48),
@@ -660,39 +612,27 @@ class _MyBookingDetailScreenState extends State<MyBookingDetailScreen> {
                                       height: 40,
                                       width: 40,
                                       margin: const EdgeInsets.only(right: 8),
-                                      decoration: BoxDecoration(
-                                          color: onbordingBlue,
-                                          borderRadius: BorderRadius.circular(10)
-                                      ),
+                                      decoration: ShapeDecoration(color: SuperLook.raised, shape: CutBorder(cut: 9)),
                                       child:  Center(child: Text(myBookDetailModal!.bookDetails[index].dropOtp[0], style: const TextStyle(fontSize: 18,fontFamily: FontFamily.europaWoff, color: Colors.white))),
                                     ),
                                     Container(
                                       height: 40,
                                       width: 40,
                                       margin: const EdgeInsets.only(right: 8),
-                                      decoration: BoxDecoration(
-                                          color: onbordingBlue,
-                                          borderRadius: BorderRadius.circular(10)
-                                      ),
+                                      decoration: ShapeDecoration(color: SuperLook.raised, shape: CutBorder(cut: 9)),
                                       child:  Center(child: Text(myBookDetailModal!.bookDetails[index].dropOtp[1], style: const TextStyle(fontSize: 18,fontFamily: FontFamily.europaWoff, color: Colors.white))),
                                     ),
                                     Container(
                                       height: 40,
                                       width: 40,
                                       margin: const EdgeInsets.only(right: 8),
-                                      decoration: BoxDecoration(
-                                          color: onbordingBlue,
-                                          borderRadius: BorderRadius.circular(10)
-                                      ),
+                                      decoration: ShapeDecoration(color: SuperLook.raised, shape: CutBorder(cut: 9)),
                                       child:  Center(child: Text(myBookDetailModal!.bookDetails[index].dropOtp[2], style: const TextStyle(fontSize: 18,fontFamily: FontFamily.europaWoff, color: Colors.white))),
                                     ),
                                     Container(
                                       height: 40,
                                       width: 40,
-                                      decoration: BoxDecoration(
-                                          color: onbordingBlue,
-                                          borderRadius: BorderRadius.circular(10)
-                                      ),
+                                      decoration: ShapeDecoration(color: SuperLook.raised, shape: CutBorder(cut: 9)),
                                       child:  Center(child: Text(myBookDetailModal!.bookDetails[index].dropOtp[3], style: const TextStyle(fontSize: 18,fontFamily: FontFamily.europaWoff, color: Colors.white))),
                                     ),
                                   ],
@@ -708,9 +648,7 @@ class _MyBookingDetailScreenState extends State<MyBookingDetailScreen> {
                       Container(
                         height: 200,
                         margin: const EdgeInsets.symmetric(vertical: 15),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: GoogleMap(
+                        child: ClipPath(clipper: const CutCardClipper(cut: 9), child: GoogleMap(
                             markers: {
                               Marker(
                                 markerId: const MarkerId('1'),
@@ -729,8 +667,7 @@ class _MyBookingDetailScreenState extends State<MyBookingDetailScreen> {
                                 mapController = controller;
                               });
                             },
-                          ),
-                        ),
+                          )),
                       ),
                       RichText(text: TextSpan(
                         children: [
@@ -863,9 +800,7 @@ class _MyBookingDetailScreenState extends State<MyBookingDetailScreen> {
     return Row(
       children: [
         const SizedBox(width: 8),
-        Image.asset(image, height: 20, width: 20,
-        // color: notifire.getwhiteblackcolor
-        ),
+        Image.asset(image, color: SuperLook.mark, height: 20, width: 20),
         const SizedBox(width: 4),
         Text(title ??'', style:  TextStyle(fontFamily: FontFamily.europaWoff,
         //  color: notifire.getwhiteblackcolor, 

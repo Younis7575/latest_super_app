@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class PostGallery {
   int id;
   int postId;
@@ -22,11 +23,11 @@ class PostGallery {
 
   factory PostGallery.fromJson(dynamic json) {
     PostGallery galleryPost = PostGallery(
-        id: json['id'],
-        fileName: json['filename'] ?? "",
-        filePath: json['filenameUrl'] ?? "",
-        postId: json['post_id'],
-        mediaType: json['media_type'],
+        id: Safe.integer(json['id']),
+        fileName: Safe.str(json['filename'] ?? ""),
+        filePath: Safe.str(json['filenameUrl'] ?? ""),
+        postId: Safe.integer(json['post_id']),
+        mediaType: Safe.integer(json['media_type']),
         height: json['height'] == null
             ? 0.0
             : double.parse(json['height'].toString()),

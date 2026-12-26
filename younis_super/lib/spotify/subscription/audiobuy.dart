@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:io';
 
 import 'package:audio_service/audio_service.dart';
@@ -328,9 +329,7 @@ class _AudioBuyState extends State<AudioBuy> {
                               clipBehavior: Clip.antiAliasWithSaveLayer,
                               elevation: 3,
                               color: subscriptionBG,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(8),
-                              ),
+                              shape: CutBorder(cut: 9),
                               child: Container(
                                 color: black1,
                                 width: MediaQuery.of(context).size.width,
@@ -396,10 +395,7 @@ class _AudioBuyState extends State<AudioBuy> {
                 margin: const EdgeInsets.all(10),
                 alignment: Alignment.center,
                 height: 100,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(15),
-                  color: black1,
-                ),
+                decoration: ShapeDecoration(color: black1, shape: CutBorder(cut: 16)),
                 child: Row(
                   children: [
                     Expanded(
@@ -590,9 +586,7 @@ class _AudioBuyState extends State<AudioBuy> {
                           margin: const EdgeInsets.all(10),
                           height: 60,
                           alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                              color: lightGreen,
-                              borderRadius: BorderRadius.circular(10)),
+                          decoration: ShapeDecoration(color: lightGreen, shape: CutBorder(cut: 9)),
                           child: MyText(
                             color: white,
                             text: "getmorecoin",

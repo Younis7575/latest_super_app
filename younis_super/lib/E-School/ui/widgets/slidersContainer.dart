@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:fuodz/E-School/data/models/sliderDetails.dart';
@@ -57,13 +58,10 @@ class _SlidersContainerState extends State<SlidersContainer> {
                       .map(
                         (slider) => Container(
                           width: MediaQuery.of(context).size.width * (0.85),
-                          decoration: BoxDecoration(
-                            image: DecorationImage(
+                          decoration: ShapeDecoration(image: DecorationImage(
                               image:
                                   CachedNetworkImageProvider(slider.imageUrl),
-                            ),
-                            borderRadius: BorderRadius.circular(25.0),
-                          ),
+                            ), shape: CutBorder(cut: 16)),
                         ),
                       )
                       .toList(),

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:fuodz/client/models/api_response.dart';
@@ -31,7 +32,7 @@ class OrderPhotoVerificationViewModel extends MyBaseViewModel {
       clearErrors();
       //
       order = Order.fromJson(apiResponse.body["order"]);
-      toastSuccessful(apiResponse.body["message"]);
+      toastSuccessful(Safe.str(apiResponse.body["message"]));
       viewContext.pop(order);
     } catch (error) {
       print("Error ==> $error");

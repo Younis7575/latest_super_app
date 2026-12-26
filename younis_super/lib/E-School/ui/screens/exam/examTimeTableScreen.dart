@@ -1,3 +1,5 @@
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/Controller/authCubit.dart';
 import 'package:fuodz/E-School/Controller/examTimeTableCubit.dart';
 import 'package:fuodz/E-School/data/models/exam.dart';
@@ -39,7 +41,7 @@ class ExamTimeTableScreen extends StatefulWidget {
       builder: (_) => ExamTimeTableScreen(
         childID: examDetails['childID'],
         examID: examDetails['examID'],
-        examName: examDetails['examName'],
+        examName: Safe.str(examDetails['examName']),
       ),
     );
   }
@@ -57,10 +59,7 @@ class _ExamTimeTableState extends State<ExamTimeTableScreen> {
         start: MediaQuery.of(context).size.width * (0.15),
         end: MediaQuery.of(context).size.width * (0.075),
       ),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.background,
-        borderRadius: BorderRadius.circular(15),
-      ),
+      decoration: ShapeDecoration(color: Theme.of(context).colorScheme.background, shape: CutBorder(cut: 16)),
       width: MediaQuery.of(context).size.width,
       height: 100,
       child: LayoutBuilder(
@@ -290,7 +289,7 @@ void fetchExamTimeTableList() {
                 child: Text(
                   UiUtils.getTranslatedLabel(context, examTimeTableKey),
                   style: TextStyle(
-                    color: Theme.of(context).scaffoldBackgroundColor,
+                    color: Colors.white,
                     fontSize: UiUtils.screenTitleFontSize,
                   ),
                 ),
@@ -307,7 +306,7 @@ void fetchExamTimeTableList() {
                     maxLines: 1,
                     style: TextStyle(
                       fontSize: UiUtils.screenSubTitleFontSize,
-                      color: Theme.of(context).scaffoldBackgroundColor,
+                      color: Colors.white,
                     ),
                   ),
                 ),
@@ -322,20 +321,13 @@ void fetchExamTimeTableList() {
                   ),
                   alignment: Alignment.center,
                   height: 50,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    boxShadow: [
+                  decoration: ShapeDecoration(color: Theme.of(context).scaffoldBackgroundColor, shadows: [
                       BoxShadow(
-                        color: Theme.of(context)
-                            .colorScheme
-                            .secondary
-                            .withOpacity(0.075),
+                        color: Colors.transparent,
                         offset: const Offset(2.5, 2.5),
                         blurRadius: 5,
                       )
-                    ],
-                    color: Theme.of(context).scaffoldBackgroundColor,
-                  ),
+                    ], shape: CutBorder(cut: 9)),
                   width: MediaQuery.of(context).size.width * (0.85),
                   child: Column(
                     children: [

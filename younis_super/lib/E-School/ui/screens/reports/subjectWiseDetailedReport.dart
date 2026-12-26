@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:get/get.dart';
 import 'package:fuodz/E-School/Controller/authCubit.dart';
 import 'package:fuodz/E-School/Controller/reportTabSelectionCubit.dart';
@@ -134,7 +135,7 @@ class SubjectWiseDetailedReportState extends State<SubjectWiseDetailedReport> {
                       ? widget.subject.subjectNameWithType
                       : widget.subject.name,
                   style: TextStyle(
-                    color: Theme.of(context).scaffoldBackgroundColor,
+                    color: Colors.white,
                     fontSize: UiUtils.screenTitleFontSize,
                   ),
                 ),
@@ -239,10 +240,7 @@ class SubjectWiseDetailedReportState extends State<SubjectWiseDetailedReport> {
             Container(
               width: 15,
               height: 15,
-              decoration: BoxDecoration(
-                color: indicatorColor,
-                borderRadius: BorderRadius.circular(10),
-              ),
+              decoration: ShapeDecoration(color: indicatorColor, shape: CutBorder(cut: 9)),
             ),
           10.sizedBoxWidth,
           RichText(
@@ -291,13 +289,7 @@ class SubjectWiseDetailedReportState extends State<SubjectWiseDetailedReport> {
         children: [
           setSectionTitle(titleTxt: titleTxt, totalVal: titleValue),
           Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                width: 2,
-                color: UiUtils.getColorScheme(context).background,
-              ),
-            ),
+            decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(width: 2, color: Colors.white), cut: 16)),
             child: Row(
               children: [
                 if (baseColor != null)
@@ -351,10 +343,7 @@ class SubjectWiseDetailedReportState extends State<SubjectWiseDetailedReport> {
 
   Widget pointsBackgroundContainer(Widget child) {
     return Container(
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.background,
-        borderRadius: BorderRadius.circular(10.0),
-      ),
+      decoration: ShapeDecoration(color: Theme.of(context).colorScheme.background, shape: CutBorder(cut: 9)),
       width: MediaQuery.of(context).size.width * (0.90),
       margin: const EdgeInsets.only(bottom: 25),
       padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 15.0),
@@ -508,7 +497,7 @@ class SubjectWiseDetailedReportState extends State<SubjectWiseDetailedReport> {
                     titleValue: int.parse(state.totalPoints.value),
                     progressValue: int.parse(state.totalObtainedPoints.value) /
                         int.parse(state.totalPoints.value),
-                    progressColor: UiUtils.getColorScheme(context).primary,
+                    progressColor: Colors.white,
                   ),
                   assignmentPointsDetails(state)
                 ],
@@ -523,7 +512,7 @@ class SubjectWiseDetailedReportState extends State<SubjectWiseDetailedReport> {
           }
           return Center(
             child: CustomCircularProgressIndicator(
-              indicatorColor: UiUtils.getColorScheme(context).primary,
+              indicatorColor: Colors.white,
             ),
           );
         });
@@ -561,7 +550,7 @@ class SubjectWiseDetailedReportState extends State<SubjectWiseDetailedReport> {
                   totalAssignmentAndPointsSection(
                     progressValue: int.parse(state.totalObtainedMarks.value) /
                         int.parse(state.totalMarks.value),
-                    progressColor: UiUtils.getColorScheme(context).primary,
+                    progressColor: Colors.white,
                     statsTitle1:
                         UiUtils.getTranslatedLabel(context, obtainedKey),
                     statsValue1: state.totalObtainedMarks.value,
@@ -585,7 +574,7 @@ class SubjectWiseDetailedReportState extends State<SubjectWiseDetailedReport> {
           }
           return Center(
             child: CustomCircularProgressIndicator(
-              indicatorColor: UiUtils.getColorScheme(context).primary,
+              indicatorColor: Colors.white,
             ),
           );
         });

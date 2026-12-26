@@ -1,10 +1,11 @@
 // To parse this JSON data, do
 // final langaugeModel = langaugeModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 LangaugeModel langaugeModelFromJson(String str) =>
-    LangaugeModel.fromJson(json.decode(str));
+    LangaugeModel.fromJson(Safe.map(json.decode(str)));
 
 String langaugeModelToJson(LangaugeModel data) => json.encode(data.toJson());
 
@@ -26,7 +27,7 @@ class LangaugeModel {
         status: json["status"],
         message: json["message"],
         result:
-            List<Result>.from(json["result"].map((x) => Result.fromJson(x))),
+            List<Result>.from(Safe.list(json["result"]).map((x) => Result.fromJson(Safe.map(x)))),
       );
 
   Map<String, dynamic> toJson() => {

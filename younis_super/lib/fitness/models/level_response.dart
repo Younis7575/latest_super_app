@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'pagination_model.dart';
 
 class LevelResponse {
@@ -13,7 +14,7 @@ class LevelResponse {
     if (json['data'] != null) {
       data = <LevelModel>[];
       json['data'].forEach((v) {
-        data!.add(new LevelModel.fromJson(v));
+        data!.add(new LevelModel.fromJson(Safe.map(v)));
       });
     }
   }

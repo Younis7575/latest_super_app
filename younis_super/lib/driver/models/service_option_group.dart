@@ -2,12 +2,13 @@
 //
 //     final serviceOptionGroup = serviceOptionGroupFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 import 'service_option.dart';
 
 ServiceOptionGroup serviceOptionGroupFromJson(String str) =>
-    ServiceOptionGroup.fromJson(json.decode(str));
+    ServiceOptionGroup.fromJson(Safe.map(json.decode(str)));
 
 String serviceOptionGroupToJson(ServiceOptionGroup data) =>
     json.encode(data.toJson());
@@ -33,17 +34,17 @@ class ServiceOptionGroup {
 
   factory ServiceOptionGroup.fromJson(Map<String, dynamic> json) =>
       ServiceOptionGroup(
-        id: json["id"],
-        name: json["name"],
-        vendorId: json["vendor_id"],
-        multiple: json["multiple"],
-        required: json["required"],
-        photo: json["photo"],
+        id: Safe.integer(json["id"]),
+        name: Safe.str(json["name"]),
+        vendorId: Safe.integer(json["vendor_id"]),
+        multiple: Safe.integer(json["multiple"]),
+        required: Safe.integer(json["required"]),
+        photo: Safe.str(json["photo"]),
         options: json["options"] == null
             ? []
             : List<ServiceOption>.from(
                 json["options"].map(
-                  (x) => ServiceOption.fromJson(x),
+                  (x) => ServiceOption.fromJson(Safe.map(x)),
                 ),
               ),
       );

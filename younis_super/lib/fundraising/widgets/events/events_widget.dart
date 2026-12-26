@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
@@ -108,7 +109,7 @@ class EventsWidget extends StatelessWidget {
                   right: Dimensions.defaultPaddingSize * 0.2,
                 ),
                 decoration: BoxDecoration(
-                  color: CustomColor.primaryColor,
+                  color: SuperLook.raised,
                   borderRadius:
                       BorderRadius.zero,
                 ),

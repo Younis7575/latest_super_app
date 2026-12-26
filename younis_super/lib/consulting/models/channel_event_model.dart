@@ -1,7 +1,8 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 ChannelEventModel channelEventDataModelFromJson(String str) =>
-    ChannelEventModel.fromJson(json.decode(str));
+    ChannelEventModel.fromJson(Safe.map(json.decode(str)));
 String channelEventDataModelToJson(ChannelEventModel data) =>
     json.encode(data.toJson());
 
@@ -60,7 +61,7 @@ class ChannelEventModel {
 }
 
 ChannelEventDataModel dataFromJson(String str) =>
-    ChannelEventDataModel.fromJson(json.decode(str));
+    ChannelEventDataModel.fromJson(Safe.map(json.decode(str)));
 String dataToJson(ChannelEventDataModel data) => json.encode(data.toJson());
 
 class ChannelEventDataModel {

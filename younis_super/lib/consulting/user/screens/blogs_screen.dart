@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/consulting/user/screens/blog_detail_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/streaming/common/common_ui.dart';
@@ -84,10 +85,7 @@ class BlogsScreenState extends State<BlogsScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Center(
-                                    child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(10),
-                                      // ignore: unrelated_type_equality_checks
-                                      child: allBlogsPostsController
+                                    child: ClipPath(clipper: const CutCardClipper(cut: 9), child: allBlogsPostsController
                                                   .blogsPostsListForPagination[
                                                       index]
                                                   .image
@@ -105,8 +103,7 @@ class BlogsScreenState extends State<BlogsScreen> {
                                               image: const AssetImage(
                                                   'assets/images/events-image-2.png'),
                                               height: 110.h,
-                                            ),
-                                    ),
+                                            )),
                                   ),
                                   const SizedBox(height: 8),
                                   Text(

@@ -1,10 +1,11 @@
 // To parse this JSON data, do
 // final episodeBySeasonModel = episodeBySeasonModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 EpisodeBySeasonModel epiBySeasonModelFromJson(String str) =>
-    EpisodeBySeasonModel.fromJson(json.decode(str));
+    EpisodeBySeasonModel.fromJson(Safe.map(json.decode(str)));
 
 String epiBySeasonModelToJson(EpisodeBySeasonModel data) =>
     json.encode(data.toJson());
@@ -28,7 +29,7 @@ class EpisodeBySeasonModel {
         status: json["status"],
         message: json["message"],
         result:
-            List<Result>.from(json["result"].map((x) => Result.fromJson(x))),
+            List<Result>.from(Safe.list(json["result"]).map((x) => Result.fromJson(Safe.map(x)))),
       );
 
   Map<String, dynamic> toJson() => {

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class HolidayModel {
   String? success;
   String? msg;
@@ -11,7 +12,7 @@ class HolidayModel {
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
-        data!.add(new Data.fromJson(v));
+        data!.add(new Data.fromJson(Safe.map(v)));
       });
     }
   }

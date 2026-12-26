@@ -1,10 +1,11 @@
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 import 'package:fuodz/client/models/option.dart';
 
 OptionGroup optionGroupFromJson(String str) =>
-    OptionGroup.fromJson(json.decode(str));
+    OptionGroup.fromJson(Safe.map(json.decode(str)));
 
 String optionGroupToJson(OptionGroup data) => json.encode(data.toJson());
 
@@ -30,8 +31,8 @@ class OptionGroup {
   List<Option> options;
 
   factory OptionGroup.fromJson(Map<String, dynamic> json) => OptionGroup(
-        id: json["id"] == null ? null : json["id"],
-        name: json["name"] == null ? null : json["name"],
+        id: Safe.integer(json["id"] == null ? null : json["id"]),
+        name: Safe.str(json["name"] == null ? null : json["name"]),
         multiple: json["multiple"] == null
             ? 0
             : int.parse(json["multiple"].toString()),
@@ -41,10 +42,10 @@ class OptionGroup {
         isActive: json["is_active"] == null
             ? 0
             : int.parse(json["is_active"].toString()),
-        photo: json["photo"] == null ? null : json["photo"],
+        photo: Safe.str(json["photo"] == null ? null : json["photo"]),
         options: json["options"] == null
             ? []
-            : List<Option>.from(json["options"].map((x) => Option.fromJson(x))),
+            : List<Option>.from(json["options"].map((x) => Option.fromJson(Safe.map(x)))),
         maxOptions: json["max_options"] ?? null,
       );
 

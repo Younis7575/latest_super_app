@@ -1,9 +1,10 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 import 'all_lawyers_model.dart';
 
 GetAllLawFirmsModel getAllLawFirmsModelFromJson(String str) =>
-    GetAllLawFirmsModel.fromJson(json.decode(str));
+    GetAllLawFirmsModel.fromJson(Safe.map(json.decode(str)));
 String getAllLawFirmsModelToJson(GetAllLawFirmsModel data) =>
     json.encode(data.toJson());
 
@@ -62,7 +63,7 @@ class GetAllLawFirmsModel {
 }
 
 GetAllLawFirmsDataModel dataFromJson(String str) =>
-    GetAllLawFirmsDataModel.fromJson(json.decode(str));
+    GetAllLawFirmsDataModel.fromJson(Safe.map(json.decode(str)));
 String dataToJson(GetAllLawFirmsDataModel data) => json.encode(data.toJson());
 
 class GetAllLawFirmsDataModel {
@@ -80,7 +81,7 @@ class GetAllLawFirmsDataModel {
     if (json['data'] != null) {
       _data = [];
       json['data'].forEach((v) {
-        _data?.add(LawFirmModel.fromJson(v));
+        _data?.add(LawFirmModel.fromJson(Safe.map(v)));
       });
     }
     _links = json['links'] != null ? Links.fromJson(json['links']) : null;
@@ -118,7 +119,7 @@ class GetAllLawFirmsDataModel {
   }
 }
 
-Meta metaFromJson(String str) => Meta.fromJson(json.decode(str));
+Meta metaFromJson(String str) => Meta.fromJson(Safe.map(json.decode(str)));
 String metaToJson(Meta data) => json.encode(data.toJson());
 
 class Meta {
@@ -149,7 +150,7 @@ class Meta {
     if (json['links'] != null) {
       _links = [];
       json['links'].forEach((v) {
-        _links?.add(Links.fromJson(v));
+        _links?.add(Links.fromJson(Safe.map(v)));
       });
     }
     _path = json['path'];
@@ -210,7 +211,7 @@ class Meta {
   }
 }
 
-Links linksFromJson(String str) => Links.fromJson(json.decode(str));
+Links linksFromJson(String str) => Links.fromJson(Safe.map(json.decode(str)));
 String linksToJson(Links data) => json.encode(data.toJson());
 
 class Links {
@@ -256,7 +257,7 @@ class Links {
 }
 
 LawFirmModel lawFirmModelFromJson(String str) =>
-    LawFirmModel.fromJson(json.decode(str));
+    LawFirmModel.fromJson(Safe.map(json.decode(str)));
 String lawFirmModelToJson(LawFirmModel data) => json.encode(data.toJson());
 
 class LawFirmModel {
@@ -364,13 +365,13 @@ class LawFirmModel {
     if (json['law_firm_lawyers'] != null) {
       _lawFirmLawyers = [];
       json['law_firm_lawyers'].forEach((v) {
-        _lawFirmLawyers?.add(LawyerModel.fromJson(v));
+        _lawFirmLawyers?.add(LawyerModel.fromJson(Safe.map(v)));
       });
     }
     if (json['law_firm_categories'] != null) {
       _lawFirmCategories = [];
       json['law_firm_categories'].forEach((v) {
-        _lawFirmCategories?.add(LawFirmCategories.fromJson(v));
+        _lawFirmCategories?.add(LawFirmCategories.fromJson(Safe.map(v)));
       });
     }
     _createdAt = json['created_at'];
@@ -552,7 +553,7 @@ class LawFirmModel {
 }
 
 LawFirmCategories lawFirmCategoriesFromJson(String str) =>
-    LawFirmCategories.fromJson(json.decode(str));
+    LawFirmCategories.fromJson(Safe.map(json.decode(str)));
 String lawFirmCategoriesToJson(LawFirmCategories data) =>
     json.encode(data.toJson());
 

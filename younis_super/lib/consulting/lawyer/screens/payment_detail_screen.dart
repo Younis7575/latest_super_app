@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fuodz/betting/app/components/extension.dart';
@@ -41,10 +42,7 @@ class PaymentDetailScreenState extends State<PaymentDetailScreen> {
             Container(
               width: double.infinity,
               padding: const EdgeInsets.fromLTRB(16, 32, 16, 32),
-              decoration: BoxDecoration(
-                gradient: AppColors.gradientOne,
-                borderRadius: BorderRadius.circular(10),
-              ),
+              decoration: ShapeDecoration(gradient: AppColors.gradientOne, shape: CutBorder(cut: 9)),
               child: Column(
                 children: [
                   const Text(
@@ -63,9 +61,7 @@ class PaymentDetailScreenState extends State<PaymentDetailScreen> {
             Container(
               width: double.infinity,
               padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
-              decoration: BoxDecoration(
-                  color: AppColors.offWhite,
-                  borderRadius: BorderRadius.circular(10)),
+              decoration: ShapeDecoration(color: AppColors.offWhite, shape: CutBorder(cut: 9)),
               child: Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

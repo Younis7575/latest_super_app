@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/E-School/ui/screens/reports/models/assignmentList.dart';
 import 'package:fuodz/E-School/ui/screens/reports/models/examList.dart';
 
@@ -32,7 +33,7 @@ class ReportRepository {
         throw ApiException(ErrorMessageKeysAndCode.noOnlineExamReportFoundCode);
       }
       return {
-        "examList": ExamList.fromJson(Map.from(resultData['exam_list'])),
+        "examList": ExamList.fromJson(Map.from(Safe.map(resultData['exam_list']))),
         "attempted": resultData['attempted'],
         "missedExams": resultData['missed_exams'],
         "totalExams": resultData['total_exams'],
@@ -66,7 +67,7 @@ class ReportRepository {
       final resultData = result['data'];
       return {
         "assignmentList": AssignmentList.fromJson(
-          resultData['submitted_assignment_with_points_data'],
+          Safe.map(resultData['submitted_assignment_with_points_data']),
         ),
         "assignments": resultData['assignments'],
         "submittedAssignments": resultData['submitted_assignments'],

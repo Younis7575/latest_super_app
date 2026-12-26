@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/social/apiHandler/api_wrapper.dart';
 
 import '../../model/api_meta_data.dart';
@@ -16,7 +17,7 @@ class PodcastApi {
         var items = podcastBanners['items'];
         if (url == NetworkConstantsUtil.podcastBanners) {
           resultCallback(List<PodcastBannerModel>.from(
-              items.map((x) => PodcastBannerModel.fromJson(x))));
+              Safe.list(items).map((x) => PodcastBannerModel.fromJson(x))));
         }
       }
     });
@@ -31,7 +32,7 @@ class PodcastApi {
       var items = result!.data['category'];
 
       resultCallback(List<PodcastCategoryModel>.from(
-          items.map((x) => PodcastCategoryModel.fromJson(x))));
+          Safe.list(items).map((x) => PodcastCategoryModel.fromJson(x))));
     });
   }
 
@@ -55,8 +56,8 @@ class PodcastApi {
         var podcasts = result!.data['podcast'];
         var items = podcasts['items'];
         resultCallback(
-            List<HostModel>.from(items.map((x) => HostModel.fromJson(x))),
-            APIMetaData.fromJson(result.data['podcast']['_meta']));
+            List<HostModel>.from(Safe.list(items).map((x) => HostModel.fromJson(x))),
+            APIMetaData.fromJson(Safe.map(result.data['podcast']['_meta'])));
       }
     });
   }
@@ -82,8 +83,8 @@ class PodcastApi {
         var podcasts = result!.data['podcast_show'];
         var items = podcasts['items'];
         resultCallback(
-            List<PodcastModel>.from(items.map((x) => PodcastModel.fromJson(x))),
-            APIMetaData.fromJson(result.data['podcast_show']['_meta']));
+            List<PodcastModel>.from(Safe.list(items).map((x) => PodcastModel.fromJson(x))),
+            APIMetaData.fromJson(Safe.map(result.data['podcast_show']['_meta'])));
       }
     });
   }
@@ -110,8 +111,8 @@ class PodcastApi {
         var items = showEpisodes['items'];
         resultCallback(
             List<PodcastEpisodeModel>.from(
-                items.map((x) => PodcastEpisodeModel.fromJson(x))),
-            APIMetaData.fromJson(result.data['podcastShowEpisode']['_meta']));
+                Safe.list(items).map((x) => PodcastEpisodeModel.fromJson(x))),
+            APIMetaData.fromJson(Safe.map(result.data['podcastShowEpisode']['_meta'])));
       }
     });
   }

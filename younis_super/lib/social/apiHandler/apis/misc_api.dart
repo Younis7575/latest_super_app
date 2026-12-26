@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/social/apiHandler/api_wrapper.dart';
 import 'package:fuodz/social/helper/imports/common_import.dart';
 import 'package:fuodz/social/helper/imports/models.dart';
@@ -16,7 +17,7 @@ class MiscApi {
       if (result?.success == true) {
         var items = result!.data['profileCategoryType'];
         resultCallback(List<CategoryModel>.from(
-            items.map((x) => CategoryModel.fromJson(x))));
+            Safe.list(items).map((x) => CategoryModel.fromJson(x))));
       }
     });
   }
@@ -28,7 +29,7 @@ class MiscApi {
       if (result?.success == true) {
         var items = result!.data['poll']['items'];
         resultCallback(
-            List<PollsModel>.from(items.map((x) => PollsModel.fromJson(x))));
+            List<PollsModel>.from(Safe.list(items).map((x) => PollsModel.fromJson(x))));
       }
     });
   }
@@ -66,8 +67,8 @@ class MiscApi {
         var items = result!.data['notification']['items'];
         resultCallback(
             List<NotificationModel>.from(
-                items.map((x) => NotificationModel.fromJson(x))),
-            APIMetaData.fromJson(result.data['notification']['_meta']));
+                Safe.list(items).map((x) => NotificationModel.fromJson(x))),
+            APIMetaData.fromJson(Safe.map(result.data['notification']['_meta'])));
       }
     });
   }
@@ -120,9 +121,9 @@ class MiscApi {
 
     ApiWrapper().getApi(url: url).then((result) {
       if (result?.success == true) {
-        List items = result!.data['supportRequest']['items'] as List;
+        List items = Safe.list(result!.data['supportRequest']['items']);
         resultCallback(items.map((e) => SupportRequest.fromJson(e)).toList(),
-            APIMetaData.fromJson(result.data['supportRequest']['_meta']));
+            APIMetaData.fromJson(Safe.map(result.data['supportRequest']['_meta'])));
       }
     });
   }
@@ -146,8 +147,8 @@ class MiscApi {
       if (result?.success == true) {
         var items = result!.data['results']['items'];
         resultCallback(
-            List<Hashtag>.from(items.map((x) => Hashtag.fromJson(x))),
-            APIMetaData.fromJson(result.data['results']['_meta']));
+            List<Hashtag>.from(Safe.list(items).map((x) => Hashtag.fromJson(x))),
+            APIMetaData.fromJson(Safe.map(result.data['results']['_meta'])));
       }
     });
   }
@@ -160,7 +161,7 @@ class MiscApi {
         var items = result!.data['faq']['items'];
 
         resultCallback(
-            List<FAQModel>.from(items.map((x) => FAQModel.fromJson(x))));
+            List<FAQModel>.from(Safe.list(items).map((x) => FAQModel.fromJson(x))));
       }
     });
   }
@@ -180,9 +181,9 @@ class MiscApi {
         .then((result) {
       Get.back();
       if (result?.success == true) {
-        var items = result!.data['files'] as List<dynamic>;
+        var items = Safe.list(result!.data['files']);
 
-        resultCallback(items.first['file'], items.first['fileUrl']);
+        resultCallback(Safe.str(items.first['file']), Safe.str(items.first['fileUrl']));
       }
     });
   }
@@ -198,8 +199,8 @@ class MiscApi {
         var items = result!.data['followingRequest']['items'];
         resultCallback(
             List<FollowRequestModel>.from(
-                items.map((x) => FollowRequestModel.fromJson(x))),
-            APIMetaData.fromJson(result.data['followingRequest']['_meta']));
+                Safe.list(items).map((x) => FollowRequestModel.fromJson(x))),
+            APIMetaData.fromJson(Safe.map(result.data['followingRequest']['_meta'])));
       }
     });
   }

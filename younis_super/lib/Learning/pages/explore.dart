@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:ui';
 import 'package:fuodz/client/models/address.dart';
 import 'package:fuodz/client/models/coordinates.dart';
@@ -43,20 +44,15 @@ class ExplorePage extends StatelessWidget {
                     margin: const EdgeInsets.symmetric(
                         horizontal: 24, vertical: 12),
                     height: ConstantDimensions.heightExtraLarge * 4,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(16),
-                      boxShadow: [
+                    decoration: ShapeDecoration(shadows: [
                         BoxShadow(
                           color: Colors.black.withOpacity(0.2),
                           spreadRadius: 2,
                           blurRadius: 5,
                           offset: const Offset(0, 3),
                         ),
-                      ],
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(16),
-                      child: Stack(
+                      ], shape: CutBorder(cut: 16)),
+                    child: ClipPath(clipper: const CutCardClipper(cut: 16), child: Stack(
                         fit: StackFit.expand,
                         alignment: Alignment.center,
                         children: [
@@ -111,8 +107,7 @@ class ExplorePage extends StatelessWidget {
                             ),
                           ),
                         ],
-                      ),
-                    ),
+                      )),
                   ),
                 );
               },
@@ -129,11 +124,7 @@ class ExplorePage extends StatelessWidget {
             child: Container(
               margin: const EdgeInsets.all(5.0),
               padding: const EdgeInsets.all(8.0),
-              decoration: BoxDecoration(
-                border: Border.all(color: Colors.black, width: 1.0),
-                borderRadius: BorderRadius.circular(8.0),
-                color: Colors.greenAccent,
-              ),
+              decoration: ShapeDecoration(color: Colors.greenAccent, shape: CutBorder(side: BorderSide(color: Colors.black, width: 1.0), cut: 9)),
               child: Row(
                 children: [
                   SizedBox(

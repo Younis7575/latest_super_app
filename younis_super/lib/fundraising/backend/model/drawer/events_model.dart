@@ -2,6 +2,7 @@
 //
 //     final eventsModel = eventsModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 EventsModel eventsModelFromJson(String str, id) =>
@@ -19,7 +20,7 @@ class EventsModel {
   Data data;
 
   factory EventsModel.fromJson(json, id) => EventsModel(
-        message: Message.fromJson(json),
+        message: Message.fromJson(Safe.map(json)),
         data: Data.fromJson(json["data"], id),
       );
 
@@ -44,7 +45,7 @@ class Data {
         events: Events.fromJson(json["events"], id),
         recentEvents: Events.fromJson(json["recent_events"], id),
         categories: List<Category>.from(
-            json["categories"].map((x) => Category.fromJson(x))),
+            Safe.list(json["categories"]).map((x) => Category.fromJson(Safe.map(x)))),
       );
 
   toJson() => {
@@ -74,13 +75,13 @@ class Category {
   DateTime updatedAt;
 
   factory Category.fromJson(json) => Category(
-        id: json["id"],
-        name: json["name"],
-        slug: json["slug"],
+        id: Safe.integer(json["id"]),
+        name: Safe.str(json["name"]),
+        slug: Safe.str(json["slug"]),
         type: json["type"],
         status: json["status"],
-        createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
+        createdAt: Safe.date(Safe.str(json["created_at"])),
+        updatedAt: Safe.date(Safe.str(json["updated_at"])),
       );
 
   toJson() => {
@@ -106,12 +107,12 @@ class Events {
   List<Event> events;
 
   factory Events.fromJson(json, id) => Events(
-        defaultImage: json["default_image"],
-        imagePath: json["image_path"],
+        defaultImage: Safe.str(json["default_image"]),
+        imagePath: Safe.str(json["image_path"]),
         events: id == '' || id == '0'
-            ? List<Event>.from(json["events"].map((x) => Event.fromJson(x)))
-            : List<Event>.from(json["events"].map((x) => Event.fromJson(x)))
-                .where((element) => element.categoryId == int.parse(id))
+            ? List<Event>.from(Safe.list(json["events"]).map((x) => Event.fromJson(Safe.map(x))))
+            : List<Event>.from(Safe.list(json["events"]).map((x) => Event.fromJson(Safe.map(x))))
+                .where((element) => element.categoryId == Safe.integer(Safe.str(id)))
                 .toList(),
       );
 
@@ -148,19 +149,19 @@ class Event {
   DateTime updatedAt;
 
   factory Event.fromJson(json) => Event(
-        id: json["id"],
-        // categoryId: int.parse(json["category_id"]),
-        categoryId: json["category_id"] is int
+        id: Safe.integer(json["id"]),
+        // categoryId: Safe.integer(json["category_id"]),
+        categoryId: Safe.integer(json["category_id"] is int
             ? json["category_id"]
-            : int.parse(json["category_id"]),
-        slug: json["slug"],
-        title: json["title"],
-        details: json["details"],
+            : Safe.integer(json["category_id"])),
+        slug: Safe.str(json["slug"]),
+        title: Safe.str(json["title"]),
+        details: Safe.str(json["details"]),
         tags: [],
-        image: json["image"],
+        image: Safe.str(json["image"]),
         status: json["status"],
-        createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
+        createdAt: Safe.date(Safe.str(json["created_at"])),
+        updatedAt: Safe.date(Safe.str(json["updated_at"])),
       );
 
   toJson() => {
@@ -185,7 +186,7 @@ class Message {
   List<String> success;
 
   factory Message.fromJson(json) => Message(
-        success: List<String>.from(json["success"].map((x) => x)),
+        success: List<String>.from(Safe.list(json["success"]).map((x) => x)),
       );
 
   toJson() => {

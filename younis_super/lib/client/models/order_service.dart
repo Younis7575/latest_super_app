@@ -1,10 +1,11 @@
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 import 'package:fuodz/client/models/service.dart';
 
 OrderService OrderServiceFromJson(String str) =>
-    OrderService.fromJson(json.decode(str));
+    OrderService.fromJson(Safe.map(json.decode(str)));
 
 String OrderServiceToJson(OrderService data) => json.encode(data.toJson());
 

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/streaming/model/content/fetch_home_page.dart';
 
 class FetchCategory {
@@ -17,7 +18,7 @@ class FetchCategory {
     if (json['data'] != null) {
       _data = [];
       json['data'].forEach((v) {
-        _data?.add(Category.fromJson(v));
+        _data?.add(Category.fromJson(Safe.map(v)));
       });
     }
   }

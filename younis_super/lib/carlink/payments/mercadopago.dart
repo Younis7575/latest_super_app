@@ -90,7 +90,7 @@ class _merpagoState extends State<merpago> {
                           textAlign: TextAlign.center,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                              color: Colors.black,
+                              color: Colors.white,
                               fontSize: 15,
                               fontWeight: FontWeight.w500,
                               letterSpacing: 0.5),

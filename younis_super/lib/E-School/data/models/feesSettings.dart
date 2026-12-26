@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class FeesSettings {
   FeesSettings({
     required this.razorpayStatus,
@@ -24,14 +25,14 @@ class FeesSettings {
   late final String currencySymbol;
 
   FeesSettings.fromJson(Map<String, dynamic> json) {
-    currencyCode = json['currency_code'] ?? "";
-    currencySymbol = json['currency_symbol'] ?? "";
-    razorpayStatus = json['razorpay_status'] ?? "0";
-    stripeStatus = json['stripe_status'] ?? "0";
-    razorpaySecretKey = json['razorpay_secret_key'] ?? "";
+    currencyCode = Safe.str(json['currency_code'] ?? "");
+    currencySymbol = Safe.str(json['currency_symbol'] ?? "");
+    razorpayStatus = Safe.str(json['razorpay_status'] ?? "0");
+    stripeStatus = Safe.str(json['stripe_status'] ?? "0");
+    razorpaySecretKey = Safe.str(json['razorpay_secret_key'] ?? "");
     razorpayApiKey = json['razorpay_api_key'] ?? "";
-    stripePublishableKey = json['stripe_publishable_key'] ?? "";
-    stripeWebhookSecret = json['stripe_webhook_secret'] ?? "";
-    stripeSecretKey = json['stripe_secret_key'] ?? "";
+    stripePublishableKey = Safe.str(json['stripe_publishable_key'] ?? "");
+    stripeWebhookSecret = Safe.str(json['stripe_webhook_secret'] ?? "");
+    stripeSecretKey = Safe.str(json['stripe_secret_key'] ?? "");
   }
 }

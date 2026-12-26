@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:async';
 import 'dart:math';
 
@@ -117,9 +118,7 @@ class _Game2048State extends State<Game2048> {
                   AnimatedContainer(
                     duration: const Duration(milliseconds: 120),
                     alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                        color: v == 0 ? Colors.white10 : Color.lerp(widget.h.color, widget.h.accent, (log(v) / log(2048)).clamp(0, 1)),
-                        borderRadius: BorderRadius.circular(12)),
+                    decoration: ShapeDecoration(color: v == 0 ? Colors.white10 : Color.lerp(widget.h.color, widget.h.accent, (log(v) / log(2048)).clamp(0, 1)), shape: CutBorder(cut: 16)),
                     child: Text(v == 0 ? '' : '$v', style: TextStyle(fontSize: v > 512 ? 22 : 28, fontWeight: FontWeight.w900, color: v >= 256 ? Colors.black : Colors.white)),
                   ),
               ],
@@ -436,7 +435,7 @@ class _TapGameState extends State<TapGame> {
         AspectRatio(
           aspectRatio: 1,
           child: DecoratedBox(
-            decoration: BoxDecoration(color: Colors.white10, borderRadius: BorderRadius.circular(20)),
+            decoration: ShapeDecoration(color: Colors.white10, shape: CutBorder(cut: 16)),
             child: Align(
               alignment: Alignment(x * 1.8 - .9, y * 1.8 - .9),
               child: Semantics(

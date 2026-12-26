@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -52,10 +53,7 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
             children: [
               Container(
                 padding: EdgeInsets.fromLTRB(16.0, 16.h, 16.0, 16.0),
-                decoration: BoxDecoration(
-                  gradient: AppColors.gradientOne,
-                  borderRadius: BorderRadius.circular(10),
-                ),
+                decoration: ShapeDecoration(gradient: AppColors.gradientOne, shape: CutBorder(cut: 9)),
                 child: Row(
                   children: [
                     generalController.selectedAppointmentHistoryForView
@@ -102,7 +100,7 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                                               .selectedAppointmentHistoryForView
                                               .appointmentStatusCode! ==
                                           1
-                                      ? AppColors.primaryColor
+                                      ? AppColors.fill
                                       : generalController
                                                   .selectedAppointmentHistoryForView
                                                   .appointmentStatusCode! ==
@@ -114,7 +112,7 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                                                   2
                                               ? AppColors.orange
                                                   .withOpacity(0.5)
-                                              : AppColors.primaryColor,
+                                              : AppColors.fill,
                                   borderRadius: BorderRadius.circular(0)),
                               child: Text(
                                 // "Pending",
@@ -136,10 +134,7 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                 padding: EdgeInsets.fromLTRB(14.0, 17.h, 14.0, 17.0),
                 margin: EdgeInsets.only(bottom: 18.0),
                 width: double.infinity,
-                decoration: BoxDecoration(
-                  color: AppColors.offWhite,
-                  borderRadius: BorderRadius.circular(10),
-                ),
+                decoration: ShapeDecoration(color: AppColors.offWhite, shape: CutBorder(cut: 9)),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -183,10 +178,7 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                 padding: EdgeInsets.fromLTRB(14.0, 17.h, 14.0, 17.0),
                 margin: EdgeInsets.only(bottom: 18.0),
                 width: double.infinity,
-                decoration: BoxDecoration(
-                  color: AppColors.offWhite,
-                  borderRadius: BorderRadius.circular(10),
-                ),
+                decoration: ShapeDecoration(color: AppColors.offWhite, shape: CutBorder(cut: 9)),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/client/models/address.dart';
 import 'package:fuodz/client/models/coordinates.dart';
 import 'package:fuodz/client/models/address.dart';
@@ -23,9 +24,9 @@ Widget textfield1({required String title,Color? textColor, required String enter
             contentPadding: const EdgeInsets.all(8),
             filled: true,
             fillColor: fillcolor,
-            enabledBorder: OutlineInputBorder(borderSide: BorderSide.none,borderRadius: BorderRadius.circular(10)),
-            disabledBorder: OutlineInputBorder(borderSide:BorderSide.none,borderRadius: BorderRadius.circular(10)),
-            focusedBorder: OutlineInputBorder(borderSide: BorderSide.none,borderRadius: BorderRadius.circular(10)),
+            enabledBorder: CutInputBorder(),
+            disabledBorder: CutInputBorder(),
+            focusedBorder: CutInputBorder(),
             hintText: enterName,
             hintStyle: TextStyle(color: greyScale,fontSize: 13),
           ),
@@ -54,11 +55,11 @@ Widget textarea({required String title, Color? textColor,Color? colors, required
         },
         maxLines: 6,
         decoration: InputDecoration(
-          enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: color),borderRadius: BorderRadius.circular(10)),
-          disabledBorder: OutlineInputBorder(borderSide:BorderSide(color: color),borderRadius: BorderRadius.circular(10)),
-          focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: onbordingBlue),borderRadius: BorderRadius.circular(10)),
-          errorBorder: OutlineInputBorder(borderSide: BorderSide(color: onbordingBlue),borderRadius: BorderRadius.circular(10)),
-          focusedErrorBorder: OutlineInputBorder(borderSide: BorderSide(color: onbordingBlue),borderRadius: BorderRadius.circular(10)),
+          enabledBorder: CutInputBorder(borderSide: BorderSide(color: color)),
+          disabledBorder: CutInputBorder(borderSide: BorderSide(color: color)),
+          focusedBorder: CutInputBorder(borderSide: BorderSide(color: onbordingBlue)),
+          errorBorder: CutInputBorder(borderSide: BorderSide(color: onbordingBlue)),
+          focusedErrorBorder: CutInputBorder(borderSide: BorderSide(color: onbordingBlue)),
           hintText: enterName,
           hintStyle: TextStyle(color: greyScale,fontSize: 13),
         ),

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/client/models/user.dart';
 import 'package:fuodz/client/models/vehicle.dart';
 
@@ -39,20 +40,20 @@ class Driver extends User {
   //create fatory method to convert json to object
   factory Driver.fromJson(Map<String, dynamic> json) {
     return Driver(
-      id: json['id'],
+      id: Safe.integer(json['id']),
       code: json['code'] ?? "",
-      name: json['name'],
-      email: json['email'] ?? "",
-      phone: json['phone'] ?? "",
-      countryCode: json['country_code'] ?? "",
-      photo: json['photo'] ?? "",
-      role: json['role_name'] ?? "driver",
+      name: Safe.str(json['name']),
+      email: Safe.str(json['email'] ?? ""),
+      phone: Safe.str(json['phone'] ?? ""),
+      countryCode: Safe.str(json['country_code'] ?? ""),
+      photo: Safe.str(json['photo'] ?? ""),
+      role: Safe.str(json['role_name'] ?? "driver"),
       rating: double.tryParse(json['rating'].toString()) ?? 3,
       vehicle:
           json['vehicle'] != null ? Vehicle.fromJson(json['vehicle']) : null,
       //
       rawPhone: json['raw_phone'],
-      walletAddress: json['wallet_address'] ?? "", inOnline: false,
+      walletAddress: Safe.str(json['wallet_address'] ?? ""), inOnline: false,
     );
   }
 }

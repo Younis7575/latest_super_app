@@ -1,6 +1,9 @@
 
 // ignore_for_file: prefer_const_constructors, sort_child_properties_last, prefer_interpolation_to_compose_strings, avoid_print, unnecessary_new, file_names, depend_on_referenced_packages, prefer_typing_uninitialized_variables, no_leading_underscores_for_local_identifiers, non_constant_identifier_names
 
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/carlink/utils/light_scaffold.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -58,7 +61,7 @@ class _ReferFriendScreenState extends State<ReferFriendScreen> {
       userData = jsonDecode(_prefs.getString('UserLogin')!);
       currencies = jsonDecode(_prefs.getString('bannerData')!);
 
-      ReferandEarn(userData['id']);
+      ReferandEarn(Safe.str(userData['id']));
     });
   }
 
@@ -110,7 +113,7 @@ class _ReferFriendScreenState extends State<ReferFriendScreen> {
     return LightScaffold(
       // backgroundColor: notifier.getbgcolor,
       appBar: AppBar(
-        backgroundColor: onbordingBlue,
+        backgroundColor: SuperLook.bar,
         elevation: 0,
         iconTheme: IconThemeData(color: Colors.white),
         centerTitle: true,
@@ -237,10 +240,7 @@ class _ReferFriendScreenState extends State<ReferFriendScreen> {
                   SizedBox(width: 30),
                 ],
               ),
-              decoration: BoxDecoration(
-                color: Color(0xFFe1e9f5),
-                borderRadius: BorderRadius.circular(15),
-              ),
+              decoration: ShapeDecoration(color: Color(0xFFe1e9f5), shape: CutBorder(cut: 16)),
             ),
             SizedBox(height: 15,),
             Padding(
@@ -248,13 +248,9 @@ class _ReferFriendScreenState extends State<ReferFriendScreen> {
               child: SizedBox(
                 height: 50,
                 width: MediaQuery.of(context).size.width,
-                child: ElevatedButton(
-                  onPressed: () async {
+                child: ElevatedButton(onPressed: () async {
                     await share();
-                  },
-                  style: ButtonStyle(backgroundColor: MaterialStatePropertyAll(onbordingBlue),shape: MaterialStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)))),
-                  child:  Text('Refer a Friend'.tr,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16,color: Colors.white)),
-                ),
+                  }, style: ButtonStyle(backgroundColor: MaterialStatePropertyAll(SuperLook.raised),shape: MaterialStatePropertyAll(CutBorder(cut: 16))), child:  Text('Refer a Friend'.tr,style: TextStyle(fontWeight: FontWeight.bold,fontSize: 16,color: Colors.white))),
               ),
             ),
           ],

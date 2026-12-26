@@ -123,6 +123,7 @@
 //   }
 // }
 
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/constants/api.dart';
 import 'package:fuodz/constants/ui_data/ui_color.dart';
@@ -207,17 +208,14 @@ class _HotOrNotDashboardState extends State<HotOrNotDashboard> {
                         SizedBox(height: 10),
                         // Image
                         if (post.image != null && post.image!.isNotEmpty)
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(8),
-                            child: Image.network(
-                              // post.image!,
+                          ClipPath(clipper: const CutCardClipper(cut: 9), child: Image.network(
+                              
                                '${Api.webURL}/assets/uploads/social_posts/' +
                                   '${post.image}',
                               width: double.infinity,
                               height: 150,
                               fit: BoxFit.cover,
-                            ),
-                          ),
+                            )),
                         SizedBox(height: 10),
                         // Like/Dislike Buttons
                         Row(

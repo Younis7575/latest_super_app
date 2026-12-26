@@ -87,3 +87,68 @@ class CutCardClipper extends CustomClipper<Path> {
   @override
   bool shouldReclip(covariant CutCardClipper old) => old.cut != cut;
 }
+
+/// The same outline for Material, buttons, chips and dialogs, so that ripples and pictures are cut with it.
+class CutBorder extends OutlinedBorder {
+  const CutBorder({super.side = BorderSide.none, this.cut = 16});
+
+  final double cut;
+
+  @override
+  EdgeInsetsGeometry get dimensions => EdgeInsets.all(side.width);
+
+  @override
+  Path getOuterPath(Rect rect, {TextDirection? textDirection}) => cutCardPath(rect.size, cut: cut).shift(rect.topLeft);
+
+  @override
+  Path getInnerPath(Rect rect, {TextDirection? textDirection}) => cutCardPath(rect.size, cut: cut, inset: side.width).shift(rect.topLeft);
+
+  @override
+  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
+    if (side.style == BorderStyle.none || side.width == 0 || rect.isEmpty) return;
+    canvas.drawPath(cutCardPath(rect.size, cut: cut, inset: side.width / 2).shift(rect.topLeft), side.toPaint());
+  }
+
+  @override
+  CutBorder copyWith({BorderSide? side, double? cut}) => CutBorder(side: side ?? this.side, cut: cut ?? this.cut);
+
+  @override
+  ShapeBorder scale(double t) => CutBorder(side: side.scale(t), cut: cut * t);
+
+  @override
+  bool operator ==(Object other) => other is CutBorder && other.side == side && other.cut == cut;
+
+  @override
+  int get hashCode => Object.hash(side, cut);
+}
+
+/// The outline of a text field. The label stays inside the box.
+class CutInputBorder extends InputBorder {
+  const CutInputBorder({super.borderSide = const BorderSide(color: Color(0xff5B5C63), width: 1.2), this.cut = 12});
+
+  final double cut;
+
+  @override
+  bool get isOutline => false;
+
+  @override
+  EdgeInsetsGeometry get dimensions => EdgeInsets.all(borderSide.width);
+
+  @override
+  Path getOuterPath(Rect rect, {TextDirection? textDirection}) => cutCardPath(rect.size, cut: cut).shift(rect.topLeft);
+
+  @override
+  Path getInnerPath(Rect rect, {TextDirection? textDirection}) => cutCardPath(rect.size, cut: cut, inset: borderSide.width).shift(rect.topLeft);
+
+  @override
+  void paint(Canvas canvas, Rect rect, {double? gapStart, double gapExtent = 0, double gapPercentage = 0, TextDirection? textDirection}) {
+    if (rect.isEmpty) return;
+    canvas.drawPath(cutCardPath(rect.size, cut: cut, inset: borderSide.width / 2).shift(rect.topLeft), borderSide.toPaint());
+  }
+
+  @override
+  CutInputBorder copyWith({BorderSide? borderSide}) => CutInputBorder(borderSide: borderSide ?? this.borderSide, cut: cut);
+
+  @override
+  ShapeBorder scale(double t) => CutInputBorder(borderSide: borderSide.scale(t), cut: cut * t);
+}

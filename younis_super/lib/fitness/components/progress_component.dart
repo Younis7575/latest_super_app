@@ -181,9 +181,7 @@ class ProgressComponentState extends State<ProgressComponent> {
                   mIsUpdate == true
                       ? Row(
                           children: [
-                            AppButton(
-                              color: primaryColor,
-                              onTap: () {
+                            AppButton(onTap: () {
                                 showConfirmDialogCustom(context,
                                     dialogType: DialogType.CONFIRMATION,
                                     iconColor: primaryColor,
@@ -193,27 +191,16 @@ class ProgressComponentState extends State<ProgressComponent> {
                                     subTitle: "${ "DeleteAccountMSg"} ${widget.mType.capitalizeFirstLetter()}?", onAccept: (context) {
                                   delete();
                                 });
-                              },
-                              text:  "Delete",
-                            ).expand(),
+                              }, text:  "Delete").expand(),
                             16.width,
-                            AppButton(
-                              color: primaryColor,
-                              text:  "Update",
-                              onTap: () {
+                            AppButton(text:  "Update", onTap: () {
                                 save(id: widget.mGraphModel!.id.toString());
-                              },
-                            ).expand()
+                              }).expand()
                           ],
                         )
-                      : AppButton(
-                          color: primaryColor,
-                          width: context.width(),
-                          text:  "Save",
-                          onTap: () {
+                      : AppButton(width: context.width(), text:  "Save", onTap: () {
                             save();
-                          },
-                        ),
+                          }),
                 ],
               ),
             ),

@@ -1,8 +1,9 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 GetLawyerAppointmentScheduleModel getLawyerAppointmentScheduleModelFromJson(
         String str) =>
-    GetLawyerAppointmentScheduleModel.fromJson(json.decode(str));
+    GetLawyerAppointmentScheduleModel.fromJson(Safe.map(json.decode(str)));
 String getLawyerAppointmentScheduleModelToJson(
         GetLawyerAppointmentScheduleModel data) =>
     json.encode(data.toJson());
@@ -62,7 +63,7 @@ class GetLawyerAppointmentScheduleModel {
 }
 
 GetLawyerBookAppointmentDataModel dataFromJson(String str) =>
-    GetLawyerBookAppointmentDataModel.fromJson(json.decode(str));
+    GetLawyerBookAppointmentDataModel.fromJson(Safe.map(json.decode(str)));
 String dataToJson(GetLawyerBookAppointmentDataModel data) =>
     json.encode(data.toJson());
 
@@ -95,7 +96,7 @@ class GetLawyerBookAppointmentDataModel {
   }
 }
 
-Schedule scheduleFromJson(String str) => Schedule.fromJson(json.decode(str));
+Schedule scheduleFromJson(String str) => Schedule.fromJson(Safe.map(json.decode(str)));
 String scheduleToJson(Schedule data) => json.encode(data.toJson());
 
 class Schedule {
@@ -151,7 +152,7 @@ class Schedule {
     if (json['schedule_slots'] != null) {
       _scheduleSlots = [];
       json['schedule_slots'].forEach((v) {
-        _scheduleSlots?.add(ScheduleSlots.fromJson(v));
+        _scheduleSlots?.add(ScheduleSlots.fromJson(Safe.map(v)));
       });
     }
     _createdAt = json['created_at'];
@@ -248,7 +249,7 @@ class Schedule {
 }
 
 ScheduleSlots scheduleSlotsFromJson(String str) =>
-    ScheduleSlots.fromJson(json.decode(str));
+    ScheduleSlots.fromJson(Safe.map(json.decode(str)));
 String scheduleSlotsToJson(ScheduleSlots data) => json.encode(data.toJson());
 
 class ScheduleSlots {
@@ -326,7 +327,7 @@ class ScheduleSlots {
 }
 
 AppointmentType appointmentTypeFromJson(String str) =>
-    AppointmentType.fromJson(json.decode(str));
+    AppointmentType.fromJson(Safe.map(json.decode(str)));
 String appointmentTypeToJson(AppointmentType data) =>
     json.encode(data.toJson());
 

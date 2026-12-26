@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'coordinates.dart';
 
 class Address {
@@ -58,13 +59,13 @@ class Address {
         map["structured_formatting"] != null) {
       Map<String, dynamic> structuredFormatting = map["structured_formatting"];
       if (structuredFormatting.containsKey("main_text")) {
-        featureName = structuredFormatting["main_text"];
+        featureName = Safe.str(structuredFormatting["main_text"]);
       }
     }
 
     return new Address(
       coordinates: map["geometry"] != null
-          ? new Coordinates.fromMap(map["geometry"]["location"])
+          ? new Coordinates.fromMap(Safe.map(map["geometry"]?["location"]))
           : null,
       addressLine:
           map['formatted_address'] ?? map["addressLine"] ?? map['description'],
@@ -87,7 +88,7 @@ class Address {
 
   Address fromServerMap(Map map) {
     return new Address(
-      coordinates: new Coordinates.fromMap(map["geometry"]["location"]),
+      coordinates: new Coordinates.fromMap(Safe.map(map["geometry"]["location"])),
       addressLine: map['formatted_address'],
       countryName: map['country'],
       countryCode: map['country_code'],
@@ -104,7 +105,7 @@ class Address {
   Address fromPlaceDetailsMap(Map map) {
     return new Address(
       coordinates: map["geometry"] != null
-          ? new Coordinates.fromMap(map["geometry"]["location"])
+          ? new Coordinates.fromMap(Safe.map(map["geometry"]["location"]))
           : null,
       addressLine: map['formatted_address'],
       countryName: getTypeFromAddressComponents("country", map),
@@ -152,7 +153,7 @@ class Address {
         final found = (componenet["types"] as List).contains(type);
         if (found) {
           //
-          result = componenet[nameTye];
+          result = Safe.str(componenet[nameTye]);
           break;
         }
       }

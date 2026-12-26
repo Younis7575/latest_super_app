@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class NewsModel {
   List<TopNews>? topNews;
   String? language;
@@ -9,7 +10,7 @@ class NewsModel {
     if (json['top_news'] != null) {
       topNews = <TopNews>[];
       json['top_news'].forEach((v) {
-        topNews!.add(new TopNews.fromJson(v));
+        topNews!.add(new TopNews.fromJson(Safe.map(v)));
       });
     }
     language = json['language'];
@@ -36,7 +37,7 @@ class TopNews {
     if (json['news'] != null) {
       news = <News>[];
       json['news'].forEach((v) {
-        news!.add(new News.fromJson(v));
+        news!.add(new News.fromJson(Safe.map(v)));
       });
     }
   }

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/client/models/user.dart';
 import 'package:get/get.dart';
@@ -139,12 +140,12 @@ class PostApi {
       if (response?.data != null) {
         List<PostModel> posts = [];
         var items = response!.data['post']['items'];
-        posts = List<PostModel>.from(items.map((x) => PostModel.fromJson(x)))
+        posts = List<PostModel>.from(Safe.list(items).map((x) => PostModel.fromJson(x)))
             .where((element) => element.gallery.isNotEmpty)
             .toList();
 
         APIMetaData metaData =
-            APIMetaData.fromJson(response.data['post']['_meta']);
+            APIMetaData.fromJson(Safe.map(response.data['post']['_meta']));
 
         resultCallback(posts, metaData);
       }
@@ -165,12 +166,12 @@ class PostApi {
       if (response?.data != null) {
         List<PostModel> posts = [];
         var items = response!.data['post']['items'];
-        posts = List<PostModel>.from(items.map((x) => PostModel.fromJson(x)))
+        posts = List<PostModel>.from(Safe.list(items).map((x) => PostModel.fromJson(x)))
             .where((element) => element.gallery.isNotEmpty)
             .toList();
 
         APIMetaData metaData =
-            APIMetaData.fromJson(response.data['post']['_meta']);
+            APIMetaData.fromJson(Safe.map(response.data['post']['_meta']));
 
         resultCallback(posts, metaData);
       }
@@ -209,8 +210,8 @@ class PostApi {
       if (response?.success == true) {
         var items = response!.data['comment']['items'];
         resultCallback(
-            List<CommentModel>.from(items.map((x) => CommentModel.fromJson(x))),
-            APIMetaData.fromJson(response.data['comment']['_meta']));
+            List<CommentModel>.from(Safe.list(items).map((x) => CommentModel.fromJson(x))),
+            APIMetaData.fromJson(Safe.map(response.data['comment']['_meta'])));
       }
     });
   }
@@ -340,8 +341,8 @@ class PostApi {
     await ApiWrapper().getApi(url: url).then((response) {
       if (response?.success == true) {
         var items = response!.data['results']['items'];
-        resultCallback((items.map((x) => User.fromJson(x['user']))),
-            APIMetaData.fromJson(response.data['results']['_meta']));
+        resultCallback(Safe.list(items).map((x) => User.fromJson(Safe.map(x['user']))).toList(),
+            APIMetaData.fromJson(Safe.map(response.data['results']['_meta'])));
       }
     });
   }
@@ -371,7 +372,7 @@ class PostApi {
         .then((result) {
       Get.back();
       if (result?.success == true) {
-        resultCallback(result!.data['filename'], result.data['fileUrl']);
+        resultCallback(Safe.str(result!.data['filename']), Safe.str(result.data['fileUrl']));
       }
     });
   }

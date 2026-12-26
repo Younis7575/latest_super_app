@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/client/models/category.dart';
 import 'package:fuodz/client/models/vendor.dart';
@@ -57,7 +58,7 @@ class _VendorCategoryProductsPageState extends State<VendorCategoryProductsPage>
             headerSliverBuilder: (context, value) {
               return [
                 SliverAppBar(
-                  backgroundColor: context.theme.primaryColor,
+                  backgroundColor: SuperLook.bar,
                   title: "".text.make(),
                   floating: true,
                   pinned: true,
@@ -66,7 +67,10 @@ class _VendorCategoryProductsPageState extends State<VendorCategoryProductsPage>
                   automaticallyImplyLeading: false,
                   flexibleSpace: TabBar(
                     isScrollable: true,
-                    indicatorColor: Colors.white,
+                    indicatorColor: SuperLook.green,
+                    labelColor: Colors.white,
+                    unselectedLabelColor: SuperLook.faint,
+                    dividerColor: SuperLook.line,
                     indicatorWeight: 2,
                     controller: tabBarController,
                     tabs: model.category.subcategories.map(

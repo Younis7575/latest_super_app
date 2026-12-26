@@ -2,10 +2,11 @@
 //
 //     final commentModel = commentModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 CommentModel commentModelFromJson(String str) =>
-    CommentModel.fromJson(json.decode(str));
+    CommentModel.fromJson(Safe.map(json.decode(str)));
 
 String commentModelToJson(CommentModel data) => json.encode(data.toJson());
 
@@ -33,7 +34,7 @@ class CommentModel {
         message: json["message"],
         result: json["result"] == null
             ? null
-            : List<Result>.from(json["result"].map((x) => Result.fromJson(x))),
+            : List<Result>.from(json["result"].map((x) => Result.fromJson(Safe.map(x)))),
         totalRows: json["total_rows"],
         totalPage: json["total_page"],
         currentPage: json["current_page"],

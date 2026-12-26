@@ -1,10 +1,11 @@
 // To parse this JSON data, do
 // final channelSectionModel = channelSectionModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 ChannelSectionModel channelSectionModelFromJson(String str) =>
-    ChannelSectionModel.fromJson(json.decode(str));
+    ChannelSectionModel.fromJson(Safe.map(json.decode(str)));
 
 String channelSectionModelToJson(ChannelSectionModel data) =>
     json.encode(data.toJson());
@@ -30,10 +31,10 @@ class ChannelSectionModel {
         status: json["status"],
         message: json["message"],
         result:
-            List<Result>.from(json["result"].map((x) => Result.fromJson(x))),
+            List<Result>.from(Safe.list(json["result"]).map((x) => Result.fromJson(Safe.map(x)))),
         liveUrl: json["live_url"] != null
             ? List<LiveUrl>.from(
-                json["live_url"].map((x) => LiveUrl.fromJson(x)))
+                json["live_url"].map((x) => LiveUrl.fromJson(Safe.map(x))))
             : [],
       );
 
@@ -154,7 +155,7 @@ class Result {
         createdAt: json["created_at"],
         updatedAt: json["updated_at"],
         channelName: json["channel_name"],
-        data: List<Datum>.from(json["data"].map((x) => Datum.fromJson(x))),
+        data: List<Datum>.from(Safe.list(json["data"]).map((x) => Datum.fromJson(Safe.map(x)))),
       );
 
   Map<String, dynamic> toJson() => {

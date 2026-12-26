@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/client/models/user.dart';
 import 'package:fuodz/social/helper/date_extension.dart';
 
@@ -20,9 +21,9 @@ class RatingModel {
 
   factory RatingModel.fromJson(Map<dynamic, dynamic> json) => RatingModel(
         id: json["id"],
-        user: User.fromJson(json["user"]),
-        rating: double.parse(json["rating"].toString()),
-        reviewMsg: json["review"],
+        user: User.fromJson(Safe.map(json["user"])),
+        rating: Safe.dbl(json["rating"].toString()),
+        reviewMsg: Safe.str(json["review"]),
         createdAt: json["created_at"],
       );
 

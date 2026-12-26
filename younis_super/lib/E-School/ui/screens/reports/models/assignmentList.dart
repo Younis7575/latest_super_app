@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class AssignmentList {
   late final int? currentPage;
   late final List<assignmentData>? data;
@@ -22,7 +23,7 @@ class AssignmentList {
     if (json['data'] != null) {
       data = <assignmentData>[];
       json['data'].forEach((v) {
-        data!.add(assignmentData.fromJson(v));
+        data!.add(assignmentData.fromJson(Safe.map(v)));
       });
     }
     from = json['from'];

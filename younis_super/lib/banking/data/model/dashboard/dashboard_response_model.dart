@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import '../auth/registration_response_model.dart';
 
 class DashboardResponseModel {
@@ -110,8 +111,8 @@ class LatestDebits {
   LatestDebits.fromJson(dynamic json) {
     if (json != null) {
       _data = [];
-      json.forEach((v) {
-        _data?.add(LatestDebitsData.fromJson(v));
+      Safe.list(json).forEach((v) {
+        _data?.add(LatestDebitsData.fromJson(Safe.map(v)));
       });
     }
     // _nextPageUrl = json['next_page_url'];
@@ -240,8 +241,8 @@ class LatestCredits {
   LatestCredits.fromJson(dynamic json) {
     if (json != null) {
       _data = [];
-      json.forEach((v) {
-        _data?.add(LatestCreditsData.fromJson(v));
+      Safe.list(json).forEach((v) {
+        _data?.add(LatestCreditsData.fromJson(Safe.map(v)));
       });
     }
     // _nextPageUrl = json['next_page_url'];

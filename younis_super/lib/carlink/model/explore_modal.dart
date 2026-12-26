@@ -2,9 +2,10 @@
 //
 //     final exploreModal = exploreModalFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-ExploreModal exploreModalFromJson(String str) => ExploreModal.fromJson(json.decode(str));
+ExploreModal exploreModalFromJson(String str) => ExploreModal.fromJson(Safe.map(json.decode(str)));
 
 String exploreModalToJson(ExploreModal data) => json.encode(data.toJson());
 
@@ -22,10 +23,10 @@ class ExploreModal {
   });
 
   factory ExploreModal.fromJson(Map<String, dynamic> json) => ExploreModal(
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
-    featureCar: List<FeatureCar>.from(json["FeatureCar"].map((x) => FeatureCar.fromJson(x))),
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
+    featureCar: List<FeatureCar>.from(Safe.list(json["FeatureCar"]).map((x) => FeatureCar.fromJson(Safe.map(x)))),
   );
 
   Map<String, dynamic> toJson() => {
@@ -68,19 +69,19 @@ class FeatureCar {
   });
 
   factory FeatureCar.fromJson(Map<String, dynamic> json) => FeatureCar(
-    id: json["id"],
-    carTitle: json["car_title"],
-    carImg: json["car_img"],
-    carRating: json["car_rating"],
-    carNumber: json["car_number"],
-    totalSeat: json["total_seat"],
-    carGear: json["car_gear"],
-    pickLat: json["pick_lat"],
-    pickLng: json["pick_lng"],
-    engineHp: json["engine_hp"],
-    fuelType: json["fuel_type"],
-    pickAddress: json["pick_address"],
-    carDistance: json["car_distance"],
+    id: Safe.str(json["id"]),
+    carTitle: Safe.str(json["car_title"]),
+    carImg: Safe.str(json["car_img"]),
+    carRating: Safe.str(json["car_rating"]),
+    carNumber: Safe.str(json["car_number"]),
+    totalSeat: Safe.str(json["total_seat"]),
+    carGear: Safe.str(json["car_gear"]),
+    pickLat: Safe.str(json["pick_lat"]),
+    pickLng: Safe.str(json["pick_lng"]),
+    engineHp: Safe.str(json["engine_hp"]),
+    fuelType: Safe.str(json["fuel_type"]),
+    pickAddress: Safe.str(json["pick_address"]),
+    carDistance: Safe.str(json["car_distance"]),
   );
 
   Map<String, dynamic> toJson() => {

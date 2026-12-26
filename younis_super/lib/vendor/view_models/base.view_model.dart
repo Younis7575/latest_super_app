@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -46,7 +47,7 @@ class MyBaseViewModel extends BaseViewModel with UpdateService {
 
   toastError(String msg, {Toast? length}) {
     Fluttertoast.showToast(
-      msg: msg,
+      msg: Safe.message(msg),
       toastLength: length ?? Toast.LENGTH_SHORT,
       gravity: ToastGravity.BOTTOM,
       timeInSecForIosWeb: 2,

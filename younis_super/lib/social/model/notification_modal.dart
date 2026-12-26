@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/client/models/user.dart';
 import 'package:fuodz/social/helper/date_extension.dart';
 import 'package:fuodz/social/model/post_model.dart';
@@ -34,20 +35,20 @@ class NotificationModel {
 
   factory NotificationModel.fromJson(Map<String, dynamic> json) =>
       NotificationModel(
-        id: json["id"],
-        title: json["title"],
-        message: json["message"],
-        date: DateTime.fromMillisecondsSinceEpoch(json['created_at'] * 1000)
+        id: Safe.integer(json["id"]),
+        title: Safe.str(json["title"]),
+        message: Safe.str(json["message"]),
+        date: DateTime.fromMillisecondsSinceEpoch(Safe.integer(Safe.integer(json['created_at']) * 1000))
             .toUtc(),
-        type: getType(json["type"]),
+        type: getType(Safe.integer(json["type"])),
         actionBy: json["createdByUser"] == null
             ? null
             : User.fromJson(json["createdByUser"]),
         competition: json["type"] == 4
-            ? CompetitionModel.fromJson(json["refrenceDetails"])
+            ? CompetitionModel.fromJson(Safe.map(json["refrenceDetails"]))
             : null,
         post: json["type"] == 2 || json["type"] == 3 || json["type"] == 7
-            ? PostModel.fromJson(json["refrenceDetails"])
+            ? PostModel.fromJson(Safe.map(json["refrenceDetails"]))
             : null,
         // club: json["type"] == 11 ? ClubModel.fromJson(json["reference"]) : null,
       );

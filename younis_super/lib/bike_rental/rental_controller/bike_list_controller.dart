@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'package:fuodz/client/models/address.dart';
 import 'package:fuodz/client/models/coordinates.dart';
@@ -53,7 +54,7 @@ class ListCarController extends GetxController {
     SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
     String? id = sharedPreferences.getString('UserLogin');
     if (id != null) {
-      await listCar(jsonDecode(id)['id']);
+      await listCar(Safe.str(jsonDecode(id)['id']));
     }
   }
 }

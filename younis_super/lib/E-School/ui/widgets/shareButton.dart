@@ -18,7 +18,7 @@ class ShareButton extends StatelessWidget {
         child: Icon(
           Icons.share_outlined,
           size: 15,
-          color: Theme.of(context).scaffoldBackgroundColor,
+          color: Colors.white,
         ),
       ),
     );

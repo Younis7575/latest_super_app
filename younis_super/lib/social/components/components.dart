@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/social/helper/imports/common_import.dart';
 
 class ProfilePictureWithName extends StatelessWidget {
@@ -16,9 +17,7 @@ class ProfilePictureWithName extends StatelessWidget {
                   // height: 56,
                   // width: 56,
                   child: user.photo != null
-                      ? ClipRRect(
-                          borderRadius: BorderRadius.circular(21.0),
-                          child: CachedNetworkImage(
+                      ? ClipPath(clipper: const CutCardClipper(cut: 16), child: CachedNetworkImage(
                             imageUrl: user.photo,
                             fit: BoxFit.cover,
                             placeholder: (context, url) =>

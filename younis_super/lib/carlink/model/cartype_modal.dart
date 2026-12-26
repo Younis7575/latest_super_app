@@ -2,9 +2,10 @@
 //
 //     final carType = carTypeFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-CarType carTypeFromJson(String str) => CarType.fromJson(json.decode(str));
+CarType carTypeFromJson(String str) => CarType.fromJson(Safe.map(json.decode(str)));
 
 String carTypeToJson(CarType data) => json.encode(data.toJson());
 
@@ -22,10 +23,10 @@ class CarType {
   });
 
   factory CarType.fromJson(Map<String, dynamic> json) => CarType(
-    cartypelist: List<Cartypelist>.from(json["cartypelist"].map((x) => Cartypelist.fromJson(x))),
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
+    cartypelist: List<Cartypelist>.from(Safe.list(json["cartypelist"]).map((x) => Cartypelist.fromJson(Safe.map(x)))),
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -48,9 +49,9 @@ class Cartypelist {
   });
 
   factory Cartypelist.fromJson(Map<String, dynamic> json) => Cartypelist(
-    id: json["id"],
-    title: json["title"],
-    img: json["img"],
+    id: Safe.str(json["id"]),
+    title: Safe.str(json["title"]),
+    img: Safe.str(json["img"]),
   );
 
   Map<String, dynamic> toJson() => {

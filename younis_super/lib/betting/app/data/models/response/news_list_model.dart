@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class NewsListModel {
   NewsListModel({
     String? pageTitle,
@@ -16,13 +17,13 @@ class NewsListModel {
     if (json['news'] != null) {
       _news = [];
       json['news'].forEach((v) {
-        _news?.add(News.fromJson(v));
+        _news?.add(News.fromJson(Safe.map(v)));
       });
     }
     if (json['social'] != null) {
       _social = [];
       json['social'].forEach((v) {
-        _social?.add(Social.fromJson(v));
+        _social?.add(Social.fromJson(Safe.map(v)));
       });
     }
     _success = json['success'];

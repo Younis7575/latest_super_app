@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/E-School/data/models/subjectMark.dart';
 
 class Result {
@@ -37,17 +38,17 @@ class Result {
   late final String sessionYear;
 
   Result.fromJson(Map<String, dynamic> json) {
-    resultId = json['result']['result_id'] ?? 0;
-    examName = json['result']['exam_name'] ?? "";
-    subjectMarks = ((json['exam_marks'] ?? []) as List)
-        .map((subjectMark) => SubjectMark.fromJson(Map.from(subjectMark)))
+    resultId = Safe.integer(json['result']?['result_id'] ?? 0);
+    examName = Safe.str(json['result']?['exam_name'] ?? "");
+    subjectMarks = (Safe.list((json['exam_marks'] ?? [])))
+        .map((subjectMark) => SubjectMark.fromJson(Map.from(Safe.map(subjectMark))))
         .toList();
-    description = json['result']['description'] ?? "";
-    examDate = json['result']['exam_date'] ?? "";
-    sessionYear = json['result']['session_year'] ?? 0;
-    totalMark = json['result']['total_marks'] ?? 0;
-    obtainedMark = json['result']['obtained_marks'] ?? 0;
-    percentage = double.parse((json['result']['percentage'] ?? 0).toString());
-    grade = json['result']['grade'] ?? "";
+    description = Safe.str(json['result']?['description'] ?? "");
+    examDate = Safe.str(json['result']?['exam_date'] ?? "");
+    sessionYear = Safe.str(json['result']?['session_year'] ?? 0);
+    totalMark = Safe.integer(json['result']?['total_marks'] ?? 0);
+    obtainedMark = Safe.integer(json['result']?['obtained_marks'] ?? 0);
+    percentage = Safe.dbl((json['result']?['percentage'] ?? 0).toString());
+    grade = Safe.str(json['result']?['grade'] ?? "");
   }
 }

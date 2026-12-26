@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:intl/intl.dart';
 
 class TVShowModel {
@@ -44,10 +45,10 @@ class TVShowModel {
     createdAt = json['created_at'];
     createdBy = json['created_by'];
     showTime = DateFormat('dd-MM-yyyy hh:mm a')
-        .format(DateTime.fromMillisecondsSinceEpoch(json['show_time'] * 1000));
+        .format(DateTime.fromMillisecondsSinceEpoch(Safe.integer(Safe.integer(json['show_time']) * 1000)));
     imageUrl = json['imageUrl'];
-    totalRatings = json['rating']['totalCount'] ?? 0;
-    ratingScore = json['rating']['ratingScore'] ?? 0;
+    totalRatings = json['rating']?['totalCount'] ?? 0;
+    ratingScore = json['rating']?['ratingScore'] ?? 0;
   }
 }
 
@@ -76,7 +77,7 @@ class TVShowEpisodeModel {
     tvShowId = json['tv_show_id'];
     episodePeriod = json['episode_period'];
     createdAt = DateFormat('dd-MM-yyyy hh:mm a')
-        .format(DateTime.fromMillisecondsSinceEpoch(json['created_at'] * 1000));
+        .format(DateTime.fromMillisecondsSinceEpoch(Safe.integer(Safe.integer(json['created_at']) * 1000)));
     imageUrl = json['imageUrl'];
     videoUrl = json['videoUrl'];
   }

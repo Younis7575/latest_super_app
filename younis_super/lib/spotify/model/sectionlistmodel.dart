@@ -605,10 +605,11 @@
 //
 //     final sectionListModel = sectionListModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 SectionListModel sectionListModelFromJson(String str) =>
-    SectionListModel.fromJson(json.decode(str));
+    SectionListModel.fromJson(Safe.map(json.decode(str)));
 
 String sectionListModelToJson(SectionListModel data) =>
     json.encode(data.toJson());
@@ -641,12 +642,12 @@ class SectionListModel {
         result: json["result"] == null
             ? null
             : List<Result>.from(
-                json["result"]?.map((x) => Result.fromJson(x)) ?? []),
+                Safe.list(json["result"]?.map((x) => Result.fromJson(Safe.map(x))) ?? [])),
         continueWatching: json["continue_watching"] == null
             ? null
-            : List<ContinueWatching>.from(json["continue_watching"]
-                    ?.map((x) => ContinueWatching.fromJson(x)) ??
-                []),
+            : List<ContinueWatching>.from(Safe.list(json["continue_watching"]
+                    ?.map((x) => ContinueWatching.fromJson(Safe.map(x))) ??
+                [])),
         totalRows: json["total_rows"],
         totalPage: json["total_page"],
         currentPage: json["current_page"],
@@ -973,7 +974,7 @@ class Result {
         status: json["status"],
         createdAt: json["created_at"],
         updatedAt: json["updated_at"],
-        data: List<Datum>.from(json["data"].map((x) => Datum.fromJson(x))),
+        data: List<Datum>.from(Safe.list(json["data"]).map((x) => Datum.fromJson(Safe.map(x)))),
       );
 
   Map<String, dynamic> toJson() => {

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class FetchHomePage {
   FetchHomePage({
     bool? status,
@@ -19,19 +20,19 @@ class FetchHomePage {
     if (json['featured'] != null) {
       _featured = [];
       json['featured'].forEach((v) {
-        _featured?.add(Content.fromJson(v));
+        _featured?.add(Content.fromJson(Safe.map(v)));
       });
     }
     if (json['category'] != null) {
       _category = [];
       json['category'].forEach((v) {
-        _category?.add(Category.fromJson(v));
+        _category?.add(Category.fromJson(Safe.map(v)));
       });
     }
     if (json['topPickup'] != null) {
       _topPickup = [];
       json['topPickup'].forEach((v) {
-        _topPickup?.add(Content.fromJson(v));
+        _topPickup?.add(Content.fromJson(Safe.map(v)));
       });
     }
   }
@@ -89,7 +90,7 @@ class Category {
     _title = json['title'];
     _description = json['description'];
     _totalContentCount =
-        int.parse((json['total_content_count'] ?? 0).toString());
+        Safe.integerOrNull((json['total_content_count'] ?? 0).toString());
     _createdAt = json['created_at'];
     _updatedAt = json['updated_at'];
   }
@@ -165,31 +166,31 @@ class Content {
 
   Content.fromJson(dynamic json) {
     _id = json['id'];
-    _contentType = int.parse(json['content_type'].toString());
+    _contentType = Safe.integerOrNull(json['content_type'].toString());
     _title = json['title'];
     _description = json['description'];
     _categoryIds = json['category_ids'];
     _duration = json['duration'];
     _poster = json['poster'];
-    _sourceType = int.parse((json['source_type'] ?? 0).toString());
+    _sourceType = Safe.integerOrNull((json['source_type'] ?? 0).toString());
     _sourceUrl = json['source_url'];
-    _isFeatured = int.parse(json['is_featured'].toString());
-    _isPremium = int.parse(json['is_premium'].toString());
-    _topPickup = int.parse(json['top_pickup'].toString());
-    _isActive = int.parse(json['is_active'].toString());
-    _viewsCount = int.parse(json['views_count'].toString());
+    _isFeatured = Safe.integerOrNull(json['is_featured'].toString());
+    _isPremium = Safe.integerOrNull(json['is_premium'].toString());
+    _topPickup = Safe.integerOrNull(json['top_pickup'].toString());
+    _isActive = Safe.integerOrNull(json['is_active'].toString());
+    _viewsCount = Safe.integerOrNull(json['views_count'].toString());
     _createdAt = json['created_at'];
     _updatedAt = json['updated_at'];
     if (json['categories'] != null) {
       _categories = [];
       json['categories'].forEach((v) {
-        _categories?.add(Category.fromJson(v));
+        _categories?.add(Category.fromJson(Safe.map(v)));
       });
     }
     if (json['seasons'] != null) {
       _seasons = [];
       json['seasons'].forEach((v) {
-        _seasons?.add(Season.fromJson(v));
+        _seasons?.add(Season.fromJson(Safe.map(v)));
       });
     }
   }
@@ -277,15 +278,15 @@ class Season {
   }
 
   Season.fromJson(dynamic json) {
-    _id = int.parse(json['id'].toString());
-    _contentId = int.parse(json['content_id'].toString());
+    _id = Safe.integerOrNull(json['id'].toString());
+    _contentId = Safe.integerOrNull(json['content_id'].toString());
     _title = json['title'];
     _createdAt = json['created_at'];
     _updatedAt = json['updated_at'];
     if (json['episodes'] != null) {
       _episodes = [];
       json['episodes'].forEach((v) {
-        _episodes?.add(Episode.fromJson(v));
+        _episodes?.add(Episode.fromJson(Safe.map(v)));
       });
     }
   }
@@ -347,16 +348,16 @@ class Episode {
   }
 
   Episode.fromJson(dynamic json) {
-    _id = int.parse(json['id'].toString());
-    _seasonId = int.parse(json['season_id'].toString());
-    _episodeNumber = int.parse(json['episode_number'].toString());
+    _id = Safe.integerOrNull(json['id'].toString());
+    _seasonId = Safe.integerOrNull(json['season_id'].toString());
+    _episodeNumber = Safe.integerOrNull(json['episode_number'].toString());
     _title = json['title'];
     _description = json['description'];
     _duration = json['duration'];
     _episodeThumbnail = json['episode_thumbnail'];
-    _sourceType = int.parse(json['source_type'].toString());
+    _sourceType = Safe.integerOrNull(json['source_type'].toString());
     _sourceUrl = json['source_url'];
-    _viewsCount = int.parse(json['views_count'].toString());
+    _viewsCount = Safe.integerOrNull(json['views_count'].toString());
     _createdAt = json['created_at'];
     _updatedAt = json['updated_at'];
   }

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:get/get.dart';
 import 'package:fuodz/betting/app/data/models/response/category_match_model.dart';
 
@@ -43,7 +44,7 @@ class CategoryDetailsScreenController extends GetxController {
 
   @override
   void onInit() {
-    slug.value = Get.arguments[0];
+    slug.value = Safe.str(Get.arguments[0]);
     getData();
     super.onInit();
   }

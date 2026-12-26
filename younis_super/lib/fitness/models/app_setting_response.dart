@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class AppSettingResponse {
   int? id;
   String? siteName;
@@ -42,7 +43,7 @@ class AppSettingResponse {
     instagramUrl = json['instagram_url'];
     twitterUrl = json['twitter_url'];
     linkedinUrl = json['linkedin_url'];
-    languageOption = json['language_option'].cast<String>();
+    languageOption = Safe.list(json['language_option']).cast<String>();
     contactEmail = json['contact_email'];
     contactNumber = json['contact_number'];
     helpSupportUrl = json['help_support_url'];

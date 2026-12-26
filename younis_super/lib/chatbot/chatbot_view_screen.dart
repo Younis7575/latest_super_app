@@ -1,3 +1,5 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/client/models/address.dart';
 import 'package:fuodz/client/models/coordinates.dart';
 import 'package:fuodz/client/models/address.dart';
@@ -48,10 +50,7 @@ class _ChatBotChatScreenState extends State<ChatBotChatScreen> {
                       child: Container(
                         margin: const EdgeInsets.symmetric(vertical: 4),
                         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 14),
-                        decoration: BoxDecoration(
-                          color: isUserMessage ? Colors.lightBlue[100] : Colors.deepPurple[100],
-                          borderRadius: BorderRadius.circular(20),
-                        ),
+                        decoration: ShapeDecoration(color: isUserMessage ? SuperLook.raised : SuperLook.raised, shape: CutBorder(cut: 16)),
                         child: Text(
                           chatController.chatMessages[index],
                           style: TextStyle(

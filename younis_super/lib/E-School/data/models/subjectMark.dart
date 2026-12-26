@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class SubjectMark {
   // final Subject subject;
   final int totalMarks;
@@ -24,12 +25,12 @@ class SubjectMark {
 
   static SubjectMark fromJson(Map<String, dynamic> json) {
     return SubjectMark(
-      grade: json['grade'] ?? "",
-      obtainedMarks: json['obtained_marks'] ?? 0,
-      totalMarks: json['total_marks'] ?? 0,
-      subjectName: json['subject_name'] ?? '',
-      subjectType: json['subject_type'] ?? '',
-      passingMarks: json['passing_marks'] ?? 0,
+      grade: Safe.str(json['grade'] ?? ""),
+      obtainedMarks: Safe.integer(json['obtained_marks'] ?? 0),
+      totalMarks: Safe.integer(json['total_marks'] ?? 0),
+      subjectName: Safe.str(json['subject_name'] ?? ''),
+      subjectType: Safe.str(json['subject_type'] ?? ''),
+      passingMarks: Safe.integer(json['passing_marks'] ?? 0),
       // subject: Subject.fromJson(Map.from(json['subject'] ?? {})),
       /*      passingStatus: json['passing_status'] ?? -1,
         

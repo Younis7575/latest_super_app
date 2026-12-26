@@ -2,9 +2,10 @@
 //
 //     final policyPage = policyPageFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-PolicyPage policyPageFromJson(String str) => PolicyPage.fromJson(json.decode(str));
+PolicyPage policyPageFromJson(String str) => PolicyPage.fromJson(Safe.map(json.decode(str)));
 
 String policyPageToJson(PolicyPage data) => json.encode(data.toJson());
 
@@ -22,10 +23,10 @@ class PolicyPage {
   });
 
   factory PolicyPage.fromJson(Map<String, dynamic> json) => PolicyPage(
-    pagelist: List<Pagelist>.from(json["pagelist"].map((x) => Pagelist.fromJson(x))),
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
+    pagelist: List<Pagelist>.from(Safe.list(json["pagelist"]).map((x) => Pagelist.fromJson(Safe.map(x)))),
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -46,8 +47,8 @@ class Pagelist {
   });
 
   factory Pagelist.fromJson(Map<String, dynamic> json) => Pagelist(
-    title: json["title"],
-    description: json["description"],
+    title: Safe.str(json["title"]),
+    description: Safe.str(json["description"]),
   );
 
   Map<String, dynamic> toJson() => {

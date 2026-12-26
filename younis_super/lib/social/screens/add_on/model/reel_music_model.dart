@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class ReelMusicModel {
   int id;
   int categoryId;
@@ -21,14 +22,14 @@ class ReelMusicModel {
 
   factory ReelMusicModel.fromJson(dynamic json) {
     ReelMusicModel model = ReelMusicModel(
-      id: json['id'],
-      categoryId: json['category_id'],
-      name: json['name'],
-      artists: json['artist'],
-      url: json['audio_url'],
-      thumbnail: json['image_url'],
-      numberOfReelsMade: json['numberOfReelsMade'] ?? 0,
-      duration: json['duration'] ?? 0,
+      id: Safe.integer(json['id']),
+      categoryId: Safe.integer(json['category_id']),
+      name: Safe.str(json['name']),
+      artists: Safe.str(json['artist']),
+      url: Safe.str(json['audio_url']),
+      thumbnail: Safe.str(json['image_url']),
+      numberOfReelsMade: Safe.integer(json['numberOfReelsMade'] ?? 0),
+      duration: Safe.integer(json['duration'] ?? 0),
     );
 
     return model;

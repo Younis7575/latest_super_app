@@ -1,4 +1,5 @@
 //Initialize Socket Connection
+import 'package:fuodz/utils/safe.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
@@ -431,7 +432,7 @@ class SocketManager {
         liveId: liveId,
         hosts: battleUsers,
         battleDetail: battleUsers.isNotEmpty
-            ? BattleDetail.fromJson(response['battleInfo']['battleDetail'])
+            ? BattleDetail.fromJson(Safe.map(response['battleInfo']['battleDetail']))
             : null);
   }
 
@@ -445,13 +446,13 @@ class SocketManager {
   void newGiftReceivedInLiveCall(dynamic response) async {
     int liveId = response['liveCallId'];
     int giftId = response['giftId'];
-    String giftUrl = response['giftUrl'];
-    String giftName = response['name'];
+    String giftUrl = Safe.str(response['giftUrl']);
+    String giftName = Safe.str(response['name']);
     int giftCoins = response['coin'];
     int senderId = response['senderId'];
-    String senderName = response['senderName'];
+    String senderName = Safe.str(response['senderName']);
 
-    String senderImage = response['senderImageUrl'];
+    String senderImage = Safe.str(response['senderImageUrl']);
     int receiverId = response['userId'];
 // @ TODO: here
     // User sentBy = UserModel();

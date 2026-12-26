@@ -1,7 +1,8 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 GetAllSettingsModel getAllSettingsModelFromJson(String str) =>
-    GetAllSettingsModel.fromJson(json.decode(str));
+    GetAllSettingsModel.fromJson(Safe.map(json.decode(str)));
 String getAllSettingsModelToJson(GetAllSettingsModel data) =>
     json.encode(data.toJson());
 
@@ -60,7 +61,7 @@ class GetAllSettingsModel {
 }
 
 GetAllSettingsDataModel dataFromJson(String str) =>
-    GetAllSettingsDataModel.fromJson(json.decode(str));
+    GetAllSettingsDataModel.fromJson(Safe.map(json.decode(str)));
 String dataToJson(GetAllSettingsDataModel data) => json.encode(data.toJson());
 
 class GetAllSettingsDataModel {

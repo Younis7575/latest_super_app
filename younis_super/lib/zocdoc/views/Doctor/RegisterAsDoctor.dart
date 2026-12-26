@@ -461,7 +461,7 @@ class _RegisterAsDoctorState extends State<RegisterAsDoctor> {
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
             title: Text(
               CREATING_ACCOUNT,
-              style: GoogleFonts.poppins(),
+              style: GoogleFonts.nunito(),
             ),
             content: Container(
               margin: EdgeInsets.fromLTRB(0, 10, 0, 10),
@@ -475,7 +475,7 @@ class _RegisterAsDoctorState extends State<RegisterAsDoctor> {
                   Expanded(
                     child: Text(
                       PLEASE_WAIT_WHILE_CREATING_ACCOUNT,
-                      style: GoogleFonts.poppins(fontSize: 12),
+                      style: GoogleFonts.nunito(fontSize: 12),
                     ),
                   )
                 ],
@@ -506,7 +506,7 @@ class _RegisterAsDoctorState extends State<RegisterAsDoctor> {
               children: [
                 Text(
                   s2,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontSize: 14,
                   ),
                 )

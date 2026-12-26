@@ -1,6 +1,7 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-MsgOtpModel msgOtpModelFromJson(String str) => MsgOtpModel.fromJson(json.decode(str));
+MsgOtpModel msgOtpModelFromJson(String str) => MsgOtpModel.fromJson(Safe.map(json.decode(str)));
 
 String msgOtpModelToJson(MsgOtpModel data) => json.encode(data.toJson());
 

@@ -1,4 +1,7 @@
 // ignore_for_file: prefer_const_constructors, prefer_typing_uninitialized_variables
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/carlink/utils/light_scaffold.dart';
 import 'dart:convert';
 import 'package:fuodz/carlink/model/dashboard_modal.dart';
@@ -128,9 +131,9 @@ class _CarInfoScreenState extends State<CarInfoScreen> {
     return RefreshIndicator(
       onRefresh: _refresh,
       child: LightScaffold(
-        backgroundColor: blue,
+        backgroundColor: SuperLook.page,
         floatingActionButton: FloatingActionButton(
-          backgroundColor: blue,
+          backgroundColor: SuperLook.raised,
           onPressed: () {
             uid == "0"? logOutAdmin() : null;
             // uid == "0"? Get.offAll(LoginScreen()) : Get.back();
@@ -150,8 +153,8 @@ class _CarInfoScreenState extends State<CarInfoScreen> {
                   ),
                   child: Center(child: Text('A', style: TextStyle(fontSize: 18,color: Colors.white,fontFamily: FontFamily.europaBold))),
                 ),
-                title: Text(admin['username'], style: TextStyle(fontSize: 18,color: Colors.white,fontFamily: FontFamily.europaBold)),
-                subtitle: Text(admin['mobile'], style: TextStyle(fontSize: 12,color: greyScale,fontFamily: FontFamily.europaWoff)),
+                title: Text(Safe.str(admin['username']), style: TextStyle(fontSize: 18,color: Colors.white,fontFamily: FontFamily.europaBold)),
+                subtitle: Text(Safe.str(admin['mobile']), style: TextStyle(fontSize: 12,color: greyScale,fontFamily: FontFamily.europaWoff)),
                 trailing: InkWell(
                   onTap: () {
                     Get.to(NotificationScreen(uid: uid == "0" ? "0" : name['id']));
@@ -161,7 +164,7 @@ class _CarInfoScreenState extends State<CarInfoScreen> {
                     width: 40,
                     decoration: const BoxDecoration(
                       shape: BoxShape.circle,
-                      color: Color(0xff3F71F0),
+                      color: SuperLook.raised,
                     ),
                     child: Padding(
                       padding: const EdgeInsets.all(7),
@@ -177,8 +180,8 @@ class _CarInfoScreenState extends State<CarInfoScreen> {
                   maxRadius: 20,
                   backgroundImage: NetworkImage('${Config.imgUrl}${name['profile_pic']}'),
                 ),
-                title: isLoading ? SizedBox() : Text(name['name'], style: TextStyle(fontSize: 18,color: Colors.white,fontFamily: FontFamily.europaBold)),
-                subtitle: isLoading ? SizedBox() : Text(name['email'], style: TextStyle(fontSize: 12,color: greyScale,fontFamily: FontFamily.europaWoff)),
+                title: isLoading ? SizedBox() : Text(Safe.str(name['name']), style: TextStyle(fontSize: 18,color: Colors.white,fontFamily: FontFamily.europaBold)),
+                subtitle: isLoading ? SizedBox() : Text(Safe.str(name['email']), style: TextStyle(fontSize: 12,color: greyScale,fontFamily: FontFamily.europaWoff)),
                 trailing: InkWell(
                   onTap: () {
                     Get.to(NotificationScreen(uid: uid == "0" ? "0" : name['id'],));
@@ -188,7 +191,7 @@ class _CarInfoScreenState extends State<CarInfoScreen> {
                     width: 40,
                     decoration: const BoxDecoration(
                       shape: BoxShape.circle,
-                      color: Color(0xff3F71F0),
+                      color: SuperLook.raised,
                     ),
                     child: Padding(
                       padding: const EdgeInsets.all(7),
@@ -260,15 +263,15 @@ class _CarInfoScreenState extends State<CarInfoScreen> {
                               margin: const EdgeInsets.symmetric(horizontal: 10),
                               decoration: const BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: Color(0xff3F71F0),
+                                color: SuperLook.raised,
                               ),
                               child: Padding(
                                 padding: const EdgeInsets.all(20),
-                                child: Image.asset(img[index],color: Colors.white),
+                                child: Image.asset(Safe.str(img[index]),color: Colors.white),
                               ),
                             ),
                             const SizedBox(height: 10),
-                            Text(title[index], style: const TextStyle(fontSize: 12,color: Colors.white,fontFamily: FontFamily.europaBold)),
+                            Text(Safe.str(title[index]), style: const TextStyle(fontSize: 12,color: Colors.white,fontFamily: FontFamily.europaBold)),
                           ],
                         ) : Column(
                           children: [
@@ -278,15 +281,15 @@ class _CarInfoScreenState extends State<CarInfoScreen> {
                               margin: const EdgeInsets.symmetric(horizontal: 10),
                               decoration: const BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: Color(0xff3F71F0),
+                                color: SuperLook.raised,
                               ),
                               child: Padding(
                                 padding: const EdgeInsets.all(20),
-                                child: Image.asset(img[index],color: Colors.white),
+                                child: Image.asset(Safe.str(img[index]),color: Colors.white),
                               ),
                             ),
                             const SizedBox(height: 10),
-                            Text(title[index], style: const TextStyle(fontSize: 12,color: Colors.white,fontFamily: FontFamily.europaBold)),
+                            Text(Safe.str(title[index]), style: const TextStyle(fontSize: 12,color: Colors.white,fontFamily: FontFamily.europaBold)),
                           ],
                         ),
                       );
@@ -296,7 +299,7 @@ class _CarInfoScreenState extends State<CarInfoScreen> {
                 child: Container(
                   height: Get.height,
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: SuperLook.bar,
                     borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
                   ),
                   child: isLoading ? loader() :  Column(
@@ -330,17 +333,11 @@ class _CarInfoScreenState extends State<CarInfoScreen> {
                               // height: 250,
                               width: Get.size.width,
                               margin: EdgeInsets.symmetric(vertical: 5,horizontal: 5),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(20),
-                                // color: notifire.getbgcolor,
-                              ),
+                              decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                               child: Container(
                                 height: 120,
                                 width: Get.width,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(20),
-                                  // border: Border.all(color: notifire.getCarColor),
-                                ),
+                                decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -394,17 +391,11 @@ class _CarInfoScreenState extends State<CarInfoScreen> {
                               // height: 250,
                               width: Get.size.width,
                               margin: EdgeInsets.symmetric(vertical: 5,horizontal: 5),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(20),
-                                // color: notifire.getbgcolor,
-                              ),
+                              decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                               child: Container(
                                 height: 120,
                                 width: Get.width,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(20),
-                                  // border: Border.all(color: notifire.getCarColor),
-                                ),
+                                decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -452,9 +443,9 @@ class _CarInfoScreenState extends State<CarInfoScreen> {
   Widget carTool({required String image, required String title}){
     return Row(
       children: [
-        Image.asset(image, height: 20, width: 20),
+        Image.asset(image, color: SuperLook.mark, height: 20, width: 20),
         SizedBox(width: 4),
-        Text(title, style: TextStyle(fontFamily: FontFamily.europaWoff, color: Colors.black, fontSize: 13)),
+        Text(title, style: TextStyle(fontFamily: FontFamily.europaWoff, color: Colors.white, fontSize: 13)),
       ],
     );
   }

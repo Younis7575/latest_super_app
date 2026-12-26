@@ -1,4 +1,7 @@
 // ignore_for_file: prefer_const_constructors, prefer_typing_uninitialized_variables
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:convert';
 import 'package:fuodz/bike_rental/model/dashboard_modal.dart';
 import 'package:fuodz/bike_rental/screen/addcar_screens/Listcar_screen.dart';
@@ -106,9 +109,9 @@ class CarInfoScreen extends StatelessWidget {
     final CarInfoController controller = Get.put(CarInfoController());
 
     return Scaffold(
-      backgroundColor: blue,
+      backgroundColor: SuperLook.raised,
       floatingActionButton: FloatingActionButton(
-        backgroundColor: blue,
+        backgroundColor: SuperLook.raised,
         onPressed: () {
           controller.uid.value == "0" ? controller.logOutAdmin() : Get.back();
         },
@@ -131,8 +134,8 @@ class CarInfoScreen extends StatelessWidget {
                           child: Text('A', style: TextStyle(fontSize: 18, color: Colors.white, fontFamily: FontFamily.europaBold)),
                         ),
                       ),
-                      title: Text(controller.admin['username'], style: TextStyle(fontSize: 18, color: Colors.white, fontFamily: FontFamily.europaBold)),
-                      subtitle: Text(controller.admin['mobile'], style: TextStyle(fontSize: 12, color: greyScale, fontFamily: FontFamily.europaWoff)),
+                      title: Text(Safe.str(controller.admin['username']), style: TextStyle(fontSize: 18, color: Colors.white, fontFamily: FontFamily.europaBold)),
+                      subtitle: Text(Safe.str(controller.admin['mobile']), style: TextStyle(fontSize: 12, color: greyScale, fontFamily: FontFamily.europaWoff)),
                       trailing: InkWell(
                         onTap: () {
                           Get.to(NotificationScreen(uid: controller.uid.value == "0" ? "0" : controller.name['id']));
@@ -142,7 +145,7 @@ class CarInfoScreen extends StatelessWidget {
                           width: 40,
                           decoration: const BoxDecoration(
                             shape: BoxShape.circle,
-                            color: Color(0xff3F71F0),
+                            color: SuperLook.raised,
                           ),
                           child: Padding(
                             padding: const EdgeInsets.all(7),
@@ -163,8 +166,8 @@ class CarInfoScreen extends StatelessWidget {
                                   maxRadius: 20,
                                   backgroundImage: NetworkImage('${Config.imgUrl}${controller.name['profile_pic']}'),
                                 ),
-                      title: controller.isLoading.value ? SizedBox() : Text(controller.name['name'], style: TextStyle(fontSize: 18, color: Colors.white, fontFamily: FontFamily.europaBold)),
-                      subtitle: controller.isLoading.value ? SizedBox() : Text(controller.name['email'], style: TextStyle(fontSize: 12, color: greyScale, fontFamily: FontFamily.europaWoff)),
+                      title: controller.isLoading.value ? SizedBox() : Text(Safe.str(controller.name['name']), style: TextStyle(fontSize: 18, color: Colors.white, fontFamily: FontFamily.europaBold)),
+                      subtitle: controller.isLoading.value ? SizedBox() : Text(Safe.str(controller.name['email']), style: TextStyle(fontSize: 12, color: greyScale, fontFamily: FontFamily.europaWoff)),
                       trailing: InkWell(
                         onTap: () {
                           Get.to(NotificationScreen(uid: controller.uid.value == "0" ? "0" : controller.name['id']));
@@ -174,7 +177,7 @@ class CarInfoScreen extends StatelessWidget {
                           width: 40,
                           decoration: const BoxDecoration(
                             shape: BoxShape.circle,
-                            color: Color(0xff3F71F0),
+                            color: SuperLook.raised,
                           ),
                           child: Padding(
                             padding: const EdgeInsets.all(7),
@@ -212,7 +215,7 @@ class CarInfoScreen extends StatelessWidget {
                             margin: const EdgeInsets.symmetric(horizontal: 10),
                             decoration: const BoxDecoration(
                               shape: BoxShape.circle,
-                              color: Color(0xff3F71F0),
+                              color: SuperLook.raised,
                             ),
                             child: Padding(
                               padding: const EdgeInsets.all(20),
@@ -259,10 +262,7 @@ class CarInfoScreen extends StatelessWidget {
                                     child: Container(
                                       width: Get.size.width,
                                       margin: EdgeInsets.symmetric(vertical: 5, horizontal: 5),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(20),
-                                        color: Color(0xff3F71F0),
-                                      ),
+                                      decoration: ShapeDecoration(color: SuperLook.raised, shape: CutBorder(cut: 16)),
                                       child: Column(
                                         mainAxisAlignment: MainAxisAlignment.center,
                                         children: [

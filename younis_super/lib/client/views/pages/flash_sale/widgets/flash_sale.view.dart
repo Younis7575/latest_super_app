@@ -1,11 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:fuodz/constants/app_colors.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/client/models/flash_sale.dart';
 import 'package:fuodz/client/models/vendor_type.dart';
 import 'package:fuodz/utils/ui_spacer.dart';
-import 'package:fuodz/utils/utils.dart';
 import 'package:fuodz/client/view_models/flash_sale.vm.dart';
 import 'package:fuodz/client/views/pages/flash_sale/flash_sale.page.dart';
 import 'package:fuodz/client/views/pages/flash_sale/widgets/flash_sale.item_view.dart';
@@ -72,8 +71,8 @@ class _FlashSaleViewState extends State<FlashSaleView> {
       Widget title = HStack(
         [
           Icon(
-            Icons.close,
-            color: Utils.textColorByColor(AppColor.closeColor),
+            Icons.bolt,
+            color: SuperLook.text,
           ),
           UiSpacer.hSpace(10),
           VStack(
@@ -82,7 +81,7 @@ class _FlashSaleViewState extends State<FlashSaleView> {
                   .text
                   .semiBold
                   .lg
-                  .color(Utils.textColorByTheme())
+                  .color(SuperLook.text)
                   .make(),
               UiSpacer.vSpace(1),
               HStack(
@@ -92,14 +91,15 @@ class _FlashSaleViewState extends State<FlashSaleView> {
                       .text
                       .light
                       .sm
-                      .color(Utils.textColorByTheme())
+                      .color(SuperLook.text)
                       .make(),
                   UiSpacer.hSpace(6),
                   SlideCountdown(
                     textStyle: TextStyle(
                       fontSize: 11,
-                      color: Utils.textColorByColor(AppColor.closeColor),
+                      color: SuperLook.text,
                     ),
+                    decoration: const ShapeDecoration(color: SuperLook.raised, shape: SuperLook.smallShape),
                     duration: flashsale.countDownDuration,
                     separatorType: SeparatorType.symbol,
                     slideDirection: SlideDirection.up,
@@ -116,13 +116,13 @@ class _FlashSaleViewState extends State<FlashSaleView> {
           "SEE ALL"
               .tr()
               .text
-              .color(Utils.textColorByColor(AppColor.closeColor))
+              .color(SuperLook.text)
               .make()
               .onTap(
                 () => openFlashSaleItems(context, flashsale),
               ),
         ],
-      ).p12().box.color(AppColor.closeColor).make().wFull(context);
+      ).p12().box.color(SuperLook.bar).make().wFull(context);
       //categories list
       Widget items = CustomListedListView(
         noScrollPhysics: false,

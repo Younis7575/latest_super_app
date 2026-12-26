@@ -1,7 +1,9 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:fuodz/constants/api.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/hub/hub.dart';
 import 'package:fuodz/hub/orders.dart';
 import 'package:fuodz/hub/widgets.dart';
@@ -331,9 +333,9 @@ class DayStrip extends StatelessWidget {
             padding: const EdgeInsets.only(right: 8),
             child: Material(
               color: on ? h.strong : h.card,
-              borderRadius: BorderRadius.circular(14),
+              shape: SuperLook.smallShape,
+              clipBehavior: Clip.antiAlias,
               child: InkWell(
-                borderRadius: BorderRadius.circular(14),
                 onTap: () => onChanged(d),
                 child: SizedBox(
                   width: 56,
@@ -376,7 +378,7 @@ class SeatMap extends StatelessWidget {
                           : h.strong.withOpacity(.16),
                   borderRadius: const BorderRadius.vertical(top: Radius.circular(10), bottom: Radius.circular(4)),
                   child: InkWell(
-                    onTap: seats[c]['taken'] == true ? null : () => onTap(seats[c]['name']),
+                    onTap: seats[c]['taken'] == true ? null : () => onTap(Safe.str(seats[c]['name'])),
                     child: SizedBox(
                         width: 38,
                         height: 38,

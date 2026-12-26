@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/driver/models/delivery_address.dart';
 import 'package:fuodz/driver/models/order_attachment.dart';
 
@@ -32,7 +33,7 @@ class OrderStop {
 
   factory OrderStop.fromJson(Map<String, dynamic> json) {
     return OrderStop(
-      id: json["id"] == null ? null : json["id"],
+      id: Safe.integer(json["id"] == null ? null : json["id"]),
       orderId: json["order_id"] == null
           ? null
           : int.parse(json["order_id"].toString()),
@@ -60,7 +61,7 @@ class OrderStop {
       attachments: json["attachments"] == null
           ? []
           : List<OrderAttachment>.from(
-              json["attachments"].map((x) => OrderAttachment.fromJson(x))),
+              json["attachments"].map((x) => OrderAttachment.fromJson(Safe.map(x)))),
     );
   }
 

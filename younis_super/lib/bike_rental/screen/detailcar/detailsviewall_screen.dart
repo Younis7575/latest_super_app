@@ -14,8 +14,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class ColorController extends GetxController {
   var isDark = false.obs;
-  Color get getbgcolor => isDark.value ? Colors.black : Colors.white;
-  Color get getwhiteblackcolor => isDark.value ? Colors.white : Colors.black;
+  Color get getbgcolor => Colors.black;
+  Color get getwhiteblackcolor => Colors.white;
 
   void toggleDarkMode() {
     isDark.value = !isDark.value;

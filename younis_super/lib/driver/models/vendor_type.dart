@@ -2,10 +2,11 @@
 //
 //     final vendorType = vendorTypeFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 VendorType vendorTypeFromJson(String str) =>
-    VendorType.fromJson(json.decode(str));
+    VendorType.fromJson(Safe.map(json.decode(str)));
 
 String vendorTypeToJson(VendorType data) => json.encode(data.toJson());
 
@@ -25,11 +26,11 @@ class VendorType {
   String logo;
 
   factory VendorType.fromJson(Map<String, dynamic> json) => VendorType(
-        id: json["id"] == null ? null : json["id"],
-        name: json["name"] == null ? null : json["name"],
+        id: Safe.integer(json["id"] == null ? null : json["id"]),
+        name: Safe.str(json["name"] == null ? null : json["name"]),
         description: json["description"] == null ? null : json["description"],
-        slug: json["slug"] == null ? null : json["slug"],
-        logo: json["logo"] == null ? null : json["logo"],
+        slug: Safe.str(json["slug"] == null ? null : json["slug"]),
+        logo: Safe.str(json["logo"] == null ? null : json["logo"]),
       );
 
   Map<String, dynamic> toJson() => {

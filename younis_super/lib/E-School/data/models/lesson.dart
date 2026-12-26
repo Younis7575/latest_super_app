@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/E-School/data/models/studyMaterial.dart';
 import 'package:fuodz/E-School/data/models/topic.dart';
 
@@ -20,17 +21,17 @@ class Lesson {
   late final int subjectId;
 
   Lesson.fromJson(Map<String, dynamic> json) {
-    id = json['id'] ?? 0;
-    name = json['name'] ?? "";
-    topics = ((json['topic'] ?? []) as List)
-        .map((topic) => Topic.fromJson(topic))
+    id = Safe.integer(json['id'] ?? 0);
+    name = Safe.str(json['name'] ?? "");
+    topics = (Safe.list((json['topic'] ?? [])))
+        .map((topic) => Topic.fromJson(Safe.map(topic)))
         .toList();
 
-    description = json['description'] ?? "";
-    classSectionId = json['class_section_id'] ?? 0;
-    subjectId = json['subject_id'] ?? 0;
-    studyMaterials = ((json['file'] ?? []) as List)
-        .map((file) => StudyMaterial.fromJson(Map.from(file)))
+    description = Safe.str(json['description'] ?? "");
+    classSectionId = Safe.integer(json['class_section_id'] ?? 0);
+    subjectId = Safe.integer(json['subject_id'] ?? 0);
+    studyMaterials = (Safe.list((json['file'] ?? [])))
+        .map((file) => StudyMaterial.fromJson(Map.from(Safe.map(file))))
         .toList();
   }
 }

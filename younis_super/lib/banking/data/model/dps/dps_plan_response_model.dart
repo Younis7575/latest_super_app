@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import '../auth/registration_response_model.dart';
 
 class DpsPlanResponseModel {
@@ -60,7 +61,7 @@ class DpsPlans {
     if (json['data'] != null) {
       _data = [];
       json['data'].forEach((v) {
-        _data?.add(DpsPlansData.fromJson(v));
+        _data?.add(DpsPlansData.fromJson(Safe.map(v)));
       });
     }
     _nextPageUrl = json['next_page_url'];

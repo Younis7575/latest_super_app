@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/E-School/data/models/electiveSubjectGroup.dart';
 import 'package:fuodz/E-School/utils/api.dart';
 
@@ -7,7 +8,7 @@ class ClassRepository {
       final result = await Api.get(url: Api.classSubjects, useAuthToken: true);
 
       final electiveSubjectGroups =
-          result['data']['elective_subject_group'] as List;
+          Safe.list(result['data']['elective_subject_group']);
 
       return electiveSubjectGroups
           .map((json) => ElectiveSubjectGroup.fromJson(json))

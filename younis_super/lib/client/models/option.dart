@@ -1,6 +1,7 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-Option optionFromJson(String str) => Option.fromJson(json.decode(str));
+Option optionFromJson(String str) => Option.fromJson(Safe.map(json.decode(str)));
 
 String optionToJson(Option data) => json.encode(data.toJson());
 
@@ -24,15 +25,15 @@ class Option {
   String photo;
 
   factory Option.fromJson(Map<String, dynamic> json) => Option(
-        id: json["id"] == null ? null : json["id"],
-        name: json["name"] == null ? null : json["name"],
+        id: Safe.integer(json["id"] == null ? null : json["id"]),
+        name: Safe.str(json["name"] == null ? null : json["name"]),
         description: json["description"],
         price: json["price"] == null
             ? 0.00
             : double.parse(json["price"].toString()),
         productId: int.tryParse(json["product_id"].toString()) ?? null,
-        optionGroupId: int.parse(json["option_group_id"].toString()),
-        photo: json["photo"] == null ? null : json["photo"],
+        optionGroupId: Safe.integer(json["option_group_id"].toString()),
+        photo: Safe.str(json["photo"] == null ? null : json["photo"]),
       );
 
   Map<String, dynamic> toJson() => {

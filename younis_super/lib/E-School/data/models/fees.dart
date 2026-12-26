@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class ChildFees {
   List<FeesData> compulsoryFeesData;
   List<FeesData> optionalFeesData;
@@ -21,14 +22,14 @@ class ChildFees {
 
   factory ChildFees.fromJson(Map<String, dynamic> json) {
     return ChildFees(
-      compulsoryFeesData: json['compulsory_fees_data']
-          .map<FeesData>((e) => FeesData.fromJson(e))
+      compulsoryFeesData: Safe.list(json['compulsory_fees_data'])
+          .map<FeesData>((e) => FeesData.fromJson(Safe.map(e)))
           .toList(),
-      optionalFeesData: json['optional_fees_data']
-          .map<FeesData>((e) => FeesData.fromJson(e))
+      optionalFeesData: Safe.list(json['optional_fees_data'])
+          .map<FeesData>((e) => FeesData.fromJson(Safe.map(e)))
           .toList(),
-      installmentData: json['installment_data']
-          .map<FeesData>((e) => FeesData.fromJson(e))
+      installmentData: Safe.list(json['installment_data'])
+          .map<FeesData>((e) => FeesData.fromJson(Safe.map(e)))
           .toList(),
       compulsoryFeesTotal:
           double.tryParse(json['compulsory_fees_total'].toString()) ?? 0,
@@ -71,12 +72,12 @@ class FeesData {
   factory FeesData.fromJson(Map<String, dynamic> json) {
     final today = DateTime.now();
     final dueDate = json.containsKey('due_date')
-        ? DateTime.tryParse(json['due_date'])
+        ? DateTime.tryParse(Safe.str(json['due_date']))
         : null;
     final isPaid = json['is_paid'].toString() == "1";
     return FeesData(
       id: int.tryParse(json['id'].toString()) ?? 0,
-      name: json['name'] ?? "",
+      name: Safe.str(json['name'] ?? ""),
       // ignore: avoid_bool_literals_in_conditional_expressions
       isDue: dueDate == null ? false : today.isAfter(dueDate),
       dueChargesPaid:

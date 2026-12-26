@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/youtube/VideoPlayer.dart';
 import 'package:http/http.dart' as http;
@@ -46,7 +47,7 @@ class _InboxState extends State<Inbox> {
             : Column(
                 children: <Widget>[
                   InkWell(
-                    onTap: () => playVideo(data[0]['VideoURL']),
+                    onTap: () => playVideo(Safe.str(data[0]['VideoURL'])),
                     child: Row(
                       children: <Widget>[
                         Container(
@@ -56,7 +57,7 @@ class _InboxState extends State<Inbox> {
                             width: 35,
                             child: CircleAvatar(
                               backgroundImage:
-                                  NetworkImage(data[0]["ProfileiconURL"]),
+                                  NetworkImage(Safe.str(data[0]["ProfileiconURL"])),
                               radius: 20,
                             ),
                           ),
@@ -78,7 +79,7 @@ class _InboxState extends State<Inbox> {
                               Container(
                                 margin: EdgeInsets.fromLTRB(12, 3, 0, 10),
                                 child: Text(
-                                  data[0]["Day"],
+                                  Safe.str(data[0]["Day"]),
                                   style: TextStyle(
                                     fontSize: 12,
                                     color: Colors.grey,
@@ -91,7 +92,7 @@ class _InboxState extends State<Inbox> {
                         Container(
                           margin: EdgeInsets.only(right: 8),
                           child: Image(
-                            image: NetworkImage(data[0]["ThumbmnilURL"]),
+                            image: NetworkImage(Safe.str(data[0]["ThumbmnilURL"])),
                             width: 70,
                             height: 60,
                           ),
@@ -112,7 +113,7 @@ class _InboxState extends State<Inbox> {
                     ),
                   ),
                   InkWell(
-                    onTap: () => playVideo(data[1]['VideoURL']),
+                    onTap: () => playVideo(Safe.str(data[1]['VideoURL'])),
                     child: Row(
                       children: <Widget>[
                         Container(
@@ -122,7 +123,7 @@ class _InboxState extends State<Inbox> {
                             width: 35,
                             child: CircleAvatar(
                               backgroundImage:
-                                  NetworkImage(data[1]["ProfileiconURL"]),
+                                  NetworkImage(Safe.str(data[1]["ProfileiconURL"])),
                               radius: 20,
                             ),
                           ),
@@ -144,7 +145,7 @@ class _InboxState extends State<Inbox> {
                               Container(
                                 margin: EdgeInsets.fromLTRB(12, 3, 0, 10),
                                 child: Text(
-                                  data[1]["Day"],
+                                  Safe.str(data[1]["Day"]),
                                   style: TextStyle(
                                     fontSize: 12,
                                     color: Colors.grey,
@@ -157,7 +158,7 @@ class _InboxState extends State<Inbox> {
                         Container(
                           margin: EdgeInsets.only(right: 8),
                           child: Image(
-                            image: NetworkImage(data[1]["ThumbmnilURL"]),
+                            image: NetworkImage(Safe.str(data[1]["ThumbmnilURL"])),
                             width: 70,
                             height: 60,
                           ),
@@ -178,7 +179,7 @@ class _InboxState extends State<Inbox> {
                     ),
                   ),
                   InkWell(
-                    onTap: () => playVideo(data[2]['VideoURL']),
+                    onTap: () => playVideo(Safe.str(data[2]['VideoURL'])),
                     child: Row(
                       children: <Widget>[
                         Container(
@@ -188,7 +189,7 @@ class _InboxState extends State<Inbox> {
                             width: 35,
                             child: CircleAvatar(
                               backgroundImage:
-                                  NetworkImage(data[2]["ProfileiconURL"]),
+                                  NetworkImage(Safe.str(data[2]["ProfileiconURL"])),
                               radius: 20,
                             ),
                           ),
@@ -210,7 +211,7 @@ class _InboxState extends State<Inbox> {
                               Container(
                                 margin: EdgeInsets.fromLTRB(12, 3, 0, 10),
                                 child: Text(
-                                  data[2]["Day"],
+                                  Safe.str(data[2]["Day"]),
                                   style: TextStyle(
                                     fontSize: 12,
                                     color: Colors.grey,
@@ -223,7 +224,7 @@ class _InboxState extends State<Inbox> {
                         Container(
                           margin: EdgeInsets.only(right: 8),
                           child: Image(
-                            image: NetworkImage(data[2]["ThumbmnilURL"]),
+                            image: NetworkImage(Safe.str(data[2]["ThumbmnilURL"])),
                             width: 70,
                             height: 60,
                           ),

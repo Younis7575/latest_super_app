@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 // import 'dart:developer';
 
@@ -7,7 +8,7 @@ import 'package:fuodz/vendor/models/menu.dart';
 import 'package:fuodz/vendor/models/product_category.dart';
 import 'package:fuodz/vendor/models/vendor.dart';
 
-Product productFromJson(String str) => Product.fromJson(json.decode(str));
+Product productFromJson(String str) => Product.fromJson(Safe.map(json.decode(str)));
 
 String productToJson(Product data) => json.encode(data.toJson());
 
@@ -72,10 +73,10 @@ class Product {
   factory Product.fromJson(Map<String, dynamic> json) {
     // log("Products ==> ${jsonEncode(json)}");
     return Product(
-      id: json["id"] == null ? null : json["id"],
-      name: json["name"] == null ? null : json["name"],
+      id: Safe.integer(json["id"] == null ? null : json["id"]),
+      name: Safe.str(json["name"] == null ? null : json["name"]),
       description: json["description"] == null ? "" : json["description"],
-      price: double.parse(json["price"].toString()),
+      price: Safe.dbl(json["price"].toString()),
       discountPrice: json["discount_price"] == null
           ? 0
           : double.parse(json["discount_price"].toString()),
@@ -86,40 +87,40 @@ class Product {
           : json["package_count"].toString(),
       featured:
           json["featured"] == null ? 0 : int.parse(json["featured"].toString()),
-      isFavourite: json["is_favourite"] == null ? null : json["is_favourite"],
+      isFavourite: Safe.flag(json["is_favourite"] == null ? null : json["is_favourite"]),
       deliverable: json["deliverable"] == null
           ? 0
           : int.parse(json["deliverable"].toString()),
       isActive: json["is_active"] == null
           ? 0
           : int.parse(json["is_active"].toString()),
-      vendorId: int.parse(json["vendor_id"].toString()),
+      vendorId: Safe.integer(json["vendor_id"].toString()),
       categoryId: json["category_id"] == null ? null : json["category_id"],
 
       formattedDate:
-          json["formatted_date"] == null ? null : json["formatted_date"],
-      photo: json["photo"] == null ? null : json["photo"],
+          Safe.str(json["formatted_date"] == null ? null : json["formatted_date"]),
+      photo: Safe.str(json["photo"] == null ? null : json["photo"]),
       vendor: json["vendor"] == null ? null : Vendor.fromJson(json["vendor"]),
       optionGroups: json["option_groups"] == null
           ? []
           : List<OptionGroup>.from(
-              json["option_groups"].map((x) => OptionGroup.fromJson(x)),
+              json["option_groups"].map((x) => OptionGroup.fromJson(Safe.map(x))),
             ),
 
       categories: json["categories"] == null
           ? []
           : List<ProductCategory>.from(
-              json["categories"].map((x) => ProductCategory.fromJson(x)),
+              json["categories"].map((x) => ProductCategory.fromJson(Safe.map(x))),
             ),
       subCategories: json["sub_categories"] == null
           ? []
           : List<ProductCategory>.from(
-              json["sub_categories"].map((x) => ProductCategory.fromJson(x)),
+              json["sub_categories"].map((x) => ProductCategory.fromJson(Safe.map(x))),
             ),
       menus: json["menus"] == null
           ? []
           : List<Menu>.from(
-              json["menus"].map((x) => Menu.fromJson(x)),
+              json["menus"].map((x) => Menu.fromJson(Safe.map(x))),
             ),
       // photos
       photos: json["photos"] == null

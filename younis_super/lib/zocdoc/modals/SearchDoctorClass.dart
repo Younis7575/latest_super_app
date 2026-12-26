@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class SearchDoctorClass {
   int? status;
   String? msg;
@@ -6,7 +7,7 @@ class SearchDoctorClass {
   SearchDoctorClass({this.status, this.msg, this.data});
 
   SearchDoctorClass.fromJson(Map<String, dynamic> json) {
-    status = int.parse(json['status'].toString());
+    status = Safe.integerOrNull(json['status'].toString());
     msg = json['msg'];
     data = json['data'] != null ? new Data.fromJson(json['data']) : null;
   }
@@ -57,7 +58,7 @@ class Data {
     if (json['data'] != null) {
       doctorData = <DoctorData>[];
       json['data'].forEach((v) {
-        doctorData!.add(new DoctorData.fromJson(v));
+        doctorData!.add(new DoctorData.fromJson(Safe.map(v)));
       });
     }
     firstPageUrl = json['first_page_url'];
@@ -67,7 +68,7 @@ class Data {
     if (json['links'] != null) {
       links = <Links>[];
       json['links'].forEach((v) {
-        links!.add(new Links.fromJson(v));
+        links!.add(new Links.fromJson(Safe.map(v)));
       });
     }
     nextPageUrl = json['next_page_url'] == null ? "" : json['next_page_url'];

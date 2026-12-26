@@ -108,12 +108,7 @@ class ProductDetailScreen extends StatelessWidget {
         statusBarColor: Colors.transparent,
       ),
       child: Scaffold(
-        bottomNavigationBar: AppButton(
-          text:  "BuyNow",
-          // width: context.width(),
-          color: primaryColor,
-          onTap: controller.openWebView,
-        ).paddingSymmetric(horizontal: 16, vertical: 12),
+        bottomNavigationBar: AppButton(text:  "BuyNow", onTap: controller.openWebView).paddingSymmetric(horizontal: 16, vertical: 12),
         body: Stack(
           fit: StackFit.expand,
           clipBehavior: Clip.none,

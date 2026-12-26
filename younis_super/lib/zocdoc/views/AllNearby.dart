@@ -147,7 +147,7 @@ class _AllNearbyState extends State<AllNearby> {
                                 ),
                                 Text(
                                   TURN_ON_LOCATION_AND_RETRY,
-                                  style: GoogleFonts.poppins(
+                                  style: GoogleFonts.nunito(
                                       color: BLACK,
                                       fontWeight: FontWeight.w400,
                                       fontSize: 12),

@@ -1,8 +1,9 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 GetCustomerAppointmentHistoryModel getCustomerAppointmentHistoryModelFromJson(
         String str) =>
-    GetCustomerAppointmentHistoryModel.fromJson(json.decode(str));
+    GetCustomerAppointmentHistoryModel.fromJson(Safe.map(json.decode(str)));
 String getCustomerAppointmentHistoryModelToJson(
         GetCustomerAppointmentHistoryModel data) =>
     json.encode(data.toJson());
@@ -62,7 +63,7 @@ class GetCustomerAppointmentHistoryModel {
 }
 
 GetCustomerAppointmentHistoryDataModel dataFromJson(String str) =>
-    GetCustomerAppointmentHistoryDataModel.fromJson(json.decode(str));
+    GetCustomerAppointmentHistoryDataModel.fromJson(Safe.map(json.decode(str)));
 String dataToJson(GetCustomerAppointmentHistoryDataModel data) =>
     json.encode(data.toJson());
 
@@ -81,7 +82,7 @@ class GetCustomerAppointmentHistoryDataModel {
     if (json['data'] != null) {
       _data = [];
       json['data'].forEach((v) {
-        _data?.add(CustomerAppointmentHistoryModel.fromJson(v));
+        _data?.add(CustomerAppointmentHistoryModel.fromJson(Safe.map(v)));
       });
     }
     _links = json['links'] != null ? Links.fromJson(json['links']) : null;
@@ -119,7 +120,7 @@ class GetCustomerAppointmentHistoryDataModel {
   }
 }
 
-Meta metaFromJson(String str) => Meta.fromJson(json.decode(str));
+Meta metaFromJson(String str) => Meta.fromJson(Safe.map(json.decode(str)));
 String metaToJson(Meta data) => json.encode(data.toJson());
 
 class Meta {
@@ -150,7 +151,7 @@ class Meta {
     if (json['links'] != null) {
       _links = [];
       json['links'].forEach((v) {
-        _links?.add(Links.fromJson(v));
+        _links?.add(Links.fromJson(Safe.map(v)));
       });
     }
     _path = json['path'];
@@ -211,7 +212,7 @@ class Meta {
   }
 }
 
-MetaLinks metaLinksFromJson(String str) => MetaLinks.fromJson(json.decode(str));
+MetaLinks metaLinksFromJson(String str) => MetaLinks.fromJson(Safe.map(json.decode(str)));
 String metaLinksToJson(MetaLinks data) => json.encode(data.toJson());
 
 class MetaLinks {
@@ -256,7 +257,7 @@ class MetaLinks {
   }
 }
 
-Links linksFromJson(String str) => Links.fromJson(json.decode(str));
+Links linksFromJson(String str) => Links.fromJson(Safe.map(json.decode(str)));
 String linksToJson(Links data) => json.encode(data.toJson());
 
 class Links {
@@ -311,7 +312,7 @@ class Links {
 
 CustomerAppointmentHistoryModel customerAppointmentHistoryModelFromJson(
         String str) =>
-    CustomerAppointmentHistoryModel.fromJson(json.decode(str));
+    CustomerAppointmentHistoryModel.fromJson(Safe.map(json.decode(str)));
 String customerAppointmentHistoryModelToJson(
         CustomerAppointmentHistoryModel data) =>
     json.encode(data.toJson());
@@ -397,7 +398,7 @@ class CustomerAppointmentHistoryModel {
     if (json['messages'] != null) {
       _messages = [];
       json['messages'].forEach((v) {
-        _messages?.add(Messages.fromJson(v));
+        _messages?.add(Messages.fromJson(Safe.map(v)));
       });
     }
     _createdAt = json['created_at'];
@@ -541,7 +542,7 @@ class CustomerAppointmentHistoryModel {
   }
 }
 
-Messages messagesFromJson(String str) => Messages.fromJson(json.decode(str));
+Messages messagesFromJson(String str) => Messages.fromJson(Safe.map(json.decode(str)));
 String messagesToJson(Messages data) => json.encode(data.toJson());
 
 class Messages {

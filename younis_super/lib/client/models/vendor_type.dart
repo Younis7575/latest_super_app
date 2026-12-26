@@ -1,11 +1,12 @@
 
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 import 'package:fuodz/constants/app_colors.dart';
 
 VendorType vendorTypeFromJson(String str) =>
-    VendorType.fromJson(json.decode(str));
+    VendorType.fromJson(Safe.map(json.decode(str)));
 
 String vendorTypeToJson(VendorType data) => json.encode(data.toJson());
 
@@ -35,22 +36,22 @@ class VendorType {
   bool isHub;
 
   factory VendorType.fromJson(Map<String, dynamic> json) => VendorType(
-        id: json["id"] == null ? null : json["id"],
-        name: json["name"] == null ? null : json["name"],
-        description: json["description"] == null ? null : json["description"],
-        slug: json["slug"] == null ? null : json["slug"],
-        color: json["color"] == null
+        id: Safe.integer(json["id"] == null ? null : json["id"]),
+        name: Safe.str(json["name"] == null ? null : json["name"]),
+        description: Safe.str(json["description"] == null ? null : json["description"]),
+        slug: Safe.str(json["slug"] == null ? null : json["slug"]),
+        color: Safe.str(json["color"] == null
             ? AppColor.colorEnv("primaryColor")
             : (json["color"].toString().length == 7
                 ? json["color"]
-                : AppColor.colorEnv("primaryColor")),
-        isActive: json["is_active"] == null ? null : json["is_active"],
-        logo: json["logo"] == null ? null : json["logo"],
-        hasBanners: json["has_banners"] == null
+                : AppColor.colorEnv("primaryColor"))),
+        isActive: Safe.integer(json["is_active"] == null ? null : json["is_active"]),
+        logo: Safe.str(json["logo"] == null ? null : json["logo"]),
+        hasBanners: Safe.flag(json["has_banners"] == null
             ? false
             : ((json["has_banners"] is bool)
                 ? json["has_banners"]
-                : int.parse(json["has_banners"].toString()) == 1),
+                : int.parse(json["has_banners"].toString()) == 1)),
         isHub: json["is_hub"] == true,
       );
 

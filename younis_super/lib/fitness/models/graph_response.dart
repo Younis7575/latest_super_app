@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/fitness/models/pagination_model.dart';
 
 class GraphResponse {
@@ -13,7 +14,7 @@ class GraphResponse {
     if (json['data'] != null) {
       data = <GraphModel>[];
       json['data'].forEach((v) {
-        data!.add(new GraphModel.fromJson(v));
+        data!.add(new GraphModel.fromJson(Safe.map(v)));
       });
     }
   }

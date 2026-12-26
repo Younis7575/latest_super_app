@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/client/models/address.dart';
 import 'package:fuodz/client/models/coordinates.dart';
 import 'package:fuodz/client/models/address.dart';
@@ -67,7 +68,7 @@ Future<NotificationWeekAndTime?> pickSchedule(
                 Container(
                   padding: EdgeInsets.all(8),
                   alignment: Alignment.topLeft,
-                  decoration: boxDecorationWithShadow(backgroundColor: primaryColor, borderRadius: radiusOnly(topRight: defaultRadius, topLeft: defaultRadius)),
+                  decoration: boxDecorationWithShadow(backgroundColor: SuperLook.raised, borderRadius: radiusOnly(topRight: defaultRadius, topLeft: defaultRadius)),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [

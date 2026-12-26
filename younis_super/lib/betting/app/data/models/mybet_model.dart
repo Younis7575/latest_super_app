@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class MyBetModel {
   String? pageTitle;
   List<Logs>? logs;
@@ -10,7 +11,7 @@ class MyBetModel {
     if (json['logs'] != null) {
       logs = <Logs>[];
       json['logs'].forEach((v) {
-        logs!.add(new Logs.fromJson(v));
+        logs!.add(new Logs.fromJson(Safe.map(v)));
       });
     }
     success = json['success'];

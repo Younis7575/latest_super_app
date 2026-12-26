@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/social/apiHandler/api_wrapper.dart';
 import 'package:fuodz/social/helper/imports/common_import.dart';
 import '../../model/api_meta_data.dart';
@@ -17,8 +18,8 @@ class CompetitionApi {
 
         resultCallback(
             List<CompetitionModel>.from(
-                items.map((x) => CompetitionModel.fromJson(x))),
-            APIMetaData.fromJson(result.data['competition']['_meta']));
+                Safe.list(items).map((x) => CompetitionModel.fromJson(x))),
+            APIMetaData.fromJson(Safe.map(result.data['competition']['_meta'])));
       }
     });
   }

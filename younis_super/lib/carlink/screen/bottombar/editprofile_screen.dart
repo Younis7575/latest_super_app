@@ -1,4 +1,7 @@
 // ignore_for_file: prefer_typing_uninitialized_variables, non_constant_identifier_names, empty_catches
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/carlink/utils/light_scaffold.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -46,8 +49,8 @@ String networkImage = "";
     var decode1 = jsonDecode(preferences.getString('UserLogin')!);
     setState(() {
       UId = decode1['id'];
-      nameController.text = decode1['name'];
-      emailController.text = decode1['email'];
+      nameController.text = Safe.str(decode1['name']);
+      emailController.text = Safe.str(decode1['email']);
       passwordController.text = decode1['password'] ?? '';
       networkImage = decode1["profile_pic"] ?? "";
     });
@@ -120,7 +123,7 @@ String networkImage = "";
             child: Image.asset(Appcontent.back,color: Colors.white),
           ),
         ),
-        backgroundColor: onbordingBlue,
+        backgroundColor: SuperLook.bar,
         centerTitle: true,
         elevation: 0,
         title: Text("Edit account".tr, style: TextStyle(fontFamily: FontFamily.europaBold, color: WhiteColor, fontSize: 16),
@@ -130,7 +133,7 @@ String networkImage = "";
         height: 50,
         Width: Get.size.width,
         margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-        buttoncolor: onbordingBlue,
+        buttoncolor: SuperLook.raised,
         buttontext: "Save & Change".tr,
         style: TextStyle(color: WhiteColor, fontFamily: FontFamily.europaBold, fontSize: 15),
         onclick: () {
@@ -138,9 +141,9 @@ String networkImage = "";
             eprofile(UId, nameController.text, emailController.text, passwordController.text).then((value) {
               if(value["ResponseCode"] == "200"){
                 Get.back();
-                Fluttertoast.showToast(msg: value['ResponseMsg']);
+                Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
               } else {
-                Fluttertoast.showToast(msg: value['ResponseMsg']);
+                Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
               }
             });
           } else {
@@ -157,7 +160,7 @@ String networkImage = "";
               Container(
                 height: 160,
                 width: Get.width,
-                color: onbordingBlue,
+                color: SuperLook.raised,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -165,7 +168,7 @@ String networkImage = "";
                       onTap: () {
                         Get.bottomSheet(
                           // backgroundColor: notifire.getbgcolor,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                          shape: CutBorder(cut: 16),
                           lightText(context, Stack(
                             children: [
                               Padding(
@@ -196,9 +199,9 @@ String networkImage = "";
                                                     if(value["ResponseCode"]=="200"){
                                                       getlocaldata();
                                                       Get.back();
-                                                      Fluttertoast.showToast(msg: value["ResponseMsg"]);
+                                                      Fluttertoast.showToast(msg: Safe.str(value["ResponseMsg"]));
                                                     } else{
-                                                      Fluttertoast.showToast(msg: value["ResponseMsg"]);
+                                                      Fluttertoast.showToast(msg: Safe.str(value["ResponseMsg"]));
                                                     }
                                                   });
                                                 } else{
@@ -226,9 +229,9 @@ String networkImage = "";
                                                     if(value["ResponseCode"]=="200"){
                                                       getlocaldata();
                                                       Get.back();
-                                                      Fluttertoast.showToast(msg: value["ResponseMsg"]);
+                                                      Fluttertoast.showToast(msg: Safe.str(value["ResponseMsg"]));
                                                     } else{
-                                                      Fluttertoast.showToast(msg: value["ResponseMsg"]);
+                                                      Fluttertoast.showToast(msg: Safe.str(value["ResponseMsg"]));
                                                     }
                                                   });
                                                 } else{
@@ -277,7 +280,7 @@ String networkImage = "";
                               ),
                               child: Padding(
                                 padding: const EdgeInsets.all(6),
-                                child: Image.asset(Appcontent.edit),
+                                child: Image.asset(Appcontent.edit, color: SuperLook.mark),
                               ),
                             ),
                           ),
@@ -290,10 +293,7 @@ String networkImage = "";
               edit(title: 'Full name'.tr),
               Container(
                 margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-                decoration: BoxDecoration(
-                  // color: notifire.getblackwhitecolor,
-                  borderRadius: BorderRadius.circular(10),
-                ),
+                decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
                 child: TextFormField(
                   controller: nameController,
                   style: TextStyle(fontFamily: FontFamily.europaBold,
@@ -301,16 +301,13 @@ String networkImage = "";
                    fontSize: 16),
                   keyboardType: TextInputType.name,
                   decoration: InputDecoration(
-                    focusedBorder: OutlineInputBorder(borderSide: BorderSide(
-                      // color: notifire.getbgcolor
+                    focusedBorder: CutInputBorder(borderSide: BorderSide(
+                      
                       )),
-                    enabledBorder: OutlineInputBorder(borderSide: BorderSide(
-                      // color: notifire.getbgcolor
+                    enabledBorder: CutInputBorder(borderSide: BorderSide(
+                      
                       )),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      // borderSide: BorderSide(color: notifire.getbgcolor),
-                    ),
+                    border: CutInputBorder(),
                     hintText: 'Full name'.tr,
                     hintStyle: TextStyle(fontFamily: FontFamily.europaWoff, fontWeight: FontWeight.w500, fontSize: 16, color: greyScale1),
                     prefixIcon: Padding(
@@ -329,10 +326,7 @@ String networkImage = "";
               edit(title: 'Email address'.tr),
               Container(
                 margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-                decoration: BoxDecoration(
-                  // color: notifire.getblackwhitecolor,
-                  borderRadius: BorderRadius.circular(10),
-                ),
+                decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
                 child: TextFormField(
                   controller: emailController,
                   keyboardType: TextInputType.emailAddress,
@@ -340,16 +334,13 @@ String networkImage = "";
                   //  color: notifire.getwhiteblackcolor, 
                    fontSize: 16,),
                   decoration: InputDecoration(
-                    focusedBorder: OutlineInputBorder(borderSide: BorderSide(
-                      // color: notifire.getbgcolor
+                    focusedBorder: CutInputBorder(borderSide: BorderSide(
+                      
                       )),
-                    enabledBorder: OutlineInputBorder(borderSide: BorderSide(
-                      // color: notifire.getbgcolor
+                    enabledBorder: CutInputBorder(borderSide: BorderSide(
+                      
                       )),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      // borderSide: BorderSide(color: notifire.getbgcolor),
-                    ),
+                    border: CutInputBorder(),
                     hintText: 'Email address'.tr,
                     hintStyle: TextStyle(fontFamily: FontFamily.europaWoff, fontWeight: FontWeight.w500, fontSize: 16, color: greyScale1),
                     prefixIcon: Padding(
@@ -368,10 +359,7 @@ String networkImage = "";
               edit(title: 'Password'.tr),
               Container(
                 margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-                decoration: BoxDecoration(
-                  // color: notifire.getblackwhitecolor,
-                  borderRadius: BorderRadius.circular(10),
-                ),
+                decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
                 child: TextFormField(
                   controller: passwordController,
                   obscureText: passwordVisible,
@@ -380,16 +368,13 @@ String networkImage = "";
                   // color: notifire.getwhiteblackcolor, 
                   fontSize: 16),
                   decoration: InputDecoration(
-                    focusedBorder: OutlineInputBorder(borderSide: BorderSide(
-                      // color: notifire.getbgcolor
+                    focusedBorder: CutInputBorder(borderSide: BorderSide(
+                      
                       )),
-                    enabledBorder: OutlineInputBorder(borderSide: BorderSide(
-                      // color: notifire.getbgcolor
+                    enabledBorder: CutInputBorder(borderSide: BorderSide(
+                      
                       )),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      // borderSide: BorderSide(color: notifire.getbgcolor),
-                    ),
+                    border: CutInputBorder(),
                     hintText: 'Password'.tr,
                     hintStyle: TextStyle(fontFamily: FontFamily.europaWoff, fontWeight: FontWeight.w500, fontSize: 16, color: greyScale1),
                     prefixIcon: Padding(

@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../utils/custom_color.dart';
@@ -55,7 +56,7 @@ class TransactionWidget extends StatelessWidget {
             Container(
               height: Dimensions.heightSize * 3,
               width: Dimensions.widthSize * 0.2,
-              color: CustomColor.primaryColor,
+              color: SuperLook.raised,
             ),
             addHorizontalSpace(Dimensions.widthSize),
             Expanded(

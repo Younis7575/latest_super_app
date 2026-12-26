@@ -1,4 +1,5 @@
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:io';
 
 class UserPostModel{
@@ -28,19 +29,19 @@ class UserPostModel{
 
   factory UserPostModel.fromMap(Map<String, dynamic> map) {
     return UserPostModel(
-      firstname: map['firstname'] as String,
-      lastName: map['lastName'] as String,
-      mobile: map['mobile'] as String,
-      email: map['email'] as String,
-      username: map['username'] as String,
-      countryCode: map['countryCode'] as String,
-      country: map['country'] as String,
-      mobileCode: map['mobileCode'] as String,
+      firstname: Safe.str(map['firstname']),
+      lastName: Safe.str(map['lastName']),
+      mobile: Safe.str(map['mobile']),
+      email: Safe.str(map['email']),
+      username: Safe.str(map['username']),
+      countryCode: Safe.str(map['countryCode']),
+      country: Safe.str(map['country']),
+      mobileCode: Safe.str(map['mobileCode']),
       image: map['image'] as File,
-      address: map['address'] as String,
-      state: map['state'] as String,
-      zip: map['zip'] as String,
-      city: map['city'] as String,
+      address: Safe.str(map['address']),
+      state: Safe.str(map['state']),
+      zip: Safe.str(map['zip']),
+      city: Safe.str(map['city']),
     );
   }
 }

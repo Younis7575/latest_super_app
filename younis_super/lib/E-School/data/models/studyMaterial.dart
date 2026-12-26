@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 enum StudyMaterialType { file, youtubeVideo, uploadedVideoUrl, other }
 
 StudyMaterialType getStudyMaterialType(int type) {
@@ -24,12 +25,12 @@ class StudyMaterial {
   late final String fileExtension;
 
   StudyMaterial.fromJson(Map<String, dynamic> json) {
-    studyMaterialType = getStudyMaterialType(int.parse(json['type'] ?? "0"));
+    studyMaterialType = getStudyMaterialType(Safe.integer(Safe.str(json['type'] ?? "0")));
 
-    id = json['id'] ?? 0;
-    fileName = json['file_name'] ?? "";
-    fileThumbnail = json['file_thumbnail'] ?? "";
-    fileUrl = json['file_url'] ?? "";
-    fileExtension = json['file_extension'] ?? "";
+    id = Safe.integer(json['id'] ?? 0);
+    fileName = Safe.str(json['file_name'] ?? "");
+    fileThumbnail = Safe.str(json['file_thumbnail'] ?? "");
+    fileUrl = Safe.str(json['file_url'] ?? "");
+    fileExtension = Safe.str(json['file_extension'] ?? "");
   }
 }

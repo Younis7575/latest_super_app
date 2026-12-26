@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/constants/driver_api.dart';
 import 'package:fuodz/client/models/api_response.dart';
 import 'package:fuodz/driver/models/vehicle.dart';
@@ -11,7 +12,7 @@ class GeneralRequest extends HttpService {
     final apiResponse = ApiResponse.fromResponse(apiResult);
 
     if (apiResponse.allGood) {
-      return (apiResponse.body as List).map((jsonObject) {
+      return (Safe.list(apiResponse.body)).map((jsonObject) {
         return VehicleType.fromJson(jsonObject);
       }).toList();
     } else {
@@ -27,7 +28,7 @@ class GeneralRequest extends HttpService {
     //
     final apiResponse = ApiResponse.fromResponse(apiResult);
     if (apiResponse.allGood) {
-      return (apiResponse.body as List).map((jsonObject) {
+      return (Safe.list(apiResponse.body)).map((jsonObject) {
         return CarMake.fromJson(jsonObject);
       }).toList();
     } else {
@@ -48,7 +49,7 @@ class GeneralRequest extends HttpService {
     //
     final apiResponse = ApiResponse.fromResponse(apiResult);
     if (apiResponse.allGood) {
-      return (apiResponse.body as List).map((jsonObject) {
+      return (Safe.list(apiResponse.body)).map((jsonObject) {
         return CarModel.fromJson(jsonObject);
       }).toList();
     } else {

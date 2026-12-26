@@ -7,7 +7,7 @@ import 'package:fuodz/client/models/coordinates.dart';
 import 'package:flutter/material.dart';
 
 class ColorNotifire with ChangeNotifier {
-  bool isDark = false;
+  bool isDark = true;
   set setIsDark(value) {
     isDark = value;
     notifyListeners();

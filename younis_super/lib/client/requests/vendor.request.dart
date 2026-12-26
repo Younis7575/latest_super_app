@@ -1,4 +1,5 @@
- import 'package:fuodz/constants/api.dart';
+ import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/api.dart';
 import 'package:fuodz/client/models/api_response.dart';
 import 'package:fuodz/client/models/order_stop.dart';
 import 'package:fuodz/client/models/review.dart';
@@ -155,7 +156,7 @@ class VendorRequest extends HttpService {
 
     final apiResponse = ApiResponse.fromResponse(apiResult);
     if (apiResponse.allGood) {
-      List<Vendor> vendors = (apiResponse.body['vendors'] as List)
+      List<Vendor> vendors = (Safe.list(apiResponse.body['vendors']))
           .map((jsonObject) => Vendor.fromJson(jsonObject))
           .toList();
       return vendors;

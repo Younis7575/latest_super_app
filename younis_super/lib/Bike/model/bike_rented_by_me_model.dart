@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class BikeRentedByMeModel {
   List<RentedBikes>? rentedBikes;
 
@@ -7,7 +8,7 @@ class BikeRentedByMeModel {
     if (json['rented_bikes'] != null) {
       rentedBikes = <RentedBikes>[];
       json['rented_bikes'].forEach((v) {
-        rentedBikes!.add(new RentedBikes.fromJson(v));
+        rentedBikes!.add(new RentedBikes.fromJson(Safe.map(v)));
       });
     }
   }

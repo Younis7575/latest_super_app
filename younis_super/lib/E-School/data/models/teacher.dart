@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class Teacher {
   late final String subjectName;
   late final String profileUrl;
@@ -7,18 +8,18 @@ class Teacher {
   late final String email;
 
   Teacher.fromJson(Map<String, dynamic> json) {
-    subjectName = json['subject'] == null ? "" : json['subject']['name'] ?? "";
+    subjectName = Safe.str(json['subject'] == null ? "" : json['subject']?['name'] ?? "");
     profileUrl =
-        json['teacher'] == null ? "" : json['teacher']['user']['image'] ?? "";
-    firstName = json['teacher'] == null
+        Safe.str(json['teacher'] == null ? "" : json['teacher']?['user']?['image'] ?? "");
+    firstName = Safe.str(json['teacher'] == null
         ? ""
-        : json['teacher']['user']['first_name'] ?? "";
-    lastName = json['teacher'] == null
+        : json['teacher']?['user']?['first_name'] ?? "");
+    lastName = Safe.str(json['teacher'] == null
         ? ""
-        : json['teacher']['user']['last_name'] ?? "";
+        : json['teacher']?['user']?['last_name'] ?? "");
     mobile =
-        json['teacher'] == null ? "" : json['teacher']['user']['mobile'] ?? "";
+        Safe.str(json['teacher'] == null ? "" : json['teacher']?['user']?['mobile'] ?? "");
     email =
-        json['teacher'] == null ? "" : json['teacher']['user']['email'] ?? "";
+        Safe.str(json['teacher'] == null ? "" : json['teacher']?['user']?['email'] ?? "");
   }
 }

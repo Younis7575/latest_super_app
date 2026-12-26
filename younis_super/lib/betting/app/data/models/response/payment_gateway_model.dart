@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class PaymentGatewayModel {
   PaymentGatewayModel({
     String? pageTitle,
@@ -14,7 +15,7 @@ class PaymentGatewayModel {
     if (json['gateways'] != null) {
       _gateways = [];
       json['gateways'].forEach((v) {
-        _gateways?.add(Gateways.fromJson(v));
+        _gateways?.add(Gateways.fromJson(Safe.map(v)));
       });
     }
     _success = json['success'];

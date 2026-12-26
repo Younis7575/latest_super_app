@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/E-School/data/models/coreSubject.dart';
 import 'package:fuodz/E-School/data/models/electiveSubject.dart';
 import 'package:fuodz/E-School/data/models/teacher.dart';
@@ -14,7 +15,7 @@ class ParentRepository {
         queryParameters: {"child_id": childId},
       );
 
-      final coreSubjects = (result['data']['core_subject'] as List)
+      final coreSubjects = (Safe.list(result['data']['core_subject']))
           .map((e) => CoreSubject.fromJson(json: Map.from(e)))
           .toList();
 
@@ -26,11 +27,11 @@ class ParentRepository {
       //in given class
 
       final electiveSubjects =
-          ((result['data']['elective_subject'] ?? []) as List)
+          (Safe.list((result['data']['elective_subject'] ?? [])))
               .map(
                 (e) => ElectiveSubject.fromJson(
                   electiveSubjectGroupId: 0,
-                  json: Map.from(e['subject']),
+                  json: Map.from(Safe.map(e['subject'])),
                 ),
               )
               .toList();
@@ -53,7 +54,7 @@ class ParentRepository {
         useAuthToken: true,
         queryParameters: {"child_id": childId},
       );
-      return (result['data'] as List)
+      return (Safe.list(result['data']))
           .map((teacher) => Teacher.fromJson(Map.from(teacher)))
           .toList();
     } catch (e) {

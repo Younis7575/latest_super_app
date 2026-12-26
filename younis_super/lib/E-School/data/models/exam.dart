@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/E-School/data/models/subject.dart';
 
 class Exam {
@@ -59,6 +60,6 @@ class ExamTimeTable {
     date = json['date'] ?? '';
     startingTime = json['starting_time'] ?? '';
     endingTime = json['ending_time'] ?? '';
-    subject = Subject.fromJson(json['subject']);
+    subject = Subject.fromJson(Safe.map(json['subject']));
   }
 }

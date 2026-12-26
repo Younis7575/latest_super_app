@@ -1,4 +1,6 @@
 // ignore_for_file: prefer_const_constructors, sort_child_properties_last, prefer_const_literals_to_create_immutables, non_constant_identifier_names, unnecessary_brace_in_string_interps, avoid_print, unused_local_variable, curly_braces_in_flow_control_structures, deprecated_member_use, empty_catches, prefer_typing_uninitialized_variables
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:convert';
 import 'package:fuodz/bike_rental/model/bookrange_modal.dart';
 import 'package:fuodz/bike_rental/utils/Colors.dart';
@@ -119,13 +121,7 @@ class _BuyCarDetailsScreenState extends State<BuyCarDetailsScreen> {
         ),
         bottomNavigationBar: Padding(
           padding: const EdgeInsets.all(10),
-          child: ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: onbordingBlue,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(35)),
-              fixedSize: Size(Get.width, 56),
-            ),
-            onPressed: () {
+          child: ElevatedButton(style: SuperLook.button.copyWith(fixedSize: WidgetStatePropertyAll(Size(Get.width, 56))), onPressed: () {
               date();
               print('+ ++ ++ +++  ${widget.ptype}');
               if (sdate.toString() == "null" &&
@@ -133,7 +129,7 @@ class _BuyCarDetailsScreenState extends State<BuyCarDetailsScreen> {
                   selectTime.toString() == "null" &&
                   selectTime1.toString() == "null") {
                 Fluttertoast.showToast(msg: "You haven't selected dates.".tr);
-                //Please choose a date that is not within an existing reservation period.
+                
               } else if (sdate.toString() == "null") {
                 Fluttertoast.showToast(
                     msg: "You haven't selected a pickup date.".tr);
@@ -271,20 +267,20 @@ class _BuyCarDetailsScreenState extends State<BuyCarDetailsScreen> {
                           .toString()),
                       int.parse(bookRangeModal.bookeddate[a].returnDate.day
                           .toString()));
-                  // if (edate!.isAfter(blocedate1)) {
+                  
 
                   bool istur = isDateInRange(blocsdate, sdate!, edate!);
                   bool isture = isDateInRange(blocedate, sdate!, edate!);
                   if (isture == false && istur == false) {
                     condition.add(istur);
                     condition.add(isture);
-                    // print("  A   A   A${istur}");
-                    // print("  A   A   A${isture}");
+                    
+                    
                   } else {
                     condition.add(istur);
                     condition.add(isture);
-                    // print("  M   M   M ${istur}");
-                    // print("  M   M   M ${isture}");
+                    
+                    
                   }
                 }
                 if (condition.contains(true)) {
@@ -341,13 +337,11 @@ class _BuyCarDetailsScreenState extends State<BuyCarDetailsScreen> {
                   }
                 }
               }
-            },
-            child: Text("Let's Go".tr,
+            }, child: Text("Let's Go".tr,
                 style: TextStyle(
                     color: Colors.white,
                     fontSize: 15,
-                    fontFamily: FontFamily.europaBold)),
-          ),
+                    fontFamily: FontFamily.europaBold))),
         ),
         body: isLoading
             ? loader()
@@ -360,10 +354,7 @@ class _BuyCarDetailsScreenState extends State<BuyCarDetailsScreen> {
                       Container(
                         width: Get.width,
                         padding: EdgeInsets.symmetric(vertical: 10),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(13),
-                          border: Border.all(color: PaintColor.tranColor),
-                        ),
+                        decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: PaintColor.tranColor), cut: 16)),
                         child: ListTile(
                           title: Text('Book with driver'.tr,
                               style: TextStyle(
@@ -391,7 +382,7 @@ class _BuyCarDetailsScreenState extends State<BuyCarDetailsScreen> {
                             ],
                           )),
                           trailing: CupertinoSwitch(
-                            activeColor: onbordingBlue,
+                            activeColor: SuperLook.green,
                             value: light,
                             onChanged: (value) {
                               setState(() {
@@ -406,21 +397,18 @@ class _BuyCarDetailsScreenState extends State<BuyCarDetailsScreen> {
                       Container(
                         width: Get.width,
                         margin: EdgeInsets.symmetric(vertical: 13),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(13),
-                          border: Border.all(color: PaintColor.tranColor),
-                        ),
+                        decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: PaintColor.tranColor), cut: 16)),
                         child: SfDateRangePicker(
                           backgroundColor: PaintColor.appBarColor,
                           controller: dController,
                           enablePastDates: false,
-                          rangeSelectionColor: onbordingBlue.withOpacity(0.15),
+                          rangeSelectionColor: SuperLook.raised.withOpacity(0.15),
                           rangeTextStyle: TextStyle(color:   PaintColor.textColor),
                           yearCellStyle: DateRangePickerYearCellStyle(
                               textStyle: TextStyle(
                                   color:   PaintColor.textColor)),
-                          endRangeSelectionColor: onbordingBlue,
-                          startRangeSelectionColor: onbordingBlue,
+                          endRangeSelectionColor: SuperLook.raised,
+                          startRangeSelectionColor: SuperLook.raised,
                           selectionMode: DateRangePickerSelectionMode.range,
                           monthCellStyle: DateRangePickerMonthCellStyle(
                             trailingDatesTextStyle: TextStyle(color: Colors.red),
@@ -494,10 +482,7 @@ class _BuyCarDetailsScreenState extends State<BuyCarDetailsScreen> {
                                   height: 50,
                                   margin: EdgeInsets.symmetric(vertical: 10),
                                   alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(13),
-                                    border: Border.all(color: PaintColor.tranColor),
-                                  ),
+                                  decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: PaintColor.tranColor), cut: 16)),
                                   child: Row(
                                     children: [
                                       SizedBox(width: 15),
@@ -543,10 +528,7 @@ class _BuyCarDetailsScreenState extends State<BuyCarDetailsScreen> {
                                   height: 50,
                                   margin: EdgeInsets.symmetric(vertical: 10),
                                   alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(13),
-                                    border: Border.all(color: PaintColor.tranColor),
-                                  ),
+                                  decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: PaintColor.tranColor), cut: 16)),
                                   child: Row(
                                     children: [
                                       SizedBox(width: 15),
@@ -634,10 +616,7 @@ class _BuyCarDetailsScreenState extends State<BuyCarDetailsScreen> {
                                   },
                                   child: Container(
                                     height: 50,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(13),
-                                      border: Border.all(color: PaintColor.tranColor),
-                                    ),
+                                    decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: PaintColor.tranColor), cut: 16)),
                                     child: Padding(
                                       padding: const EdgeInsets.only(
                                           left: 10, right: 5),
@@ -723,10 +702,7 @@ class _BuyCarDetailsScreenState extends State<BuyCarDetailsScreen> {
                                   },
                                   child: Container(
                                     height: 50,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(13),
-                                      border: Border.all(color: PaintColor.tranColor),
-                                    ),
+                                    decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: PaintColor.tranColor), cut: 16)),
                                     child: Padding(
                                       padding: const EdgeInsets.only(
                                           left: 10, right: 5),

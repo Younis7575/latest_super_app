@@ -16,7 +16,7 @@ import 'package:flutter/material.dart';
 //     return MaterialApp(
 //       theme: ThemeData(
 //         primaryColor: Colors.white, 
-//         fontFamily: "Arial", 
+//         fontFamily: 'Nunito_regular', 
 //         primaryColor: Color(0xFFE2CA90),
 //         backgroundColor: Color(0xFFF5F5F5),
 //       ),

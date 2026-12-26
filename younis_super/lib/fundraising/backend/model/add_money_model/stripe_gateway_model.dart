@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 
 class AutomaticPaymentStripeGatewayModel {
   AutomaticPaymentStripeGatewayModel({
@@ -11,8 +12,8 @@ class AutomaticPaymentStripeGatewayModel {
   factory AutomaticPaymentStripeGatewayModel.fromJson(
           Map<String, dynamic> json) =>
       AutomaticPaymentStripeGatewayModel(
-        message: Message.fromJson(json["message"]),
-        data: Data.fromJson(json["data"]),
+        message: Message.fromJson(Safe.map(json["message"])),
+        data: Data.fromJson(Safe.map(json["data"])),
       );
 
   Map<String, dynamic> toJson() => {
@@ -45,17 +46,17 @@ class Data {
   String method;
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-        gatewayType: json["gateway_type"],
-        paymentType: json["payment_type"],
-        gatewayCurrencyName: json["gateway_currency_name"],
-        alias: json["alias"],
-        identify: json["identify"],
+        gatewayType: Safe.str(json["gateway_type"]),
+        paymentType: Safe.str(json["payment_type"]),
+        gatewayCurrencyName: Safe.str(json["gateway_currency_name"]),
+        alias: Safe.str(json["alias"]),
+        identify: Safe.str(json["identify"]),
         inputFields: List<InputField>.from(
-            json["input_fields"].map((x) => InputField.fromJson(x))),
+            Safe.list(json["input_fields"]).map((x) => InputField.fromJson(Safe.map(x)))),
         paymentInformations:
-            PaymentInformations.fromJson(json["payment_informations"]),
-        url: json["url"],
-        method: json["method"],
+            PaymentInformations.fromJson(Safe.map(json["payment_informations"])),
+        url: Safe.str(json["url"]),
+        method: Safe.str(json["method"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -81,8 +82,8 @@ class InputField {
   String labelName;
 
   factory InputField.fromJson(Map<String, dynamic> json) => InputField(
-        fieldName: json["field_name"],
-        labelName: json["label_name"],
+        fieldName: Safe.str(json["field_name"]),
+        labelName: Safe.str(json["label_name"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -112,13 +113,13 @@ class PaymentInformations {
 
   factory PaymentInformations.fromJson(Map<String, dynamic> json) =>
       PaymentInformations(
-        trx: json["trx"],
-        gatewayCurrencyName: json["gateway_currency_name"],
-        requestAmount: json["request_amount"],
-        exchangeRate: json["exchange_rate"],
-        totalCharge: json["total_charge"],
-        willGet: json["will_get"],
-        payableAmount: json["payable_amount"],
+        trx: Safe.str(json["trx"]),
+        gatewayCurrencyName: Safe.str(json["gateway_currency_name"]),
+        requestAmount: Safe.str(json["request_amount"]),
+        exchangeRate: Safe.str(json["exchange_rate"]),
+        totalCharge: Safe.str(json["total_charge"]),
+        willGet: Safe.str(json["will_get"]),
+        payableAmount: Safe.str(json["payable_amount"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -140,7 +141,7 @@ class Message {
   List<String> success;
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
-        success: List<String>.from(json["success"].map((x) => x)),
+        success: List<String>.from(Safe.list(json["success"]).map((x) => x)),
       );
 
   Map<String, dynamic> toJson() => {

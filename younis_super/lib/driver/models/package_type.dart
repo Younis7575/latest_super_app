@@ -1,7 +1,8 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 PackageType packageTypeFromJson(String str) =>
-    PackageType.fromJson(json.decode(str));
+    PackageType.fromJson(Safe.map(json.decode(str)));
 
 String packageTypeToJson(PackageType data) => json.encode(data.toJson());
 
@@ -31,19 +32,19 @@ class PackageType {
   int package_type_pricings_count;
 
   factory PackageType.fromJson(dynamic json) => PackageType(
-      id: json["id"] == null ? null : json["id"],
-      name: json["name"] == null ? null : json["name"],
-      description: json["description"] == null ? "" : json["description"],
+      id: Safe.integer(json["id"] == null ? null : json["id"]),
+      name: Safe.str(json["name"] == null ? null : json["name"]),
+      description: Safe.str(json["description"] == null ? "" : json["description"]),
       isActive: int.tryParse(json["is_active"].toString()) ?? 0,
       driverVerifyStops: json["driver_verify_stops"] == null
           ? false
           : (int.parse(json["driver_verify_stops"].toString()) == 1),
-      createdAt: DateTime.parse(json["created_at"]),
-      updatedAt: DateTime.parse(json["updated_at"]),
+      createdAt: Safe.date(Safe.str(json["created_at"])),
+      updatedAt: Safe.date(Safe.str(json["updated_at"])),
       formattedDate:
-          json["formatted_date"] == null ? null : json["formatted_date"],
-      photo: json["photo"] == null ? null : json["photo"],
-      package_type_pricings_count: json['package_type_pricings_count'] ?? 0);
+          Safe.str(json["formatted_date"] == null ? null : json["formatted_date"]),
+      photo: Safe.str(json["photo"] == null ? null : json["photo"]),
+      package_type_pricings_count: Safe.integer(json['package_type_pricings_count'] ?? 0));
 
   Map<String, dynamic> toJson() => {
         "id": id,

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 
 
 class FAQModel {
@@ -13,9 +14,9 @@ class FAQModel {
   });
 
   factory FAQModel.fromJson(Map<String, dynamic> json) => FAQModel(
-    id: json["id"],
-    question: json["question"],
-    answer: json["answer"],
+    id: Safe.integer(json["id"]),
+    question: Safe.str(json["question"]),
+    answer: Safe.str(json["answer"]),
   );
 }
 

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/E-School/ui/screens/exam/onlineExam/models/answerOption.dart';
 import 'package:fuodz/E-School/ui/screens/exam/onlineExam/models/answers.dart';
 import 'package:flutter/foundation.dart';
@@ -31,16 +32,16 @@ class Question {
     if (kDebugMode) {
       print(questionJson.values.toSet());
     }
-    List<AnswerOption> options = (questionJson['options'] as List)
-        .map((e) => AnswerOption.fromJson(Map.from(e)))
+    List<AnswerOption> options = (Safe.list(questionJson['options']))
+        .map((e) => AnswerOption.fromJson(Map.from(Safe.map(e))))
         .toList();
     if (kDebugMode) {
       print("options ${options.toList()}");
     }
     options.shuffle();
 
-    List<Answers>? trueAns = (questionJson['answers'] as List)
-        .map((e) => Answers.fromJson(Map.from(e)))
+    List<Answers>? trueAns = (Safe.list(questionJson['answers']))
+        .map((e) => Answers.fromJson(Map.from(Safe.map(e))))
         .toList();
     if (kDebugMode) {
       print("true Answers ${trueAns.toList()}");

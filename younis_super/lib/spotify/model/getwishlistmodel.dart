@@ -2,10 +2,11 @@
 //
 //     final addToWishListModel = addToWishListModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 GetWishListModel addToWishListModelFromJson(String str) =>
-    GetWishListModel.fromJson(json.decode(str));
+    GetWishListModel.fromJson(Safe.map(json.decode(str)));
 
 String addToWishListModelToJson(GetWishListModel data) =>
     json.encode(data.toJson());
@@ -35,7 +36,7 @@ class GetWishListModel {
         message: json["message"],
         result: json["result"] == null
             ? null
-            : List<Result>.from(json["result"].map((x) => Result.fromJson(x))),
+            : List<Result>.from(json["result"].map((x) => Result.fromJson(Safe.map(x)))),
         totalRows: json["total_rows"],
         totalPage: json["total_page"],
         currentPage: json["current_page"],

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/client/models/address.dart';
 import 'package:fuodz/client/models/coordinates.dart';
 import 'package:fuodz/client/models/address.dart';
@@ -421,8 +422,8 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                                                                     Get.back();
                                                                     Fluttertoast
                                                                         .showToast(
-                                                                      msg: value[
-                                                                          'ResponseMsg'],
+                                                                      msg: Safe.str(value[
+                                                                          'ResponseMsg']),
                                                                     );
                                                                   }
                                                                 });

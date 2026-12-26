@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
@@ -1206,10 +1207,7 @@ class AudioBookDetailsState extends State<AudioBookDetails> with RouteAware {
                   : MediaQuery.of(context).size.width,
             ),
             padding: const EdgeInsets.fromLTRB(20, 2, 20, 2),
-            decoration: BoxDecoration(
-              color: primaryDark,
-              borderRadius: BorderRadius.circular(5),
-            ),
+            decoration: ShapeDecoration(color: primaryDark, shape: CutBorder(cut: 9)),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -1275,10 +1273,7 @@ class AudioBookDetailsState extends State<AudioBookDetails> with RouteAware {
                       ? 190
                       : MediaQuery.of(context).size.width,
                 ),
-                decoration: BoxDecoration(
-                  color: primaryDark,
-                  borderRadius: BorderRadius.circular(5),
-                ),
+                decoration: ShapeDecoration(color: primaryDark, shape: CutBorder(cut: 9)),
                 child: Column(
                   children: [
                     Expanded(
@@ -1417,10 +1412,7 @@ class AudioBookDetailsState extends State<AudioBookDetails> with RouteAware {
                       : MediaQuery.of(context).size.width,
                 ),
                 padding: const EdgeInsets.fromLTRB(20, 2, 20, 2),
-                decoration: BoxDecoration(
-                  color: primaryDark,
-                  borderRadius: BorderRadius.circular(5),
-                ),
+                decoration: ShapeDecoration(color: primaryDark, shape: CutBorder(cut: 9)),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -1917,7 +1909,7 @@ class AudioBookDetailsState extends State<AudioBookDetails> with RouteAware {
             backgroundColor: white,
             alignment: Alignment.center,
             shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                CutBorder(cut: 16),
             child: Wrap(
               children: [
                 _buildCommentDialog(),
@@ -2068,7 +2060,7 @@ class AudioBookDetailsState extends State<AudioBookDetails> with RouteAware {
                   fillColor: transparentColor,
                   border: InputBorder.none,
                   hintText: "Add comments...",
-                  hintStyle: GoogleFonts.inter(
+                  hintStyle: GoogleFonts.nunito(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                     fontStyle: FontStyle.normal,
@@ -2077,7 +2069,7 @@ class AudioBookDetailsState extends State<AudioBookDetails> with RouteAware {
                   contentPadding: const EdgeInsets.only(left: 10, right: 10),
                 ),
                 obscureText: false,
-                style: GoogleFonts.inter(
+                style: GoogleFonts.nunito(
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
                   fontStyle: FontStyle.normal,
@@ -2190,9 +2182,7 @@ class AudioBookDetailsState extends State<AudioBookDetails> with RouteAware {
                   child: Container(
                       padding: const EdgeInsets.fromLTRB(5, 2, 5, 2),
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                          color: primaryDark,
-                          borderRadius: BorderRadius.circular(14)),
+                      decoration: ShapeDecoration(color: primaryDark, shape: CutBorder(cut: 16)),
                       child: MyText(
                           fontsizeNormal: 15,
                           fontweight: FontWeight.w600,
@@ -2555,10 +2545,7 @@ class AudioBookDetailsState extends State<AudioBookDetails> with RouteAware {
                   margin: const EdgeInsets.all(10),
                   alignment: Alignment.center,
                   height: 100,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(15),
-                    color: gray,
-                  ),
+                  decoration: ShapeDecoration(color: gray, shape: CutBorder(cut: 16)),
                   child: Row(
                     children: [
                       Expanded(
@@ -2701,9 +2688,7 @@ class AudioBookDetailsState extends State<AudioBookDetails> with RouteAware {
                           margin: const EdgeInsets.all(10),
                           height: 60,
                           alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                              color: lightGreen,
-                              borderRadius: BorderRadius.circular(10)),
+                          decoration: ShapeDecoration(color: lightGreen, shape: CutBorder(cut: 9)),
                           child: MyText(
                             color: white,
                             text: "buythisepisode",
@@ -2736,9 +2721,7 @@ class AudioBookDetailsState extends State<AudioBookDetails> with RouteAware {
                           margin: const EdgeInsets.all(10),
                           height: 60,
                           alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                              color: lightGreen,
-                              borderRadius: BorderRadius.circular(10)),
+                          decoration: ShapeDecoration(color: lightGreen, shape: CutBorder(cut: 9)),
                           child: MyText(
                             color: white,
                             text: "getmorecoin",

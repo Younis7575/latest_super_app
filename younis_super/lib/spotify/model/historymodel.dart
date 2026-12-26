@@ -1,10 +1,11 @@
 // To parse this JSON data, do
 // final historyModel = historyModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 HistoryModel historyModelFromJson(String str) =>
-    HistoryModel.fromJson(json.decode(str));
+    HistoryModel.fromJson(Safe.map(json.decode(str)));
 
 String historyModelToJson(HistoryModel data) => json.encode(data.toJson());
 
@@ -23,7 +24,7 @@ class HistoryModel {
         status: json["status"],
         message: json["message"],
         result: List<Result>.from(
-            json["result"]?.map((x) => Result.fromJson(x)) ?? []),
+            Safe.list(json["result"]?.map((x) => Result.fromJson(Safe.map(x))) ?? [])),
       );
 
   Map<String, dynamic> toJson() => {

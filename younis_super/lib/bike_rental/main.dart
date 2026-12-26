@@ -54,7 +54,7 @@ import 'package:flutter/material.dart';
 //                 highlightColor: Colors.transparent,
 //                 hoverColor: Colors.transparent,
 //                 dividerColor: Colors.transparent,
-//                 fontFamily: "urbani_regular",
+//                 fontFamily: 'Nunito_regular',
 //                 primaryColor: const Color(0xff1347FF),
 //                 colorScheme: ColorScheme.fromSwatch().copyWith(
 //                   primary: const Color(0xff194BFB),

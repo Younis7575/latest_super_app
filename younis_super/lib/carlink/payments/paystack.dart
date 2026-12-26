@@ -1,4 +1,5 @@
 // ignore_for_file: prefer_final_fields, unused_field, prefer_typing_uninitialized_variables, use_key_in_widget_constructors, prefer_interpolation_to_compose_strings, unnecessary_string_interpolations, await_only_futures, avoid_print, prefer_const_constructors, avoid_unnecessary_containers, file_names
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -89,7 +90,7 @@ class _PaystackwebState extends State<Paystackweb> {
                         textAlign: TextAlign.center,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                            color: Colors.black,
+                            color: Colors.white,
                             fontSize: 15,
                             fontWeight: FontWeight.w500,
                             letterSpacing: 0.5),
@@ -154,19 +155,19 @@ class PayStackController extends GetxController implements GetxService {
         }
         else{
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(payStackModel!.status.toString()),behavior: SnackBarBehavior.floating, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
+            SnackBar(content: Text(payStackModel!.status.toString()),behavior: SnackBarBehavior.floating, shape: CutBorder(cut: 9)),
           );
         }
       }
       else{
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("${data["message"]}"),behavior: SnackBarBehavior.floating, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
+          SnackBar(content: Text("${data["message"]}"),behavior: SnackBarBehavior.floating, shape: CutBorder(cut: 9)),
         );
       }
     }
     else{
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: const Text("Please update the content from the backend panel. It appears that the correct data was not uploaded, or there may be issues with the data that was added."),behavior: SnackBarBehavior.floating, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
+        SnackBar(content: const Text("Please update the content from the backend panel. It appears that the correct data was not uploaded, or there may be issues with the data that was added."),behavior: SnackBarBehavior.floating, shape: CutBorder(cut: 9)),
       );
     }
   }

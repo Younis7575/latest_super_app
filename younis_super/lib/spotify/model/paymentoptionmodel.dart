@@ -2,10 +2,11 @@
 //
 //     final paymentOptionModel = paymentOptionModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 PaymentOptionModel paymentOptionModelFromJson(String str) =>
-    PaymentOptionModel.fromJson(json.decode(str));
+    PaymentOptionModel.fromJson(Safe.map(json.decode(str)));
 
 String paymentOptionModelToJson(PaymentOptionModel data) =>
     json.encode(data.toJson());
@@ -25,7 +26,7 @@ class PaymentOptionModel {
       PaymentOptionModel(
         status: json["status"],
         message: json["message"],
-        result: Result.fromJson(json["result"]),
+        result: Result.fromJson(Safe.map(json["result"])),
       );
 
   Map<String, dynamic> toJson() => {
@@ -55,13 +56,13 @@ class Result {
   });
 
   factory Result.fromJson(Map<String, dynamic> json) => Result(
-        inapppurchage: Flutterwave.fromJson(json["inapppurchage"]),
-        paypal: Flutterwave.fromJson(json["paypal"]),
-        razorpay: Flutterwave.fromJson(json["razorpay"]),
-        flutterwave: Flutterwave.fromJson(json["flutterwave"]),
-        payumoney: Flutterwave.fromJson(json["payumoney"]),
-        paytm: Flutterwave.fromJson(json["paytm"]),
-        stripe: Flutterwave.fromJson(json["stripe"]),
+        inapppurchage: Flutterwave.fromJson(Safe.map(json["inapppurchage"])),
+        paypal: Flutterwave.fromJson(Safe.map(json["paypal"])),
+        razorpay: Flutterwave.fromJson(Safe.map(json["razorpay"])),
+        flutterwave: Flutterwave.fromJson(Safe.map(json["flutterwave"])),
+        payumoney: Flutterwave.fromJson(Safe.map(json["payumoney"])),
+        paytm: Flutterwave.fromJson(Safe.map(json["paytm"])),
+        stripe: Flutterwave.fromJson(Safe.map(json["stripe"])),
       );
 
   Map<String, dynamic> toJson() => {

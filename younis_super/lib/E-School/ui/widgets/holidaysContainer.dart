@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/data/models/sessionYear.dart';
 import 'package:get/get.dart';
 import 'package:fuodz/E-School/Controller/appConfigurationCubit.dart';
@@ -85,10 +86,7 @@ class _HolidaysContainerState extends State<HolidaysContainer> {
             padding:
                 const EdgeInsets.symmetric(horizontal: 15.0, vertical: 7.5),
             width: MediaQuery.of(context).size.width * (0.85),
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.background,
-              borderRadius: BorderRadius.circular(10.0),
-            ),
+            decoration: ShapeDecoration(color: Theme.of(context).colorScheme.background, shape: CutBorder(cut: 9)),
             child: LayoutBuilder(
               builder: (context, boxConstraints) {
                 return Column(
@@ -142,17 +140,13 @@ class _HolidaysContainerState extends State<HolidaysContainer> {
   Widget _buildCalendarContainer() {
     return Container(
       padding: const EdgeInsets.all(5),
-      decoration: BoxDecoration(
-        color: Theme.of(context).scaffoldBackgroundColor,
-        boxShadow: [
+      decoration: ShapeDecoration(color: Theme.of(context).scaffoldBackgroundColor, shadows: [
           BoxShadow(
-            color: Theme.of(context).colorScheme.secondary.withOpacity(0.075),
+            color: Colors.transparent,
             offset: const Offset(5.0, 5),
             blurRadius: 10,
           )
-        ],
-        borderRadius: BorderRadius.circular(15.0),
-      ),
+        ], shape: CutBorder(cut: 16)),
       margin: const EdgeInsets.only(top: 20),
       child: TableCalendar(
         headerVisible: false,
@@ -182,7 +176,7 @@ class _HolidaysContainerState extends State<HolidaysContainer> {
         calendarStyle: CalendarStyle(
           isTodayHighlighted: false,
           holidayTextStyle:
-              TextStyle(color: Theme.of(context).scaffoldBackgroundColor),
+              TextStyle(color: Colors.white),
           holidayDecoration: BoxDecoration(
             shape: BoxShape.circle,
             color: Theme.of(context).colorScheme.primary,
@@ -190,11 +184,11 @@ class _HolidaysContainerState extends State<HolidaysContainer> {
         ),
         daysOfWeekStyle: DaysOfWeekStyle(
           weekendStyle: TextStyle(
-            color: Theme.of(context).colorScheme.primary,
+            color: Colors.white,
             fontWeight: FontWeight.bold,
           ),
           weekdayStyle: TextStyle(
-            color: Theme.of(context).colorScheme.primary,
+            color: Colors.white,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -278,7 +272,7 @@ class _HolidaysContainerState extends State<HolidaysContainer> {
             child: Text(
               UiUtils.getTranslatedLabel(context, holidaysKey),
               style: TextStyle(
-                color: Theme.of(context).scaffoldBackgroundColor,
+                color: Colors.white,
                 fontSize: UiUtils.screenTitleFontSize,
               ),
             ),
@@ -288,20 +282,13 @@ class _HolidaysContainerState extends State<HolidaysContainer> {
             start: MediaQuery.of(context).size.width * (0.075),
             child: Container(
               height: 50,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                boxShadow: [
+              decoration: ShapeDecoration(color: Theme.of(context).scaffoldBackgroundColor, shadows: [
                   BoxShadow(
-                    color: Theme.of(context)
-                        .colorScheme
-                        .secondary
-                        .withOpacity(0.075),
+                    color: Colors.transparent,
                     offset: const Offset(2.5, 2.5),
                     blurRadius: 5,
                   )
-                ],
-                color: Theme.of(context).scaffoldBackgroundColor,
-              ),
+                ], shape: CutBorder(cut: 9)),
               width: MediaQuery.of(context).size.width * (0.85),
               child: Stack(
                 children: [

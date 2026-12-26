@@ -1,7 +1,8 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 GetAppointmentSchedulesModel getAppointmentSchedulesModelFromJson(String str) =>
-    GetAppointmentSchedulesModel.fromJson(json.decode(str));
+    GetAppointmentSchedulesModel.fromJson(Safe.map(json.decode(str)));
 String getAppointmentSchedulesModelToJson(GetAppointmentSchedulesModel data) =>
     json.encode(data.toJson());
 
@@ -59,7 +60,7 @@ class GetAppointmentSchedulesModel {
   }
 }
 
-Data dataFromJson(String str) => Data.fromJson(json.decode(str));
+Data dataFromJson(String str) => Data.fromJson(Safe.map(json.decode(str)));
 String dataToJson(Data data) => json.encode(data.toJson());
 
 class Data {
@@ -155,7 +156,7 @@ class Data {
   }
 }
 
-Sunday sundayFromJson(String str) => Sunday.fromJson(json.decode(str));
+Sunday sundayFromJson(String str) => Sunday.fromJson(Safe.map(json.decode(str)));
 String sundayToJson(Sunday data) => json.encode(data.toJson());
 
 class Sunday {
@@ -211,7 +212,7 @@ class Sunday {
     if (json['schedule_slots'] != null) {
       _scheduleSlots = [];
       json['schedule_slots'].forEach((v) {
-        _scheduleSlots?.add(ScheduleSlots.fromJson(v));
+        _scheduleSlots?.add(ScheduleSlots.fromJson(Safe.map(v)));
       });
     }
     _createdAt = json['created_at'];
@@ -308,7 +309,7 @@ class Sunday {
 }
 
 ScheduleSlots scheduleSlotsFromJson(String str) =>
-    ScheduleSlots.fromJson(json.decode(str));
+    ScheduleSlots.fromJson(Safe.map(json.decode(str)));
 String scheduleSlotsToJson(ScheduleSlots data) => json.encode(data.toJson());
 
 class ScheduleSlots {
@@ -386,7 +387,7 @@ class ScheduleSlots {
 }
 
 AppointmentType appointmentTypeFromJson(String str) =>
-    AppointmentType.fromJson(json.decode(str));
+    AppointmentType.fromJson(Safe.map(json.decode(str)));
 String appointmentTypeToJson(AppointmentType data) =>
     json.encode(data.toJson());
 
@@ -480,7 +481,7 @@ class AppointmentType {
   }
 }
 
-Monday mondayFromJson(String str) => Monday.fromJson(json.decode(str));
+Monday mondayFromJson(String str) => Monday.fromJson(Safe.map(json.decode(str)));
 String mondayToJson(Monday data) => json.encode(data.toJson());
 
 class Monday {
@@ -536,7 +537,7 @@ class Monday {
     if (json['schedule_slots'] != null) {
       _scheduleSlots = [];
       json['schedule_slots'].forEach((v) {
-        _scheduleSlots?.add(ScheduleSlots.fromJson(v));
+        _scheduleSlots?.add(ScheduleSlots.fromJson(Safe.map(v)));
       });
     }
     _createdAt = json['created_at'];
@@ -632,7 +633,7 @@ class Monday {
   }
 }
 
-Tuesday tuesdayFromJson(String str) => Tuesday.fromJson(json.decode(str));
+Tuesday tuesdayFromJson(String str) => Tuesday.fromJson(Safe.map(json.decode(str)));
 String tuesdayToJson(Tuesday data) => json.encode(data.toJson());
 
 class Tuesday {
@@ -688,7 +689,7 @@ class Tuesday {
     if (json['schedule_slots'] != null) {
       _scheduleSlots = [];
       json['schedule_slots'].forEach((v) {
-        _scheduleSlots?.add(ScheduleSlots.fromJson(v));
+        _scheduleSlots?.add(ScheduleSlots.fromJson(Safe.map(v)));
       });
     }
     _createdAt = json['created_at'];
@@ -784,7 +785,7 @@ class Tuesday {
   }
 }
 
-Wednesday wednesdayFromJson(String str) => Wednesday.fromJson(json.decode(str));
+Wednesday wednesdayFromJson(String str) => Wednesday.fromJson(Safe.map(json.decode(str)));
 String wednesdayToJson(Wednesday data) => json.encode(data.toJson());
 
 class Wednesday {
@@ -840,7 +841,7 @@ class Wednesday {
     if (json['schedule_slots'] != null) {
       _scheduleSlots = [];
       json['schedule_slots'].forEach((v) {
-        _scheduleSlots?.add(ScheduleSlots.fromJson(v));
+        _scheduleSlots?.add(ScheduleSlots.fromJson(Safe.map(v)));
       });
     }
     _createdAt = json['created_at'];
@@ -936,7 +937,7 @@ class Wednesday {
   }
 }
 
-Thursday thursdayFromJson(String str) => Thursday.fromJson(json.decode(str));
+Thursday thursdayFromJson(String str) => Thursday.fromJson(Safe.map(json.decode(str)));
 String thursdayToJson(Thursday data) => json.encode(data.toJson());
 
 class Thursday {
@@ -992,7 +993,7 @@ class Thursday {
     if (json['schedule_slots'] != null) {
       _scheduleSlots = [];
       json['schedule_slots'].forEach((v) {
-        _scheduleSlots?.add(ScheduleSlots.fromJson(v));
+        _scheduleSlots?.add(ScheduleSlots.fromJson(Safe.map(v)));
       });
     }
     _createdAt = json['created_at'];
@@ -1088,7 +1089,7 @@ class Thursday {
   }
 }
 
-Friday fridayFromJson(String str) => Friday.fromJson(json.decode(str));
+Friday fridayFromJson(String str) => Friday.fromJson(Safe.map(json.decode(str)));
 String fridayToJson(Friday data) => json.encode(data.toJson());
 
 class Friday {
@@ -1144,7 +1145,7 @@ class Friday {
     if (json['schedule_slots'] != null) {
       _scheduleSlots = [];
       json['schedule_slots'].forEach((v) {
-        _scheduleSlots?.add(ScheduleSlots.fromJson(v));
+        _scheduleSlots?.add(ScheduleSlots.fromJson(Safe.map(v)));
       });
     }
     _createdAt = json['created_at'];
@@ -1240,7 +1241,7 @@ class Friday {
   }
 }
 
-Saturday saturdayFromJson(String str) => Saturday.fromJson(json.decode(str));
+Saturday saturdayFromJson(String str) => Saturday.fromJson(Safe.map(json.decode(str)));
 String saturdayToJson(Saturday data) => json.encode(data.toJson());
 
 class Saturday {
@@ -1296,7 +1297,7 @@ class Saturday {
     if (json['schedule_slots'] != null) {
       _scheduleSlots = [];
       json['schedule_slots'].forEach((v) {
-        _scheduleSlots?.add(ScheduleSlots.fromJson(v));
+        _scheduleSlots?.add(ScheduleSlots.fromJson(Safe.map(v)));
       });
     }
     _createdAt = json['created_at'];

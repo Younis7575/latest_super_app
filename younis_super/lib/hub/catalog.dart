@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/hub/hub.dart';
 import 'package:fuodz/hub/item.dart';
 import 'package:fuodz/hub/play.dart';
@@ -122,7 +123,7 @@ class _CatalogTabState extends State<CatalogTab> {
   bool get browsing =>
       group == null && search.text.trim().isEmpty && sort == null;
 
-  Widget searchField({Color? fill}) => TextField(
+  Widget searchField() => TextField(
         controller: search,
         textInputAction: TextInputAction.search,
         onChanged: (_) {
@@ -133,8 +134,7 @@ class _CatalogTabState extends State<CatalogTab> {
         decoration: InputDecoration(
           hintText: 'Search ${h.name}',
           prefixIcon: const Icon(Icons.search),
-          contentPadding: EdgeInsets.zero,
-          fillColor: fill,
+          contentPadding: const EdgeInsets.symmetric(vertical: 13),
           suffixIcon: const {'cart', 'stay', 'hourly', 'trip', 'slot', 'property', 'classified'}.contains(h.kind)
               ? PopupMenuButton<String>(
                   tooltip: 'Sort',
@@ -189,7 +189,6 @@ class _CatalogTabState extends State<CatalogTab> {
   // ---- the top of the page, different for every look ----
 
   Widget top() {
-    final on = Hub.on(h.color);
     final featured = Hub.list(h.info['featured']);
     switch (h.style) {
       case 'lookbook':
@@ -207,12 +206,11 @@ class _CatalogTabState extends State<CatalogTab> {
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
                           colors: [Colors.transparent, Colors.black87])),
-                  child: Text('${h.info['tagline']}'.toUpperCase(),
+                  child: Text('${h.info['tagline']}',
                       style: const TextStyle(
                           color: Colors.white,
                           fontSize: 24,
-                          letterSpacing: 2,
-                          fontWeight: FontWeight.w300)),
+                          fontWeight: FontWeight.w700)),
                 ),
               ]),
             ),
@@ -255,7 +253,7 @@ class _CatalogTabState extends State<CatalogTab> {
                                 padding: const EdgeInsets.all(12),
                                 child: Tag(
                                     '${i['title']}  ${priceText(h, i)}',
-                                    h.accent,
+                                    h.color,
                                     solid: true),
                               ),
                             ),
@@ -283,10 +281,8 @@ class _CatalogTabState extends State<CatalogTab> {
               width: double.infinity,
               padding: const EdgeInsets.all(18),
               margin: const EdgeInsets.only(bottom: 14),
-              decoration: BoxDecoration(
-                  color: h.strong.withOpacity(.13),
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border(left: BorderSide(color: h.strong, width: 5))),
+              decoration: const ShapeDecoration(
+                  color: SuperLook.bar, shape: SuperLook.cardShape),
               child: Text('${h.info['tagline']}',
                   style: TextStyle(
                       fontSize: 18,
@@ -299,23 +295,12 @@ class _CatalogTabState extends State<CatalogTab> {
       default:
         return Container(
           padding: const EdgeInsets.fromLTRB(18, 10, 18, 22),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  h.color,
-                  Color.lerp(h.color, h.accent, h.style == 'grid' ? .35 : .55)!
-                ]),
-            borderRadius:
-                const BorderRadius.vertical(bottom: Radius.circular(28)),
-          ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('${h.info['tagline']}',
                 style: TextStyle(
-                    color: on, fontSize: 24, fontWeight: FontWeight.w800)),
+                    color: h.text, fontSize: 24, fontWeight: FontWeight.w800)),
             const SizedBox(height: 14),
-            searchField(fill: h.card),
+            searchField(),
           ]),
         );
     }
@@ -518,7 +503,7 @@ class _CatalogTabState extends State<CatalogTab> {
               child: Row(children: [
                 Container(
                   width: 96,
-                  color: h.color,
+                  color: const Color(0xFF35363B),
                   alignment: Alignment.center,
                   child: Text(off,
                       style: TextStyle(
@@ -557,17 +542,17 @@ class _CatalogTabState extends State<CatalogTab> {
       child: Column(children: [
         Pic(h, i['photo'], w: double.infinity, height: 150),
         Container(
-          color: h.accent,
+          color: h.color,
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
           child: Row(children: [
-            Icon(Icons.timer_outlined, size: 17, color: Hub.on(h.accent)),
+            Icon(Icons.timer_outlined, size: 17, color: h.text),
             const SizedBox(width: 6),
             Countdown(i['seconds_left'] ?? 0,
                 style: TextStyle(
-                    fontWeight: FontWeight.w800, color: Hub.on(h.accent))),
+                    fontWeight: FontWeight.w800, color: h.text)),
             const Spacer(),
             Text('${i['bids']} bids',
-                style: TextStyle(color: Hub.on(h.accent))),
+                style: TextStyle(color: h.text)),
           ]),
         ),
         Padding(
@@ -611,7 +596,7 @@ class _CatalogTabState extends State<CatalogTab> {
                 Expanded(child: Divider(color: h.faint)),
                 Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 6),
-                    child: Icon(Icons.flight, color: h.accent)),
+                    child: Icon(Icons.flight, color: h.strong)),
                 Expanded(child: Divider(color: h.faint)),
                 const SizedBox(width: 12),
               ])),
@@ -629,12 +614,12 @@ class _CatalogTabState extends State<CatalogTab> {
         ]));
   }
 
-  Widget wide(Json i, int n) => Padding(
+  Widget wide(Json i) => Padding(
         padding: const EdgeInsets.only(bottom: 14),
         child: Material(
-          borderRadius: BorderRadius.circular(24),
+          shape: SuperLook.cardShape,
           clipBehavior: Clip.antiAlias,
-          color: Color.lerp(n.isEven ? h.color : h.accent, h.card, .78),
+          color: h.page,
           child: InkWell(
             onTap: () => tap(i),
             child: SizedBox(
@@ -720,7 +705,7 @@ class _CatalogTabState extends State<CatalogTab> {
                   'coupon' => coupon(items[n]),
                   'gavel' => gavel(items[n]),
                   'pass' => pass(items[n]),
-                  'wide' => wide(items[n], n),
+                  'wide' => wide(items[n]),
                   _ => row(items[n]),
                 },
               ),

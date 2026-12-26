@@ -1,3 +1,5 @@
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/Youtube/plain_title.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/podcast/podcast_controller.dart';
@@ -42,7 +44,7 @@ class _PodcastDashboardScreenState extends State<PodcastDashboardScreen> {
                 return GestureDetector(
                   onTap: () {
                     // Fetch videos for the selected category
-                    podcastController.fetchPodcastVideos(category['query']);
+                    podcastController.fetchPodcastVideos(Safe.str(category['query']));
                   },
                   child: Padding(
                     padding: const EdgeInsets.all(8.0),
@@ -58,7 +60,7 @@ class _PodcastDashboardScreenState extends State<PodcastDashboardScreen> {
                         ),
                         SizedBox(height: 5),
                         Text(
-                          category['name'],
+                          Safe.str(category['name']),
                           style: TextStyle(
                             color: PaintColor.textColor,
                             fontSize: 12,
@@ -105,15 +107,12 @@ class _PodcastDashboardScreenState extends State<PodcastDashboardScreen> {
                       },
                       child: Row(
                         children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(10),
-                            child: Image.network(
+                          ClipPath(clipper: const CutCardClipper(cut: 9), child: Image.network(
                               thumbnailUrl,
                               width: 120,
                               height: 80,
                               fit: BoxFit.cover,
-                            ),
-                          ),
+                            )),
                           SizedBox(width: 10),
                           Expanded(
                             child: Text(

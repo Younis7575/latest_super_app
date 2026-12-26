@@ -2,10 +2,11 @@
 //
 //     final artistProfileModel = artistProfileModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 ArtistProfileModel artistProfileModelFromJson(String str) =>
-    ArtistProfileModel.fromJson(json.decode(str));
+    ArtistProfileModel.fromJson(Safe.map(json.decode(str)));
 
 String artistProfileModelToJson(ArtistProfileModel data) =>
     json.encode(data.toJson());
@@ -27,7 +28,7 @@ class ArtistProfileModel {
         message: json["message"],
         result: json['result'] == null
             ? null
-            : List<Result>.from(json["result"].map((x) => Result.fromJson(x))),
+            : List<Result>.from(json["result"].map((x) => Result.fromJson(Safe.map(x)))),
       );
 
   Map<String, dynamic> toJson() => {

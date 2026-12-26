@@ -369,7 +369,7 @@ class _HomeScreenState extends State<HomeScreen> {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color:
-                    current == entry.key ? Colors.black : Colors.grey.shade300,
+                    current == entry.key ? Colors.white : Colors.grey.shade700,
               ),
             ));
           }).toList()),

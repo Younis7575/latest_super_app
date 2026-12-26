@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/constants/app_colors.dart';
 import 'package:fuodz/constants/ui_data/custom_elevated_button.dart';
@@ -42,10 +43,7 @@ class WalletScreenState extends State<WalletScreen> {
         child: Column(
           children: [
             Container(
-              decoration: BoxDecoration(
-                gradient: AppColors.gradientOne,
-                borderRadius: BorderRadius.circular(10),
-              ),
+              decoration: ShapeDecoration(gradient: AppColors.gradientOne, shape: CutBorder(cut: 9)),
               child: Column(
                 children: [
                   const SizedBox(height: 18),
@@ -112,20 +110,14 @@ class WalletScreenState extends State<WalletScreen> {
                     background: Container(
                       padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
                       margin: const EdgeInsets.only(bottom: 18),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(18),
-                        gradient: AppColors.gradientOne,
-                      ),
+                      decoration: ShapeDecoration(gradient: AppColors.gradientOne, shape: CutBorder(cut: 16)),
                       child: Icon(Icons.visibility),
                     ),
 
                     child: Container(
                       padding: const EdgeInsets.fromLTRB(14, 17, 14, 17),
                       margin: const EdgeInsets.only(bottom: 18),
-                      decoration: BoxDecoration(
-                        color: AppColors.offWhite,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+                      decoration: ShapeDecoration(color: AppColors.offWhite, shape: CutBorder(cut: 9)),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: const [

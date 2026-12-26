@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/constants/api.dart';
 import 'package:fuodz/fundraising/backend/utils/api_method.dart';
 import 'package:fuodz/fundraising/backend/utils/custom_snackbar.dart';
@@ -48,7 +49,7 @@ class StoryCommentController extends GetxController {
       if (response.statusCode == 200) {
         var jsonResponse = jsonDecode(response.body);
         comments.clear();
-        comments.addAll(jsonResponse);
+        comments.addAll(Safe.list(jsonResponse));
         print('Comments: $comments');
         update();
       }

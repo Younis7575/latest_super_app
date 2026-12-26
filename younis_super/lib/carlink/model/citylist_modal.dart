@@ -2,9 +2,10 @@
 //
 //     final cityList = cityListFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-CityList cityListFromJson(String str) => CityList.fromJson(json.decode(str));
+CityList cityListFromJson(String str) => CityList.fromJson(Safe.map(json.decode(str)));
 
 String cityListToJson(CityList data) => json.encode(data.toJson());
 
@@ -22,10 +23,10 @@ class CityList {
   });
 
   factory CityList.fromJson(Map<String, dynamic> json) => CityList(
-    citylist: List<Citylist>.from(json["citylist"].map((x) => Citylist.fromJson(x))),
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
+    citylist: List<Citylist>.from(Safe.list(json["citylist"]).map((x) => Citylist.fromJson(Safe.map(x)))),
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -46,8 +47,8 @@ class Citylist {
   });
 
   factory Citylist.fromJson(Map<String, dynamic> json) => Citylist(
-    id: json["id"],
-    title: json["title"],
+    id: Safe.str(json["id"]),
+    title: Safe.str(json["title"]),
   );
 
   Map<String, dynamic> toJson() => {

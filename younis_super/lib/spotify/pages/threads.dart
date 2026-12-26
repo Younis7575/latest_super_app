@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -456,9 +457,7 @@ class _ThreadsState extends State<Threads> {
                       Flexible(
                         child: Column(
                           children: [
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(10),
-                              child: MyNetworkImage(
+                            ClipPath(clipper: const CutCardClipper(cut: 9), child: MyNetworkImage(
                                 imageUrl: threadProvider
                                         .threadslist[index].image
                                         .toString() ??
@@ -466,8 +465,7 @@ class _ThreadsState extends State<Threads> {
                                 imgHeight: 343,
                                 imgWidth: 343,
                                 fit: BoxFit.fill,
-                              ),
-                            ),
+                              )),
                             const SizedBox(
                               height: 10,
                             ),
@@ -913,30 +911,10 @@ class _ThreadsState extends State<Threads> {
                                 filled: true,
                                 fillColor: white,
                                 contentPadding: EdgeInsets.only(left: 10.0),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(7)),
-                                  borderSide:
-                                      BorderSide(width: 1, color: colorPrimary),
-                                ),
-                                disabledBorder: OutlineInputBorder(
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(7)),
-                                  borderSide:
-                                      BorderSide(width: 1, color: colorPrimary),
-                                ),
-                                enabledBorder: OutlineInputBorder(
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(7)),
-                                  borderSide:
-                                      BorderSide(width: 1, color: colorPrimary),
-                                ),
-                                border: OutlineInputBorder(
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(7)),
-                                  borderSide:
-                                      BorderSide(width: 1, color: colorPrimary),
-                                ),
+                                focusedBorder: CutInputBorder(borderSide: BorderSide(width: 1, color: colorPrimary)),
+                                disabledBorder: CutInputBorder(borderSide: BorderSide(width: 1, color: colorPrimary)),
+                                enabledBorder: CutInputBorder(borderSide: BorderSide(width: 1, color: colorPrimary)),
+                                border: CutInputBorder(borderSide: BorderSide(width: 1, color: colorPrimary)),
                                 hintText: "Add Comment",
                               ),
                             ),
@@ -977,9 +955,7 @@ class _ThreadsState extends State<Threads> {
                             }
                           },
                           child: Container(
-                            decoration: BoxDecoration(
-                                color: primaryDark,
-                                borderRadius: BorderRadius.circular(10)),
+                            decoration: ShapeDecoration(color: primaryDark, shape: CutBorder(cut: 9)),
                             alignment: Alignment.center,
                             padding: const EdgeInsets.all(10),
                             child: MyText(
@@ -1334,28 +1310,10 @@ class _ThreadsState extends State<Threads> {
                               filled: true,
                               fillColor: white,
                               contentPadding: EdgeInsets.only(left: 10.0),
-                              focusedBorder: OutlineInputBorder(
-                                borderRadius:
-                                    BorderRadius.all(Radius.circular(7)),
-                                borderSide:
-                                    BorderSide(width: 1, color: colorPrimary),
-                              ),
-                              disabledBorder: OutlineInputBorder(
-                                borderRadius:
-                                    BorderRadius.all(Radius.circular(7)),
-                                borderSide:
-                                    BorderSide(width: 1, color: colorPrimary),
-                              ),
-                              enabledBorder: OutlineInputBorder(
-                                borderRadius:
-                                    BorderRadius.all(Radius.circular(7)),
-                                borderSide:
-                                    BorderSide(width: 1, color: colorPrimary),
-                              ),
-                              border: OutlineInputBorder(
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(7)),
-                                  borderSide: BorderSide(
+                              focusedBorder: CutInputBorder(borderSide: BorderSide(width: 1, color: colorPrimary)),
+                              disabledBorder: CutInputBorder(borderSide: BorderSide(width: 1, color: colorPrimary)),
+                              enabledBorder: CutInputBorder(borderSide: BorderSide(width: 1, color: colorPrimary)),
+                              border: CutInputBorder(borderSide: BorderSide(
                                       width: 1, color: colorPrimary)),
                               hintText: " Add Comment",
                             ),
@@ -1398,9 +1356,7 @@ class _ThreadsState extends State<Threads> {
                           }
                         },
                         child: Container(
-                          decoration: BoxDecoration(
-                              color: primaryDark,
-                              borderRadius: BorderRadius.circular(10)),
+                          decoration: ShapeDecoration(color: primaryDark, shape: CutBorder(cut: 9)),
                           alignment: Alignment.center,
                           padding: const EdgeInsets.all(
                             10,
@@ -1689,7 +1645,7 @@ class _ThreadsState extends State<Threads> {
             backgroundColor: white,
             alignment: Alignment.center,
             shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                CutBorder(cut: 16),
             child: Wrap(
               children: [_buildCommentDialog(id)],
             ),
@@ -1786,7 +1742,7 @@ class _ThreadsState extends State<Threads> {
                   fillColor: transparentColor,
                   border: InputBorder.none,
                   hintText: "Add comments...",
-                  hintStyle: GoogleFonts.inter(
+                  hintStyle: GoogleFonts.nunito(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                     fontStyle: FontStyle.normal,
@@ -1795,7 +1751,7 @@ class _ThreadsState extends State<Threads> {
                   contentPadding: const EdgeInsets.only(left: 10, right: 10),
                 ),
                 obscureText: false,
-                style: GoogleFonts.inter(
+                style: GoogleFonts.nunito(
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
                   fontStyle: FontStyle.normal,
@@ -1926,10 +1882,7 @@ class _ThreadsState extends State<Threads> {
                           padding: const EdgeInsets.all(10),
                           height: 192,
                           width: 154,
-                          decoration: BoxDecoration(
-                              border: Border.all(width: 0.5, color: gray),
-                              color: appBgColor,
-                              borderRadius: BorderRadius.circular(5)),
+                          decoration: ShapeDecoration(color: appBgColor, shape: CutBorder(side: BorderSide(width: 0.5, color: gray), cut: 9)),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.center,

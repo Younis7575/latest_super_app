@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fuodz/betting/app/components/extension.dart';
@@ -38,9 +39,7 @@ class InvitationsScreen extends StatelessWidget {
             return Container(
               padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
               margin: const EdgeInsets.fromLTRB(0, 0, 0, 16),
-              decoration: BoxDecoration(
-                  color: AppColors.offWhite,
-                  borderRadius: BorderRadius.circular(10)),
+              decoration: ShapeDecoration(color: AppColors.offWhite, shape: CutBorder(cut: 9)),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [

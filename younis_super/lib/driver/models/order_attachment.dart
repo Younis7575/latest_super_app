@@ -2,10 +2,11 @@
 //
 //     final orderAttachment = orderAttachmentFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 OrderAttachment orderAttachmentFromJson(String str) =>
-    OrderAttachment.fromJson(json.decode(str));
+    OrderAttachment.fromJson(Safe.map(json.decode(str)));
 
 String orderAttachmentToJson(OrderAttachment data) =>
     json.encode(data.toJson());

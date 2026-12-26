@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
@@ -472,14 +473,11 @@ class _CreateThreadState extends State<CreateThread> {
                       ? Container(
                           width: 300,
                           height: 300,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
-                            image: DecorationImage(
+                          decoration: ShapeDecoration(image: DecorationImage(
                               image: MemoryImage(
-                                  _selectedImage!), // Use ! to assert non-null
+                                  _selectedImage!), 
                               fit: BoxFit.cover,
-                            ),
-                          ),
+                            ), shape: CutBorder(cut: 9)),
                         )
                       : Container(),
                 ],
@@ -627,14 +625,7 @@ class _CreateThreadState extends State<CreateThread> {
                       height: 48,
                       padding: const EdgeInsets.only(left: 10, right: 10),
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          color: primaryLight,
-                          width: .5,
-                        ),
-                        color: colorPrimaryDark,
-                        borderRadius: BorderRadius.circular(5),
-                      ),
+                      decoration: ShapeDecoration(color: colorPrimaryDark, shape: CutBorder(side: BorderSide(color: primaryLight, width: .5), cut: 9)),
                       child: MyText(
                         color: white,
                         fontsizeWeb: 15,
@@ -667,13 +658,7 @@ class _CreateThreadState extends State<CreateThread> {
                         height: 50,
                         padding: const EdgeInsets.only(left: 10, right: 10),
                         alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: otherColor,
-                            width: .5,
-                          ),
-                          borderRadius: BorderRadius.circular(5),
-                        ),
+                        decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: otherColor, width: .5), cut: 9)),
                         child: MyText(
                           color: white,
                           fontsizeWeb: 15,

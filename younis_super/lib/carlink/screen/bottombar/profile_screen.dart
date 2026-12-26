@@ -1,4 +1,7 @@
 // ignore_for_file: avoid_print, empty_catches, prefer_typing_uninitialized_variables
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/carlink/utils/light_scaffold.dart';
 import 'dart:convert';
 import 'package:fuodz/carlink/model/modal.dart';
@@ -109,7 +112,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return LightScaffold(
       // backgroundColor: notifire.getbgcolor,
       appBar: AppBar(
-        backgroundColor: onbordingBlue,
+        backgroundColor: SuperLook.bar,
         centerTitle: true,
         elevation: 0,
         title: Text("Profile".tr, style: TextStyle(fontFamily: FontFamily.europaBold, color: WhiteColor, fontSize: 16)),
@@ -121,7 +124,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             Container(
               height: Get.size.height * 0.3,
               width: Get.size.width,
-              color: onbordingBlue,
+              color: SuperLook.raised,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -134,9 +137,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     backgroundImage: AssetImage(Appcontent.profile),
               ),
                   const SizedBox(height: 15),
-                  Text(name['name'], style: TextStyle(fontFamily: FontFamily.europaBold, fontSize: 18, color: WhiteColor)),
+                  Text(Safe.str(name['name']), style: TextStyle(fontFamily: FontFamily.europaBold, fontSize: 18, color: WhiteColor)),
                   const SizedBox(height: 5),
-                  Text(name['email'], style: const TextStyle(fontFamily: FontFamily.europaWoff, fontSize: 15, color: Colors.white)),
+                  Text(Safe.str(name['email']), style: const TextStyle(fontFamily: FontFamily.europaWoff, fontSize: 15, color: Colors.white)),
                 ],
               ),
             ),
@@ -148,22 +151,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: Container(
                 height: 64,
                 margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    // color: notifire.getborderColor
-                    ),
-                ),
+                decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: Color(0xff5B5C63)), cut: 16)),
                 child: Row(
                   children: [
                     Container(
                       height: 40,
                       width: 40,
                       margin: const EdgeInsets.symmetric(horizontal: 15),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
-                        color: onbordingBlue,
-                      ),
+                      decoration: ShapeDecoration(color: SuperLook.raised, shape: CutBorder(cut: 9)),
                       child: Center(
                         child: Image.asset(Appcontent.streeing, height: 24, width: 24),
                       ),
@@ -230,13 +225,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             shape: BoxShape.circle,
                             // border: Border.all(color: notifire.getgreycolor),
                           ),
-                          child: Image.asset(model().imgList[index],
+                          child: Image.asset(model().imgList[index], color: SuperLook.mark,
                           //  color: notifire.getwhiteblackcolor
                            ),
                         ),
                         const SizedBox(width: 10),
                         Expanded(
-                          child: Text(model().profileList[index], maxLines: 1, style: TextStyle(fontFamily: FontFamily.europaBold,
+                          child: Text(Safe.str(model().profileList[index]), maxLines: 1, style: TextStyle(fontFamily: FontFamily.europaBold,
                           //  color: notifire.getwhiteblackcolor, 
                            fontSize: 15, overflow: TextOverflow.ellipsis)),
                         ),
@@ -256,7 +251,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           //     });
                           //   },
                           // ),
-                        )  : Image.asset(Appcontent.right, height: 25, width: 25),
+                        )  : Image.asset(Appcontent.right, color: SuperLook.mark, height: 25, width: 25),
                       ],
                     ),
                   ),
@@ -305,9 +300,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 shape: BoxShape.circle,
                                 // border: Border.all(color: notifire.getgreycolor),
                               ),
-                              child: Center(child: Image.asset(Appcontent.noteText, height: 24, width: 24, 
-                              // color: notifire.getwhiteblackcolor
-                              )),
+                              child: Center(child: Image.asset(Appcontent.noteText, color: SuperLook.mark, height: 24, width: 24)),
                             ),
                           ],
                         ),
@@ -319,7 +312,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
 
                         const Spacer(),
-                        Image.asset(Appcontent.right, height: 25, width: 25),
+                        Image.asset(Appcontent.right, color: SuperLook.mark, height: 25, width: 25),
                       ],
                     ),
                   ),
@@ -363,10 +356,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                           child: Container(
                                             height: 50,
                                             width: Get.width,
-                                            decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(30),
-                                              // border: Border.all(color: notifire.getgreycolor),
-                                            ),
+                                            decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                                             child: Center(child: Text('Cancel'.tr, style: TextStyle(fontFamily: FontFamily.europaBold, fontSize: 14, 
                                             // color: notifire.getgreycolor
                                             ))),
@@ -375,23 +365,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     ),
                                     const SizedBox(width: 10),
                                     Expanded(
-                                      child: ElevatedButton(
-                                        style: ElevatedButton.styleFrom(
-                                          backgroundColor: onbordingBlue,
-                                          fixedSize: Size(Get.width, 50),
-                                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30))
-                                        ),
-                                          onPressed: () {
+                                      child: ElevatedButton(style: SuperLook.button.copyWith(fixedSize: WidgetStatePropertyAll(Size(Get.width, 50))), onPressed: () {
                                             delete(name['id']).then((value) {
                                               if(value['ResponseCode'] == "200"){
-                                                // Get.offAll(const LoginScreen());
-                                                Fluttertoast.showToast(msg: value['ResponseMsg']);
+                                                
+                                                Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                                               } else {
-                                                Fluttertoast.showToast(msg: value['ResponseMsg']);
+                                                Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                                               }
                                             });
-                                          },
-                                          child: Text('Yes, Remove'.tr, style: const TextStyle(fontFamily: FontFamily.europaBold, fontSize: 14, color: Colors.white))),
+                                          }, child: Text('Yes, Remove'.tr, style: const TextStyle(fontFamily: FontFamily.europaBold, fontSize: 14, color: Colors.white))),
                                     )
                                   ],
                                 ),
@@ -434,7 +417,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 style: OutlinedButton.styleFrom(
                   fixedSize: Size(Get.width, 50),
                   side: BorderSide(color: onbordingBlue),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                  shape: CutBorder(cut: 16),
                 ),
                   onPressed: () {
                     resetNew();

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/client/models/user.dart';
 
 class ClubMemberModel {
@@ -11,11 +12,11 @@ class ClubMemberModel {
 
   factory ClubMemberModel.fromJson(dynamic json) {
     ClubMemberModel model = ClubMemberModel();
-    model.id = json['id'];
-    model.clubId = json['club_id'];
-    model.userId = json['user_id'];
-    model.isAdmin = json['is_admin'];
-    model.user = User.fromJson(json['user']);
+    model.id = Safe.integer(json['id']);
+    model.clubId = Safe.integer(json['club_id']);
+    model.userId = Safe.integer(json['user_id']);
+    model.isAdmin = Safe.integer(json['is_admin']);
+    model.user = User.fromJson(Safe.map(json['user']));
 
     return model;
   }

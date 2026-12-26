@@ -1,10 +1,11 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 import 'package:fuodz/client/models/vendor.dart';
 import 'package:fuodz/client/models/product.dart';
 import 'package:localize_and_translate/localize_and_translate.dart';
 
-Coupon couponFromJson(String str) => Coupon.fromJson(json.decode(str));
+Coupon couponFromJson(String str) => Coupon.fromJson(Safe.map(json.decode(str)));
 
 String couponToJson(Coupon data) => json.encode(data.toJson());
 
@@ -54,12 +55,12 @@ class Coupon {
 
   factory Coupon.fromJson(Map<String, dynamic> json) {
     return Coupon(
-      id: json["id"] == null ? null : json["id"],
+      id: Safe.integer(json["id"] == null ? null : json["id"]),
       vendorTypeId: json["vendor_type_id"],
-      code: json["code"] == null ? null : json["code"],
-      description: json["description"] == null ? null : json["description"],
+      code: Safe.str(json["code"] == null ? null : json["code"]),
+      description: Safe.str(json["description"] == null ? null : json["description"]),
       color: json["color"],
-      photo: json["photo"],
+      photo: Safe.str(json["photo"]),
       discount: json["discount"] == null
           ? 0.00
           : double.parse(json["discount"].toString()),
@@ -69,25 +70,25 @@ class Coupon {
       max_coupon_amount: json["max_coupon_amount"] != null
           ? double.parse(json["max_coupon_amount"].toString())
           : null,
-      percentage: json["percentage"] == null ? null : json["percentage"],
+      percentage: Safe.integer(json["percentage"] == null ? null : json["percentage"]),
       expiresOn: json["expires_on"] == null
           ? null
           : DateTime.parse(json["expires_on"]),
       times: json["times"],
-      expired: json["expired"],
-      useLeft: int.parse(json["use_left"].toString()),
-      isActive: json["is_active"] == null ? null : json["is_active"],
-      formattedExpiresOn: json["formatted_expires_on"] == null
+      expired: Safe.flag(json["expired"]),
+      useLeft: Safe.integer(json["use_left"].toString()),
+      isActive: Safe.integer(json["is_active"] == null ? null : json["is_active"]),
+      formattedExpiresOn: Safe.str(json["formatted_expires_on"] == null
           ? null
-          : json["formatted_expires_on"],
+          : json["formatted_expires_on"]),
       products: json["products"] == null
           ? []
           : List<Product>.from(
-              json["products"].map((x) => Product.fromJson(x))),
+              json["products"].map((x) => Product.fromJson(Safe.map(x)))),
       vendors: json["vendors"] == null
           ? []
-          : List<Vendor>.from(json["vendors"].map((x) => Vendor.fromJson(x))),
-      for_delivery: json["for_delivery"] == null ? false : json["for_delivery"],
+          : List<Vendor>.from(json["vendors"].map((x) => Vendor.fromJson(Safe.map(x)))),
+      for_delivery: Safe.flag(json["for_delivery"] == null ? false : json["for_delivery"]),
     );
   }
 

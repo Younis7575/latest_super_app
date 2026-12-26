@@ -1,10 +1,11 @@
 // To parse this JSON data, do
 // final genresModel = genresModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 GenresModel genresModelFromJson(String str) =>
-    GenresModel.fromJson(json.decode(str));
+    GenresModel.fromJson(Safe.map(json.decode(str)));
 
 String genresModelToJson(GenresModel data) => json.encode(data.toJson());
 
@@ -26,7 +27,7 @@ class GenresModel {
         status: json["status"],
         message: json["message"],
         result:
-            List<Result>.from(json["result"].map((x) => Result.fromJson(x))),
+            List<Result>.from(Safe.list(json["result"]).map((x) => Result.fromJson(Safe.map(x)))),
       );
 
   Map<String, dynamic> toJson() => {

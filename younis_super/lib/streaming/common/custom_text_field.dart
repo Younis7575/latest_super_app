@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/streaming/utils/color_res.dart';
 import 'package:fuodz/streaming/utils/font_res.dart';
@@ -29,20 +30,9 @@ class CustomTextField extends StatelessWidget {
         controller: controller,
         focusNode: focusNode,
         decoration: InputDecoration(
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10.0),
-            borderSide:
-                const BorderSide(color: ColorRes.transparent, width: 0.0),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10.0),
-            borderSide:
-                const BorderSide(color: ColorRes.transparent, width: 0.0),
-          ),
-          enabledBorder: OutlineInputBorder(
-              borderSide:
-                  const BorderSide(color: ColorRes.transparent, width: 0.0),
-              borderRadius: BorderRadius.circular(10)),
+          border: CutInputBorder(borderSide: const BorderSide(color: ColorRes.transparent, width: 0.0)),
+          focusedBorder: CutInputBorder(borderSide: const BorderSide(color: ColorRes.transparent, width: 0.0)),
+          enabledBorder: CutInputBorder(borderSide: const BorderSide(color: ColorRes.transparent, width: 0.0)),
           filled: true,
           fillColor: Theme.of(context).cardTheme.color,
           contentPadding:

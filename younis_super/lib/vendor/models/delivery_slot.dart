@@ -2,10 +2,11 @@
 //
 //     final deliverySlot = deliverySlotFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 DeliverySlot deliverySlotFromJson(String str) =>
-    DeliverySlot.fromJson(json.decode(str));
+    DeliverySlot.fromJson(Safe.map(json.decode(str)));
 
 String deliverySlotToJson(DeliverySlot data) => json.encode(data.toJson());
 

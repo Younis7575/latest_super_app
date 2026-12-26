@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:io';
 import 'package:cool_alert/cool_alert.dart';
 import 'package:flutter/material.dart';
@@ -76,7 +77,7 @@ class EditProductViewModel extends MyBaseViewModel {
 
     try {
       final response = await vendorRequest.getVendorDetails();
-      final vendor = Vendor.fromJson(response["vendor"]);
+      final vendor = Vendor.fromJson(Safe.map(response["vendor"]));
       menus = vendor.menus;
       clearErrors();
     } catch (error) {

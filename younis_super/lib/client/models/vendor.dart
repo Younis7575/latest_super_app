@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 import 'package:fuodz/client/extensions/dynamic.dart';
@@ -111,11 +112,11 @@ class Vendor {
 
   factory Vendor.fromJson(Map<String, dynamic> json) {
     Vendor vendor = Vendor(
-      id: json["id"] == null ? null : json["id"],
-      vendorTypeId: json["vendor_type_id"],
-      vendorType: VendorType.fromJson(json["vendor_type"]),
-      name: json["name"] == null ? null : json["name"],
-      description: json["description"] == null ? "" : json["description"],
+      id: Safe.integer(json["id"] == null ? null : json["id"]),
+      vendorTypeId: Safe.integer(json["vendor_type_id"]),
+      vendorType: VendorType.fromJson(Safe.map(json["vendor_type"])),
+      name: Safe.str(json["name"] == null ? null : json["name"]),
+      description: Safe.str(json["description"] == null ? "" : json["description"]),
       baseDeliveryFee: json["base_delivery_fee"] == null
           ? 0.00
           : double.parse(json["base_delivery_fee"].toString()),
@@ -126,10 +127,10 @@ class Vendor {
           ? 0
           : double.parse(json["delivery_range"].toString()),
       distance: double.tryParse(json["distance"].toString()),
-      tax: json["tax"] == null ? null : json["tax"],
-      phone: json["phone"] == null ? null : json["phone"],
-      email: json["email"] == null ? null : json["email"],
-      address: json["address"] == null ? "" : json["address"],
+      tax: Safe.str(json["tax"] == null ? null : json["tax"]),
+      phone: Safe.str(json["phone"] == null ? null : json["phone"]),
+      email: Safe.str(json["email"] == null ? null : json["email"]),
+      address: Safe.str(json["address"] == null ? "" : json["address"]),
       latitude: json["latitude"].toString(),
       longitude: json["longitude"].toString(),
       comission: json["comission"] == null
@@ -139,32 +140,32 @@ class Vendor {
       delivery:
           json["delivery"] == null ? 0 : int.parse(json["delivery"].toString()),
       rating: json["rating"] == null ? 5 : int.parse(json["rating"].toString()),
-      reviews_count: json["reviews_count"],
+      reviews_count: Safe.integer(json["reviews_count"]),
       chargePerKm: json["charge_per_km"] == null
           ? 0
           : int.parse(json["charge_per_km"].toString()),
-      isOpen: json["is_open"] == null ? true : json["is_open"],
+      isOpen: Safe.flag(json["is_open"] == null ? true : json["is_open"]),
       isActive: json["is_active"] == null
           ? 0
           : int.parse(json["is_active"].toString()),
-      createdAt: DateTime.parse(json["created_at"]),
-      updatedAt: DateTime.parse(json["updated_at"]),
+      createdAt: Safe.date(Safe.str(json["created_at"])),
+      updatedAt: Safe.date(Safe.str(json["updated_at"])),
       formattedDate:
-          json["formatted_date"] == null ? null : json["formatted_date"],
-      logo: json["logo"] == null ? null : json["logo"],
+          Safe.str(json["formatted_date"] == null ? null : json["formatted_date"]),
+      logo: Safe.str(json["logo"] == null ? null : json["logo"]),
       featureImage:
-          json["feature_image"] == null ? null : json["feature_image"],
+          Safe.str(json["feature_image"] == null ? null : json["feature_image"]),
       menus: json["menus"] == null
           ? []
-          : List<Menu>.from(json["menus"].map((x) => Menu.fromJson(x))),
+          : List<Menu>.from(json["menus"].map((x) => Menu.fromJson(Safe.map(x)))),
       categories: json["categories"] == null
           ? []
           : List<Category>.from(
-              json["categories"].map((x) => Category.fromJson(x))),
+              json["categories"].map((x) => Category.fromJson(Safe.map(x)))),
       packageTypesPricing: json["package_types_pricing"] == null
           ? []
           : List<PackageTypePricing>.from(json["package_types_pricing"]
-              .map((x) => PackageTypePricing.fromJson(x))),
+              .map((x) => PackageTypePricing.fromJson(Safe.map(x)))),
       //cities
       cities: json["cities"] == null
           ? []
@@ -174,24 +175,24 @@ class Vendor {
           : List<String>.from(json["states"].map((e) => e["name"])),
       countries: json["cities"] == null
           ? []
-          : List<String>.from(json["countries"].map((e) => e["name"])),
+          : List<String>.from(Safe.list(json["countries"]).map((e) => e["name"])),
       //
       deliverySlots: json["slots"] == null
           ? []
           : List<DeliverySlot>.from(
-              json["slots"].map((x) => DeliverySlot.fromJson(x))),
+              json["slots"].map((x) => DeliverySlot.fromJson(Safe.map(x)))),
       fees: json["fees"] == null
           ? []
-          : List<Fee>.from(json["fees"].map((x) => Fee.fromJson(x))),
+          : List<Fee>.from(json["fees"].map((x) => Fee.fromJson(Safe.map(x)))),
 
       //
-      canRate: json["can_rate"] == null ? null : json["can_rate"],
-      hasSubcategories: json["has_sub_categories"] == null
+      canRate: Safe.flag(json["can_rate"] == null ? null : json["can_rate"]),
+      hasSubcategories: Safe.flag(json["has_sub_categories"] == null
           ? false
-          : json["has_sub_categories"],
-      allowScheduleOrder: json["allow_schedule_order"] == null
+          : json["has_sub_categories"]),
+      allowScheduleOrder: Safe.flag(json["allow_schedule_order"] == null
           ? false
-          : json["allow_schedule_order"],
+          : json["allow_schedule_order"]),
 
       //
       minOrder:

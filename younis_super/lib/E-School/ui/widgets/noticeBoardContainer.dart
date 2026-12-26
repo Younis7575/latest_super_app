@@ -318,7 +318,7 @@ class _NoticeBoardContainerState extends State<NoticeBoardContainer> {
             child: Text(
               UiUtils.getTranslatedLabel(context, noticeBoardKey),
               style: TextStyle(
-                color: Theme.of(context).scaffoldBackgroundColor,
+                color: Colors.white,
                 fontSize: UiUtils.screenTitleFontSize,
               ),
             ),

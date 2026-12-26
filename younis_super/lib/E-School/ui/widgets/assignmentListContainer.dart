@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/app/routes.dart';
 import 'package:fuodz/E-School/Controller/assignmentsCubit.dart';
 import 'package:fuodz/E-School/Controller/authCubit.dart';
@@ -150,10 +151,7 @@ class AssignmentListContainer extends StatelessWidget {
                 start: MediaQuery.of(context).size.width * (0.15),
                 end: MediaQuery.of(context).size.width * (0.075),
               ),
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.background,
-                borderRadius: BorderRadius.circular(15),
-              ),
+              decoration: ShapeDecoration(color: Theme.of(context).colorScheme.background, shape: CutBorder(cut: 16)),
               width: MediaQuery.of(context).size.width,
               height: 100,
               child: LayoutBuilder(
@@ -264,8 +262,7 @@ class AssignmentListContainer extends StatelessWidget {
                                                 overflow: TextOverflow.ellipsis,
                                                 style: TextStyle(
                                                   fontSize: 10.75,
-                                                  color: Theme.of(context)
-                                                      .scaffoldBackgroundColor,
+                                                  color: Colors.white,
                                                 ),
                                               ),
                                             ),

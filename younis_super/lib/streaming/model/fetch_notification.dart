@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class FetchNotification {
   FetchNotification({
     bool? status,
@@ -15,7 +16,7 @@ class FetchNotification {
     if (json['data'] != null) {
       _data = [];
       json['data'].forEach((v) {
-        _data?.add(NotificationData.fromJson(v));
+        _data?.add(NotificationData.fromJson(Safe.map(v)));
       });
     }
   }

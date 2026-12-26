@@ -115,7 +115,7 @@ class _SubjectDetailsScreenState extends State<SubjectDetailsScreen> {
                       ? widget.subject.subjectNameWithType
                       : widget.subject.name,
                   style: TextStyle(
-                    color: Theme.of(context).scaffoldBackgroundColor,
+                    color: Colors.white,
                     fontSize: UiUtils.screenTitleFontSize,
                   ),
                 ),

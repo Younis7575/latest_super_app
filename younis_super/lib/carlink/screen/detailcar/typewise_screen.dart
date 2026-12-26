@@ -1,4 +1,6 @@
 // ignore_for_file: empty_catches, prefer_typing_uninitialized_variables
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/carlink/utils/light_scaffold.dart';
 import 'dart:convert';
 import 'package:fuodz/carlink/model/typecar_modal.dart';
@@ -102,19 +104,13 @@ class _TypeWiseScreenState extends State<TypeWiseScreen> {
                       height: 250,
                       width: Get.size.width,
                       margin: const EdgeInsets.symmetric(vertical: 10),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
-                        // color: notifire.getCarColor,
-                      ),
+                      decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                       child: Column(
                         children: [
                           Container(
                             height: 204,
                             width: Get.width,
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(20),
-                                image: DecorationImage(image: NetworkImage('${Config.imgUrl}${tCar?.featureCar[index].carImg.toString().split("\$;").elementAt(0)}'), fit: BoxFit.cover)
-                            ),
+                            decoration: ShapeDecoration(image: DecorationImage(image: NetworkImage('${Config.imgUrl}${tCar?.featureCar[index].carImg.toString().split("\$;").elementAt(0)}'), fit: BoxFit.cover), shape: CutBorder(cut: 16)),
                             child: Stack(
                               children: [
                                 Container(
@@ -186,9 +182,7 @@ class _TypeWiseScreenState extends State<TypeWiseScreen> {
   Widget carTool({required String image, required String title}){
     return Row(
       children: [
-        Image.asset(image, height: 20, width: 20
-        // color: notifire.getwhiteblackcolor
-        ),
+        Image.asset(image, color: SuperLook.mark, height: 20, width: 20),
         const SizedBox(width: 4),
         Text(title, style:  TextStyle(fontFamily: FontFamily.europaWoff, 
         // color: notifire.getwhiteblackcolor, 

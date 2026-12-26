@@ -1,3 +1,5 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 
 class CustomSwitch extends StatefulWidget {
@@ -47,12 +49,9 @@ class _CustomSwitchState extends State<CustomSwitch>
           child: Container(
             width: 44.0,
             height: 22.0,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(24.0),
-              color: _circleAnimation!.value == Alignment.centerLeft
+            decoration: ShapeDecoration(color: _circleAnimation!.value == Alignment.centerLeft
                   ? Colors.grey.withOpacity(0.3)
-                  : Colors.blue,
-            ),
+                  : SuperLook.green, shape: CutBorder(cut: 16)),
             child: Padding(
               padding: const EdgeInsets.only(
                   top: 5.0, bottom: 5.0, right: 5.0, left: 5.0),

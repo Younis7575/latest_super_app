@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 
 
 class TicketMoviesModel {
@@ -9,7 +10,7 @@ class TicketMoviesModel {
     if (json['data'] != null) {
       var dataList = json['data'] as List;
       List<Data> dataItems =
-          dataList.map((item) => Data.fromJson(item)).toList();
+          dataList.map((item) => Data.fromJson(Safe.map(item))).toList();
       return TicketMoviesModel(data: dataItems);
     } else {
       return TicketMoviesModel();

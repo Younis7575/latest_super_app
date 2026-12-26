@@ -1,9 +1,10 @@
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'package:dartx/dartx.dart';
 
 WalletTransaction walletTransactionFromJson(String str) =>
-    WalletTransaction.fromJson(json.decode(str));
+    WalletTransaction.fromJson(Safe.map(json.decode(str)));
 
 String walletTransactionToJson(WalletTransaction data) =>
     json.encode(data.toJson());
@@ -41,18 +42,18 @@ class WalletTransaction {
 
   factory WalletTransaction.fromJson(Map<String, dynamic> json) =>
       WalletTransaction(
-        id: json["id"] == null ? null : json["id"],
-        amount: json["amount"].toString().toDouble(),
-        reason: json["reason"] == null ? "" : json["reason"],
-        ref: json["ref"] == null ? null : json["ref"],
+        id: Safe.integer(json["id"] == null ? null : json["id"]),
+        amount: Safe.dbl(json["amount"]),
+        reason: Safe.str(json["reason"] == null ? "" : json["reason"]),
+        ref: Safe.str(json["ref"] == null ? null : json["ref"]),
         walletId:
-            int.parse(json["wallet_id"] == null ? null : json["wallet_id"]),
+            Safe.integer(Safe.str(json["wallet_id"] == null ? null : json["wallet_id"])),
         paymentMethodId: json["payment_method_id"] == null
             ? null
             : json["payment_method_id"],
-        status: json["status"] == null ? null : json["status"],
+        status: Safe.str(json["status"] == null ? null : json["status"]),
         isCredit:
-            int.parse(json["is_credit"] == null ? null : json["is_credit"]),
+            Safe.integer(Safe.str(json["is_credit"] == null ? null : json["is_credit"])),
         createdAt: json["created_at"] == null
             ? DateTime.now()
             : DateTime.parse(json["created_at"]),

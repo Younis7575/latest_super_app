@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:ui';
 import 'package:fuodz/social/helper/imports/common_import.dart';
 
@@ -37,10 +38,7 @@ class _LeaveDialogState extends State<LeaveDialog> {
             Stack(
               children: <Widget>[
                 Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(5),
-                  ),
+                  decoration: ShapeDecoration(color: Colors.white, shape: CutBorder(cut: 9)),
                   width: MediaQuery.of(context).size.width * 0.85,
                   alignment: Alignment.center,
                   padding:

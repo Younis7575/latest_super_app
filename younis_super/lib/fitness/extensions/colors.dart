@@ -6,15 +6,15 @@ import 'package:flutter/material.dart';
 import 'package:fuodz/fitness/utils/app_colors.dart';
 
 
-const scaffoldLightColor = Color(0xFFEBF2F7);
-const scaffoldDarkColor = Color(0xFF0E1116);
-const cardDarkColor = Color(0xFF2F2F2F);
+const scaffoldLightColor = Color(0xFF000000);
+const scaffoldDarkColor = Color(0xFF000000);
+const cardDarkColor = Color(0xFF212122);
 const dividerDarkColor = Color(0xFF393D45);
-const cardLightColor = Color(0xFFFFFFFF);
+const cardLightColor = Color(0xFF212122);
 
-const textPrimaryColor = Color(0xFF2C2C2C);
-const textSecondaryColor = Color(0xFF8A8A8A);
-const viewLineColor = Color(0xFFDEDBDB);
+const textPrimaryColor = Color(0xFFFFFFFF);
+const textSecondaryColor = Color(0xFFA5A6AD);
+const viewLineColor = Color(0xFF5B5C63);
 const errorColor = Color(0xFFFF6347);
 const transparentColor = Color(0x00000000);
 

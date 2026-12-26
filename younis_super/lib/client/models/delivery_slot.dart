@@ -1,8 +1,9 @@
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 DeliverySlot deliverySlotFromJson(String str) =>
-    DeliverySlot.fromJson(json.decode(str));
+    DeliverySlot.fromJson(Safe.map(json.decode(str)));
 
 String deliverySlotToJson(DeliverySlot data) => json.encode(data.toJson());
 
@@ -16,7 +17,7 @@ class DeliverySlot {
   List<String> times;
 
   factory DeliverySlot.fromJson(Map<String, dynamic> json) => DeliverySlot(
-        date: DateTime.parse(json["date"]),
+        date: Safe.date(Safe.str(json["date"])),
         times: json["times"] == null
             ? []
             : List<String>.from(json["times"].map((x) => x)),

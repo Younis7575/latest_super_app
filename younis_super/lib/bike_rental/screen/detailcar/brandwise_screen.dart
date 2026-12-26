@@ -1,4 +1,5 @@
  
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:convert';
 import 'package:fuodz/bike_rental/model/brandCar_modal.dart';
 import 'package:fuodz/bike_rental/utils/common_ematy.dart';
@@ -69,22 +70,16 @@ class BrandWiseScreen extends StatelessWidget {
                                     height: 250,
                                     width: Get.size.width,
                                     margin: const EdgeInsets.symmetric(vertical: 10),
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(20),
-                                      color: controller.cardColor,
-                                    ),
+                                    decoration: ShapeDecoration(color: controller.cardColor, shape: CutBorder(cut: 16)),
                                     child: Column(
                                       children: [
                                         Container(
                                           height: 204,
                                           width: Get.width,
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(20),
-                                            image: DecorationImage(
+                                          decoration: ShapeDecoration(image: DecorationImage(
                                               image: NetworkImage('${Config.imgUrl}${controller.bCar.value.featureCar[index].carImg}'),
                                               fit: BoxFit.cover,
-                                            ),
-                                          ),
+                                            ), shape: CutBorder(cut: 16)),
                                           child: Stack(
                                             children: [
                                               Container(

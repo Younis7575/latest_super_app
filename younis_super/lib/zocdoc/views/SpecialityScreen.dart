@@ -87,7 +87,7 @@
 //           backgroundColor: PaintColor.PaintBlue ,
 //           title: Text(
 //             SPECIALITY,
-//             style: GoogleFonts.poppins(
+//             style: GoogleFonts.nunito(
 //                 fontWeight: FontWeight.w600, color: WHITE, fontSize: 22),
 //           ),
 //         ),
@@ -289,7 +289,7 @@ class SpecialityScreen extends StatelessWidget {
           backgroundColor: PaintColor.appBarColor,
           title: Text(
             'SPECIALITY',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.nunito(
                 fontWeight: FontWeight.w600, color: Theme.of(context).textTheme.bodyMedium!.color, fontSize: 22),
           ),
         ),

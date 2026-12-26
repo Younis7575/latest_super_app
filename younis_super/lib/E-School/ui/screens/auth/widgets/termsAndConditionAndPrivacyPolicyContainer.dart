@@ -64,7 +64,7 @@ class TermsAndConditionAndPrivacyPolicyContainer extends StatelessWidget {
               child: Text(
                 UiUtils.getTranslatedLabel(context, termsAndConditionKey),
                 style: TextStyle(
-                  color: Theme.of(context).colorScheme.primary,
+                  color: Colors.white,
                   decoration: TextDecoration.underline,
                   fontWeight: FontWeight.bold,
                   fontSize: 13,
@@ -91,7 +91,7 @@ class TermsAndConditionAndPrivacyPolicyContainer extends StatelessWidget {
               child: Text(
                 UiUtils.getTranslatedLabel(context, privacyPolicyKey),
                 style: TextStyle(
-                  color: Theme.of(context).colorScheme.primary,
+                  color: Colors.white,
                   decoration: TextDecoration.underline,
                   fontWeight: FontWeight.bold,
                   fontSize: 13,

@@ -1,4 +1,6 @@
 // ignore_for_file: empty_catches, prefer_typing_uninitialized_variables
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:convert';
 import 'package:fuodz/bike_rental/model/bookhistory_modal.dart';
 import 'package:fuodz/bike_rental/screen/mypurchases/bookdetail_screen.dart';
@@ -133,10 +135,7 @@ class _MyPurchasesScreenState extends State<MyPurchasesScreen> {
               TabBar(
                 indicatorColor: onbordingBlue,
                   padding: const EdgeInsets.all(10),
-                  indicator: BoxDecoration(
-                    color: onbordingBlue,
-                    borderRadius: BorderRadius.circular(25),
-                  ),
+                  indicator: ShapeDecoration(color: SuperLook.raised, shape: CutBorder(cut: 16)),
                   labelColor: Colors.white,
                   unselectedLabelColor:  PaintColor.iconColor,
                   indicatorWeight: 3,
@@ -162,28 +161,20 @@ class _MyPurchasesScreenState extends State<MyPurchasesScreen> {
                             child: Container(
                               width: Get.size.width,
                               margin: const EdgeInsets.symmetric(vertical: 10),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(20),
-                                color: PaintColor.tranColor,
-                              ),
+                              decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 16)),
                               child: Column(
                                 children: [
                                   Container(
                                     height: 204,
                                     width: Get.width,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(20),
-                                    ),
+                                    decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                                     child: Stack(
                                       children: [
                                         Container(
                                           height: 204,
                                           width: Get.width,
                                           // margin: const EdgeInsets.only(left: 5,right: 5,top: 5),
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(20),
-                                            image: DecorationImage(image: NetworkImage('${Config.imgUrl}${bookHistory?.bookHistory[index2].carImg}'), fit: BoxFit.cover),
-                                          ),
+                                          decoration: ShapeDecoration(image: DecorationImage(image: NetworkImage('${Config.imgUrl}${bookHistory?.bookHistory[index2].carImg}'), fit: BoxFit.cover), shape: CutBorder(cut: 16)),
                                         ),
                                         Container(
                                           decoration: BoxDecoration(
@@ -294,27 +285,19 @@ class _MyPurchasesScreenState extends State<MyPurchasesScreen> {
                               // height: 250,
                               width: Get.size.width,
                               margin: const EdgeInsets.symmetric(vertical: 10),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(20),
-                                color: PaintColor.tranColor,
-                              ),
+                              decoration: ShapeDecoration(color: PaintColor.tranColor, shape: CutBorder(cut: 16)),
                               child: Column(
                                 children: [
                                   Container(
                                     height: 204,
                                     width: Get.width,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(20),
-                                    ),
+                                    decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                                     child: Stack(
                                       children: [
                                         Container(
                                           height: 204,
                                           width: Get.width,
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(20),
-                                            image: DecorationImage(image: NetworkImage('${Config.imgUrl}${bookHistory1?.bookHistory[index2].carImg}'), fit: BoxFit.cover),
-                                          ),
+                                          decoration: ShapeDecoration(image: DecorationImage(image: NetworkImage('${Config.imgUrl}${bookHistory1?.bookHistory[index2].carImg}'), fit: BoxFit.cover), shape: CutBorder(cut: 16)),
                                         ),
                                         Container(
                                           decoration: BoxDecoration(

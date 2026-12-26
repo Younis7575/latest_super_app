@@ -134,7 +134,7 @@ class BikeRentalByMeDetailScreen extends StatelessWidget {
               children: [
                 Text(
                   bike.bike?.carName ?? "No Name",
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontSize: size.width * 0.06,
                     fontWeight: FontWeight.bold,
                   ),
@@ -142,14 +142,14 @@ class BikeRentalByMeDetailScreen extends StatelessWidget {
                 const Spacer(),
                 Text(
                   "\$${bike.bike?.rentPrice ?? 0}",
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontSize: size.width * 0.05,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 Text(
                   "/per day",
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontSize: size.width * 0.03,
                   ),
                 ),
@@ -167,19 +167,19 @@ class BikeRentalByMeDetailScreen extends StatelessWidget {
             SizedBox(height: 16),
             Text(
               "Details:",
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.nunito(
                 fontSize: size.width * 0.05,
                 fontWeight: FontWeight.bold,
               ),
             ),
             Text(
               bike.bike?.carDetails ?? "No details available.",
-              style: GoogleFonts.poppins(fontSize: size.width * 0.04),
+              style: GoogleFonts.nunito(fontSize: size.width * 0.04),
             ),
             SizedBox(height: 16),
             Text(
               "Rental Information:",
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.nunito(
                 fontSize: size.width * 0.05,
                 fontWeight: FontWeight.bold,
               ),
@@ -215,7 +215,7 @@ class BikeRentalByMeDetailScreen extends StatelessWidget {
                   padding: EdgeInsets.only(top: size.width * 0.02),
                   child: Text(
                     title,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.nunito(
                       color: PaintColor.textColor,
                       fontSize: size.width * 0.05,
                       fontWeight: FontWeight.bold,
@@ -224,7 +224,7 @@ class BikeRentalByMeDetailScreen extends StatelessWidget {
                 ),
                 Text(
                   desc,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     color: PaintColor.textColor,
                     fontSize: size.width * 0.04,
                     fontWeight: FontWeight.bold,
@@ -245,14 +245,14 @@ class BikeRentalByMeDetailScreen extends StatelessWidget {
         children: [
           Text(
             "$title: ",
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.nunito(
               fontSize: 18,
               fontWeight: FontWeight.bold,
             ),
           ),
           Text(
             info,
-            style: GoogleFonts.poppins(fontSize: 16),
+            style: GoogleFonts.nunito(fontSize: 16),
           ),
         ],
       ),

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/constants/api.dart';
 import 'package:fuodz/client/models/api_response.dart';
 import 'package:fuodz/client/models/product.dart';
@@ -10,10 +11,10 @@ class FavouriteRequest extends HttpService {
     final apiResponse = ApiResponse.fromResponse(apiResult);
     if (apiResponse.allGood) {
       List<Product> products = [];
-      (apiResponse.body as List).forEach(
+      (Safe.list(apiResponse.body)).forEach(
         (jsonObject) {
           try {
-            products.add(Product.fromJson(jsonObject["product"]));
+            products.add(Product.fromJson(Safe.map(jsonObject["product"])));
           } catch (error) {
             print("error: $error");
           }

@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:io';
 import 'dart:math' as number;
 
@@ -311,7 +312,7 @@ class Utils {
       barrierDismissible: true,
       builder: (BuildContext context) {
         return Dialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          shape: CutBorder(cut: 9),
           insetPadding: const EdgeInsets.fromLTRB(100, 25, 100, 25),
           clipBehavior: Clip.antiAliasWithSaveLayer,
           backgroundColor: lightBlack,
@@ -769,13 +770,7 @@ class Utils {
                       height: 50,
                       padding: const EdgeInsets.only(left: 10, right: 10),
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          color: otherColor,
-                          width: .5,
-                        ),
-                        borderRadius: BorderRadius.circular(5),
-                      ),
+                      decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: otherColor, width: .5), cut: 9)),
                       child: MyText(
                         color: otherColor,
                         text: "cancel",
@@ -946,7 +941,7 @@ class Utils {
         ),
         textAlign: TextAlign.start,
         textAlignVertical: TextAlignVertical.center,
-        style: GoogleFonts.inter(
+        style: GoogleFonts.nunito(
           textStyle: const TextStyle(
             fontSize: 14,
             color: white,

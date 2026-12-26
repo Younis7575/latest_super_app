@@ -2,10 +2,11 @@
 //
 //     final vehicle = vehicleFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'package:supercharged/supercharged.dart';
 
-Vehicle vehicleFromJson(String str) => Vehicle.fromJson(json.decode(str));
+Vehicle vehicleFromJson(String str) => Vehicle.fromJson(Safe.map(json.decode(str)));
 
 String vehicleToJson(Vehicle data) => json.encode(data.toJson());
 
@@ -39,20 +40,20 @@ class Vehicle {
 
   factory Vehicle.fromJson(Map<String, dynamic> json) {
     return Vehicle(
-      id: json["id"],
-      carModelId: int.parse(json["car_model_id"].toString()),
-      driverId: int.parse(json["driver_id"].toString()),
-      vehicleTypeId: int.parse(json["vehicle_type_id"].toString()),
-      regNo: json["reg_no"],
-      color: json["color"],
+      id: Safe.integer(json["id"]),
+      carModelId: Safe.integer(json["car_model_id"].toString()),
+      driverId: Safe.integer(json["driver_id"].toString()),
+      vehicleTypeId: Safe.integer(json["vehicle_type_id"].toString()),
+      regNo: Safe.str(json["reg_no"]),
+      color: Safe.str(json["color"]),
       // ignore: unnecessary_null_comparison
-      isActive: int.parse(json["is_active"].toString()) == null
+      isActive: Safe.integer(json["is_active"].toString()) == null
           ? 0
-          : int.parse(json["is_active"].toString()),
-      photo: json["photo"],
-      carModel: CarModel.fromJson(json["car_model"]),
-      vehicleType: VehicleType.fromJson(json["vehicle_type"]),
-      verified: json["verified"] ?? false,
+          : Safe.integer(json["is_active"].toString()),
+      photo: Safe.str(json["photo"]),
+      carModel: CarModel.fromJson(Safe.map(json["car_model"])),
+      vehicleType: VehicleType.fromJson(Safe.map(json["vehicle_type"])),
+      verified: Safe.flag(json["verified"] ?? false),
     );
   }
 
@@ -85,9 +86,9 @@ class CarModel {
   CarMake? carMake;
 
   factory CarModel.fromJson(Map<String, dynamic> json) => CarModel(
-        id: json["id"],
-        name: json["name"],
-        carMakeId: int.parse(json["car_make_id"].toString()),
+        id: Safe.integer(json["id"]),
+        name: Safe.str(json["name"]),
+        carMakeId: Safe.integer(json["car_make_id"].toString()),
         carMake: json["car_make"] != null
             ? CarMake.fromJson(json["car_make"])
             : null,
@@ -111,8 +112,8 @@ class CarMake {
   String name;
 
   factory CarMake.fromJson(Map<String, dynamic> json) => CarMake(
-        id: json["id"],
-        name: json["name"],
+        id: Safe.integer(json["id"]),
+        name: Safe.str(json["name"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -148,16 +149,16 @@ class VehicleType {
 
   factory VehicleType.fromJson(Map<String, dynamic> json) {
     return VehicleType(
-      id: json["id"],
-      name: json["name"],
-      slug: json["slug"],
-      baseFare: json["base_fare"].toString().toDouble()!,
-      distanceFare: json["distance_fare"].toString().toDouble()!,
-      timeFare: json["time_fare"].toString().toDouble()!,
-      minFare: json["min_fare"].toString().toDouble()!,
-      isActive: int.parse(json["is_active"].toString()),
-      formattedDate: json["formatted_date"],
-      photo: json["photo"],
+      id: Safe.integer(json["id"]),
+      name: Safe.str(json["name"]),
+      slug: Safe.str(json["slug"]),
+      baseFare: Safe.dbl(json["base_fare"]),
+      distanceFare: Safe.dbl(json["distance_fare"]),
+      timeFare: Safe.dbl(json["time_fare"]),
+      minFare: Safe.dbl(json["min_fare"]),
+      isActive: Safe.integer(json["is_active"].toString()),
+      formattedDate: Safe.str(json["formatted_date"]),
+      photo: Safe.str(json["photo"]),
     );
   }
 

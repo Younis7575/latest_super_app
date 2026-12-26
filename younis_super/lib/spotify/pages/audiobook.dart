@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:async';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/foundation.dart';
@@ -1451,18 +1452,14 @@ class AudioBooksState extends State<AudioBooks> {
                               width: Dimens.widthContiLand,
                               height: Dimens.heightContiLand,
                               alignment: Alignment.center,
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(10),
-                                clipBehavior: Clip.antiAliasWithSaveLayer,
-                                child: MyNetworkImage(
+                              child: ClipPath(clipper: const CutCardClipper(cut: 9), clipBehavior: Clip.antiAliasWithSaveLayer, child: MyNetworkImage(
                                   imageUrl: continueWatchingList?[index]
                                           .landscapeImg ??
                                       "",
                                   fit: BoxFit.fill,
                                   imgHeight: MediaQuery.of(context).size.height,
                                   imgWidth: MediaQuery.of(context).size.width,
-                                ),
-                              ),
+                                )),
                             ),
                           ),
                           Column(
@@ -1758,17 +1755,13 @@ class AudioBooksState extends State<AudioBooks> {
             },
             child: Row(
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
-                  clipBehavior: Clip.antiAliasWithSaveLayer,
-                  child: MyNetworkImage(
+                ClipPath(clipper: const CutCardClipper(cut: 9), clipBehavior: Clip.antiAliasWithSaveLayer, child: MyNetworkImage(
                     imageUrl:
                         sectionDataList?[index].landscapeImg.toString() ?? "",
                     fit: BoxFit.fill,
                     imgHeight: Dimens.newreleaseimgwidth,
                     imgWidth: Dimens.newreleaseimgheight,
-                  ),
-                ),
+                  )),
                 const SizedBox(
                   width: 10,
                 ),
@@ -2043,18 +2036,14 @@ class AudioBooksState extends State<AudioBooks> {
                 Positioned.fill(
                   child: Align(
                     alignment: Alignment.center,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(5),
-                      clipBehavior: Clip.antiAliasWithSaveLayer,
-                      child: MyNetworkImage(
+                    child: ClipPath(clipper: const CutCardClipper(cut: 9), clipBehavior: Clip.antiAliasWithSaveLayer, child: MyNetworkImage(
                         imageUrl:
                             sectionDataList?[index].landscapeImg.toString() ??
                                 "",
                         fit: BoxFit.fill,
                         imgHeight: Dimens.top10imgHeight,
                         imgWidth: Dimens.top10imgwidth,
-                      ),
-                    ),
+                      )),
                   ),
                 ),
                 Positioned(
@@ -2127,18 +2116,14 @@ class AudioBooksState extends State<AudioBooks> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      clipBehavior: Clip.antiAliasWithSaveLayer,
-                      child: MyNetworkImage(
+                    child: ClipPath(clipper: const CutCardClipper(cut: 9), clipBehavior: Clip.antiAliasWithSaveLayer, child: MyNetworkImage(
                         imageUrl:
                             sectionDataList?[index].landscapeImg.toString() ??
                                 "",
                         fit: BoxFit.fill,
                         imgHeight: Dimens.imgheightcontempory,
                         imgWidth: Dimens.imgwidthcontempory,
-                      ),
-                    ),
+                      )),
                   ),
                   const SizedBox(
                     height: 5,

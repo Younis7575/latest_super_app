@@ -4,9 +4,10 @@
 
 // ignore_for_file: file_names
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-ViewPopularModal viewPopularModalFromJson(String str) => ViewPopularModal.fromJson(json.decode(str));
+ViewPopularModal viewPopularModalFromJson(String str) => ViewPopularModal.fromJson(Safe.map(json.decode(str)));
 
 String viewPopularModalToJson(ViewPopularModal data) => json.encode(data.toJson());
 
@@ -30,13 +31,13 @@ class ViewPopularModal {
   });
 
   factory ViewPopularModal.fromJson(Map<String, dynamic> json) => ViewPopularModal(
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
-    isBlock: json["is_block"],
-    tax: json["tax"],
-    currency: json["currency"],
-    recommendCar: List<RecommendCar>.from(json["Recommend_car"].map((x) => RecommendCar.fromJson(x))),
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
+    isBlock: Safe.str(json["is_block"]),
+    tax: Safe.str(json["tax"]),
+    currency: Safe.str(json["currency"]),
+    recommendCar: List<RecommendCar>.from(Safe.list(json["Recommend_car"]).map((x) => RecommendCar.fromJson(Safe.map(x)))),
   );
 
   Map<String, dynamic> toJson() => {
@@ -82,19 +83,19 @@ class RecommendCar {
   });
 
   factory RecommendCar.fromJson(Map<String, dynamic> json) => RecommendCar(
-    id: json["id"],
-    carTitle: json["car_title"],
-    carImg: json["car_img"],
-    carRating: json["car_rating"],
-    carNumber: json["car_number"],
-    totalSeat: json["total_seat"],
-    carGear: json["car_gear"],
-    carRentPrice: json["car_rent_price"],
-    priceType: json["price_type"],
-    engineHp: json["engine_hp"],
-    fuelType: json["fuel_type"],
-    carTypeTitle: json["car_type_title"],
-    carDistance: json["car_distance"],
+    id: Safe.str(json["id"]),
+    carTitle: Safe.str(json["car_title"]),
+    carImg: Safe.str(json["car_img"]),
+    carRating: Safe.str(json["car_rating"]),
+    carNumber: Safe.str(json["car_number"]),
+    totalSeat: Safe.str(json["total_seat"]),
+    carGear: Safe.str(json["car_gear"]),
+    carRentPrice: Safe.str(json["car_rent_price"]),
+    priceType: Safe.str(json["price_type"]),
+    engineHp: Safe.str(json["engine_hp"]),
+    fuelType: Safe.str(json["fuel_type"]),
+    carTypeTitle: Safe.str(json["car_type_title"]),
+    carDistance: Safe.str(json["car_distance"]),
   );
 
   Map<String, dynamic> toJson() => {

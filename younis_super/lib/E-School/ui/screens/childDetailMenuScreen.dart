@@ -1,3 +1,5 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/Controller/authCubit.dart';
 import 'package:fuodz/E-School/app/routes.dart';
 import 'package:fuodz/E-School/data/models/student.dart';
@@ -61,7 +63,7 @@ class ChildDetailMenuScreenState extends State<ChildDetailMenuScreen> {
             child: Text(
               UiUtils.getTranslatedLabel(context, menuKey),
               style: TextStyle(
-                color: Theme.of(context).scaffoldBackgroundColor,
+                color: Colors.white,
                 fontSize: UiUtils.screenTitleFontSize,
               ),
             ),
@@ -103,13 +105,8 @@ class ChildDetailMenuScreenState extends State<ChildDetailMenuScreen> {
           },
           child: Container(
             height: 80,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color:
-                    Theme.of(context).colorScheme.secondary.withOpacity(0.25),
-              ),
-            ),
+            decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color:
+                    Theme.of(context).colorScheme.secondary.withOpacity(0.25)), cut: 16)),
             child: LayoutBuilder(
               builder: (context, boxConstraints) {
                 return Row(
@@ -118,13 +115,7 @@ class ChildDetailMenuScreenState extends State<ChildDetailMenuScreen> {
                       padding: const EdgeInsets.all(14),
                       margin: const EdgeInsets.symmetric(horizontal: 10.0),
                       height: 60,
-                      decoration: BoxDecoration(
-                        color: Theme.of(context)
-                            .colorScheme
-                            .onSecondary
-                            .withOpacity(0.225),
-                        borderRadius: BorderRadius.circular(15.0),
-                      ),
+                      decoration: ShapeDecoration(color: SuperLook.bar, shape: CutBorder(cut: 16)),
                       width: boxConstraints.maxWidth * (0.225),
                       child: SvgPicture.asset(_menuItems[itemIndex].iconPath),
                     ),
@@ -151,7 +142,7 @@ class ChildDetailMenuScreenState extends State<ChildDetailMenuScreen> {
                       child: Icon(
                         Icons.arrow_forward,
                         size: 22.5,
-                        color: Theme.of(context).scaffoldBackgroundColor,
+                        color: Colors.white,
                       ),
                     ),
                     SizedBox(

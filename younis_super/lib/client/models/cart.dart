@@ -1,8 +1,9 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'package:fuodz/client/models/option.dart';
 import 'package:fuodz/client/models/product.dart';
 
-Cart cartFromJson(String str) => Cart.fromJson(json.decode(str));
+Cart cartFromJson(String str) => Cart.fromJson(Safe.map(json.decode(str)));
 
 String cartToJson(Cart data) => json.encode(data.toJson());
 
@@ -29,11 +30,11 @@ class Cart {
       selectedQty: json["selected_qty"] == null ? 1 : json["selected_qty"],
       price:
           json["price"] == null ? 0.00 : double.parse(json["price"].toString()),
-      product: Product.fromJson(json["product"]),
+      product: Product.fromJson(Safe.map(json["product"])),
       options: json["options"] == null
           ? null
           : List<Option>.from(
-              json["options"].map((x) => Option.fromJson(x)),
+              json["options"].map((x) => Option.fromJson(Safe.map(x))),
             ),
       optionsIds: json["options_ids"] == null
           ? null

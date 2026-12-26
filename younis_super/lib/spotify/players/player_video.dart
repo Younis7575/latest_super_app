@@ -408,7 +408,7 @@ class _PlayerVideoState extends State<PlayerVideo> {
                     textAlign: TextAlign.center,
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
-                    style: GoogleFonts.montserrat(
+                    style: GoogleFonts.nunito(
                       fontSize: 15,
                       fontStyle: FontStyle.normal,
                       color: (playerProvider.currentSubtitle ==
@@ -429,7 +429,7 @@ class _PlayerVideoState extends State<PlayerVideo> {
               textAlign: TextAlign.center,
               overflow: TextOverflow.ellipsis,
               maxLines: 1,
-              style: GoogleFonts.montserrat(
+              style: GoogleFonts.nunito(
                 fontSize: 15,
                 fontStyle: FontStyle.normal,
                 color: redColor,
@@ -469,7 +469,7 @@ class _PlayerVideoState extends State<PlayerVideo> {
                     textAlign: TextAlign.center,
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
-                    style: GoogleFonts.montserrat(
+                    style: GoogleFonts.nunito(
                       fontSize: 15,
                       fontStyle: FontStyle.normal,
                       color:
@@ -490,7 +490,7 @@ class _PlayerVideoState extends State<PlayerVideo> {
               textAlign: TextAlign.center,
               overflow: TextOverflow.ellipsis,
               maxLines: 1,
-              style: GoogleFonts.montserrat(
+              style: GoogleFonts.nunito(
                 fontSize: 15,
                 fontStyle: FontStyle.normal,
                 color: redColor,

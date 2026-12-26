@@ -2,10 +2,11 @@
 //
 //     final audioByContentModel = audioByContentModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 AudioByContentModel audioByContentModelFromJson(String str) =>
-    AudioByContentModel.fromJson(json.decode(str));
+    AudioByContentModel.fromJson(Safe.map(json.decode(str)));
 
 String audioByContentModelToJson(AudioByContentModel data) =>
     json.encode(data.toJson());
@@ -34,7 +35,7 @@ class AudioByContentModel {
         status: json["status"],
         message: json["message"],
         result:
-            List<Result>.from(json["result"].map((x) => Result.fromJson(x))),
+            List<Result>.from(Safe.list(json["result"]).map((x) => Result.fromJson(Safe.map(x)))),
         totalRows: json["total_rows"],
         totalPage: json["total_page"],
         currentPage: json["current_page"],

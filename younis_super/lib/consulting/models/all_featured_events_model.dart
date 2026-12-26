@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 /// data : [{"id":8,"lawyer_id":2,"lawyer_name":"Jack Daneal","law_firm_id":null,"law_firm_name":"","tag_ids":[1],"tags":[{"id":1,"name":"Healing with Meditation","description":null,"slug":"healing-with-meditation-1","is_active":1,"is_featured":0,"icon":null,"image":null,"created_at":"2023-02-04T18:10:57.000000Z","updated_at":"2023-02-04T18:10:57.000000Z"}],"name":"Tc Event 02","description":"lorem ipsum","slug":"tc-event-02-8","is_active":1,"is_featured":0,"starts_at":"2024-01-31T15:14:00.000000Z","ends_at":"2024-02-29T15:14:00.000000Z","sponsor":"Tc Sponsor 2","icon":null,"address_line_1":"lorem ipsum","address_line_2":"lorem ipsum","image":"/images/lawyer_events/642f0512af512.png","created_at":"2023-02-23","updated_at":"2023-04-06T14:44:50.000000Z"}]
@@ -6,7 +7,7 @@ import 'dart:convert';
 /// errors : null
 
 GetAllFeaturedEventsModel getAllFeaturedEventsFromJson(String str) =>
-    GetAllFeaturedEventsModel.fromJson(json.decode(str));
+    GetAllFeaturedEventsModel.fromJson(Safe.map(json.decode(str)));
 String getAllFeaturedEventsToJson(GetAllFeaturedEventsModel data) =>
     json.encode(data.toJson());
 
@@ -27,7 +28,7 @@ class GetAllFeaturedEventsModel {
     if (json['data'] != null) {
       _data = [];
       json['data'].forEach((v) {
-        _data?.add(Data.fromJson(v));
+        _data?.add(Data.fromJson(Safe.map(v)));
       });
     }
     _success = json['success'];
@@ -89,7 +90,7 @@ class GetAllFeaturedEventsModel {
 /// created_at : "2023-02-23"
 /// updated_at : "2023-04-06T14:44:50.000000Z"
 
-Data dataFromJson(String str) => Data.fromJson(json.decode(str));
+Data dataFromJson(String str) => Data.fromJson(Safe.map(json.decode(str)));
 String dataToJson(Data data) => json.encode(data.toJson());
 
 class Data {
@@ -149,7 +150,7 @@ class Data {
     if (json['tags'] != null) {
       _tags = [];
       json['tags'].forEach((v) {
-        _tags?.add(Tags.fromJson(v));
+        _tags?.add(Tags.fromJson(Safe.map(v)));
       });
     }
     _name = json['name'];
@@ -296,7 +297,7 @@ class Data {
 /// created_at : "2023-02-04T18:10:57.000000Z"
 /// updated_at : "2023-02-04T18:10:57.000000Z"
 
-Tags tagsFromJson(String str) => Tags.fromJson(json.decode(str));
+Tags tagsFromJson(String str) => Tags.fromJson(Safe.map(json.decode(str)));
 String tagsToJson(Tags data) => json.encode(data.toJson());
 
 class Tags {

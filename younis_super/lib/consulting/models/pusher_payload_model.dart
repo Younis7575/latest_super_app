@@ -1,7 +1,8 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 GetPusherBeamsPayloadModel getPusherPayloadModelFromJson(String str) =>
-    GetPusherBeamsPayloadModel.fromJson(json.decode(str));
+    GetPusherBeamsPayloadModel.fromJson(Safe.map(json.decode(str)));
 String getPusherPayloadModelToJson(GetPusherBeamsPayloadModel data) =>
     json.encode(data.toJson());
 
@@ -52,7 +53,7 @@ class GetPusherBeamsPayloadModel {
 }
 
 Appointment appointmentFromJson(String str) =>
-    Appointment.fromJson(json.decode(str));
+    Appointment.fromJson(Safe.map(json.decode(str)));
 String appointmentToJson(Appointment data) => json.encode(data.toJson());
 
 class Appointment {

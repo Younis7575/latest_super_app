@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class StudentClass {
   late final int? id;
   late final String? name;
@@ -9,7 +10,7 @@ class StudentClass {
     id = json["id"];
     name = json["name"];
     mediumId = json["medium_id"];
-    medium = Medium.fromJson(json['medium'] ?? {});
+    medium = Medium.fromJson(Safe.map(json['medium'] ?? {}));
   }
 }
 

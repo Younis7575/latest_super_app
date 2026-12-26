@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/client/models/user.dart';
 import 'package:fuodz/services/auth.service.dart';
 
@@ -22,7 +23,7 @@ class LiveStreamingApi {
         final liverStreamUser = result!.data['liveStreamUser']['items'];
         // model.totalLiveUsers = int.parse(data['total_live_users'] ?? '0');
         resultCallback(
-            List<UserLiveCallDetail>.from(liverStreamUser.map((user) {
+            List<UserLiveCallDetail>.from(Safe.list(liverStreamUser).map((user) {
           final item = UserLiveCallDetail.fromJson(user);
           return item;
         })));
@@ -38,7 +39,7 @@ class LiveStreamingApi {
 
     ApiWrapper().getApi(url: url).then((result) {
       if (result?.success == true) {
-        var items = (result!.data['following'] as List<dynamic>)
+        var items = (Safe.list(result!.data['following']))
             .map((e) => e['followingUserDetail'])
             .toList();
         if (items.isNotEmpty) {
@@ -72,8 +73,8 @@ class LiveStreamingApi {
       if (result?.success == true) {
         var items = result!.data['live_history']['items'];
         resultCallback(
-            List<LiveModel>.from(items.map((x) => LiveModel.fromJson(x))),
-            APIMetaData.fromJson(result.data['live_history']['_meta']));
+            List<LiveModel>.from(Safe.list(items).map((x) => LiveModel.fromJson(x))),
+            APIMetaData.fromJson(Safe.map(result.data['live_history']['_meta'])));
       }
     });
   }

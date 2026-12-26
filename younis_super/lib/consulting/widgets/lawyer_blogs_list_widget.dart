@@ -1,4 +1,5 @@
 
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:fuodz/streaming/common/common_ui.dart';
@@ -58,10 +59,7 @@ class _LawyerBlogsListWidgetState extends State<LawyerBlogsListWidget> {
                         return Container(
                           padding: const EdgeInsets.fromLTRB(8, 14, 8, 14),
                           margin: const EdgeInsets.fromLTRB(18, 0, 18, 18),
-                          decoration: BoxDecoration(
-                            color: AppColors.offWhite,
-                            borderRadius: BorderRadius.circular(18),
-                          ),
+                          decoration: ShapeDecoration(color: AppColors.offWhite, shape: CutBorder(cut: 16)),
                           child: Padding(
                             padding: const EdgeInsets.fromLTRB(12, 0, 6, 0),
                             child: Column(

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class CategoryMatchModel {
   CategoryMatchModel({
     String? pageTitle,
@@ -18,7 +19,7 @@ class CategoryMatchModel {
     if (json['matches'] != null) {
       _matches = [];
       json['matches'].forEach((v) {
-        _matches?.add(Matches.fromJson(v));
+        _matches?.add(Matches.fromJson(Safe.map(v)));
       });
     }
     _users = json['users'];
@@ -117,13 +118,13 @@ class Matches {
     if (json['questions'] != null) {
       _questions = [];
       json['questions'].forEach((v) {
-        _questions?.add(Questions.fromJson(v));
+        _questions?.add(Questions.fromJson(Safe.map(v)));
       });
     }
     if (json['options'] != null) {
       _options = [];
       json['options'].forEach((v) {
-        _options?.add(Options.fromJson(v));
+        _options?.add(Options.fromJson(Safe.map(v)));
       });
     }
   }

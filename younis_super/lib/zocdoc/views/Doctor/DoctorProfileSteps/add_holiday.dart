@@ -1,3 +1,5 @@
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'dart:convert';
 import 'package:fuodz/constants/app_colors.dart';
 import 'package:fuodz/constants/ui_data/custom_elevated_button.dart';
@@ -110,11 +112,11 @@ class _AddUpdateHolidayState extends State<AddUpdateHoliday> {
                           selectionMode: DateRangePickerSelectionMode.range,
                           onSelectionChanged: _onSelectionChanged,
                           initialSelectedRange: controller.selectedRange,
-                          rangeSelectionColor: Colors.amber.withOpacity(0.6),
-                          todayHighlightColor: Colors.amber,
+                          rangeSelectionColor: SuperLook.raised,
+                          todayHighlightColor: SuperLook.green,
                           backgroundColor: PaintColor.bgColor,
-                          startRangeSelectionColor: Colors.amber,
-                          endRangeSelectionColor: Colors.amber,
+                          startRangeSelectionColor: SuperLook.green,
+                          endRangeSelectionColor: SuperLook.green,
                           rangeTextStyle: TextStyle(color: Colors.white),
                           headerStyle: DateRangePickerHeaderStyle(
                             backgroundColor: PaintColor.bgColor,
@@ -127,7 +129,7 @@ class _AddUpdateHolidayState extends State<AddUpdateHoliday> {
                           ),
                           monthCellStyle: DateRangePickerMonthCellStyle(
                             textStyle: TextStyle(color: Colors.white),
-                            todayTextStyle: TextStyle(color: Colors.amber),
+                            todayTextStyle: TextStyle(color: SuperLook.green),
                             disabledDatesTextStyle:
                                 TextStyle(color: Colors.white30),
                           ),
@@ -249,7 +251,7 @@ class _AddUpdateHolidayState extends State<AddUpdateHoliday> {
       if (jsonResponse['success'].toString() == '1') {
         Navigator.pop(context, true);
       } else {
-        errorDialog(ERROR, jsonResponse['msg']);
+        errorDialog(ERROR, Safe.str(jsonResponse['msg']));
       }
     } else {
       errorDialog(ERROR, response.reasonPhrase!);
@@ -293,7 +295,7 @@ class _AddUpdateHolidayState extends State<AddUpdateHoliday> {
           Navigator.pop(context, true);
           print(data);
         } else {
-          errorDialog(ERROR, jsonResponse['msg']);
+          errorDialog(ERROR, Safe.str(jsonResponse['msg']));
         }
       } else {
         errorDialog(ERROR, response.reasonPhrase!);
@@ -320,7 +322,7 @@ class _AddUpdateHolidayState extends State<AddUpdateHoliday> {
               children: [
                 Text(
                   s2,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontSize: 14,
                     color: Colors.white,
                   ),
@@ -338,7 +340,7 @@ class _AddUpdateHolidayState extends State<AddUpdateHoliday> {
                 // color: Theme.of(context).primaryColor,
                 child: Text(
                   OK,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w500, 
                     color: Colors.white,
                   ),

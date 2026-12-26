@@ -1,5 +1,6 @@
 // ignore_for_file: must_be_immutable
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'package:fuodz/constants/ui_data/ui_color.dart';
 import 'package:fuodz/zocdoc/en.dart';
@@ -152,7 +153,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
               ),
               Text(
                 REVIEW,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w600, color: WHITE, fontSize: 22),
               ),
             ],
@@ -192,7 +193,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
               Center(
                 child: Text(
                   isLoggedIn ? ADD_A_REVIEW : LOGIN_TO_ADD_REVIEW,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                       fontWeight: FontWeight.w500, color: WHITE, fontSize: 18),
                 ),
               )
@@ -267,7 +268,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                         children: [
                           Text(
                             name,
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.nunito(
                                 color: BLACK,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w500),
@@ -331,7 +332,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
               Expanded(
                 child: Text(
                   description,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                       color: LIGHT_GREY_TEXT,
                       fontSize: 11,
                       fontWeight: FontWeight.w400),
@@ -364,7 +365,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
             Center(
               child: Text(
                 SUBMIT,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w500, color: WHITE, fontSize: 18),
               ),
             )
@@ -400,7 +401,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
         });
       } else {
         Navigator.pop(context);
-        messageDialog(ERROR, jsonResponse["register"]);
+        messageDialog(ERROR, Safe.str(jsonResponse["register"]));
       }
     }
   }
@@ -425,7 +426,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                 children: [
                   Text(
                     ADD_A_REVIEW,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.nunito(
                         color: BLACK,
                         fontSize: 15,
                         fontWeight: FontWeight.w500),
@@ -435,7 +436,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                   ),
                   Text(
                     YOUR_RATING,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.nunito(
                         color: BLACK,
                         fontSize: 18,
                         fontWeight: FontWeight.w500),
@@ -541,14 +542,14 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                     controller: textEditingController,
                     decoration: InputDecoration(
                       labelText: ENTER_YOUR_MESSAGE,
-                      labelStyle: GoogleFonts.poppins(
+                      labelStyle: GoogleFonts.nunito(
                           color: LIGHT_GREY_TEXT, fontWeight: FontWeight.w400),
                       border: UnderlineInputBorder(),
                       focusedBorder: UnderlineInputBorder(
                           borderSide: BorderSide(color: LIGHT_GREY_TEXT)),
                       //errorText: isNameError ? "Enter your name" : null,
                     ),
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.nunito(
                         color: BLACK, fontWeight: FontWeight.w500),
                     onChanged: (val) {
                       setState(() {
@@ -574,7 +575,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
           return AlertDialog(
             title: Text(
               UPLOADING_REVIEW,
-              style: GoogleFonts.poppins(),
+              style: GoogleFonts.nunito(),
             ),
             content: Container(
               margin: EdgeInsets.fromLTRB(0, 10, 0, 10),
@@ -587,7 +588,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                   Expanded(
                     child: Text(
                       WAIT_FOR_A_WHILE,
-                      style: GoogleFonts.poppins(fontSize: 12),
+                      style: GoogleFonts.nunito(fontSize: 12),
                     ),
                   )
                 ],
@@ -615,7 +616,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
               children: [
                 Text(
                   s2,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontSize: 14,
                   ),
                 )
@@ -632,7 +633,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                 // color: Theme.of(context).primaryColor,
                 child: Text(
                   OK,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w500,
                     color: BLACK,
                   ),

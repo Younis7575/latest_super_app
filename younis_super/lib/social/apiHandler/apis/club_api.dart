@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/social/apiHandler/api_wrapper.dart';
 import '../../helper/imports/common_import.dart';
 import '../../model/api_meta_data.dart';
@@ -17,7 +18,7 @@ class ClubApi {
         var items = result!.data['category'];
 
         resultCallback(List<CategoryModel>.from(
-            items.map((x) => CategoryModel.fromJson(x))));
+            Safe.list(items).map((x) => CategoryModel.fromJson(x))));
       }
     });
   }
@@ -106,8 +107,8 @@ class ClubApi {
         var items = result!.data['invitation']['items'];
         resultCallback(
             List<ClubInvitation>.from(
-                items.map((x) => ClubInvitation.fromJson(x))),
-            APIMetaData.fromJson(result.data['invitation']['_meta']));
+                Safe.list(items).map((x) => ClubInvitation.fromJson(x))),
+            APIMetaData.fromJson(Safe.map(result.data['invitation']['_meta'])));
       }
     });
   }
@@ -151,8 +152,8 @@ class ClubApi {
         var items = result!.data['join_request']['items'];
         resultCallback(
             List<ClubJoinRequest>.from(
-                items.map((x) => ClubJoinRequest.fromJson(x))),
-            APIMetaData.fromJson(result.data['join_request']['_meta']));
+                Safe.list(items).map((x) => ClubJoinRequest.fromJson(x))),
+            APIMetaData.fromJson(Safe.map(result.data['join_request']['_meta'])));
       }
     });
   }
@@ -195,8 +196,8 @@ class ClubApi {
       if (result?.success == true) {
         var items = result!.data['club']['items'];
         resultCallback(
-            List<ClubModel>.from(items.map((x) => ClubModel.fromJson(x))),
-            APIMetaData.fromJson(result.data['club']['_meta']));
+            List<ClubModel>.from(Safe.list(items).map((x) => ClubModel.fromJson(x))),
+            APIMetaData.fromJson(Safe.map(result.data['club']['_meta'])));
       }
     });
   }
@@ -227,8 +228,8 @@ class ClubApi {
       if (result?.success == true) {
         var items = result!.data['club']['items'];
         resultCallback(
-            List<ClubModel>.from(items.map((x) => ClubModel.fromJson(x))),
-            APIMetaData.fromJson(result.data['club']['_meta']));
+            List<ClubModel>.from(Safe.list(items).map((x) => ClubModel.fromJson(x))),
+            APIMetaData.fromJson(Safe.map(result.data['club']['_meta'])));
       }
     });
   }
@@ -259,8 +260,8 @@ class ClubApi {
       if (result?.success == true) {
         var items = result!.data['club']['items'];
         resultCallback(
-            List<ClubModel>.from(items.map((x) => ClubModel.fromJson(x))),
-            APIMetaData.fromJson(result.data['club']['_meta']));
+            List<ClubModel>.from(Safe.list(items).map((x) => ClubModel.fromJson(x))),
+            APIMetaData.fromJson(Safe.map(result.data['club']['_meta'])));
       }
     });
   }
@@ -278,8 +279,8 @@ class ClubApi {
         var items = result!.data['userList']['items'];
         resultCallback(
             List<ClubMemberModel>.from(
-                items.map((x) => ClubMemberModel.fromJson(x))),
-            APIMetaData.fromJson(result.data['userList']['_meta']));
+                Safe.list(items).map((x) => ClubMemberModel.fromJson(x))),
+            APIMetaData.fromJson(Safe.map(result.data['userList']['_meta'])));
       }
     });
   }

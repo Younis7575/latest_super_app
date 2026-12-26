@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class DoctorAppointmentDetailsClass {
   int? success;
   String? register;
@@ -81,7 +82,7 @@ class Data {
     if (json['device_token'] != null) {
       deviceToken = <DeviceToken>[];
       json['device_token'].forEach((v) {
-        deviceToken!.add(new DeviceToken.fromJson(v));
+        deviceToken!.add(new DeviceToken.fromJson(Safe.map(v)));
       });
     }
     remainTime = json['remain_time'];

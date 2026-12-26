@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -655,7 +656,7 @@ class SubscriptionState extends State<Subscription>
                 color: colorAccent,
               ),
             ),
-            labelStyle: GoogleFonts.inter(
+            labelStyle: GoogleFonts.nunito(
               fontSize: 14,
               fontStyle: FontStyle.normal,
               color: colorAccent,
@@ -788,13 +789,7 @@ class SubscriptionState extends State<Subscription>
           alignment: Alignment.centerLeft,
           height: Dimens.coinPacksContHeight,
           width: MediaQuery.of(context).size.width,
-          decoration: BoxDecoration(
-              color: darkappbgcolor,
-              border: Border.all(
-                width: 0.2,
-                color: white,
-              ),
-              borderRadius: BorderRadius.circular(5)),
+          decoration: ShapeDecoration(color: darkappbgcolor, shape: CutBorder(side: BorderSide(width: 0.2, color: white), cut: 9)),
           child: Row(
             children: [
               Expanded(
@@ -806,9 +801,7 @@ class SubscriptionState extends State<Subscription>
                       alignment: Alignment.centerLeft,
                       height: 22,
                       padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
-                      decoration: BoxDecoration(
-                          // color: colorPrimary,
-                          borderRadius: BorderRadius.circular(5)),
+                      decoration: ShapeDecoration(shape: CutBorder(cut: 9)),
                       child: const ShimmerWidget.roundcorner(
                         height: 15,
                         width: 80,
@@ -847,10 +840,7 @@ class SubscriptionState extends State<Subscription>
                 alignment: Alignment.center,
                 height: Dimens.coinPriceContHeight,
                 width: Dimens.coinPriceContWidth,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(colors: coinPrice.colors),
-                  borderRadius: BorderRadius.circular(10),
-                ),
+                decoration: ShapeDecoration(gradient: LinearGradient(colors: coinPrice.colors), shape: CutBorder(cut: 9)),
                 child: const ShimmerWidget.roundcorner(
                   height: 20,
                   width: 35,
@@ -921,7 +911,7 @@ class SubscriptionState extends State<Subscription>
               textAlign: TextAlign.start,
               text: TextSpan(
                 text: Constant.currencySymbol.toString(),
-                style: GoogleFonts.inter(
+                style: GoogleFonts.nunito(
                   textStyle: const TextStyle(
                     color: white,
                     fontSize: 15,
@@ -932,7 +922,7 @@ class SubscriptionState extends State<Subscription>
                 children: <TextSpan>[
                   TextSpan(
                     text: " $price",
-                    style: GoogleFonts.inter(
+                    style: GoogleFonts.nunito(
                       textStyle: const TextStyle(
                         color: white,
                         fontSize: 22,
@@ -979,7 +969,7 @@ class SubscriptionState extends State<Subscription>
                 color: colorAccent,
               ),
             ),
-            labelStyle: GoogleFonts.inter(
+            labelStyle: GoogleFonts.nunito(
               fontSize: 14,
               fontStyle: FontStyle.normal,
               color: colorAccent,

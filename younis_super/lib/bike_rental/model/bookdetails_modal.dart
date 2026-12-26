@@ -2,9 +2,10 @@
 //
 //     final bookDetailsModal = bookDetailsModalFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-BookDetailsModal bookDetailsModalFromJson(String str) => BookDetailsModal.fromJson(json.decode(str));
+BookDetailsModal bookDetailsModalFromJson(String str) => BookDetailsModal.fromJson(Safe.map(json.decode(str)));
 
 String bookDetailsModalToJson(BookDetailsModal data) => json.encode(data.toJson());
 
@@ -22,10 +23,10 @@ class BookDetailsModal {
   });
 
   factory BookDetailsModal.fromJson(Map<String, dynamic> json) => BookDetailsModal(
-    bookDetails: List<BookDetail>.from(json["book_details"].map((x) => BookDetail.fromJson(x))),
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
+    bookDetails: List<BookDetail>.from(Safe.list(json["book_details"]).map((x) => BookDetail.fromJson(Safe.map(x)))),
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -118,44 +119,44 @@ class BookDetail {
   });
 
   factory BookDetail.fromJson(Map<String, dynamic> json) => BookDetail(
-    bookId: json["book_id"],
-    carId: json['car_id'],
-    carTitle: json["car_title"],
-    carNumber: json["car_number"],
-    carImg: json["car_img"],
-    pickLat: json["pick_lat"],
-    pickLng: json["pick_lng"],
-    pickAddress: json["pick_address"],
-    cityTitle: json["city_title"],
-    carRating: json["car_rating"],
-    priceType: json["price_type"],
-    carPrice: json["car_price"],
-    pickupDate: DateTime.parse(json["pickup_date"]),
-    pickupTime: json["pickup_time"],
-    returnDate: DateTime.parse(json["return_date"]),
-    returnTime: json["return_time"],
-    couAmt: json["cou_amt"],
-    ownerName: json["owner_name"],
-    ownerContact: json["owner_contact"],
-    ownerImg: json["owner_img"] ?? '',
-    bookType: json["book_type"],
-    wallAmt: json["wall_amt"],
-    totalDayOrHr: json["total_day_or_hr"],
-    taxAmt: json["tax_amt"],
-    taxPer: json["tax_per"],
-    engineHp: json["engine_hp"],
-    fuelType: json["fuel_type"],
-    totalSeat: json["total_seat"],
-    carGear: json["car_gear"],
+    bookId: Safe.str(json["book_id"]),
+    carId: Safe.str(json['car_id']),
+    carTitle: Safe.str(json["car_title"]),
+    carNumber: Safe.str(json["car_number"]),
+    carImg: Safe.str(json["car_img"]),
+    pickLat: Safe.str(json["pick_lat"]),
+    pickLng: Safe.str(json["pick_lng"]),
+    pickAddress: Safe.str(json["pick_address"]),
+    cityTitle: Safe.str(json["city_title"]),
+    carRating: Safe.str(json["car_rating"]),
+    priceType: Safe.str(json["price_type"]),
+    carPrice: Safe.str(json["car_price"]),
+    pickupDate: Safe.date(Safe.str(json["pickup_date"])),
+    pickupTime: Safe.str(json["pickup_time"]),
+    returnDate: Safe.date(Safe.str(json["return_date"])),
+    returnTime: Safe.str(json["return_time"]),
+    couAmt: Safe.str(json["cou_amt"]),
+    ownerName: Safe.str(json["owner_name"]),
+    ownerContact: Safe.str(json["owner_contact"]),
+    ownerImg: Safe.str(json["owner_img"] ?? ''),
+    bookType: Safe.str(json["book_type"]),
+    wallAmt: Safe.str(json["wall_amt"]),
+    totalDayOrHr: Safe.str(json["total_day_or_hr"]),
+    taxAmt: Safe.str(json["tax_amt"]),
+    taxPer: Safe.str(json["tax_per"]),
+    engineHp: Safe.str(json["engine_hp"]),
+    fuelType: Safe.str(json["fuel_type"]),
+    totalSeat: Safe.str(json["total_seat"]),
+    carGear: Safe.str(json["car_gear"]),
     cancleReason: json["cancle_reason"],
-    isRate: json["is_rate"],
-    subtotal: json["subtotal"],
-    oTotal: json["o_total"],
-    paymentMethodName: json["Payment_method_name"],
-    transactionId: json["transaction_id"],
-    bookStatus: json["book_status"],
-    exterPhoto: List<dynamic>.from(json["exter_photo"].map((x) => x)),
-    interPhoto: List<dynamic>.from(json["inter_photo"].map((x) => x)),
+    isRate: Safe.str(json["is_rate"]),
+    subtotal: Safe.str(json["subtotal"]),
+    oTotal: Safe.str(json["o_total"]),
+    paymentMethodName: Safe.str(json["Payment_method_name"]),
+    transactionId: Safe.str(json["transaction_id"]),
+    bookStatus: Safe.str(json["book_status"]),
+    exterPhoto: List<dynamic>.from(Safe.list(json["exter_photo"]).map((x) => x)),
+    interPhoto: List<dynamic>.from(Safe.list(json["inter_photo"]).map((x) => x)),
   );
 
   Map<String, dynamic> toJson() => {

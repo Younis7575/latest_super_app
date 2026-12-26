@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/betting/app/components/extension.dart';
 import 'package:get/get.dart';
@@ -67,10 +68,7 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
             child: Column(children: [
               Container(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-                decoration: BoxDecoration(
-                  gradient: AppColors.gradientOne,
-                  borderRadius: BorderRadius.circular(10),
-                ),
+                decoration: ShapeDecoration(gradient: AppColors.gradientOne, shape: CutBorder(cut: 9)),
                 child: Row(
                   children: [
                     generalController.selectedAppointmentHistoryLawyerForView
@@ -112,12 +110,11 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                         // SizedBox(height: 10.h),
                         Container(
                           padding: EdgeInsets.fromLTRB(10.w, 3.h, 10.w, 3.h),
-                          decoration: BoxDecoration(
-                              color: generalController
+                          decoration: ShapeDecoration(color: generalController
                                           .selectedAppointmentHistoryLawyerForView
                                           .appointmentStatusCode! ==
                                       1
-                                  ? AppColors.primaryColor
+                                  ? AppColors.fill
                                   : generalController
                                               .selectedAppointmentHistoryLawyerForView
                                               .appointmentStatusCode! ==
@@ -128,8 +125,7 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                                                   .appointmentStatusCode! ==
                                               2
                                           ? AppColors.orange.withOpacity(0.5)
-                                          : AppColors.primaryColor,
-                              borderRadius: BorderRadius.circular(5)),
+                                          : AppColors.fill, shape: CutBorder(cut: 9)),
                           child: Text(
                             // "Pending",
                             generalController.selectedAppointmentHistoryLawyerForView
@@ -146,9 +142,7 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
-                decoration: BoxDecoration(
-                    color: AppColors.offWhite,
-                    borderRadius: BorderRadius.circular(10)),
+                decoration: ShapeDecoration(color: AppColors.offWhite, shape: CutBorder(cut: 9)),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

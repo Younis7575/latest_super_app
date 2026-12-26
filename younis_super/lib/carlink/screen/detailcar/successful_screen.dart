@@ -1,5 +1,6 @@
 // ignore_for_file: prefer_typing_uninitialized_variables, non_constant_identifier_names
 
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/carlink/utils/light_scaffold.dart';
 import 'package:fuodz/carlink/screen/mypurchases/mypurchases_screen.dart';
 import 'package:fuodz/carlink/utils/Colors.dart';
@@ -48,17 +49,9 @@ class _SuccessfulScreenState extends State<SuccessfulScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(35)),
-                  backgroundColor: onbordingBlue,
-                  fixedSize: Size(Get.width, 56),
-                ),
-                  onPressed: () {
+              ElevatedButton(style: SuperLook.button.copyWith(fixedSize: WidgetStatePropertyAll(Size(Get.width, 56))), onPressed: () {
                      Get.to(const MyPurchasesScreen());
-                  },
-                  child:  Text('View My Booking'.tr, style: const TextStyle(fontSize: 15, color: Colors.white, fontFamily: FontFamily.europaBold)),
-              ),
+                  }, child:  Text('View My Booking'.tr, style: const TextStyle(fontSize: 15, color: Colors.white, fontFamily: FontFamily.europaBold))),
             ],
           ),
         ),
@@ -89,7 +82,7 @@ class _SuccessfulScreenState extends State<SuccessfulScreen> {
               width: 100,
               margin: const EdgeInsets.symmetric(vertical: 20),
               decoration: BoxDecoration(
-                color: onbordingBlue,
+                color: SuperLook.raised,
                 shape: BoxShape.circle,
               ),
               child: const Icon(Icons.check, color: Colors.white, size: 70),

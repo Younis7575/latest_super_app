@@ -2,10 +2,11 @@
 //
 //     final productCategory = productCategoryFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 ProductCategory productCategoryFromJson(String str) =>
-    ProductCategory.fromJson(json.decode(str));
+    ProductCategory.fromJson(Safe.map(json.decode(str)));
 
 String productCategoryToJson(ProductCategory data) =>
     json.encode(data.toJson());
@@ -25,10 +26,10 @@ class ProductCategory {
 
   factory ProductCategory.fromJson(Map<String, dynamic> json) =>
       ProductCategory(
-        id: json["id"] == null ? null : json["id"],
+        id: Safe.integer(json["id"] == null ? null : json["id"]),
         categoryId: json["category_id"] == null ? null : json["category_id"],
-        name: json["name"] == null ? null : json["name"],
-        photo: json["photo"] == null ? null : json["photo"],
+        name: Safe.str(json["name"] == null ? null : json["name"]),
+        photo: Safe.str(json["photo"] == null ? null : json["photo"]),
       );
 
   Map<String, dynamic> toJson() => {

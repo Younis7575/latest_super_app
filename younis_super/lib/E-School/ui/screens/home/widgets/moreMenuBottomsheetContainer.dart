@@ -1,3 +1,5 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/ui/widgets/customUserProfileImageWidget.dart';
 import 'dart:math';
 import 'package:fuodz/E-School/Controller/authCubit.dart';
@@ -48,17 +50,10 @@ class MoreMenuBottomsheetContainer extends StatelessWidget {
         child: Column(
           children: [
             Container(
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: Theme.of(context)
+              decoration: ShapeDecoration(color: SuperLook.bar, shape: CutBorder(side: BorderSide(color: Theme.of(context)
                       .colorScheme
                       .onBackground
-                      .withOpacity(0.5),
-                ),
-                color:
-                    Theme.of(context).colorScheme.onSecondary.withOpacity(0.2),
-                borderRadius: BorderRadius.circular(15.0),
-              ),
+                      .withOpacity(0.5)), cut: 16)),
               margin: EdgeInsets.symmetric(
                 horizontal: boxConstraints.maxWidth * (0.065),
               ),

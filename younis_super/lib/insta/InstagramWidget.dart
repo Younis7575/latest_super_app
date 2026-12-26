@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'dart:math';
 import 'package:fuodz/client/models/address.dart';
 import 'package:fuodz/client/models/coordinates.dart';
@@ -213,7 +214,7 @@ class _TweetWidgetState extends State<InstagramWidget> {
                       IconButton(
                         icon: Icon(
                           isFavorited ? Icons.bookmark : Icons.bookmark_border,
-                          color: isFavorited ? Colors.blueAccent :  PaintColor.iconColor2,
+                          color: isFavorited ? SuperLook.green :  PaintColor.iconColor2,
                         ),
                         onPressed: () async {
                           // Toggle like state

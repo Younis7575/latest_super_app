@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/fitness/models/pagination_model.dart';
 
 class WorkoutTypeResponse {
@@ -11,7 +12,7 @@ class WorkoutTypeResponse {
     if (json['data'] != null) {
       data = <WorkoutTypeModel>[];
       json['data'].forEach((v) {
-        data!.add(new WorkoutTypeModel.fromJson(v));
+        data!.add(new WorkoutTypeModel.fromJson(Safe.map(v)));
       });
     }
   }

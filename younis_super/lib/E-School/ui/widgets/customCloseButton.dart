@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 
 class CustomCloseButton extends StatelessWidget {
@@ -13,9 +14,7 @@ class CustomCloseButton extends StatelessWidget {
         onTapCloseButton();
       },
       child: Container(
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(5.0),
-            border: Border.all(color: Theme.of(context).colorScheme.secondary),),
+        decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: Theme.of(context).colorScheme.secondary), cut: 9)),
         width: 25,
         height: 25,
         child: Icon(

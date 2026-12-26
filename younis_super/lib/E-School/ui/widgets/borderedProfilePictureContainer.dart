@@ -32,7 +32,7 @@ class BorderedProfilePictureContainer extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           border: Border.all(
-            color: Theme.of(context).scaffoldBackgroundColor,
+            color: Colors.white,
           ),
         ),
         width: boxConstraints.maxWidth *

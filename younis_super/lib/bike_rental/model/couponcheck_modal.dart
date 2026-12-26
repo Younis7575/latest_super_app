@@ -2,9 +2,10 @@
 //
 //     final couponCheck = couponCheckFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-CouponCheck couponCheckFromJson(String str) => CouponCheck.fromJson(json.decode(str));
+CouponCheck couponCheckFromJson(String str) => CouponCheck.fromJson(Safe.map(json.decode(str)));
 
 String couponCheckToJson(CouponCheck data) => json.encode(data.toJson());
 
@@ -20,9 +21,9 @@ class CouponCheck {
   });
 
   factory CouponCheck.fromJson(Map<String, dynamic> json) => CouponCheck(
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
   );
 
   Map<String, dynamic> toJson() => {

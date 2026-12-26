@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/spotify/spotify_controller/reward_controler.dart';
 import 'package:fuodz/spotify/shimmer/shimmerwidget.dart';
 import 'package:fuodz/spotify/utils/adhelper.dart';
@@ -166,17 +167,14 @@ class _ViewRewardsState extends State<ViewRewards> {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Card(
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(13),
-            side: BorderSide(color: gray.withOpacity(0.5), width: 0.2)),
+        shape: CutBorder(side: BorderSide(color: gray.withOpacity(0.5), width: 0.2), cut: 16),
         shadowColor: gray,
         elevation: 3,
         child: Container(
           width: MediaQuery.of(context).size.width,
           padding: const EdgeInsets.all(10),
           height: Dimens.dailyrewardHeight,
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(13), color: appBgColor),
+          decoration: ShapeDecoration(color: appBgColor, shape: CutBorder(cut: 16)),
           child: Obx(() {
             if (rewardcontroler.isLoading.value) {
               return coinsShimmer();
@@ -471,13 +469,7 @@ class _ViewRewardsState extends State<ViewRewards> {
                   alignment: Alignment.center,
                   height: Dimens.coinPacksContHeight,
                   width: MediaQuery.of(context).size.width,
-                  decoration: BoxDecoration(
-                      color: darkappbgcolor,
-                      border: Border.all(
-                        width: 0.2,
-                        color: white,
-                      ),
-                      borderRadius: BorderRadius.circular(5)),
+                  decoration: ShapeDecoration(color: darkappbgcolor, shape: CutBorder(side: BorderSide(width: 0.2, color: white), cut: 9)),
                   child: Row(
                     children: [
                       Expanded(
@@ -608,13 +600,7 @@ class _ViewRewardsState extends State<ViewRewards> {
                       alignment: Alignment.center,
                       height: Dimens.coinPacksContHeight,
                       width: MediaQuery.of(context).size.width,
-                      decoration: BoxDecoration(
-                          color: darkappbgcolor,
-                          border: Border.all(
-                            width: 0.2,
-                            color: white,
-                          ),
-                          borderRadius: BorderRadius.circular(5)),
+                      decoration: ShapeDecoration(color: darkappbgcolor, shape: CutBorder(side: BorderSide(width: 0.2, color: white), cut: 9)),
                       child: Row(
                         children: [
                           Expanded(
@@ -736,13 +722,7 @@ class _ViewRewardsState extends State<ViewRewards> {
               alignment: Alignment.center,
               height: Dimens.coinPacksContHeight,
               width: MediaQuery.of(context).size.width,
-              decoration: BoxDecoration(
-                  color: darkappbgcolor,
-                  border: Border.all(
-                    width: 0.2,
-                    color: white,
-                  ),
-                  borderRadius: BorderRadius.circular(5)),
+              decoration: ShapeDecoration(color: darkappbgcolor, shape: CutBorder(side: BorderSide(width: 0.2, color: white), cut: 9)),
               child: Row(
                 children: [
                   Expanded(
@@ -833,13 +813,7 @@ class _ViewRewardsState extends State<ViewRewards> {
                 alignment: Alignment.center,
                 height: Dimens.coinPacksContHeight,
                 width: MediaQuery.of(context).size.width,
-                decoration: BoxDecoration(
-                    color: darkappbgcolor,
-                    border: Border.all(
-                      width: 0.2,
-                      color: white,
-                    ),
-                    borderRadius: BorderRadius.circular(5)),
+                decoration: ShapeDecoration(color: darkappbgcolor, shape: CutBorder(side: BorderSide(width: 0.2, color: white), cut: 9)),
                 child: Row(
                   children: [
                     Expanded(

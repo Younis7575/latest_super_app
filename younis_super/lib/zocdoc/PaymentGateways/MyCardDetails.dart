@@ -49,7 +49,7 @@ class MyCardDetailsState extends State<MyCardDetails> {
             title: Text(
               ALERT[LANGUAGE_TYPE],
               style: TextStyle(
-                fontFamily: 'GlobalFonts',
+                fontFamily: 'Nunito_regular',
                 color: BLACK,
                 fontWeight: FontWeight.bold,
               ),
@@ -60,7 +60,7 @@ class MyCardDetailsState extends State<MyCardDetails> {
                 Text(
                   e.toString(),
                   style: TextStyle(
-                    fontFamily: 'GlobalFonts',
+                    fontFamily: 'Nunito_regular',
                     color: BLACK,
                     fontSize: 15,
                   ),
@@ -75,7 +75,7 @@ class MyCardDetailsState extends State<MyCardDetails> {
                 child: Text(
                   'Retry',
                   style: TextStyle(
-                    fontFamily: 'GlobalFonts',
+                    fontFamily: 'Nunito_regular',
                     color: THEME_COLOR,
                     fontWeight: FontWeight.w900,
                   ),
@@ -97,7 +97,7 @@ class MyCardDetailsState extends State<MyCardDetails> {
             title: Text(
               ALERT[LANGUAGE_TYPE],
               style: TextStyle(
-                fontFamily: 'GlobalFonts',
+                fontFamily: 'Nunito_regular',
                 color: BLACK,
                 fontWeight: FontWeight.bold,
               ),
@@ -108,7 +108,7 @@ class MyCardDetailsState extends State<MyCardDetails> {
                 Text(
                   error,
                   style: TextStyle(
-                    fontFamily: 'GlobalFonts',
+                    fontFamily: 'Nunito_regular',
                     color: BLACK,
                     fontSize: 15,
                   ),
@@ -126,7 +126,7 @@ class MyCardDetailsState extends State<MyCardDetails> {
                 child: Text(
                   YES[LANGUAGE_TYPE],
                   style: TextStyle(
-                    fontFamily: 'GlobalFonts',
+                    fontFamily: 'Nunito_regular',
                     color: BLACK,
                     fontWeight: FontWeight.w900,
                   ),

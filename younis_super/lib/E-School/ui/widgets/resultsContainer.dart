@@ -133,7 +133,7 @@ void _resultsScrollListener() {
               child: Text(
                 UiUtils.getTranslatedLabel(context, resultsKey),
                 style: TextStyle(
-                  color: Theme.of(context).scaffoldBackgroundColor,
+                  color: Colors.white,
                   fontSize: UiUtils.screenTitleFontSize,
                 ),
               ),

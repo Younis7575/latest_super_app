@@ -1,3 +1,5 @@
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'package:fuodz/carlink/utils/light_scaffold.dart';
 import 'package:fuodz/carlink/Localmodal_screen.dart';
 import 'package:fuodz/carlink/utils/App_content.dart';
@@ -66,7 +68,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
       // backgroundColor: notifire.getbgcolor,
       appBar: AppBar(
         elevation: 0,
-        backgroundColor: onbordingBlue,
+        backgroundColor: SuperLook.bar,
         centerTitle: true,
         title:  Text('Language'.tr, style: const TextStyle(color: Colors.white, fontFamily: FontFamily.europaBold),),
       ),
@@ -150,17 +152,17 @@ class _LanguageScreenState extends State<LanguageScreen> {
                           width: 45,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            image: DecorationImage(image: AssetImage(country[index]),fit: BoxFit.cover),
+                            image: DecorationImage(image: AssetImage(Safe.str(country[index])),fit: BoxFit.cover),
                           ),
                       ),
-                      title: Text(name[index]["title"], style: TextStyle(
+                      title: Text(Safe.str(name[index]["title"]), style: TextStyle(
                         // color: notifire.getwhiteblackcolor,
                         fontFamily: FontFamily.europaBold),),
                       trailing: Container(
                         height: 25,
                         width: 25,
                         decoration: BoxDecoration(
-                          color:  (value == index) ? Colors.white : const Color(0xffE2E8F0),
+                          color:  (value == index) ? SuperLook.bar : const Color(0xffE2E8F0),
                           shape: BoxShape.circle,
                           border: Border.all(color: (value == index) ? onbordingBlue : const Color(0xffE2E8F0),width: 7),
                         ),

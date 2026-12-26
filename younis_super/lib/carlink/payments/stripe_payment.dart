@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use, use_super_parameters, prefer_typing_uninitialized_variables
 
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'dart:convert';
 
 import 'package:fuodz/carlink/payments/paymentcard.dart';
@@ -51,7 +52,7 @@ class _StripePaymentWebState extends State<StripePaymentWeb> {
         onPopInvoked: (didPop) {
         },
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: SuperLook.bar,
           body: SafeArea(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -72,7 +73,7 @@ class _StripePaymentWebState extends State<StripePaymentWeb> {
                           textAlign: TextAlign.center,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                              color: Colors.black,
+                              color: Colors.white,
                               fontSize: 15,
                               fontWeight: FontWeight.w500,
                               letterSpacing: 0.5),
@@ -85,7 +86,7 @@ class _StripePaymentWebState extends State<StripePaymentWeb> {
                 Stack(
                   children: [
                     Container(
-                      color: Colors.grey.shade200,
+                      color: SuperLook.bar,
                       height: 25,
                       // child: WebView(
                       //   backgroundColor: Colors.grey.shade200,
@@ -104,7 +105,7 @@ class _StripePaymentWebState extends State<StripePaymentWeb> {
                       // ),
                     ),
                     Container(
-                        height: 25, color: Colors.white, width: Get.width),
+                        height: 25, color: SuperLook.bar, width: Get.width),
                   ],
                 )
               ],

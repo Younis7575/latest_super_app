@@ -15,7 +15,7 @@ class GetReelsScreen extends StatelessWidget {
   Widget build(BuildContext context) {  
 
     return Scaffold(
-       floatingActionButton: FloatingActionButton(
+       floatingActionButton: FloatingActionButton(heroTag: null,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
         onPressed: () {
           Get.to(() => StoreReelView ());

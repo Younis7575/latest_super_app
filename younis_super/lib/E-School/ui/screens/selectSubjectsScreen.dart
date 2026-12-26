@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/Controller/authCubit.dart';
 import 'package:fuodz/E-School/Controller/classElectiveSubjectsCubit.dart';
 import 'package:fuodz/E-School/Controller/selectElectiveSubjectsCubit.dart';
@@ -162,17 +163,13 @@ class _SelectSubjectsScreenState extends State<SelectSubjectsScreen> {
   }) {
     return Container(
       margin: const EdgeInsets.only(bottom: 25),
-      decoration: BoxDecoration(
-        boxShadow: [
+      decoration: ShapeDecoration(color: Theme.of(context).scaffoldBackgroundColor, shadows: [
           BoxShadow(
-            color: Theme.of(context).colorScheme.secondary.withOpacity(0.05),
+            color: Colors.transparent,
             offset: const Offset(3.5, 3.5),
             blurRadius: 10,
           )
-        ],
-        color: Theme.of(context).scaffoldBackgroundColor,
-        borderRadius: BorderRadius.circular(10),
-      ),
+        ], shape: CutBorder(cut: 9)),
       width: MediaQuery.of(context).size.width,
       padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10.0),
       child: LayoutBuilder(
@@ -229,7 +226,7 @@ class _SelectSubjectsScreenState extends State<SelectSubjectsScreen> {
                           ? Icon(
                               Icons.check,
                               size: 17,
-                              color: Theme.of(context).scaffoldBackgroundColor,
+                              color: Colors.white,
                             )
                           : const SizedBox(),
                 ),
@@ -336,7 +333,7 @@ class _SelectSubjectsScreenState extends State<SelectSubjectsScreen> {
           showBorder: false,
           child: state is SelectElectiveSubjectsInProgress
               ? CustomCircularProgressIndicator(
-                  indicatorColor: Theme.of(context).scaffoldBackgroundColor,
+                  indicatorColor: Colors.white,
                   strokeWidth: 2,
                   widthAndHeight: 18,
                 )

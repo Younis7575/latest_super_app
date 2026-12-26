@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/youtube/VideoPlayer.dart';
 import 'dart:async';
@@ -381,10 +382,10 @@ class _SubscriptionsState extends State<Subscriptions> {
                       itemBuilder: (context, index) => Column(
                         children: <Widget>[
                           GestureDetector(
-                            onTap: () => playVideo(data[index]['VideoURL']),
+                            onTap: () => playVideo(Safe.str(data[index]['VideoURL'])),
                             child: SizedBox(
                               child: Image.network(
-                                data[index]["ThumbmnilURL"],
+                                Safe.str(data[index]["ThumbmnilURL"]),
                                 fit: BoxFit.cover,
                               ),
                               width: double.infinity,
@@ -396,7 +397,7 @@ class _SubscriptionsState extends State<Subscriptions> {
                                 margin: EdgeInsets.fromLTRB(12, 12, 16, 15),
                                 child: CircleAvatar(
                                   backgroundImage: NetworkImage(
-                                      data[index]["ProfileiconURL"]),
+                                      Safe.str(data[index]["ProfileiconURL"])),
                                 ),
                               ),
                               Expanded(
@@ -404,7 +405,7 @@ class _SubscriptionsState extends State<Subscriptions> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: <Widget>[
                                     Text(
-                                      data[index]["Title"],
+                                      Safe.str(data[index]["Title"]),
                                       textAlign: TextAlign.left,
                                       style: TextStyle(
                                         fontSize: 15,

@@ -124,6 +124,7 @@
 
 
 
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/E-School/Controller/assignmentsCubit.dart';
 import 'package:fuodz/E-School/Controller/examTabSelectionCubit.dart';
@@ -215,12 +216,9 @@ class _AssignmentsSubjectContainerState
             },
             child: Container(
               margin: const EdgeInsetsDirectional.only(end: 20.0),
-              decoration: BoxDecoration(
-                color: widget.selectedSubjectId == widget.subjects[index].id
+              decoration: ShapeDecoration(color: widget.selectedSubjectId == widget.subjects[index].id
                     ? Theme.of(context).colorScheme.primary
-                    : Colors.transparent,
-                borderRadius: BorderRadius.circular(10),
-              ),
+                    : Colors.transparent, shape: CutBorder(cut: 9)),
               padding: const EdgeInsets.symmetric(horizontal: 15),
               alignment: Alignment.center,
               child: Text(
@@ -231,7 +229,7 @@ class _AssignmentsSubjectContainerState
                         : widget.subjects[index].name,
                 style: TextStyle(
                   color: widget.selectedSubjectId == widget.subjects[index].id
-                      ? Theme.of(context).scaffoldBackgroundColor
+                      ? Colors.white
                       : Theme.of(context).colorScheme.onBackground,
                 ),
               ),

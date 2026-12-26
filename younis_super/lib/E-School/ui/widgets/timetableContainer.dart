@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:fuodz/E-School/Controller/authCubit.dart';
 import 'package:fuodz/E-School/Controller/timeTableCubit.dart';
 import 'package:fuodz/E-School/data/models/timeTableSlot.dart';
@@ -127,7 +128,7 @@ class _TimeTableContainerState extends State<TimeTableContainer>
               child: Text(
                 UiUtils.getTranslatedLabel(context, timeTableKey),
                 style: TextStyle(
-                  color: Theme.of(context).scaffoldBackgroundColor,
+                  color: Colors.white,
                   fontSize: UiUtils.screenTitleFontSize,
                 ),
               ),
@@ -138,20 +139,13 @@ class _TimeTableContainerState extends State<TimeTableContainer>
               child: Container(
                 alignment: Alignment.center,
                 height: 50,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  boxShadow: [
+                decoration: ShapeDecoration(color: Theme.of(context).scaffoldBackgroundColor, shadows: [
                     BoxShadow(
-                      color: Theme.of(context)
-                          .colorScheme
-                          .secondary
-                          .withOpacity(0.075),
+                      color: Colors.transparent,
                       offset: const Offset(2.5, 2.5),
                       blurRadius: 5,
                     ),
-                  ],
-                  color: Theme.of(context).scaffoldBackgroundColor,
-                ),
+                  ], shape: CutBorder(cut: 9)),
                 width: MediaQuery.of(context).size.width * 0.85,
                 child: Text(
                   "${UiUtils.getTranslatedLabel(context, classKey)} - $getStudentClassDetails",
@@ -178,12 +172,9 @@ class _TimeTableContainerState extends State<TimeTableContainer>
       borderRadius: BorderRadius.circular(5.0),
       child: Container(
         alignment: Alignment.center,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(5.0),
-          color: index == _currentSelectedDayIndex
+        decoration: ShapeDecoration(color: index == _currentSelectedDayIndex
               ? Theme.of(context).colorScheme.primary
-              : Colors.transparent,
-        ),
+              : Colors.transparent, shape: CutBorder(cut: 9)),
         padding: const EdgeInsets.all(7.5),
         child: Text(
           UiUtils.weekDays[index],
@@ -191,8 +182,8 @@ class _TimeTableContainerState extends State<TimeTableContainer>
             fontSize: 13.0,
             fontWeight: FontWeight.w600,
             color: index == _currentSelectedDayIndex
-                ? Theme.of(context).scaffoldBackgroundColor
-                : Theme.of(context).colorScheme.primary,
+                ? Colors.white
+                : Colors.white,
           ),
         ),
       ),
@@ -220,17 +211,13 @@ class _TimeTableContainerState extends State<TimeTableContainer>
   }) {
     return Container(
       margin: const EdgeInsets.only(bottom: 20),
-      decoration: BoxDecoration(
-        boxShadow: [
+      decoration: ShapeDecoration(color: Theme.of(context).scaffoldBackgroundColor, shadows: [
           BoxShadow(
-            color: Theme.of(context).colorScheme.secondary.withOpacity(0.075),
+            color: Colors.transparent,
             offset: const Offset(4, 4),
             blurRadius: 10,
           )
-        ],
-        color: Theme.of(context).scaffoldBackgroundColor,
-        borderRadius: BorderRadius.circular(10),
-      ),
+        ], shape: CutBorder(cut: 9)),
       width: MediaQuery.of(context).size.width * (0.85),
       padding: const EdgeInsets.symmetric(horizontal: 12.5, vertical: 10.0),
       child: Row(

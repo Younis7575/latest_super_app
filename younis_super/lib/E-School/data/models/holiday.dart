@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class Holiday {
   Holiday({
     required this.id,
@@ -15,13 +16,13 @@ class Holiday {
   late final String updatedAt;
 
   Holiday.fromJson(Map<String, dynamic> json) {
-    id = json['id'] ?? 0;
+    id = Safe.integer(json['id'] ?? 0);
     date = json['date'] == null
         ? DateTime.now()
         : DateTime.parse(json['date'].toString());
-    title = json['title'] ?? "";
-    description = json['description'] ?? "";
-    createdAt = json['created_at'] ?? "";
-    updatedAt = json['updated_at'] ?? "";
+    title = Safe.str(json['title'] ?? "");
+    description = Safe.str(json['description'] ?? "");
+    createdAt = Safe.str(json['created_at'] ?? "");
+    updatedAt = Safe.str(json['updated_at'] ?? "");
   }
 }

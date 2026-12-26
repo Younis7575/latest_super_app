@@ -64,8 +64,7 @@ void initState() {
                       const EdgeInsetsDirectional.only(end: 20.0, bottom: 20.0),
                   decoration: BoxDecoration(
                     border: Border.all(
-                      color: Theme.of(context)
-                          .scaffoldBackgroundColor
+                      color: Colors.white
                           .withOpacity(0.1),
                     ),
                     shape: BoxShape.circle,
@@ -75,8 +74,7 @@ void initState() {
                   child: Container(
                     decoration: BoxDecoration(
                       border: Border.all(
-                        color: Theme.of(context)
-                            .scaffoldBackgroundColor
+                        color: Colors.white
                             .withOpacity(0.1),
                       ),
                       shape: BoxShape.circle,
@@ -91,9 +89,7 @@ void initState() {
                 end: MediaQuery.of(context).size.width * (-0.15),
                 child: Container(
                   decoration: BoxDecoration(
-                    color: Theme.of(context)
-                        .scaffoldBackgroundColor
-                        .withOpacity(0.1),
+                    color: Colors.white12,
                     shape: BoxShape.circle,
                   ),
                   width: MediaQuery.of(context).size.width * (0.4),
@@ -145,7 +141,7 @@ void initState() {
             style: TextStyle(
               fontSize: 18.0,
               fontWeight: FontWeight.w500,
-              color: Theme.of(context).scaffoldBackgroundColor,
+              color: Colors.white,
             ),
           ),
           Row(
@@ -158,7 +154,7 @@ void initState() {
                   style: TextStyle(
                     fontSize: 12.0,
                     fontWeight: FontWeight.w400,
-                    color: Theme.of(context).scaffoldBackgroundColor,
+                    color: Colors.white,
                   ),
                 ),
               ),
@@ -181,7 +177,7 @@ void initState() {
                   style: TextStyle(
                     fontSize: 12.0,
                     fontWeight: FontWeight.w400,
-                    color: Theme.of(context).scaffoldBackgroundColor,
+                    color: Colors.white,
                   ),
                 ),
               ),
@@ -231,7 +227,7 @@ Widget _buildSlidersSubjectsAndLatestNotcies() {
             context: context,
             appBarHeightPercentage: UiUtils.appBarBiggerHeightPercentage,
           ),
-          color: Theme.of(context).colorScheme.primary,
+          color: Colors.white,
           onRefresh: () async {
             await controller.fetchSubjectsAndSliders();
             await Get.find<NoticeBoardController>().fetchNoticeBoardDetails(useParentApi: false);

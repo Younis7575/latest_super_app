@@ -1,3 +1,6 @@
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -253,30 +256,23 @@ class _DoctorChooseYourPlanState extends State<DoctorChooseYourPlan> {
                                       padding:
                                           const EdgeInsets.only(right: 5.0),
                                       child: Card(
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(12),
-                                        ),
+                                        shape: CutBorder(cut: 16),
                                         elevation: 0,
                                         child: Container(
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(12),
-                                            gradient: LinearGradient(
+                                          decoration: ShapeDecoration(gradient: LinearGradient(
                                               colors: [
                                                 selectedIndex == index
-                                                    ? Color(0xff00D8C9)
+                                                    ? SuperLook.raised
                                                     : Colors.white,
                                                 selectedIndex == index
-                                                    ? Color(0xff2FA3AB)
+                                                    ? SuperLook.raised
                                                     : Colors.white,
                                               ],
                                               begin: Alignment.topCenter,
                                               end: Alignment.bottomCenter,
                                               stops: [0.0, 1.0],
                                               tileMode: TileMode.clamp,
-                                            ),
-                                          ),
+                                            ), shape: CutBorder(cut: 16)),
                                           child: Column(
                                             mainAxisAlignment:
                                                 MainAxisAlignment.center,
@@ -551,8 +547,8 @@ class _DoctorChooseYourPlanState extends State<DoctorChooseYourPlan> {
                                           decoration: BoxDecoration(
                                               gradient: LinearGradient(
                                                 colors: [
-                                                  Color(0xffFF835B),
-                                                  Color(0xffD4E183),
+                                                  SuperLook.raised,
+                                                  SuperLook.raised,
                                                 ],
                                                 begin: Alignment.topCenter,
 
@@ -613,9 +609,7 @@ class _DoctorChooseYourPlanState extends State<DoctorChooseYourPlan> {
               child: Container(
                 height: 60,
                 width: 330,
-                decoration: BoxDecoration(
-                    color: Color(0xff00D8C9),
-                    borderRadius: BorderRadius.circular(10)),
+                decoration: ShapeDecoration(color: SuperLook.raised, shape: CutBorder(cut: 9)),
                 alignment: Alignment.center,
                 child: Text(
                   'Continue To Purchase',
@@ -680,7 +674,7 @@ class _DoctorChooseYourPlanState extends State<DoctorChooseYourPlan> {
                             ),
                             Text(
                               currency + (amount.toString()),
-                              style: GoogleFonts.ubuntu(
+                              style: GoogleFonts.nunito(
                                   color: AMBER,
                                   fontSize: 25,
                                   fontWeight: FontWeight.bold),
@@ -799,7 +793,7 @@ class _DoctorChooseYourPlanState extends State<DoctorChooseYourPlan> {
                             selectedPaymentMethod == 1
                                 ? MAKE_AN_SUBSCRIBE
                                 : PROCESS_PAYMENT,
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.nunito(
                                 fontWeight: FontWeight.w500,
                                 color: WHITE,
                                 fontSize: 18),
@@ -910,10 +904,10 @@ class _DoctorChooseYourPlanState extends State<DoctorChooseYourPlan> {
         print('success payment paypal');
         Navigator.pop(context);
         Navigator.pop(context);
-        messageDialog('Success', jsonResponse['register']);
+        messageDialog('Success', Safe.str(jsonResponse['register']));
       } else {
         Navigator.pop(context);
-        messageDialog('Faild', jsonResponse['msg']);
+        messageDialog('Faild', Safe.str(jsonResponse['msg']));
       }
     } else {
       print('coming in else');
@@ -993,7 +987,7 @@ class _DoctorChooseYourPlanState extends State<DoctorChooseYourPlan> {
         if (jsonResponse['success'].toString() == "1") {
           if (paymenType == 2) {
             print('payment succesfully ---------------------');
-            messageDialog1('Success', jsonResponse['msg']);
+            messageDialog1('Success', Safe.str(jsonResponse['msg']));
 
             print('msg payment ---------------------${jsonResponse['msg']}');
           } else {
@@ -1067,7 +1061,7 @@ class _DoctorChooseYourPlanState extends State<DoctorChooseYourPlan> {
               children: [
                 Text(
                   s2,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontSize: 14,
                   ),
                 )
@@ -1086,7 +1080,7 @@ class _DoctorChooseYourPlanState extends State<DoctorChooseYourPlan> {
                 ),
                 child: Text(
                   OK,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w500,
                     color: BLACK,
                   ),
@@ -1128,7 +1122,7 @@ class _DoctorChooseYourPlanState extends State<DoctorChooseYourPlan> {
           return AlertDialog(
             title: Text(
               PROCESSING,
-              style: GoogleFonts.poppins(),
+              style: GoogleFonts.nunito(),
             ),
             content: Container(
               margin: EdgeInsets.fromLTRB(0, 10, 0, 10),
@@ -1141,7 +1135,7 @@ class _DoctorChooseYourPlanState extends State<DoctorChooseYourPlan> {
                   Expanded(
                     child: Text(
                       PLEASE_WAIT_WHILE_PROCESSING,
-                      style: GoogleFonts.poppins(fontSize: 12),
+                      style: GoogleFonts.nunito(fontSize: 12),
                     ),
                   )
                 ],
@@ -1170,7 +1164,7 @@ class _DoctorChooseYourPlanState extends State<DoctorChooseYourPlan> {
               children: [
                 Text(
                   s2,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontSize: 14,
                   ),
                 )
@@ -1186,7 +1180,7 @@ class _DoctorChooseYourPlanState extends State<DoctorChooseYourPlan> {
                 ),
                 child: Text(
                   OK,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w500,
                     color: BLACK,
                   ),
@@ -1202,9 +1196,7 @@ class _DoctorChooseYourPlanState extends State<DoctorChooseYourPlan> {
     _tcDes.clear();
     return showModalBottomSheet(
       isScrollControlled: true,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(15),
-      ),
+      shape: CutBorder(cut: 16),
       backgroundColor: Colors.transparent,
       context: context,
       builder: (context) {
@@ -1213,10 +1205,7 @@ class _DoctorChooseYourPlanState extends State<DoctorChooseYourPlan> {
             return Container(
               margin: EdgeInsets.all(16),
               padding: EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(15),
-                color: Colors.white,
-              ),
+              decoration: ShapeDecoration(color: Colors.white, shape: CutBorder(cut: 16)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
@@ -1243,12 +1232,8 @@ class _DoctorChooseYourPlanState extends State<DoctorChooseYourPlan> {
                     child: TextField(
                       controller: _tcDes,
                       decoration: InputDecoration(
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
+                        focusedBorder: CutInputBorder(),
+                        enabledBorder: CutInputBorder(),
                       ),
                     ),
                   ),
@@ -1304,15 +1289,12 @@ class _DoctorChooseYourPlanState extends State<DoctorChooseYourPlan> {
                                   ),
                                 ),
                               )
-                            : ClipRRect(
-                                borderRadius: BorderRadius.circular(10),
-                                child: Image.file(
+                            : ClipPath(clipper: const CutCardClipper(cut: 9), child: Image.file(
                                   _image!,
                                   height: 180,
                                   fit: BoxFit.cover,
                                   width: double.maxFinite,
-                                ),
-                              ),
+                                )),
                         Positioned.fill(
                             child: Padding(
                           padding: const EdgeInsets.all(8.0),
@@ -1453,10 +1435,7 @@ class _DoctorChooseYourPlanState extends State<DoctorChooseYourPlan> {
                               child: Stack(
                                 children: [
                                   Container(
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(25),
-                                      color: LIGHT_GREY_TEXT.withOpacity(0.2),
-                                    ),
+                                    decoration: ShapeDecoration(color: LIGHT_GREY_TEXT.withOpacity(0.2), shape: CutBorder(cut: 16)),
                                   ),
                                   Center(
                                     child: Text(REMOVE_PRESCRIPTION,

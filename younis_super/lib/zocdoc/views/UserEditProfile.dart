@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'package:dio/dio.dart' as dio;
@@ -100,7 +101,7 @@ class _UserEditProfileState extends State<UserEditProfile> {
         if (jsonResponse['success'] == "0") {
           setState(() {
             Navigator.pop(context);
-            error = jsonResponse['register'];
+            error = Safe.str(jsonResponse['register']);
             messageDialog("Error!", error);
             //isPhoneNumberError = true;
           });
@@ -141,7 +142,7 @@ class _UserEditProfileState extends State<UserEditProfile> {
         if (jsonResponse['success'] == 0) {
           setState(() {
             Navigator.pop(context);
-            error = jsonResponse['register'];
+            error = Safe.str(jsonResponse['register']);
             messageDialog("Error!", error);
             //isPhoneNumberError = true;
           });
@@ -317,7 +318,7 @@ class _UserEditProfileState extends State<UserEditProfile> {
               ),
               Text(
                 REGISTER,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w600, color: WHITE, fontSize: 22),
               )
             ],
@@ -336,7 +337,7 @@ class _UserEditProfileState extends State<UserEditProfile> {
           children: [
             Text(
               ALREADY_HAVE_AN_ACCOUNT,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.nunito(
                 color: BLACK,
                 fontSize: 12,
                 fontWeight: FontWeight.w400,
@@ -348,7 +349,7 @@ class _UserEditProfileState extends State<UserEditProfile> {
               },
               child: Text(
                 " $LOGIN_NOW",
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.nunito(
                   color: AMBER,
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
@@ -380,14 +381,14 @@ class _UserEditProfileState extends State<UserEditProfile> {
               controller: nameController,
               decoration: InputDecoration(
                 labelText: ENTER_NAME,
-                labelStyle: GoogleFonts.poppins(
+                labelStyle: GoogleFonts.nunito(
                     color: LIGHT_GREY_TEXT, fontWeight: FontWeight.w400),
                 border: UnderlineInputBorder(),
                 focusedBorder: UnderlineInputBorder(
                     borderSide: BorderSide(color: LIGHT_GREY_TEXT)),
                 errorText: isNameError ? ENTER_NAME : null,
               ),
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.nunito(
                   color: BLACK, fontWeight: FontWeight.w500),
               onChanged: (val) {
                 setState(() {
@@ -404,13 +405,13 @@ class _UserEditProfileState extends State<UserEditProfile> {
               keyboardType: TextInputType.phone,
               decoration: InputDecoration(
                   labelText: ENTER_MOBILE_NUMBER,
-                  labelStyle: GoogleFonts.poppins(
+                  labelStyle: GoogleFonts.nunito(
                       color: LIGHT_GREY_TEXT, fontWeight: FontWeight.w400),
                   errorText: isPhoneNumberError ? phnNumberError : null,
                   border: UnderlineInputBorder(),
                   focusedBorder: UnderlineInputBorder(
                       borderSide: BorderSide(color: LIGHT_GREY_TEXT))),
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.nunito(
                   color: BLACK, fontWeight: FontWeight.w500),
               onChanged: (val) {
                 setState(() {
@@ -427,13 +428,13 @@ class _UserEditProfileState extends State<UserEditProfile> {
               keyboardType: TextInputType.emailAddress,
               decoration: InputDecoration(
                   labelText: ENTER_YOUR_EMAIL,
-                  labelStyle: GoogleFonts.poppins(
+                  labelStyle: GoogleFonts.nunito(
                       color: LIGHT_GREY_TEXT, fontWeight: FontWeight.w400),
                   errorText: isEmailError ? ENTER_VALID_EMAIL_ADDRESS : null,
                   border: UnderlineInputBorder(),
                   focusedBorder: UnderlineInputBorder(
                       borderSide: BorderSide(color: LIGHT_GREY_TEXT))),
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.nunito(
                   color: BLACK, fontWeight: FontWeight.w500),
               onChanged: (val) {
                 setState(() {
@@ -450,13 +451,13 @@ class _UserEditProfileState extends State<UserEditProfile> {
               obscureText: true,
               decoration: InputDecoration(
                   labelText: PASSWORD,
-                  labelStyle: GoogleFonts.poppins(
+                  labelStyle: GoogleFonts.nunito(
                       color: LIGHT_GREY_TEXT, fontWeight: FontWeight.w400),
                   errorText: isPassError ? PASSWORD_DOES_NOT_MATCH : null,
                   border: UnderlineInputBorder(),
                   focusedBorder: UnderlineInputBorder(
                       borderSide: BorderSide(color: LIGHT_GREY_TEXT))),
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.nunito(
                   color: BLACK, fontWeight: FontWeight.w500),
               onChanged: (val) {
                 setState(() {
@@ -473,13 +474,13 @@ class _UserEditProfileState extends State<UserEditProfile> {
               obscureText: true,
               decoration: InputDecoration(
                   labelText: CONFIRM_PASSWORD,
-                  labelStyle: GoogleFonts.poppins(
+                  labelStyle: GoogleFonts.nunito(
                       color: LIGHT_GREY_TEXT, fontWeight: FontWeight.w400),
                   errorText: isPassError ? PASSWORD_DOES_NOT_MATCH : null,
                   border: UnderlineInputBorder(),
                   focusedBorder: UnderlineInputBorder(
                       borderSide: BorderSide(color: LIGHT_GREY_TEXT))),
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.nunito(
                   color: BLACK, fontWeight: FontWeight.w500),
               onChanged: (val) {
                 setState(() {
@@ -507,7 +508,7 @@ class _UserEditProfileState extends State<UserEditProfile> {
                     Center(
                       child: Text(
                         UPDATE,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.nunito(
                             fontWeight: FontWeight.w500,
                             color: WHITE,
                             fontSize: 18),
@@ -533,7 +534,7 @@ class _UserEditProfileState extends State<UserEditProfile> {
           return AlertDialog(
             title: Text(
               "Updating details",
-              style: GoogleFonts.poppins(),
+              style: GoogleFonts.nunito(),
             ),
             content: Container(
               margin: EdgeInsets.fromLTRB(0, 10, 0, 10),
@@ -546,7 +547,7 @@ class _UserEditProfileState extends State<UserEditProfile> {
                   Expanded(
                     child: Text(
                       "Please wait while updating details",
-                      style: GoogleFonts.poppins(fontSize: 12),
+                      style: GoogleFonts.nunito(fontSize: 12),
                     ),
                   )
                 ],
@@ -574,7 +575,7 @@ class _UserEditProfileState extends State<UserEditProfile> {
               children: [
                 Text(
                   s2,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontSize: 14,
                   ),
                 )
@@ -591,7 +592,7 @@ class _UserEditProfileState extends State<UserEditProfile> {
                 // color: Theme.of(context).hintColor,
                 child: Text(
                   OK,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w500,
                     color: BLACK,
                   ),

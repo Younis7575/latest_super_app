@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:io';
 
 import 'package:fuodz/client/models/cart.dart';
@@ -94,11 +95,11 @@ class CheckOut {
           : PaymentMethod.fromJson(json["payment_method"]),
       cartItems: json["products"] == null
           ? null
-          : List<Cart>.from(json["products"].map((x) => Cart.fromJson(x))),
+          : List<Cart>.from(json["products"].map((x) => Cart.fromJson(Safe.map(x)))),
       deliverySlotDate:
-          json["delivery_slot_date"] == null ? "" : json["delivery_slot_date"],
+          Safe.str(json["delivery_slot_date"] == null ? "" : json["delivery_slot_date"]),
       deliverySlotTime:
-          json["delivery_slot_time"] == null ? "" : json["delivery_slot_time"],
+          Safe.str(json["delivery_slot_time"] == null ? "" : json["delivery_slot_time"]),
       photo: json["photo"] == null ? null : File(json["photo"]),
       coupon: json["coupon"] == null ? null : Coupon.fromJson(json["coupon"]),
       token: json["token"] == null ? null : json["token"],
@@ -108,7 +109,7 @@ class CheckOut {
       //
       fees: json["fees"] == null
           ? []
-          : List<Fee>.from(json["fees"].map((x) => Fee.fromJson(x))),
+          : List<Fee>.from(json["fees"].map((x) => Fee.fromJson(Safe.map(x)))),
       totalFee: json["total_fee"] == null
           ? 0.00
           : double.parse(json["total_fee"].toString()),

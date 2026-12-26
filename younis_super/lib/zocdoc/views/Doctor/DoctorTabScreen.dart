@@ -93,12 +93,12 @@ class _DoctorTabsScreenState extends State<DoctorTabsScreen> {
               label: "More",
             ),
           ],
-          selectedLabelStyle: GoogleFonts.poppins(
+          selectedLabelStyle: GoogleFonts.nunito(
             color: Colors.white,
             fontSize: 11,
           ),
           type: BottomNavigationBarType.fixed,
-          unselectedLabelStyle: GoogleFonts.poppins(
+          unselectedLabelStyle: GoogleFonts.nunito(
             color: Colors.grey,
             fontSize: 11,
           ),
@@ -134,7 +134,7 @@ class _DoctorTabsScreenState extends State<DoctorTabsScreen> {
               children: [
                 Text(
                   s2,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontSize: 14,
                   ),
                 )
@@ -152,7 +152,7 @@ class _DoctorTabsScreenState extends State<DoctorTabsScreen> {
                 ),
                 child: Text(
                   YES,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w500,
                     color: BLACK,
                   ),

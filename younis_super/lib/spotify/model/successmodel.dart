@@ -2,10 +2,11 @@
 //
 //     final successModel = successModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 SuccessModel successModelFromJson(String str) =>
-    SuccessModel.fromJson(json.decode(str));
+    SuccessModel.fromJson(Safe.map(json.decode(str)));
 
 String successModelToJson(SuccessModel data) => json.encode(data.toJson());
 

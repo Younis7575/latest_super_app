@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/client/models/user.dart';
 
 class BetLogModel {
@@ -16,7 +17,7 @@ class BetLogModel {
     if (json['logs'] != null) {
       _logs = [];
       json['logs'].forEach((v) {
-        _logs?.add(Logs.fromJson(v));
+        _logs?.add(Logs.fromJson(Safe.map(v)));
       });
     }
     _success = json['success'];

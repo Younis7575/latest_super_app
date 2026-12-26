@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:extended_image/extended_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
@@ -146,9 +147,7 @@ class GiphyTabDetailState extends State<GiphyTabDetail> {
     double aspectRatio = (double.parse(gif.images!.fixedWidth.width) /
         double.parse(gif.images!.fixedWidth.height));
 
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(10.0),
-      child: InkWell(
+    return ClipPath(clipper: const CutCardClipper(cut: 9), child: InkWell(
         onTap: () => _selectedGif(gif),
         child: gif.images == null || gif.images?.fixedWidth.webp == null
             ? Container()
@@ -194,8 +193,7 @@ class GiphyTabDetailState extends State<GiphyTabDetail> {
                         ),
                 ),
               ),
-      ),
-    );
+      ));
   }
 
   Future<void> _loadMore() async {

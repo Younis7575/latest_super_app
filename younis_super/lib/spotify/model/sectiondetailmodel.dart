@@ -1,10 +1,11 @@
 // To parse this JSON data, do
 // final sectionDetailModel = sectionDetailModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 SectionDetailModel sectionDetailModelFromJson(String str) =>
-    SectionDetailModel.fromJson(json.decode(str));
+    SectionDetailModel.fromJson(Safe.map(json.decode(str)));
 
 String sectionDetailModelToJson(SectionDetailModel data) =>
     json.encode(data.toJson());
@@ -34,16 +35,16 @@ class SectionDetailModel {
       SectionDetailModel(
         status: json["status"],
         message: json["message"],
-        result: Result.fromJson(json["result"]),
-        cast: List<Cast>.from(json["cast"].map((x) => Cast.fromJson(x))),
+        result: Result.fromJson(Safe.map(json["result"])),
+        cast: List<Cast>.from(Safe.list(json["cast"]).map((x) => Cast.fromJson(Safe.map(x)))),
         session:
-            List<Session>.from(json["session"].map((x) => Session.fromJson(x))),
+            List<Session>.from(Safe.list(json["session"]).map((x) => Session.fromJson(Safe.map(x)))),
         getRelatedVideo: List<GetRelatedVideo>.from(
-            json["get_related_video"].map((x) => GetRelatedVideo.fromJson(x))),
+            Safe.list(json["get_related_video"]).map((x) => GetRelatedVideo.fromJson(Safe.map(x)))),
         language: List<Language>.from(
-            json["language"].map((x) => Language.fromJson(x))),
+            Safe.list(json["language"]).map((x) => Language.fromJson(Safe.map(x)))),
         moreDetails: List<MoreDetail>.from(
-            json["more_details"].map((x) => MoreDetail.fromJson(x))),
+            Safe.list(json["more_details"]).map((x) => MoreDetail.fromJson(Safe.map(x)))),
       );
 
   Map<String, dynamic> toJson() => {

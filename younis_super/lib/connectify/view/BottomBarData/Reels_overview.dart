@@ -31,7 +31,7 @@ class ReelOverViewScreen extends StatelessWidget {
           ),
         ),
       ),
-      // floatingActionButton: FloatingActionButton(
+      // floatingActionButton: FloatingActionButton(heroTag: null,
       //   shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
       //   onPressed: () {
       //     Get.to(() => StoreReelView());
@@ -39,7 +39,7 @@ class ReelOverViewScreen extends StatelessWidget {
       //   child: Icon(Icons.add),
       //   backgroundColor: PaintColor.bgColor,
       // ),
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: FloatingActionButton(heroTag: null,
         onPressed: () {
           Get.to(() => StoreReelView());
         },

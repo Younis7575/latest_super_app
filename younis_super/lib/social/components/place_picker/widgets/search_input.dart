@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:async';
 
 import 'package:fuodz/social/helper/imports/common_import.dart';
@@ -55,10 +56,7 @@ class SearchInputState extends State<SearchInput> {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        color: Theme.of(context).canvasColor,
-      ),
+      decoration: ShapeDecoration(color: Theme.of(context).canvasColor, shape: CutBorder(cut: 16)),
       child: Row(
         children: <Widget>[
           Icon(Icons.search, color: AppColorConstants.iconColor),

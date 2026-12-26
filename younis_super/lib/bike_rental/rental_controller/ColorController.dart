@@ -6,8 +6,8 @@ import 'package:fuodz/client/models/coordinates.dart';
 import 'package:flutter/material.dart';
 
 class ColorController extends GetxController {
-  Color _bgColor = Colors.white;
-  Color _textColor = Colors.black;
+  Color _bgColor = Colors.black;
+  Color _textColor = Colors.white;
 
   Color get getbgcolor => _bgColor;
   Color get getwhiteblackcolor => _textColor;

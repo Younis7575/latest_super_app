@@ -2,10 +2,11 @@
 //
 //     final pagesModel = pagesModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 PagesModel pagesModelFromJson(String str) =>
-    PagesModel.fromJson(json.decode(str));
+    PagesModel.fromJson(Safe.map(json.decode(str)));
 
 String pagesModelToJson(PagesModel data) => json.encode(data.toJson());
 
@@ -24,7 +25,7 @@ class PagesModel {
         status: json["status"],
         message: json["message"],
         result:
-            List<Result>.from(json["result"].map((x) => Result.fromJson(x))),
+            List<Result>.from(Safe.list(json["result"]).map((x) => Result.fromJson(Safe.map(x)))),
       );
 
   Map<String, dynamic> toJson() => {

@@ -2,10 +2,11 @@
 //
 //     final guestDonationInfoModel = guestDonationInfoModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 GuestDonationInfoModel guestDonationInfoModelFromJson(String str) =>
-    GuestDonationInfoModel.fromJson(json.decode(str));
+    GuestDonationInfoModel.fromJson(Safe.map(json.decode(str)));
 
 String guestDonationInfoModelToJson(GuestDonationInfoModel data) =>
     json.encode(data.toJson());
@@ -21,8 +22,8 @@ class GuestDonationInfoModel {
 
   factory GuestDonationInfoModel.fromJson(Map<String, dynamic> json) =>
       GuestDonationInfoModel(
-        message: Message.fromJson(json["message"]),
-        data: List<Datum>.from(json["data"].map((x) => Datum.fromJson(x))),
+        message: Message.fromJson(Safe.map(json["message"])),
+        data: List<Datum>.from(Safe.list(json["data"]).map((x) => Datum.fromJson(Safe.map(x)))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -45,9 +46,9 @@ class Datum {
   dynamic amount;
 
   factory Datum.fromJson(Map<String, dynamic> json) => Datum(
-        alias: json["alias"],
-        name: json["name"],
-        type: json["type"],
+        alias: Safe.str(json["alias"]),
+        name: Safe.str(json["name"]),
+        type: Safe.str(json["type"]),
         amount: json["amount"],
       );
 
@@ -67,7 +68,7 @@ class Message {
   List<String> success;
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
-        success: List<String>.from(json["success"].map((x) => x)),
+        success: List<String>.from(Safe.list(json["success"]).map((x) => x)),
       );
 
   Map<String, dynamic> toJson() => {

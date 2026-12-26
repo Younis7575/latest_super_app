@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class SpecialityClass {
   String? success;
   String? register;
@@ -11,7 +12,7 @@ class SpecialityClass {
     if (json['data'] != null) {
       data = <Speciality>[];
       json['data'].forEach((v) {
-        data!.add(new Speciality.fromJson(v));
+        data!.add(new Speciality.fromJson(Safe.map(v)));
       });
     }
   }

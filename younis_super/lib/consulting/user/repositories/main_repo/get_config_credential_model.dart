@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class GetConfigCredentialModel {
   GetConfigCredentialModel({
       Data? data, 
@@ -61,19 +62,19 @@ class Data {
     if (json['firebase'] != null) {
       _firebase = [];
       json['firebase'].forEach((v) {
-        _firebase?.add(Firebase.fromJson(v));
+        _firebase?.add(Firebase.fromJson(Safe.map(v)));
       });
     }
     if (json['pusher'] != null) {
       _pusher = [];
       json['pusher'].forEach((v) {
-        _pusher?.add(Pusher.fromJson(v));
+        _pusher?.add(Pusher.fromJson(Safe.map(v)));
       });
     }
     if (json['agora'] != null) {
       _agora = [];
       json['agora'].forEach((v) {
-        _agora?.add(Agora.fromJson(v));
+        _agora?.add(Agora.fromJson(Safe.map(v)));
       });
     }
   }

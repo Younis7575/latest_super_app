@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/vendor/models/product.dart';
 
 class OrderProduct {
@@ -28,15 +29,15 @@ class OrderProduct {
   bool reviewed;
 
   factory OrderProduct.fromJson(Map<String, dynamic> json) => OrderProduct(
-        id: json["id"] == null ? null : json["id"],
-        reviewed: json["reviewed"] ?? false,
+        id: Safe.integer(json["id"] == null ? null : json["id"]),
+        reviewed: Safe.flag(json["reviewed"] ?? false),
         quantity: json["quantity"] == null
             ? 1
             : int.parse(json["quantity"].toString()),
-        price: double.parse(json["price"].toString()),
+        price: Safe.dbl(json["price"].toString()),
         options: json["options"] == null ? null : json["options"],
-        orderId: int.parse(json["order_id"].toString()),
-        productId: int.parse(json["product_id"].toString()),
+        orderId: Safe.integer(json["order_id"].toString()),
+        productId: Safe.integer(json["product_id"].toString()),
         createdAt: json["created_at"] == null
             ? DateTime.now()
             : DateTime.parse(json["created_at"]),
@@ -44,7 +45,7 @@ class OrderProduct {
             ? DateTime.now()
             : DateTime.parse(json["updated_at"]),
         formattedDate:
-            json["formatted_date"] == null ? null : json["formatted_date"],
+            Safe.str(json["formatted_date"] == null ? null : json["formatted_date"]),
         product:
             json["product"] == null ? null : Product.fromJson(json["product"]),
       );

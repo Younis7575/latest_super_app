@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:convert';
 import 'dart:math';
 
@@ -219,10 +220,7 @@ class _SearchWebState extends State<SearchWeb> {
                         height: 40,
                         constraints: BoxConstraints(
                             maxWidth: MediaQuery.of(context).size.width * 0.5),
-                        decoration: BoxDecoration(
-                          color: white,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
+                        decoration: ShapeDecoration(color: white, shape: CutBorder(cut: 9)),
                         child: TextFormField(
                           readOnly: false,
                           // enabled: isSearchEnable,
@@ -384,10 +382,7 @@ class _SearchWebState extends State<SearchWeb> {
                                       padding: const EdgeInsets.fromLTRB(
                                           20, 10, 20, 10),
                                       alignment: Alignment.center,
-                                      decoration: BoxDecoration(
-                                          color: randomColor,
-                                          borderRadius:
-                                              BorderRadius.circular(10)),
+                                      decoration: ShapeDecoration(color: randomColor, shape: CutBorder(cut: 9)),
                                       height: 100,
                                       child: Row(
                                         children: [
@@ -772,9 +767,7 @@ class _SearchWebState extends State<SearchWeb> {
                   child: Container(
                     padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
                     alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                        color: randomColor,
-                        borderRadius: BorderRadius.circular(10)),
+                    decoration: ShapeDecoration(color: randomColor, shape: CutBorder(cut: 9)),
                     height: 100,
                     child: Row(
                       children: [
@@ -876,10 +869,7 @@ class _SearchWebState extends State<SearchWeb> {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(15),
-                            clipBehavior: Clip.antiAliasWithSaveLayer,
-                            child: MyNetworkImage(
+                          ClipPath(clipper: const CutCardClipper(cut: 16), clipBehavior: Clip.antiAliasWithSaveLayer, child: MyNetworkImage(
                               imageUrl: (searcontroler.selectedIndex == 4 ||
                                       searcontroler.selectedIndex == 3)
                                   ? (searcontroler
@@ -891,8 +881,7 @@ class _SearchWebState extends State<SearchWeb> {
                               fit: BoxFit.fill,
                               imgHeight: 120,
                               imgWidth: 150,
-                            ),
-                          ),
+                            )),
                           const SizedBox(
                             width: 25,
                           ),

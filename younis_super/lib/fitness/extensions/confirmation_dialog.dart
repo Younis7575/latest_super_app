@@ -385,38 +385,27 @@ Future<bool?> showConfirmDialogCustom(
                 20.height,
                 Row(
                   children: [
-                    AppButton(
-                      elevation: 0,
-                      shapeBorder: RoundedRectangleBorder(
+                    AppButton(elevation: 0, shapeBorder: RoundedRectangleBorder(
                         borderRadius: radius(defaultAppButtonRadius),
                         side: BorderSide(color: primaryColor!, width: 1),
-                      ),
-                      // color: context.cardColor,
-                      child: Text(
+                      ), child: Text(
                         negativeText ??  "Cancel",
                         style: boldTextStyle(color: primaryColor),
-                        // style: boldTextStyle(color: negativeTextColor ?? textPrimaryColorGlobal),
-                      ).fit(),
-                      onTap: () {
+                        
+                      ).fit(), onTap: () {
                         if (cancelable) finish(_, false);
 
                         onCancel?.call(_);
-                      },
-                    ).expand(),
+                      }).expand(),
                     16.width,
-                    AppButton(
-                      elevation: 0,
-                      color: getDialogPrimaryColor(_, dialogType, primaryColor),
-                      child: Text(
+                    AppButton(elevation: 0, color: getDialogPrimaryColor(_, dialogType, primaryColor), child: Text(
                         positiveText ?? getPositiveText(dialogType),
                         style: boldTextStyle(color: positiveTextColor ?? Colors.white),
-                      ).fit(),
-                      onTap: () {
+                      ).fit(), onTap: () {
                         onAccept.call(_);
 
                         if (cancelable) finish(_, true);
-                      },
-                    ).expand(),
+                      }).expand(),
                   ],
                 ),
               ],

@@ -2,9 +2,10 @@
 //
 //     final typeModal = typeModalFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-TypeModal typeModalFromJson(String str) => TypeModal.fromJson(json.decode(str));
+TypeModal typeModalFromJson(String str) => TypeModal.fromJson(Safe.map(json.decode(str)));
 
 String typeModalToJson(TypeModal data) => json.encode(data.toJson());
 
@@ -22,10 +23,10 @@ class TypeModal {
   });
 
   factory TypeModal.fromJson(Map<String, dynamic> json) => TypeModal(
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
-    featureCar: List<FeatureCar>.from(json["FeatureCar"].map((x) => FeatureCar.fromJson(x))),
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
+    featureCar: List<FeatureCar>.from(Safe.list(json["FeatureCar"]).map((x) => FeatureCar.fromJson(Safe.map(x)))),
   );
 
   Map<String, dynamic> toJson() => {
@@ -66,18 +67,18 @@ class FeatureCar {
   });
 
   factory FeatureCar.fromJson(Map<String, dynamic> json) => FeatureCar(
-    id: json["id"],
-    carTitle: json["car_title"],
-    carImg: json["car_img"],
-    carRating: json["car_rating"],
-    carNumber: json["car_number"],
-    totalSeat: json["total_seat"],
-    carGear: json["car_gear"],
-    carRentPrice: json['car_rent_price'],
-    priceType: json['price_type'],
-    engineHp: json['engine_hp'],
-    fuelType: json['fuel_type'],
-    carDistance: json["car_distance"],
+    id: Safe.str(json["id"]),
+    carTitle: Safe.str(json["car_title"]),
+    carImg: Safe.str(json["car_img"]),
+    carRating: Safe.str(json["car_rating"]),
+    carNumber: Safe.str(json["car_number"]),
+    totalSeat: Safe.str(json["total_seat"]),
+    carGear: Safe.str(json["car_gear"]),
+    carRentPrice: Safe.str(json['car_rent_price']),
+    priceType: Safe.str(json['price_type']),
+    engineHp: Safe.str(json['engine_hp']),
+    fuelType: Safe.str(json['fuel_type']),
+    carDistance: Safe.str(json["car_distance"]),
   );
 
   Map<String, dynamic> toJson() => {

@@ -1,7 +1,8 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 CommonSuccessModel commonSuccessModelFromJson(String str) =>
-    CommonSuccessModel.fromJson(json.decode(str));
+    CommonSuccessModel.fromJson(Safe.map(json.decode(str)));
 
 String commonSuccessModelToJson(CommonSuccessModel data) =>
     json.encode(data.toJson());
@@ -15,7 +16,7 @@ class CommonSuccessModel {
 
   factory CommonSuccessModel.fromJson(Map<String, dynamic> json) =>
       CommonSuccessModel(
-        message: Message.fromJson(json["message"]),
+        message: Message.fromJson(Safe.map(json["message"])),
       );
 
   Map<String, dynamic> toJson() => {
@@ -31,7 +32,7 @@ class Message {
   List<String> success;
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
-        success: List<String>.from(json["success"].map((x) => x)),
+        success: List<String>.from(Safe.list(json["success"]).map((x) => x)),
       );
 
   Map<String, dynamic> toJson() => {

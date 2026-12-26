@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import '../../auth/registration_response_model.dart';
 
 class MyBankBeneficiaryResponseModel {
@@ -99,7 +100,7 @@ class Beneficiaries {
     if (json['data'] != null) {
       _data = [];
       json['data'].forEach((v) {
-        _data?.add(Data.fromJson(v));
+        _data?.add(Data.fromJson(Safe.map(v)));
       });
     }
     _nextPageUrl = json['next_page_url'];

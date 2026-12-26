@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -11,7 +12,7 @@ class VehicleRequest extends HttpService {
   Future<List<Vehicle>> vehicles() async {
     final apiResult = await get(DriverApi.vehicles);
     final apiResponse = ApiResponse.fromResponse(apiResult);
-    return (apiResponse.body as List).map((e) => Vehicle.fromJson(e)).toList();
+    return (Safe.list(apiResponse.body)).map((e) => Vehicle.fromJson(e)).toList();
   }
 
   Future<ApiResponse> newVehicleRequest({

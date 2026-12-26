@@ -2,9 +2,10 @@
 //
 //     final dashboardModal = dashboardModalFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-DashboardModal dashboardModalFromJson(String str) => DashboardModal.fromJson(json.decode(str));
+DashboardModal dashboardModalFromJson(String str) => DashboardModal.fromJson(Safe.map(json.decode(str)));
 
 String dashboardModalToJson(DashboardModal data) => json.encode(data.toJson());
 
@@ -24,11 +25,11 @@ class DashboardModal {
   });
 
   factory DashboardModal.fromJson(Map<String, dynamic> json) => DashboardModal(
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
-    reportData: List<ReportDatum>.from(json["report_data"].map((x) => ReportDatum.fromJson(x))),
-    currency: json["Currency"],
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
+    reportData: List<ReportDatum>.from(Safe.list(json["report_data"]).map((x) => ReportDatum.fromJson(Safe.map(x)))),
+    currency: Safe.str(json["Currency"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -52,9 +53,9 @@ class ReportDatum {
   });
 
   factory ReportDatum.fromJson(Map<String, dynamic> json) => ReportDatum(
-    title: json["title"],
+    title: Safe.str(json["title"]),
     reportData: json["report_data"],
-    url: json["url"],
+    url: Safe.str(json["url"]),
   );
 
   Map<String, dynamic> toJson() => {

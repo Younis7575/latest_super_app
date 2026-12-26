@@ -1,4 +1,7 @@
 // ignore_for_file: prefer_const_constructors, prefer_typing_uninitialized_variables, empty_catches, avoid_print, non_constant_identifier_names
+import 'package:fuodz/utils/safe.dart';
+import 'package:fuodz/constants/ui_data/super_look.dart';
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -382,13 +385,7 @@ bool isvalidate8 = false;
       floatingActionButton: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10),
         child: button == true
-            ? load ? loader() : ElevatedButton(
-          style: ElevatedButton.styleFrom(
-              backgroundColor: onbordingBlue,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-              fixedSize: Size(Get.width, 50)
-          ),
-          onPressed: () {
+            ? load ? loader() : ElevatedButton(style: SuperLook.button.copyWith(fixedSize: WidgetStatePropertyAll(Size(Get.width, 50))), onPressed: () {
             setState(() {
               if(carStatus != null){
                 isvalidate = false;
@@ -442,7 +439,7 @@ bool isvalidate8 = false;
               });
               addCar(cNumberController.text, carStatus, ratingController.text, seatController.text, ac, nameController.text, driverController.text,  mobileController.text, gear, multiSelect.join(','), carType, carBrand, dropId, withoutRent.text, withRent.text, engineController.text, carPrice, carFuel, descController.text, addressController.text, lats ?? _currentPosition?.latitude, lng ?? _currentPosition?.longitude, totalKmController.text, image.length.toString(),widget.uid == "0" ? "0" : userData['id'], minimumController.text).then((value) {
                 if(value["ResponseCode"] == "200"){
-                  Fluttertoast.showToast(msg: value["ResponseMsg"]);
+                  Fluttertoast.showToast(msg: Safe.str(value["ResponseMsg"]));
                   listCar(widget.uid == "0" ? "0" : userData['id']);
                   dashboard(widget.uid == "0" ? "0" : userData['id']);
                   setState(() {
@@ -453,22 +450,14 @@ bool isvalidate8 = false;
                   setState(() {
                     load=false;
                   });
-                  Fluttertoast.showToast(msg: value["ResponseMsg"]);
+                  Fluttertoast.showToast(msg: Safe.str(value["ResponseMsg"]));
                 }
               });
             }else{
               Fluttertoast.showToast(msg: 'Please some your text!!');
             }
-          },
-          child: Text('Add Car'.tr,style: TextStyle(color: Colors.white,fontFamily: FontFamily.europaBold)),
-        )
-            :load1 ? loader() : ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                    backgroundColor: onbordingBlue,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-                    fixedSize: Size(Get.width, 50)
-                ),
-                onPressed: () {
+          }, child: Text('Add Car'.tr,style: TextStyle(color: Colors.white,fontFamily: FontFamily.europaBold)))
+            :load1 ? loader() : ElevatedButton(style: SuperLook.button.copyWith(fixedSize: WidgetStatePropertyAll(Size(Get.width, 50))), onPressed: () {
                   setState(() {
                     if(carStatus != null){
                       isvalidate = false;
@@ -518,25 +507,23 @@ bool isvalidate8 = false;
                     update(number: cNumberController.text, status: carStatus, rate: ratingController.text, seat: seatController.text, ac: ac, cName: nameController.text, dName: driverController.text, mobileNo: mobileController.text, carGear: gear, carFacility: multiSelect.join(","), type: carType, brand: carBrand, location: dropId, without: withoutRent.text, withrent: withRent.text, engine: engineController.text, price: carPrice, fuel: carFuel, desc: descController.text, address: addressController.text, lat: latController.text, long: lngController.text, totalKm: totalKmController.text, size: image.length.toString(), imgList: netImg.isEmpty ? '0' : netImg.join('\$;'), minHrs: minimumController.text).then((value) {
                       print('!!!!!!!!!!!!!$value');
                       if(value["ResponseCode"] == "200"){
-                        Fluttertoast.showToast(msg: value["ResponseMsg"]);
-                        // edit(carName: nameController.text, carNumber: cNumberController.text, status: carStatus, uploadImage: image, AC: ac, carGear: gear, carFacility: multiSelect.toString(), type: carType, brand: carBrand, driverName: driverController.text, mobile: mobileController.text, rating: ratingController.text, seat: seatController.text, location: locationName.toString(), without: withoutRent.text, withrent: withRent.text, engine: engineController.text, pType: carPrice, fuel: carFuel, lat: latController.text, long: lngController.text, totalKm: totalKmController.text, desc: descController.text, address: addressController.text, minimum: minimumController.text);
+                        Fluttertoast.showToast(msg: Safe.str(value["ResponseMsg"]));
+                        
                         setState(() {
                           load1 = false;
                         });
                         Get.back();
                       } else{
-                        Fluttertoast.showToast(msg: value['ResponseMsg']);
+                        Fluttertoast.showToast(msg: Safe.str(value['ResponseMsg']));
                       }
                     });
                   }else{
                     Fluttertoast.showToast(msg: 'Please some your text!!');
                   }
-                },
-                child: Text('Update Car'.tr,style: TextStyle(color: Colors.white,fontFamily: FontFamily.europaBold)),
-        ),
+                }, child: Text('Update Car'.tr,style: TextStyle(color: Colors.white,fontFamily: FontFamily.europaBold))),
       ),
       appBar: AppBar(
-        backgroundColor: onbordingBlue,
+        backgroundColor: SuperLook.bar,
         elevation: 0,
         centerTitle: true,
         title: Text(button == true ?  'Car Information'.tr : '${'Car Edit'.tr} ${widget.title}'.tr,style: TextStyle(color: Colors.white,fontFamily: FontFamily.europaBold,fontSize: 18)),
@@ -572,12 +559,8 @@ bool isvalidate8 = false;
                             height: 50,
                             padding: EdgeInsets.symmetric(horizontal: 15),
                             margin: EdgeInsets.only(right: 10, top: 10, bottom: 10),
-                            decoration: BoxDecoration(
-                                color: carStatus == (index == 0 ? "1" : "0") ? onbordingBlue: Colors.transparent,
-                                border: Border.all(color: onbordingBlue),
-                                borderRadius: BorderRadius.circular(10)
-                            ),
-                            child: Center(child: Text(publish[index],style: TextStyle(color: carStatus == (index == 0 ? "1" : "0") ?  Colors.white: onbordingBlue,fontFamily: FontFamily.europaBold))),
+                            decoration: ShapeDecoration(color: carStatus == (index == 0 ? "1" : "0") ? SuperLook.raised: Colors.transparent, shape: CutBorder(side: BorderSide(color: onbordingBlue), cut: 9)),
+                            child: Center(child: Text(Safe.str(publish[index]),style: TextStyle(color: carStatus == (index == 0 ? "1" : "0") ?  Colors.white: onbordingBlue,fontFamily: FontFamily.europaBold))),
                           ),
                         );
                       }),
@@ -637,10 +620,7 @@ bool isvalidate8 = false;
                     height: 40,
                     width: 120,
                     margin: const EdgeInsets.symmetric(vertical: 13),
-                    decoration: BoxDecoration(
-                        border: Border.all(color: onbordingBlue),
-                        borderRadius: BorderRadius.circular(10)
-                    ),
+                    decoration: ShapeDecoration(shape: CutBorder(side: BorderSide(color: onbordingBlue), cut: 9)),
                     child:  Center(child: Text("Choose Files".tr, style: TextStyle(color: onbordingBlue, fontFamily: FontFamily.europaBold),)),
                   ),
                 ),
@@ -664,10 +644,7 @@ bool isvalidate8 = false;
                                   height: 300,
                                   width: 150,
                                   margin: EdgeInsets.only(right: 15),
-                                  decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(10),
-                                      image: DecorationImage(image: NetworkImage("${Config.imgUrl}${netImg[index]}"),fit: BoxFit.cover)
-                                  ),
+                                  decoration: ShapeDecoration(image: DecorationImage(image: NetworkImage("${Config.imgUrl}${netImg[index]}"),fit: BoxFit.cover), shape: CutBorder(cut: 9)),
                                 ),
                                 Positioned(
                                   right: 5,
@@ -682,7 +659,7 @@ bool isvalidate8 = false;
                                       height: 26,
                                       width: 26,
                                       decoration: BoxDecoration(
-                                        color: onbordingBlue,
+                                        color: SuperLook.raised,
                                         shape: BoxShape.circle,
                                       ),
                                       child: const Center(child: Icon(Icons.close, color: Colors.white, size: 18,)),
@@ -709,10 +686,7 @@ bool isvalidate8 = false;
                                   height: 300,
                                   width: 150,
                                   margin: EdgeInsets.only(right: 15),
-                                  decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(10),
-                                      image: DecorationImage(image: FileImage(File(image[index])),fit: BoxFit.cover)
-                                  ),
+                                  decoration: ShapeDecoration(image: DecorationImage(image: FileImage(File(image[index])),fit: BoxFit.cover), shape: CutBorder(cut: 9)),
                                 ),
                                 Positioned(
                                   right: 5,
@@ -727,7 +701,7 @@ bool isvalidate8 = false;
                                       height: 26,
                                       width: 26,
                                       decoration: BoxDecoration(
-                                        color: onbordingBlue,
+                                        color: SuperLook.raised,
                                         shape: BoxShape.circle,
                                       ),
                                       child: const Center(child: Icon(Icons.close, color: Colors.white, size: 18,)),
@@ -763,12 +737,8 @@ bool isvalidate8 = false;
                             height: 50,
                             padding: EdgeInsets.symmetric(horizontal: 18),
                             margin: EdgeInsets.only(right: 10, top: 10, bottom: 10),
-                            decoration: BoxDecoration(
-                                color: ac == (index == 0 ? '1' : '0') ?  onbordingBlue: Colors.transparent,
-                                border: Border.all(color: onbordingBlue),
-                                borderRadius: BorderRadius.circular(10)
-                            ),
-                            child: Center(child: Text(status[index],style: TextStyle(color: ac == (index == 0 ? '1' : '0') ?  Colors.white: onbordingBlue,fontFamily: FontFamily.europaBold,fontSize: 15))),
+                            decoration: ShapeDecoration(color: ac == (index == 0 ? '1' : '0') ?  SuperLook.raised: Colors.transparent, shape: CutBorder(side: BorderSide(color: onbordingBlue), cut: 9)),
+                            child: Center(child: Text(Safe.str(status[index]),style: TextStyle(color: ac == (index == 0 ? '1' : '0') ?  Colors.white: onbordingBlue,fontFamily: FontFamily.europaBold,fontSize: 15))),
                           ),
                         );
                       }),
@@ -805,11 +775,11 @@ bool isvalidate8 = false;
                               decoration: InputDecoration(
                                 counterText: "",
                                 contentPadding: EdgeInsets.all(8),
-                                enabledBorder: OutlineInputBorder(borderSide: BorderSide(color:  PaintColor.tranColor),borderRadius: BorderRadius.circular(10)),
-                                disabledBorder: OutlineInputBorder(borderSide: BorderSide(color:  PaintColor.tranColor),borderRadius: BorderRadius.circular(10)),
-                                focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: onbordingBlue),borderRadius: BorderRadius.circular(10)),
-                                errorBorder: OutlineInputBorder(borderSide: BorderSide(color: onbordingBlue),borderRadius: BorderRadius.circular(10)),
-                                focusedErrorBorder: OutlineInputBorder(borderSide: BorderSide(color: onbordingBlue),borderRadius: BorderRadius.circular(10)),
+                                enabledBorder: CutInputBorder(borderSide: BorderSide(color:  PaintColor.tranColor)),
+                                disabledBorder: CutInputBorder(borderSide: BorderSide(color:  PaintColor.tranColor)),
+                                focusedBorder: CutInputBorder(borderSide: BorderSide(color: onbordingBlue)),
+                                errorBorder: CutInputBorder(borderSide: BorderSide(color: onbordingBlue)),
+                                focusedErrorBorder: CutInputBorder(borderSide: BorderSide(color: onbordingBlue)),
                                 hintText: 'Enter Car Rating'.tr,
                                 hintStyle: TextStyle(color:  PaintColor.iconColor,fontSize: 13),
                               ),
@@ -843,12 +813,8 @@ bool isvalidate8 = false;
                             height: 50,
                             padding: EdgeInsets.symmetric(horizontal: 15),
                             margin: EdgeInsets.only(right: 10, top: 10, bottom: 10),
-                            decoration: BoxDecoration(
-                                color: gear == (index == 0 ? '1':'0') ?  onbordingBlue: Colors.transparent,
-                                border: Border.all(color: onbordingBlue),
-                                borderRadius: BorderRadius.circular(10)
-                            ),
-                            child: Center(child: Text(carGear[index],style: TextStyle(color: gear == (index == 0 ? '1':'0') ?  Colors.white: onbordingBlue,fontFamily: FontFamily.europaBold,fontSize: 15))),
+                            decoration: ShapeDecoration(color: gear == (index == 0 ? '1':'0') ?  SuperLook.raised: Colors.transparent, shape: CutBorder(side: BorderSide(color: onbordingBlue), cut: 9)),
+                            child: Center(child: Text(Safe.str(carGear[index]),style: TextStyle(color: gear == (index == 0 ? '1':'0') ?  Colors.white: onbordingBlue,fontFamily: FontFamily.europaBold,fontSize: 15))),
                           ),
                         );
                       }),
@@ -882,11 +848,7 @@ bool isvalidate8 = false;
                         height: 50,
                         padding: EdgeInsets.symmetric(horizontal: 10),
                         margin: EdgeInsets.only(right: 10, top: 10, bottom: 10),
-                        decoration: BoxDecoration(
-                          color: multiSelect.contains(facilitylistModal?.facilitylist[index].id) ?  onbordingBlue: Colors.transparent,
-                          border: Border.all(color: onbordingBlue),
-                          borderRadius: BorderRadius.circular(10)
-                        ),
+                        decoration: ShapeDecoration(color: multiSelect.contains(facilitylistModal?.facilitylist[index].id) ?  SuperLook.raised: Colors.transparent, shape: CutBorder(side: BorderSide(color: onbordingBlue), cut: 9)),
                         child: Row(
                           children: [
                             Padding(
@@ -924,11 +886,7 @@ bool isvalidate8 = false;
                           margin: EdgeInsets.only(top: 8,bottom: 8,right: 8),
                           alignment: Alignment.center,
                           padding: EdgeInsets.only(left: 10, right: 15),
-                          decoration: BoxDecoration(
-                            color: carType == cType?.cartypelist[index].id ? onbordingBlue: Colors.transparent,
-                            border: Border.all(color:onbordingBlue),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
+                          decoration: ShapeDecoration(color: carType == cType?.cartypelist[index].id ? SuperLook.raised: Colors.transparent, shape: CutBorder(side: BorderSide(color:onbordingBlue), cut: 9)),
                           child: Row(
                             children: [
                               Image.network("${Config.imgUrl}${cType?.cartypelist[index].img}",height: 30),
@@ -963,11 +921,7 @@ bool isvalidate8 = false;
                           height: 120,
                           width: index == 4 ? 110 : 93,
                           margin: EdgeInsets.only(top: 8,bottom: 8,right: 8),
-                          decoration: BoxDecoration(
-                            color: carBrand == cBrand?.carbrandlist[index].id ? onbordingBlue: Colors.transparent,
-                            border: Border.all(color:onbordingBlue),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
+                          decoration: ShapeDecoration(color: carBrand == cBrand?.carbrandlist[index].id ? SuperLook.raised: Colors.transparent, shape: CutBorder(side: BorderSide(color:onbordingBlue), cut: 9)),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
@@ -1000,18 +954,9 @@ bool isvalidate8 = false;
                           ),
                           hintText: 'Search Location'.tr,
                           hintStyle: TextStyle(color:  PaintColor.iconColor,fontSize: 13),
-                          focusedBorder: OutlineInputBorder(
-                            borderSide: BorderSide(color:  PaintColor.tranColor),
-                            borderRadius: const BorderRadius.all(Radius.circular(10)),
-                          ),
-                          border: OutlineInputBorder(
-                            borderSide: BorderSide(color: Colors.grey.withOpacity(0.4)),
-                            borderRadius: const BorderRadius.all(Radius.circular(10)),
-                          ),
-                          enabledBorder: OutlineInputBorder(
-                            borderSide: BorderSide(color: Colors.grey.withOpacity(0.4)),
-                            borderRadius: const BorderRadius.all(Radius.circular(10)),
-                          )),
+                          focusedBorder: CutInputBorder(borderSide: BorderSide(color:  PaintColor.tranColor)),
+                          border: CutInputBorder(borderSide: BorderSide(color: Colors.grey.withOpacity(0.4))),
+                          enabledBorder: CutInputBorder(borderSide: BorderSide(color: Colors.grey.withOpacity(0.4)))),
                       itemFilter: (item, query) {
                         return true;
                         // return item!.title.toLowerCase().contains(query.toLowerCase());
@@ -1072,12 +1017,8 @@ bool isvalidate8 = false;
                           height: 60,
                           margin: EdgeInsets.only(top: 8,bottom: 8,right: 8),
                           padding: EdgeInsets.symmetric(horizontal: 13),
-                          decoration: BoxDecoration(
-                            color: carPrice == index.toString() ? onbordingBlue :Colors.transparent,
-                            border: Border.all(color: onbordingBlue),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Center(child: Text(price[index], style: TextStyle(fontFamily: FontFamily.europaBold, color: carPrice == index.toString() ? Colors.white: onbordingBlue, fontSize: 15,),)),
+                          decoration: ShapeDecoration(color: carPrice == index.toString() ? SuperLook.raised :Colors.transparent, shape: CutBorder(side: BorderSide(color: onbordingBlue), cut: 9)),
+                          child: Center(child: Text(Safe.str(price[index]), style: TextStyle(fontFamily: FontFamily.europaBold, color: carPrice == index.toString() ? Colors.white: onbordingBlue, fontSize: 15,),)),
                         ),
                       );
                     },
@@ -1107,12 +1048,8 @@ bool isvalidate8 = false;
                           height: 60,
                           margin: EdgeInsets.only(top: 8,bottom: 8,right: 8),
                           padding: EdgeInsets.symmetric(horizontal: 15),
-                          decoration: BoxDecoration(
-                            color: carFuel == index.toString() ? onbordingBlue:Colors.transparent,
-                            border: Border.all(color:onbordingBlue),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Center(child: Text(fuel[index], style: TextStyle(fontFamily: FontFamily.europaBold, color:carFuel == index.toString() ? Colors.white :onbordingBlue, fontSize: 15,),)),
+                          decoration: ShapeDecoration(color: carFuel == index.toString() ? SuperLook.raised:Colors.transparent, shape: CutBorder(side: BorderSide(color:onbordingBlue), cut: 9)),
+                          child: Center(child: Text(Safe.str(fuel[index]), style: TextStyle(fontFamily: FontFamily.europaBold, color:carFuel == index.toString() ? Colors.white :onbordingBlue, fontSize: 15,),)),
                         ),
                       );
                     },
@@ -1123,12 +1060,8 @@ bool isvalidate8 = false;
                 Container(
                   height: 200,
                   margin: const EdgeInsets.symmetric(vertical: 15),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(15),
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(15),
-                    child: GoogleMap(
+                  decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
+                  child: ClipPath(clipper: const CutCardClipper(cut: 16), child: GoogleMap(
                       minMaxZoomPreference: MinMaxZoomPreference.unbounded,
                       gestureRecognizers: {
                         Factory<OneSequenceGestureRecognizer>(() => EagerGestureRecognizer())
@@ -1158,8 +1091,7 @@ bool isvalidate8 = false;
                           mapController = controller;
                         });
                       },
-                    ),
-                  ),
+                    )),
                 ),
                 Row(
                   children: [
@@ -1266,11 +1198,11 @@ bool isvalidate8 = false;
           decoration: InputDecoration(
             contentPadding: EdgeInsets.all(8),
             prefixIcon: prefix,
-            enabledBorder: OutlineInputBorder(borderSide: BorderSide(color:  PaintColor.tranColor),borderRadius: BorderRadius.circular(10)),
-            disabledBorder: OutlineInputBorder(borderSide: BorderSide(color:  PaintColor.tranColor),borderRadius: BorderRadius.circular(10)),
-            focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: onbordingBlue),borderRadius: BorderRadius.circular(10)),
-            errorBorder: OutlineInputBorder(borderSide: BorderSide(color: onbordingBlue),borderRadius: BorderRadius.circular(10)),
-            focusedErrorBorder: OutlineInputBorder(borderSide: BorderSide(color: onbordingBlue),borderRadius: BorderRadius.circular(10)),
+            enabledBorder: CutInputBorder(borderSide: BorderSide(color:  PaintColor.tranColor)),
+            disabledBorder: CutInputBorder(borderSide: BorderSide(color:  PaintColor.tranColor)),
+            focusedBorder: CutInputBorder(borderSide: BorderSide(color: onbordingBlue)),
+            errorBorder: CutInputBorder(borderSide: BorderSide(color: onbordingBlue)),
+            focusedErrorBorder: CutInputBorder(borderSide: BorderSide(color: onbordingBlue)),
             hintText: enterName,
             hintStyle: TextStyle(color:  PaintColor.iconColor,fontSize: 13),
           ),

@@ -1,9 +1,10 @@
 // To parse this JSON data, do
 // final rentModel = rentModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-RentModel rentModelFromJson(String str) => RentModel.fromJson(json.decode(str));
+RentModel rentModelFromJson(String str) => RentModel.fromJson(Safe.map(json.decode(str)));
 
 String rentModelToJson(RentModel data) => json.encode(data.toJson());
 
@@ -25,11 +26,11 @@ class RentModel {
   factory RentModel.fromJson(Map<String, dynamic> json) => RentModel(
         status: json["status"],
         message: json["message"],
-        result: List<dynamic>.from(json["result"]?.map((x) => x) ?? []),
+        result: List<dynamic>.from(Safe.list(json["result"]?.map((x) => x) ?? [])),
         video: List<Video>.from(
-            json["video"]?.map((x) => Video.fromJson(x)) ?? []),
+            Safe.list(json["video"]?.map((x) => Video.fromJson(Safe.map(x))) ?? [])),
         tvshow: List<Tvshow>.from(
-            json["tvshow"]?.map((x) => Tvshow.fromJson(x)) ?? []),
+            Safe.list(json["tvshow"]?.map((x) => Tvshow.fromJson(Safe.map(x))) ?? [])),
       );
 
   Map<String, dynamic> toJson() => {

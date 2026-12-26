@@ -1,10 +1,11 @@
 // To parse this JSON data, do
 // final watchlistModel = watchlistModelFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 WatchlistModel watchlistModelFromJson(String str) =>
-    WatchlistModel.fromJson(json.decode(str));
+    WatchlistModel.fromJson(Safe.map(json.decode(str)));
 
 String watchlistModelToJson(WatchlistModel data) => json.encode(data.toJson());
 
@@ -25,7 +26,7 @@ class WatchlistModel {
         result: json["result"] == null
             ? []
             : List<Result>.from(
-                json["result"]?.map((x) => Result.fromJson(x)) ?? []),
+                Safe.list(json["result"]?.map((x) => Result.fromJson(Safe.map(x))) ?? [])),
       );
 
   Map<String, dynamic> toJson() => {

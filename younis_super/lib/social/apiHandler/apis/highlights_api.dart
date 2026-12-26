@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:ui';
 import 'package:fuodz/social/apiHandler/api_wrapper.dart';
 
@@ -47,7 +48,7 @@ class HighlightsApi {
       if (result?.success == true) {
         var items = result!.data['highlight'];
         resultCallback(List<HighlightsModel>.from(
-            items.map((x) => HighlightsModel.fromJson(x))));
+            Safe.list(items).map((x) => HighlightsModel.fromJson(x))));
       }
     });
   }

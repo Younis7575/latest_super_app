@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/social/helper/date_extension.dart';
 import 'package:fuodz/social/helper/imports/common_import.dart';
 import 'package:fuodz/social/model/post_gallery.dart';
@@ -39,17 +40,17 @@ class PostModel {
 
   factory PostModel.fromJson(dynamic json) {
     PostModel model = PostModel();
-    model.id = json['id'];
-    model.title = json['title'] ?? 'No title';
-    model.type = json['type'];
+    model.id = Safe.integer(json['id']);
+    model.title = Safe.str(json['title'] ?? 'No title');
+    model.type = Safe.integer(json['type']);
 
-    model.user = User.fromJson(json['user']);
+    model.user = User.fromJson(Safe.map(json['user']));
     model.competitionId = json['competition_id'];
-    model.totalView = json['total_view'] ?? 0;
-    model.totalLike = json['total_like'] ?? 0;
-    model.totalComment = json['total_comment'] ?? 0;
-    model.totalShare = json['total_share'] ?? 0;
-    model.isWinning = json['is_winning'] ?? 0;
+    model.totalView = Safe.integer(json['total_view'] ?? 0);
+    model.totalLike = Safe.integer(json['total_like'] ?? 0);
+    model.totalComment = Safe.integer(json['total_comment'] ?? 0);
+    model.totalShare = Safe.integer(json['total_share'] ?? 0);
+    model.isWinning = Safe.integer(json['is_winning'] ?? 0);
 
     model.isLike = json['is_like'] == 1;
     model.isReported = json['is_reported'] == 1;
@@ -64,17 +65,17 @@ class PostModel {
 
     if (json['postGallary'] != null && json['postGallary'].length > 0) {
       model.gallery = List<PostGallery>.from(
-          json['postGallary'].map((x) => PostGallery.fromJson(x)));
+          json['postGallary'].map((x) => PostGallery.fromJson(Safe.map(x))));
     }
 
     if (json['mentionUsers'] != null && json['mentionUsers'].length > 0) {
       model.mentionedUsers = List<MentionedUsers>.from(
-          json['mentionUsers'].map((x) => MentionedUsers.fromJson(x)));
+          json['mentionUsers'].map((x) => MentionedUsers.fromJson(Safe.map(x))));
     }
 
     model.createDate = json['created_at'] == null
         ? null
-        : DateTime.fromMillisecondsSinceEpoch(json['created_at'] * 1000)
+        : DateTime.fromMillisecondsSinceEpoch(Safe.integer(json['created_at'] * 1000))
             .toUtc();
 
     model.postTime = model.createDate != null
@@ -113,7 +114,7 @@ class MentionedUsers {
 
   factory MentionedUsers.fromJson(dynamic json) {
     MentionedUsers model = MentionedUsers();
-    model.id = json['user_id'];
+    model.id = Safe.integer(json['user_id']);
     model.name = json['name'].toString().toLowerCase();
     return model;
   }
@@ -154,19 +155,19 @@ class PostInsight {
   });
 
   factory PostInsight.fromJson(dynamic json) => PostInsight(
-      totalView: json['total_view'],
-      totalImpression: json['total_impression'],
-      totalShare: json['total_share'] ?? 0,
-      viewFromFollowers: json['follower'],
-      viewFromNonFollowers: json['nonfollower'],
-      viewFromMale: json['male'],
-      viewFromFemale: json['female'],
-      viewFromOther: json['other'],
-      viewFromGenderNotDisclosed: json['gender_not_disclose'],
-      viewFromCountryNotDisclosed: json['country_not_disclose'],
+      totalView: Safe.integer(json['total_view']),
+      totalImpression: Safe.integer(json['total_impression']),
+      totalShare: Safe.integer(json['total_share'] ?? 0),
+      viewFromFollowers: Safe.integer(json['follower']),
+      viewFromNonFollowers: Safe.integer(json['nonfollower']),
+      viewFromMale: Safe.integer(json['male']),
+      viewFromFemale: Safe.integer(json['female']),
+      viewFromOther: Safe.integer(json['other']),
+      viewFromGenderNotDisclosed: Safe.integer(json['gender_not_disclose']),
+      viewFromCountryNotDisclosed: Safe.integer(json['country_not_disclose']),
       viewFromProfileCategoryNotDisclosed:
-          json['profile_category_type_not_disclose'],
-      viewFromAgeNotDisclosed: json['age_not_disclose'],
-      profileViewFromPost: json['profile_view'],
-      followFromPost: json['follow_by_post']);
+          Safe.integer(json['profile_category_type_not_disclose']),
+      viewFromAgeNotDisclosed: Safe.integer(json['age_not_disclose']),
+      profileViewFromPost: Safe.integer(json['profile_view']),
+      followFromPost: Safe.integer(json['follow_by_post']));
 }

@@ -169,7 +169,7 @@
 //                             color: transparentColor,
 //                             // borderRadius: BorderRadius.circular(5),
 //                           ),
-//                           textStyle: GoogleFonts.montserrat(
+//                           textStyle: GoogleFonts.nunito(
 //                             color: white,
 //                             fontSize: 16,
 //                             fontStyle: FontStyle.normal,

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'pagination_model.dart';
 
 class DietResponse {
@@ -13,7 +14,7 @@ class DietResponse {
     if (json['data'] != null) {
       data = <DietModel>[];
       json['data'].forEach((v) {
-        data!.add(new DietModel.fromJson(v));
+        data!.add(new DietModel.fromJson(Safe.map(v)));
       });
     }
   }

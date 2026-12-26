@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import '../../../giphy_get.dart';
 
 class GiphyCollection {
@@ -11,7 +12,7 @@ class GiphyCollection {
   factory GiphyCollection.fromJson(Map<String, dynamic> json) {
     return GiphyCollection(
         data: json.containsKey('data')
-            ? (json['data'] as List)
+            ? (Safe.list(json['data']))
                 .whereType<Map<String, dynamic>>()
                 .map((e) => GiphyGif.fromJson(e))
                 .toList(
@@ -20,11 +21,11 @@ class GiphyCollection {
             : List<GiphyGif>.empty(),
         pagination: json.containsKey('pagination')
             ? GiphyPagination.fromJson(
-                json['pagination'] as Map<String, dynamic>,
+                Safe.map(json['pagination']),
               )
             : null,
         meta: json.containsKey('meta')
-            ? GiphyMeta.fromJson(json['meta'] as Map<String, dynamic>)
+            ? GiphyMeta.fromJson(Safe.map(json['meta']))
             : null);
   }
 

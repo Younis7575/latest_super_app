@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tex/flutter_tex.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -87,9 +88,7 @@ class QuestionContainer extends StatelessWidget {
                 ? const SizedBox.shrink()
                 : Container(
                     width: MediaQuery.of(context).size.width * (0.8),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(25.0),
-                    ),
+                    decoration: ShapeDecoration(shape: CutBorder(cut: 16)),
                     height: MediaQuery.of(context).size.height * (0.225),
                     child: CachedNetworkImage(
                       errorWidget: (context, image, _) => Center(
@@ -100,20 +99,17 @@ class QuestionContainer extends StatelessWidget {
                       ),
                       imageBuilder: (context, imageProvider) {
                         return Container(
-                          decoration: BoxDecoration(
-                            image: DecorationImage(
+                          decoration: ShapeDecoration(image: DecorationImage(
                               image: imageProvider,
                               fit: BoxFit.cover,
-                            ),
-                            borderRadius: BorderRadius.circular(25.0),
-                          ),
+                            ), shape: CutBorder(cut: 16)),
                         );
                       },
                       imageUrl: question!.imageUrl!,
                       placeholder: (context, url) => Center(
                         child: CustomCircularProgressIndicator(
                           indicatorColor:
-                              UiUtils.getColorScheme(context).primary,
+                              Colors.white,
                         ),
                       ),
                     ),

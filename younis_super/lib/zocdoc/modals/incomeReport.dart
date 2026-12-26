@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 class IncomeReportRes {
   int? success;
   String? register;
@@ -32,7 +33,7 @@ class Data {
     if (json['income_record'] != null) {
       incomeRecord = <IncomeRecord>[];
       json['income_record'].forEach((v) {
-        incomeRecord!.add(new IncomeRecord.fromJson(v));
+        incomeRecord!.add(new IncomeRecord.fromJson(Safe.map(v)));
       });
     }
     totalIncome = json['total_income'];

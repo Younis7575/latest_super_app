@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/youtube/VideoPlayer.dart';
 import 'package:http/http.dart' as http;
@@ -62,7 +63,7 @@ class _LibraryState extends State<Library> {
                       scrollDirection: Axis.horizontal,
                       children: <Widget>[
                         InkWell(
-                          onTap: () => playVideo(data[0]["VideoURL"]),
+                          onTap: () => playVideo(Safe.str(data[0]["VideoURL"])),
                           child: Column(
                             children: <Widget>[
                               Container(
@@ -70,7 +71,7 @@ class _LibraryState extends State<Library> {
                                 height: 85,
                                 width: 120,
                                 child: Image.network(
-                                  data[0]["ThumbmnilURL"],
+                                  Safe.str(data[0]["ThumbmnilURL"]),
                                 ),
                               ),
                               Row(
@@ -79,7 +80,7 @@ class _LibraryState extends State<Library> {
                                     margin: EdgeInsets.fromLTRB(18, 0, 0, 0),
                                     width: 90,
                                     child: Text(
-                                      data[0]["Title"],
+                                      Safe.str(data[0]["Title"]),
                                       style: TextStyle(
                                         fontSize: 13,
                                         fontWeight: FontWeight.w500,
@@ -104,7 +105,7 @@ class _LibraryState extends State<Library> {
                           ),
                         ),
                         InkWell(
-                          onTap: () => playVideo(data[1]["VideoURL"]),
+                          onTap: () => playVideo(Safe.str(data[1]["VideoURL"])),
                           child: Column(
                             children: <Widget>[
                               Container(
@@ -112,7 +113,7 @@ class _LibraryState extends State<Library> {
                                 height: 85,
                                 width: 120,
                                 child: Image.network(
-                                  data[1]["ThumbmnilURL"],
+                                  Safe.str(data[1]["ThumbmnilURL"]),
                                 ),
                               ),
                               Row(
@@ -121,7 +122,7 @@ class _LibraryState extends State<Library> {
                                     margin: EdgeInsets.fromLTRB(18, 0, 0, 0),
                                     width: 90,
                                     child: Text(
-                                      data[1]["Title"],
+                                      Safe.str(data[1]["Title"]),
                                       style: TextStyle(
                                         fontSize: 13,
                                         fontWeight: FontWeight.w500,
@@ -146,7 +147,7 @@ class _LibraryState extends State<Library> {
                           ),
                         ),
                         InkWell(
-                          onTap: () => playVideo(data[2]["VideoURL"]),
+                          onTap: () => playVideo(Safe.str(data[2]["VideoURL"])),
                           child: Column(
                             children: <Widget>[
                               Container(
@@ -154,7 +155,7 @@ class _LibraryState extends State<Library> {
                                 height: 85,
                                 width: 120,
                                 child: Image.network(
-                                  data[2]["ThumbmnilURL"],
+                                  Safe.str(data[2]["ThumbmnilURL"]),
                                 ),
                               ),
                               Row(
@@ -163,7 +164,7 @@ class _LibraryState extends State<Library> {
                                     margin: EdgeInsets.fromLTRB(18, 0, 0, 0),
                                     width: 90,
                                     child: Text(
-                                      data[2]["Title"],
+                                      Safe.str(data[2]["Title"]),
                                       style: TextStyle(
                                         fontSize: 13,
                                         fontWeight: FontWeight.w500,

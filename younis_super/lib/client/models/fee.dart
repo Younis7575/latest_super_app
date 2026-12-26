@@ -1,6 +1,7 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-Fee feeFromJson(String str) => Fee.fromJson(json.decode(str));
+Fee feeFromJson(String str) => Fee.fromJson(Safe.map(json.decode(str)));
 
 String feeToJson(Fee data) => json.encode(data.toJson());
 

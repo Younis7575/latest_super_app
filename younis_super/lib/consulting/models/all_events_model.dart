@@ -1,7 +1,8 @@
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
 GetAllEventsModel getAllEventsModelFromJson(String str) =>
-    GetAllEventsModel.fromJson(json.decode(str));
+    GetAllEventsModel.fromJson(Safe.map(json.decode(str)));
 String getAllEventsModelToJson(GetAllEventsModel data) =>
     json.encode(data.toJson());
 
@@ -60,7 +61,7 @@ class GetAllEventsModel {
 }
 
 GetAllEventsDataModel dataFromJson(String str) =>
-    GetAllEventsDataModel.fromJson(json.decode(str));
+    GetAllEventsDataModel.fromJson(Safe.map(json.decode(str)));
 String dataToJson(GetAllEventsDataModel data) => json.encode(data.toJson());
 
 class GetAllEventsDataModel {
@@ -78,7 +79,7 @@ class GetAllEventsDataModel {
     if (json['data'] != null) {
       _data = [];
       json['data'].forEach((v) {
-        _data?.add(EventModel.fromJson(v));
+        _data?.add(EventModel.fromJson(Safe.map(v)));
       });
     }
     _links = json['links'] != null ? Links.fromJson(json['links']) : null;
@@ -116,7 +117,7 @@ class GetAllEventsDataModel {
   }
 }
 
-Meta metaFromJson(String str) => Meta.fromJson(json.decode(str));
+Meta metaFromJson(String str) => Meta.fromJson(Safe.map(json.decode(str)));
 String metaToJson(Meta data) => json.encode(data.toJson());
 
 class Meta {
@@ -147,7 +148,7 @@ class Meta {
     if (json['links'] != null) {
       _links = [];
       json['links'].forEach((v) {
-        _links?.add(Links.fromJson(v));
+        _links?.add(Links.fromJson(Safe.map(v)));
       });
     }
     _path = json['path'];
@@ -208,7 +209,7 @@ class Meta {
   }
 }
 
-Links linksFromJson(String str) => Links.fromJson(json.decode(str));
+Links linksFromJson(String str) => Links.fromJson(Safe.map(json.decode(str)));
 String linksToJson(Links data) => json.encode(data.toJson());
 
 class Links {
@@ -254,7 +255,7 @@ class Links {
 }
 
 EventModel eventModelFromJson(String str) =>
-    EventModel.fromJson(json.decode(str));
+    EventModel.fromJson(Safe.map(json.decode(str)));
 String eventModelToJson(EventModel data) => json.encode(data.toJson());
 
 class EventModel {
@@ -306,7 +307,7 @@ class EventModel {
 
   EventModel.fromJson(dynamic json) {
     _id = json['id'];
-    _lawyerId = num.tryParse(json['lawyer_id']??'0');
+    _lawyerId = num.tryParse(Safe.str(json['lawyer_id']??'0'));
     _lawyerName = json['lawyer_name'];
     _lawFirmId = json['law_firm_id'];
     _lawFirmName = json['law_firm_name'];
@@ -314,14 +315,14 @@ class EventModel {
     if (json['tags'] != null) {
       _tags = [];
       json['tags'].forEach((v) {
-        _tags?.add(Tags.fromJson(v));
+        _tags?.add(Tags.fromJson(Safe.map(v)));
       });
     }
     _name = json['name'];
     _description = json['description'];
     _slug = json['slug'];
-    _isActive = num.tryParse(json['is_active']);
-    _isFeatured = num.tryParse(json['is_featured']);
+    _isActive = num.tryParse(Safe.str(json['is_active']));
+    _isFeatured = num.tryParse(Safe.str(json['is_featured']));
     _startsAt = json['starts_at'];
     _endsAt = json['ends_at'];
     _sponsor = json['sponsor'];
@@ -450,7 +451,7 @@ class EventModel {
   }
 }
 
-Tags tagsFromJson(String str) => Tags.fromJson(json.decode(str));
+Tags tagsFromJson(String str) => Tags.fromJson(Safe.map(json.decode(str)));
 String tagsToJson(Tags data) => json.encode(data.toJson());
 
 class Tags {

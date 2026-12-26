@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:dartx/dartx.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/constants/app_strings.dart';
@@ -73,7 +74,7 @@ class BaseDeliveryAddressesViewModel extends MyBaseViewModel {
     //
     if (coordinates.isSuccessful()) {
       // print('Coordinates ${coordinates.toJson()}');
-      addressTEC.text = coordinates.data()?.toJson()["nearestPlace"];
+      addressTEC.text = Safe.str(coordinates.data()?.toJson()["nearestPlace"]);
       deliveryAddress?.address = coordinates.data()?.toJson()["nearestPlace"];
       deliveryAddress?.latitude =
           coordinates.data()?.toJson()["coordinates"]["lat"];

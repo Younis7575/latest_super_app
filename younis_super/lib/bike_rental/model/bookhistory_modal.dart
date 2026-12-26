@@ -2,9 +2,10 @@
 //
 //     final bookHistoryModal = bookHistoryModalFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-BookHistoryModal bookHistoryModalFromJson(String str) => BookHistoryModal.fromJson(json.decode(str));
+BookHistoryModal bookHistoryModalFromJson(String str) => BookHistoryModal.fromJson(Safe.map(json.decode(str)));
 
 String bookHistoryModalToJson(BookHistoryModal data) => json.encode(data.toJson());
 
@@ -22,10 +23,10 @@ class BookHistoryModal {
   });
 
   factory BookHistoryModal.fromJson(Map<String, dynamic> json) => BookHistoryModal(
-    bookHistory: List<BookHistory>.from(json["book_history"].map((x) => BookHistory.fromJson(x))),
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
+    bookHistory: List<BookHistory>.from(Safe.list(json["book_history"]).map((x) => BookHistory.fromJson(Safe.map(x)))),
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -82,26 +83,26 @@ class BookHistory {
   });
 
   factory BookHistory.fromJson(Map<String, dynamic> json) => BookHistory(
-    bookId: json["book_id"],
-    carTitle: json["car_title"],
-    carNumber: json["car_number"],
-    carImg: json["car_img"],
-    cityTitle: json["city_title"],
-    carRating: json["car_rating"],
-    priceType: json["price_type"],
-    carPrice: json["car_price"],
-    engineHp: json["engine_hp"],
-    fuelType: json["fuel_type"],
-    totalSeat: json["total_seat"],
-    carGear: json["car_gear"],
-    wallAmt: json["wall_amt"],
-    couAmt: json["cou_amt"],
-    totalDayOrHr: json["total_day_or_hr"],
-    pickupDate: DateTime.parse(json["pickup_date"]),
-    pickupTime: json["pickup_time"],
-    oTotal: json["o_total"],
-    returnDate: DateTime.parse(json["return_date"]),
-    returnTime: json["return_time"],
+    bookId: Safe.str(json["book_id"]),
+    carTitle: Safe.str(json["car_title"]),
+    carNumber: Safe.str(json["car_number"]),
+    carImg: Safe.str(json["car_img"]),
+    cityTitle: Safe.str(json["city_title"]),
+    carRating: Safe.str(json["car_rating"]),
+    priceType: Safe.str(json["price_type"]),
+    carPrice: Safe.str(json["car_price"]),
+    engineHp: Safe.str(json["engine_hp"]),
+    fuelType: Safe.str(json["fuel_type"]),
+    totalSeat: Safe.str(json["total_seat"]),
+    carGear: Safe.str(json["car_gear"]),
+    wallAmt: Safe.str(json["wall_amt"]),
+    couAmt: Safe.str(json["cou_amt"]),
+    totalDayOrHr: Safe.str(json["total_day_or_hr"]),
+    pickupDate: Safe.date(Safe.str(json["pickup_date"])),
+    pickupTime: Safe.str(json["pickup_time"]),
+    oTotal: Safe.str(json["o_total"]),
+    returnDate: Safe.date(Safe.str(json["return_date"])),
+    returnTime: Safe.str(json["return_time"]),
   );
 
   Map<String, dynamic> toJson() => {

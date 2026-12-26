@@ -84,7 +84,7 @@
 //       //         controller.dashbaordModel.data.testimonials.data[index].details,
 //       //         textAlign: TextAlign.center,
 //       //         maxLines: 4,
-//       //         style: GoogleFonts.inter(
+//       //         style: GoogleFonts.nunito(
 //       //           color: CustomColor.textColor,
 //       //           fontSize: Dimensions.extraSmallTextSize,
 //       //           fontWeight: FontWeight.w500,

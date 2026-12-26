@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:fuodz/client/models/user.dart';
 import 'package:fuodz/social/helper/date_extension.dart';
 import 'package:get/get.dart';
@@ -30,25 +31,25 @@ class CommentModel {
 
   factory CommentModel.fromJson(dynamic json) {
     CommentModel model = CommentModel();
-    model.id = json['id'] ?? 0; // Default to 0 if 'id' is null
+    model.id = Safe.integer(json['id'] ?? 0); // Default to 0 if 'id' is null
     model.parentId = json['parent_id'];
 
-    model.comment = json['comment'] ??
-        ''; // Default to an empty string if 'comment' is null
-    model.userId = json['user_id'] ?? 0; // Default to 0 if 'user_id' is null
-    model.level = json['level'] ?? 1; // Default to 1 if 'level' is null
+    model.comment = Safe.str(json['comment'] ??
+        ''); // Default to an empty string if 'comment' is null
+    model.userId = Safe.integer(json['user_id'] ?? 0); // Default to 0 if 'user_id' is null
+    model.level = Safe.integer(json['level'] ?? 1); // Default to 1 if 'level' is null
     model.isFavourite = json['isLike'] == 1;
 
     // Comment replies
-    model.totalReplies = json['totalChildComment'] ?? 0;
-    model.pendingReplies = json['totalChildComment'] ?? 0;
+    model.totalReplies = Safe.integer(json['totalChildComment'] ?? 0);
+    model.pendingReplies = Safe.integer(json['totalChildComment'] ?? 0);
 
     // Safely handle user object
     dynamic user = json['user'];
     if (user != null) {
       model.user = User.fromJson(user);
       model.name =
-          user['name'] ?? ''; // Default to empty string if 'name' is null
+          Safe.str(user['name'] ?? ''); // Default to empty string if 'name' is null
       model.userPicture =
           user['photo'] ?? ''; // Default to empty string if 'photo' is null
     } else {
@@ -66,13 +67,13 @@ class CommentModel {
                 ? CommentType.image
                 : CommentType.text;
 
-    model.filePath = json['filenameUrl'] ??
-        ''; // Default to empty string if 'filenameUrl' is null
+    model.filePath = Safe.str(json['filenameUrl'] ??
+        ''); // Default to empty string if 'filenameUrl' is null
 
     // Safely handle created_at field
     if (json['created_at'] != null) {
       DateTime createDate =
-          DateTime.fromMillisecondsSinceEpoch(json['created_at'] * 1000)
+          DateTime.fromMillisecondsSinceEpoch(Safe.integer(json['created_at'] * 1000))
               .toUtc();
       model.commentTime = createDate.getTimeAgo;
     } else {

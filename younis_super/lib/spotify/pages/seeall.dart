@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/constants/ui_data/custom_outline.dart';
 import 'package:fuodz/spotify/spotify_controller/musicdetail_controler.dart';
@@ -201,15 +202,12 @@ class _SeeAllState extends State<SeeAll> {
             height: 70,
             child: Row(
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(5),
-                  child: MyNetworkImage(
+                ClipPath(clipper: const CutCardClipper(cut: 9), child: MyNetworkImage(
                       fit: BoxFit.fill,
                       imgWidth: 55,
                       imgHeight: 55,
                       imageUrl:
-                          sectionDataList?[index].portraitImg.toString() ?? ""),
-                ),
+                          sectionDataList?[index].portraitImg.toString() ?? "")),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(

@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:dio/dio.dart';
 import 'package:fuodz/E-School/data/models/lesson.dart';
 import 'package:fuodz/E-School/data/models/studyMaterial.dart';
@@ -23,7 +24,7 @@ class SubjectRepository {
         queryParameters: queryParameters,
       );
 
-      return (result['data'] as List)
+      return (Safe.list(result['data']))
           .map((lesson) => Lesson.fromJson(Map.from(lesson)))
           .toList();
     } catch (e) {
@@ -54,8 +55,8 @@ class SubjectRepository {
         queryParameters: queryParameters,
       );
 
-      final studyMaterialJson = result['data'] as List;
-      final files = (studyMaterialJson.first['file'] ?? []) as List;
+      final studyMaterialJson = Safe.list(result['data']);
+      final files = Safe.list((studyMaterialJson.first['file'] ?? []));
 
       return files
           .map((file) => StudyMaterial.fromJson(Map.from(file)))

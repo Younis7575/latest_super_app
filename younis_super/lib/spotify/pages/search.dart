@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/cut_card.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -471,14 +472,7 @@ class SearchState extends State<Search> {
             width: MediaQuery.of(context).size.width,
             height: 55,
             padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-            decoration: BoxDecoration(
-              color: textFieldBG,
-              // border: Border.all(
-              //   color: colorPrimary,
-              //   width: 0.5,
-              // ),
-              borderRadius: BorderRadius.circular(25),
-            ),
+            decoration: ShapeDecoration(color: textFieldBG, shape: CutBorder(cut: 16)),
             child: Container(
               width: MediaQuery.of(context).size.width,
               height: MediaQuery.of(context).size.height,

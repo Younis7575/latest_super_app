@@ -1,3 +1,4 @@
+import 'package:fuodz/utils/safe.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
@@ -18,7 +19,7 @@ class ToastService {
 
   static toastError(String msg, {Toast? length}) {
     Fluttertoast.showToast(
-      msg: msg,
+      msg: Safe.message(msg),
       toastLength: length ?? Toast.LENGTH_SHORT,
       gravity: ToastGravity.BOTTOM,
       timeInSecForIosWeb: 2,

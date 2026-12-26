@@ -2,9 +2,10 @@
 //
 //     final reviewModal = reviewModalFromJson(jsonString);
 
+import 'package:fuodz/utils/safe.dart';
 import 'dart:convert';
 
-ReviewModal reviewModalFromJson(String str) => ReviewModal.fromJson(json.decode(str));
+ReviewModal reviewModalFromJson(String str) => ReviewModal.fromJson(Safe.map(json.decode(str)));
 
 String reviewModalToJson(ReviewModal data) => json.encode(data.toJson());
 
@@ -22,10 +23,10 @@ class ReviewModal {
   });
 
   factory ReviewModal.fromJson(Map<String, dynamic> json) => ReviewModal(
-    responseCode: json["ResponseCode"],
-    result: json["Result"],
-    responseMsg: json["ResponseMsg"],
-    reviewdata: List<Reviewdatum>.from(json["reviewdata"].map((x) => Reviewdatum.fromJson(x))),
+    responseCode: Safe.str(json["ResponseCode"]),
+    result: Safe.str(json["Result"]),
+    responseMsg: Safe.str(json["ResponseMsg"]),
+    reviewdata: List<Reviewdatum>.from(Safe.list(json["reviewdata"]).map((x) => Reviewdatum.fromJson(Safe.map(x)))),
   );
 
   Map<String, dynamic> toJson() => {
@@ -52,11 +53,11 @@ class Reviewdatum {
   });
 
   factory Reviewdatum.fromJson(Map<String, dynamic> json) => Reviewdatum(
-    userImg: json["user_img"],
-    userTitle: json["user_title"],
-    userRate: json["user_rate"],
-    reviewDate: DateTime.parse(json["review_date"]),
-    userDesc: json["user_desc"],
+    userImg: Safe.str(json["user_img"]),
+    userTitle: Safe.str(json["user_title"]),
+    userRate: Safe.str(json["user_rate"]),
+    reviewDate: Safe.date(Safe.str(json["review_date"])),
+    userDesc: Safe.str(json["user_desc"]),
   );
 
   Map<String, dynamic> toJson() => {

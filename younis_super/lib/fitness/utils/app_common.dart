@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/super_look.dart';
 import 'dart:convert';
 import 'dart:developer';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -328,7 +329,7 @@ List<ProgressSettingModel> progressSettingList() {
 Widget mPro(){
   return Container(
     padding: EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-    decoration: boxDecorationWithRoundedCorners(backgroundColor: primaryColor, borderRadius: radius(6)),
+    decoration: boxDecorationWithRoundedCorners(backgroundColor: SuperLook.raised, borderRadius: radius(6)),
     child: Text( "Pro", style: primaryTextStyle(color: Colors.white, size: 12)),
   );
 }
