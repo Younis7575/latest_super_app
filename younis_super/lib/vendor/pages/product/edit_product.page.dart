@@ -66,7 +66,7 @@ class EditProductPage extends StatelessWidget {
                             icon: vm.product.description == null
                                 ? Icons.add
                                 : Icons.edit,
-                          ).h(30),
+                          ).wh(92, 34),
                         ],
                       ),
                       UiSpacer.vSpace(10),
@@ -88,8 +88,8 @@ class EditProductPage extends StatelessWidget {
                         onChanged: (value) {},
                         validator: (value) =>
                             CustomFormBuilderValidator.compose([
-                          CustomFormBuilderValidator.required(value)!,
-                          CustomFormBuilderValidator.numeric(value!)!,
+                          CustomFormBuilderValidator.required(value),
+                          CustomFormBuilderValidator.numeric(value),
                         ]),
                         keyboardType: TextInputType.numberWithOptions(
                           decimal: true,
@@ -106,7 +106,7 @@ class EditProductPage extends StatelessWidget {
                         ),
                         onChanged: (value) {},
                         inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly
+                          FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))
                         ],
                         keyboardType: TextInputType.numberWithOptions(
                           decimal: true,
@@ -231,7 +231,7 @@ class EditProductPage extends StatelessWidget {
                               .map(
                                 (category) => FormBuilderChipOption<String>(
                                   value: '${category.id}',
-                                  child: '${category.name}'.text.make(),
+                                  child: Text('${category.name}'),
                                 ),
                               )
                               .toList(),

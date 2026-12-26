@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/dark_forms.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/constants/ui_data/ui_color.dart';
 import 'package:fuodz/utils/ui_spacer.dart';
@@ -53,7 +54,7 @@ class _BasePageState extends State<BasePage> {
       textDirection: translator.activeLocale.languageCode == "ar"
           ? TextDirection.rtl
           : TextDirection.ltr,
-      child: Scaffold(
+      child: DarkForms(child: Scaffold(
         resizeToAvoidBottomInset: false,
         backgroundColor: PaintColor.bgColor,
         extendBodyBehindAppBar: widget.extendBodyBehindAppBar,
@@ -95,7 +96,7 @@ class _BasePageState extends State<BasePage> {
         bottomSheet: widget.bottomSheet,
         floatingActionButton: widget.fab,
         // floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      ),
+      )),
     );
   }
 }

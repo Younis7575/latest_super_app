@@ -9,6 +9,12 @@ final String baseUrl = Api.webURL;
 final String apiBaseUrl = Api.baseUrl + '/';
 final String mediaUrl = Api.webURL;
 
+/// Address of a picture: the server may send a path or a full address.
+String mediaLink(Object? path) {
+  final p = '${path ?? ''}';
+  return p.startsWith('http') ? p : '$mediaUrl$p';
+}
+
 ///---fcm
 const String fcmService = 'https://fcm.googleapis.com/fcm/send';
 

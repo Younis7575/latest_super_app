@@ -94,7 +94,7 @@ class EventsScreenState extends State<EventsScreen> {
                                                 'null'
                                             ? Image(
                                                 image: NetworkImage(
-                                                    "$mediaUrl${allEventsController.eventsListForPagination[index].image}"),
+                                                    mediaLink(allEventsController.eventsListForPagination[index].image)),
                                                 fit: BoxFit.cover,
                                                 height: 160.h,
                                                 width: 160.0,

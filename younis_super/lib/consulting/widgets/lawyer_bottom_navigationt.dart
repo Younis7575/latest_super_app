@@ -134,7 +134,7 @@ class _LawyerBottomNavigationWidgetState
                                       "assets/icons/user-avatar.png",
                                     ),
                                     foregroundImage: NetworkImage(
-                                        '$mediaUrl${AuthServices.currentUser!.photo}'),
+                                        mediaLink(AuthServices.currentUser!.photo)),
                                     radius: 35.h,
                                     backgroundColor: AppColors.transparent,
                                     foregroundColor: AppColors.transparent,
@@ -269,10 +269,9 @@ class _LawyerBottomNavigationWidgetState
                           ),
                           onTap: AuthServices.authenticated()
                               ? () {
+                                  // The history itself, not the schedule.
                                   setState(() => _currentIndex = 0);
-                                  Get.put(
-                                      () => GetAppoinmentSchedulesController());
-                                  Get.to(() => ScheduleAppSlotsScreen());
+                                  scaffoldKey.currentState?.closeDrawer();
                                 }
                               : () {
                                   // Get.find<GeneralController>()
@@ -318,9 +317,8 @@ class _LawyerBottomNavigationWidgetState
                                   .color),
                         ),
                         onTap: () {
-                          // Get.toNamed(PageRoutes.aboutusScreen);
-                          //  Get.put(()=>AllBlogsController());
-                          //       Get.to(()=>BlogsScreen());
+                          Get.to(() => LawyerPrivacyPolicyScreen(
+                              page: 'about', title: 'About Us'));
                         },
                       ),
                       ListTile(
@@ -407,14 +405,16 @@ class _LawyerBottomNavigationWidgetState
                   gifpath.history,
                   height: 30,
                   width: 25,
+                  color: _currentIndex == 0 ? Colors.white : Colors.grey,
                 ),
-                label: 'Appointment History',
+                label: 'Appointments',
               ),
               BottomNavigationBarItem(
                 icon: Image.asset(
                   gifpath.home2,
                   height: 30,
                   width: 25,
+                  color: _currentIndex == 1 ? Colors.white : Colors.grey,
                 ),
                 label: 'Home',
               ),
@@ -423,6 +423,7 @@ class _LawyerBottomNavigationWidgetState
                   gifpath.wallet,
                   height: 30,
                   width: 25,
+                  color: _currentIndex == 2 ? Colors.white : Colors.grey,
                 ),
                 label: 'Wallet',
               ),

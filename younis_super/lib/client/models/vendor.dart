@@ -265,7 +265,7 @@ class Vendor {
   //
   bool get allowOnlyDelivery => delivery == 1 && pickup == 0;
   bool get allowOnlyPickup => delivery == 0 && pickup == 1;
-  bool get isServiceType => vendorType.slug == "service";
+  bool get isServiceType => vendorType.isService || vendorType.isBooking;
   bool get isPharmacyType => vendorType.slug == "pharmacy";
 
   //

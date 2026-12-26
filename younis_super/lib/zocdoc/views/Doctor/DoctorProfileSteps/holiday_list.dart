@@ -4,6 +4,7 @@ import 'package:fuodz/constants/app_text_styles.dart';
 import 'package:fuodz/constants/ui_data/ui_bg.dart';
 import 'package:fuodz/constants/ui_data/ui_color.dart';
 import 'package:fuodz/zocdoc/en.dart';
+import 'package:fuodz/zocdoc/views/Doctor/DoctorProfileSteps/add_holiday.dart';
 import 'package:fuodz/zocdoc/modals/holiday_model.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -50,14 +51,15 @@ class _HolidayListState extends State<HolidayList> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold( 
+    return Scaffold(
+      backgroundColor: PaintColor.bgColor,
       body: 
           SafeArea(
             child: FutureBuilder<HolidayModel>(
               future: futureHoliday,
               builder: (context, snapshot) {
                 if (snapshot.hasData) {
-                  if (snapshot.data!.data == null) {
+                  if (snapshot.data!.data?.isNotEmpty != true) {
                     return Center(
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -72,10 +74,12 @@ class _HolidayListState extends State<HolidayList> {
                           Text(
                             NO_HOLIDAY_SO_FAR,
                             style: TextStyle(
+                                color: Colors.white,
                                 fontWeight: FontWeight.bold, fontSize: 18),
                           ),
                           Text(
                             NO_HOLIDAY_SO_FAR_DESC,
+                            textAlign: TextAlign.center,
                             style: AppTextStyle.head2TextStyle(context),
                           ),
                           SizedBox(
@@ -127,14 +131,20 @@ class _HolidayListState extends State<HolidayList> {
             color: WHITE,
           ),
           // backgroundColor: AMBER,
-          onPressed: () async {
-            setState(() {
-              futureHoliday = loadHolidays();
-            });
-                    },
+          onPressed: () => openHoliday(AddUpdateHoliday()),
         ),
       ),
     );
+  }
+
+  openHoliday(Widget page) async {
+    final changed = await Navigator.push(
+        context, MaterialPageRoute(builder: (context) => page));
+    if (changed == true && mounted) {
+      setState(() {
+        futureHoliday = loadHolidays();
+      });
+    }
   }
 
   holidayCard(
@@ -183,11 +193,12 @@ class _HolidayListState extends State<HolidayList> {
                     Icons.edit,
                     color: WHITE,
                   ),
-                  onPressed: () async {
-                    setState(() {
-                      futureHoliday = loadHolidays();
-                    });
-                                    },
+                  onPressed: () => openHoliday(AddUpdateHoliday(
+                    holidayId: id,
+                    startDate: startDate,
+                    endDate: endDate,
+                    description: description,
+                  )),
                 ),
               ),
             ],

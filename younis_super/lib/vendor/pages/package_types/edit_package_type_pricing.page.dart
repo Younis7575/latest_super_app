@@ -39,7 +39,7 @@ class EditPackagePricingPage extends StatelessWidget {
                     //package types
                     vm.busy(vm.packageTypes)
                         ? BusyIndicator().centered()
-                        : FormBuilderDropdown(
+                        : FormBuilderDropdown( dropdownColor: const Color(0xFF212122), style: const TextStyle(color: Colors.white),
                             initialValue: packageTypePricing.packageTypeId,
                             name: 'package_type_id',
                             decoration: InputDecoration(
@@ -67,8 +67,8 @@ class EditPackagePricingPage extends StatelessWidget {
                       ),
                       onChanged: (value) {},
                       validator: (value) => CustomFormBuilderValidator.compose([
-                        CustomFormBuilderValidator.required(value)!,
-                        CustomFormBuilderValidator.numeric(value!)!,
+                        CustomFormBuilderValidator.required(value),
+                        CustomFormBuilderValidator.numeric(value),
                       ]),
                       keyboardType: TextInputType.number,
                     ),
@@ -83,8 +83,8 @@ class EditPackagePricingPage extends StatelessWidget {
                       onChanged: (value) {},
                       // valueTransformer: (text) => num.tryParse(text),
                       validator: (value) => CustomFormBuilderValidator.compose([
-                        CustomFormBuilderValidator.required(value)!,
-                        CustomFormBuilderValidator.numeric(value!)!,
+                        CustomFormBuilderValidator.required(value),
+                        CustomFormBuilderValidator.numeric(value),
                       ]),
                       keyboardType: TextInputType.numberWithOptions(
                         decimal: true,
@@ -102,8 +102,8 @@ class EditPackagePricingPage extends StatelessWidget {
                       onChanged: (value) {},
                       // valueTransformer: (text) => num.tryParse(text),
                       validator: (value) => CustomFormBuilderValidator.compose([
-                        CustomFormBuilderValidator.required(value)!,
-                        CustomFormBuilderValidator.numeric(value!)!,
+                        CustomFormBuilderValidator.required(value),
+                        CustomFormBuilderValidator.numeric(value),
                       ]),
                       keyboardType: TextInputType.numberWithOptions(
                         decimal: true,
@@ -121,8 +121,8 @@ class EditPackagePricingPage extends StatelessWidget {
                       onChanged: (value) {},
                       // valueTransformer: (text) => num.tryParse(text),
                       validator: (value) => CustomFormBuilderValidator.compose([
-                        CustomFormBuilderValidator.required(value)!,
-                        CustomFormBuilderValidator.numeric(value!)!,
+                        CustomFormBuilderValidator.required(value),
+                        CustomFormBuilderValidator.numeric(value),
                       ]),
                       keyboardType: TextInputType.numberWithOptions(
                         decimal: true,

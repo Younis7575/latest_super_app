@@ -74,7 +74,7 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                             borderRadius: BorderRadius.circular(8.r),
                             child: Image.network(
                               scale: 4.h,
-                              '$mediaUrl${generalController.selectedAppointmentHistoryForView.lawyerImage ?? ''}',
+                              mediaLink(generalController.selectedAppointmentHistoryForView.lawyerImage ?? ''),
                               fit: BoxFit.cover,
                               height: 110.h,
                               width: 120.0,

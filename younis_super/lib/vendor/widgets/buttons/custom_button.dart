@@ -45,7 +45,11 @@ class CustomButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // A button with words gets a height for a finger, unless the page says otherwise.
     return  Container(
+      constraints: BoxConstraints(
+        minHeight: this.height ?? (this.title != null ? 42 : 0),
+      ),
                    decoration: BoxDecoration(
         image: DecorationImage(
           image: AssetImage("assets/icon/pngbutton.png"),  
@@ -53,6 +57,8 @@ class CustomButton extends StatelessWidget {
         ),
       ),
       child: GestureDetector(
+        // The whole button can be pressed, not only the words on it.
+        behavior: HitTestBehavior.opaque,
         // style: ElevatedButton.styleFrom( 
         //     shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero)),
         onTap: (this.loading || this.onPressed == null)
@@ -89,11 +95,13 @@ class CustomButton extends StatelessWidget {
                           )
                         : UiSpacer.emptySpace(),
                     this.title != null
-                        ? Text(
+                        ? Center(
+                            // as high as the words, else it fills the whole page
+                            heightFactor: 1,
+                            child: Text(
                             "${this.title}",
                             textAlign: TextAlign.center,
-                            style: TextStyle(color: Theme.of(context).textTheme.bodyMedium!.color)
-                          ).centered()
+                            style: TextStyle(color: Theme.of(context).textTheme.bodyMedium!.color)))
                         : UiSpacer.emptySpace(),
                   ],
                 ),

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:cool_alert/cool_alert.dart';
 import 'package:country_picker/country_picker.dart';
+import 'package:fuodz/constants/ui_data/dark_forms.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/constants/ui_data/ui_color.dart';
 import 'package:image_picker/image_picker.dart';
@@ -43,7 +44,25 @@ class EditProfileViewModel extends MyBaseViewModel {
     emailTEC.text = currentUser!.email;
     String rawPhone = currentUser!.rawPhone ?? currentUser!.phone;
     //remove non mobile number characters
+    final international = rawPhone.trim().startsWith("+");
     rawPhone = rawPhone.replaceAll(RegExp(r"[^0-9]"), "");
+    //the dial code is shown next to the field and is added again on saving
+    if (international) {
+      if (!rawPhone.startsWith(selectedCountry!.phoneCode)) {
+        for (int i = 4; i > 0; i--) {
+          final country = rawPhone.length > i
+              ? CountryParser.tryParsePhoneCode(rawPhone.substring(0, i))
+              : null;
+          if (country != null) {
+            selectedCountry = country;
+            break;
+          }
+        }
+      }
+      if (rawPhone.startsWith(selectedCountry!.phoneCode)) {
+        rawPhone = rawPhone.substring(selectedCountry!.phoneCode.length);
+      }
+    }
     phoneTEC.text = rawPhone;
     notifyListeners();
   }
@@ -63,6 +82,7 @@ class EditProfileViewModel extends MyBaseViewModel {
   //
   showCountryDialPicker() {
     showCountryPicker(
+      countryListTheme: darkCountryList(),
       context: viewContext,
       showPhoneCode: true,
       onSelect: countryCodeSelected,

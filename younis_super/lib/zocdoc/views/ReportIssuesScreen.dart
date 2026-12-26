@@ -260,6 +260,7 @@ class _ReportIssuesScreenState extends State<ReportIssuesScreen> {
               s1,
               style: GoogleFonts.comfortaa(
                 fontWeight: FontWeight.bold,
+                color: Theme.of(context).textTheme.bodyMedium!.color,
               ),
             ),
             content: Column(

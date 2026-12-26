@@ -183,7 +183,7 @@ class Present
         ] + self::dates($v);
 
         if ($full) {
-            $v->loadMissing(['menus' => fn ($q) => $q->where('is_active', true), 'categories.children', 'packageTypePricings']);
+            $v->loadMissing(['menus' => fn ($q) => $q->where('is_active', true), 'categories.children', 'packageTypePricings.packageType']);
             $data['menus'] = $v->menus->map(fn ($m) => self::menu($m))->values();
             $data['categories'] = $v->categories->map(fn ($c) => self::category($c, true))->values();
             $data['has_sub_categories'] = $v->categories->contains(fn ($c) => $c->children->isNotEmpty());
@@ -208,8 +208,10 @@ class Present
 
     public static function pricing(Models\PackageTypePricing $p): array
     {
-        return $p->only(['id', 'vendor_id', 'package_type_id', 'max_booking_days', 'size_price', 'price_per_kg', 'distance_price', 'price_per_km', 'field_required'])
-            + ['package_type' => $p->relationLoaded('packageType') ? self::packageType($p->packageType) : null] + self::dates($p);
+        // Without one of these the store app can not even sign in.
+        return $p->only(['id', 'vendor_id', 'package_type_id', 'max_booking_days', 'base_price', 'size_price', 'distance_price', 'field_required'])
+            + ['price_per_kg' => (int) $p->price_per_kg, 'price_per_km' => (int) $p->price_per_km, 'is_active' => (int) $p->is_active, 'auto_assignment' => (int) $p->auto_assignment,
+                'package_type' => self::packageType($p->packageType)] + self::dates($p);
     }
 
     public static function packageType(Models\PackageType $t): array

@@ -46,6 +46,7 @@ class NewProductPage extends StatelessWidget {
                           name: 'name',
                           decoration: InputDecoration(
                               labelText: 'Name'.tr(),
+                              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                               labelStyle:
                                   TextStyle(color: Theme.of(context).textTheme.bodyMedium!.color)
                                   ),
@@ -73,7 +74,7 @@ class NewProductPage extends StatelessWidget {
                                 icon: vm.productDescription == null
                                     ? Icons.add
                                     : Icons.edit,
-                              ).h(30),
+                              ).wh(92, 34),
                             ],
                           ),
                           UiSpacer.vSpace(10),
@@ -123,7 +124,7 @@ class NewProductPage extends StatelessWidget {
                               signed: true,
                             ),
                             inputFormatters: [
-                              FilteringTextInputFormatter.digitsOnly
+                              FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))
                             ],
                           ).expand(),
                         ],
@@ -248,10 +249,7 @@ class NewProductPage extends StatelessWidget {
                                   .map(
                                     (category) => FormBuilderChipOption<String>(
                                       value: '${category.id}',
-                                      child: '${category.name}'
-                                          .text
-                                          .color(  Theme.of(context).textTheme.bodyMedium!.color)
-                                          .make(),
+                                      child: Text('${category.name}'),
                                     ),
                                   )
                                   .toList(),
@@ -273,7 +271,7 @@ class NewProductPage extends StatelessWidget {
                                   .map(
                                     (category) => FormBuilderChipOption<String>(
                                       value: '${category.id}',
-                                      child: '${category.name}'.text.make(),
+                                      child: Text('${category.name}'),
                                     ),
                                   )
                                   .toList(),
@@ -294,7 +292,7 @@ class NewProductPage extends StatelessWidget {
                                   .map(
                                     (menu) => FormBuilderChipOption<String>(
                                       value: '${menu.id}',
-                                      child: '${menu.name}'.text.make(),
+                                      child: Text('${menu.name}'),
                                     ),
                                   )
                                   .toList(),

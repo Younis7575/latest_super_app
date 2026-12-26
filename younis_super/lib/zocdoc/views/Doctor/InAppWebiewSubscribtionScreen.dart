@@ -273,6 +273,7 @@ class _InAppWebViewScreenState extends State<InAppWebViewScreen> {
               s1,
               style: GoogleFonts.comfortaa(
                 fontWeight: FontWeight.bold,
+                color: Theme.of(context).textTheme.bodyMedium!.color,
               ),
             ),
             content: Column(

@@ -37,6 +37,7 @@ class _AppointmentHistoryScreenState extends State<AppointmentHistoryScreen> {
     return Scaffold(
        backgroundColor: PaintColor.bgColor,
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         backgroundColor: PaintColor.appBarColor,
         title: Text(
           "Appointment History",
@@ -144,7 +145,7 @@ class _AppointmentHistoryScreenState extends State<AppointmentHistoryScreen> {
                                                                 )
                                                               : Image.network(
                                                                   scale: 4.h,
-                                                                  '$mediaUrl${lawyerAppointmentHistoryController.lawyerAllAppointmentHistoryListForPagination[index].customerImage!}',
+                                                                  mediaLink(lawyerAppointmentHistoryController.lawyerAllAppointmentHistoryListForPagination[index].customerImage!),
                                                                   fit: BoxFit
                                                                       .cover,
                                                                   height: 110.h,
@@ -421,8 +422,7 @@ class _AppointmentHistoryScreenState extends State<AppointmentHistoryScreen> {
                               //   ),
                               // ),
                               lawyerAppointmentHistoryController
-                                          .lawyerAllAppointmentHistoryListForPagination[
-                                              index]
+                                          .lawyerAllAppointmentHistoryListForPagination.where((i) => i.appointmentStatusCode == statusCode).toList()[index]
                                           .customerImage ==
                                       null
                                   ? ClipRRect(
@@ -438,7 +438,7 @@ class _AppointmentHistoryScreenState extends State<AppointmentHistoryScreen> {
                                       borderRadius: BorderRadius.circular(8.r),
                                       child: Image.network(
                                         scale: 4.h,
-                                        '$mediaUrl${lawyerAppointmentHistoryController.lawyerAllAppointmentHistoryListForPagination[index].customerImage!}',
+                                        mediaLink(lawyerAppointmentHistoryController.lawyerAllAppointmentHistoryListForPagination.where((i) => i.appointmentStatusCode == statusCode).toList()[index].customerImage!),
                                         fit: BoxFit.cover,
                                         height: 110.h,
                                         width: 120.w,
@@ -583,8 +583,7 @@ class _AppointmentHistoryScreenState extends State<AppointmentHistoryScreen> {
                               SizedBox(width: 5.w),
                               Text(
                                 lawyerAppointmentHistoryController
-                                        .lawyerAllAppointmentHistoryListForPagination[
-                                            index]
+                                        .lawyerAllAppointmentHistoryListForPagination.where((i) => i.appointmentStatusCode == statusCode).toList()[index]
                                         .startTime ??
                                     "",
                                 style: AppTextStyles.bodyTextStyle6,

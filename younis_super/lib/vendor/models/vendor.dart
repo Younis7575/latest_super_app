@@ -229,7 +229,8 @@ class Vendor {
   }
 
   bool get isServiceType {
-    return (vendorType != null && vendorType?.slug == "service");
+    //hotels offer services (rooms) too, not products
+    return ["service", "booking"].contains(vendorType?.slug);
   }
 
   //

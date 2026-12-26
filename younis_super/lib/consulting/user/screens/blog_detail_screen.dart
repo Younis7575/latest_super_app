@@ -26,7 +26,7 @@ class BlogDetailScreen extends StatelessWidget {
         return GetBuilder<AllBlogsController>(
           builder: (allBlogsPostsController) {
             return Scaffold(
-              backgroundColor: AppColors.white,
+              backgroundColor: AppColors.page,
               appBar: PreferredSize(
                 preferredSize: const Size.fromHeight(56),
                 child: AppBarWidget(
@@ -58,7 +58,7 @@ class BlogDetailScreen extends StatelessWidget {
                                     'null'
                                 ? Image(
                                     image: NetworkImage(
-                                        "$mediaUrl${allBlogsPostsController.selectedBlogsPostsForView.image}"),
+                                        mediaLink(allBlogsPostsController.selectedBlogsPostsForView.image)),
                                     fit: BoxFit.cover,
                                     width: double.infinity,
                                     height: 200.h,

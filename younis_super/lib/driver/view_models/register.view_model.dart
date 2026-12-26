@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:country_picker/country_picker.dart';
+import 'package:fuodz/constants/ui_data/dark_forms.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/constants/app_strings.dart';
 import 'package:fuodz/driver/models/vehicle.dart';
@@ -54,6 +55,7 @@ class RegisterViewModel extends MyBaseViewModel with QrcodeScannerTrait {
 
   showCountryDialPicker() {
     showCountryPicker(
+      countryListTheme: darkCountryList(),
       context: viewContext,
       showPhoneCode: true,
       onSelect: (value) => countryCodeSelected(value),

@@ -108,7 +108,7 @@ class DemoSeeder extends Seeder
     {
         $v = $this->vendor('parcel', 'Swift Couriers', $n);
         foreach (Models\PackageType::all() as $i => $t) {
-            $v->packageTypePricings()->create(['package_type_id' => $t->id, 'size_price' => 1 + $i * 2, 'price_per_kg' => 0.5, 'distance_price' => 1, 'price_per_km' => 0.4, 'field_required' => $i > 0]);
+            $v->packageTypePricings()->create(['package_type_id' => $t->id, 'base_price' => 2 + $i * 2, 'size_price' => 0.5, 'price_per_kg' => true, 'distance_price' => 0.4, 'price_per_km' => true, 'field_required' => $i > 0]);
         }
     }
 }

@@ -58,6 +58,8 @@ class _ProductsPageState extends State<ProductsPage>
                     
                     //
                     CustomListView(
+                  // the round button must not cover the last row
+                  padding: EdgeInsets.only(bottom: 90),
                       canRefresh: true,
                       canPullUp: true,
                       refreshController: vm.refreshController,

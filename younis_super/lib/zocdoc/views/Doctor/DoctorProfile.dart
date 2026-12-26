@@ -265,9 +265,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
                                     ConnectionState.waiting ||
                                 future == null ||
                                 future2 == null) {
-                              return Container(
-                                height:
-                                    MediaQuery.of(context).size.height - 190,
+                              return Expanded(
                                 child: Center(
                                   child: CircularProgressIndicator(
                                     strokeWidth: 2,
@@ -296,9 +294,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
                                 ),
                               );
                             } else {
-                              return Container(
-                                height:
-                                    MediaQuery.of(context).size.height - 170,
+                              return Expanded(
                                 child: Center(
                                   child: CircularProgressIndicator(
                                     strokeWidth: 2,
@@ -339,6 +335,10 @@ class _DoctorProfileState extends State<DoctorProfile> {
                         onTap: () {
                           _onWillPopScope();
                         },
+                        child: Padding(
+                          padding: const EdgeInsets.all(8),
+                          child: Icon(Icons.arrow_back, color: Colors.white),
+                        ),
                       )
                     : Container(),
                 SizedBox(
@@ -362,6 +362,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
       child: Padding(
         padding: const EdgeInsets.all(8.0),
         child:  Container(
+                   height: 50, // without it the button covered the whole form
                    decoration: BoxDecoration(
         image: DecorationImage(
           image: AssetImage("assets/icon/pngbutton.png"),  
@@ -625,6 +626,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
                   labelStyle: TextStyle(
                       color:  PaintColor.textColor,),
                   border: InputBorder.none,
+                  contentPadding: EdgeInsets.fromLTRB(12, 6, 12, 6),
                 
                   errorText: isNameError ? ENTER_NAME : null,
                 ),
@@ -654,6 +656,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
                   labelStyle: TextStyle(
                       color: PaintColor.textColor,),
                   border: InputBorder.none,
+                  contentPadding: EdgeInsets.fromLTRB(12, 6, 12, 6),
                   errorText: isPhoneError ? ENTER_MOBILE_NUMBER : null,
                 ),
                 style: TextStyle(
@@ -727,6 +730,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
                   labelStyle: TextStyle(
                       color:  PaintColor.textColor,),
                   border: InputBorder.none,
+                  contentPadding: EdgeInsets.fromLTRB(12, 6, 12, 6),
                   
                   errorText: isWorkingTimeError ? ENTER_WORKING_TIME : null,
                 ),
@@ -758,6 +762,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
                   labelStyle: TextStyle(
                       color: PaintColor.textColor,),
                   border: InputBorder.none,
+                  contentPadding: EdgeInsets.fromLTRB(12, 6, 12, 6),
                   errorText: isFeeError ? THIS_FIELD_IS_REQUIRED : null,
                 ),
                 style: TextStyle(
@@ -791,6 +796,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
                   labelStyle: TextStyle(
                       color: PaintColor.textColor,),
                   border: InputBorder.none,
+                  contentPadding: EdgeInsets.fromLTRB(12, 6, 12, 6),
                
                   errorText: isAboutUsError ? ENTER_ABOUT_US : null,
                 ),
@@ -822,6 +828,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
                   labelStyle: TextStyle(
                       color:  PaintColor.textColor,),
                   border: InputBorder.none,
+                  contentPadding: EdgeInsets.fromLTRB(12, 6, 12, 6),
                   errorText: isServiceError ? ENTER_SERVICES : null,
                 ),
                 style: TextStyle(
@@ -852,6 +859,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
                   labelStyle: TextStyle(
                       color:  PaintColor.textColor,),
                   border: InputBorder.none,
+                  contentPadding: EdgeInsets.fromLTRB(12, 6, 12, 6),
                     
                   errorText: isHealthCareError ? THIS_FIELD_IS_REQUIRED : null,
                 ),
@@ -970,15 +978,13 @@ class _DoctorProfileState extends State<DoctorProfile> {
 
     var first = placemarks.first;
 
-    textEditingController.text = first.name! +
-        ", " +
-        first.postalCode! +
-        ", " +
-        first.locality! +
-        ", " +
-        first.subAdministrativeArea! +
-        ", " +
-        first.administrativeArea!;
+    textEditingController.text = [
+      first.name,
+      first.postalCode,
+      first.locality,
+      first.subAdministrativeArea,
+      first.administrativeArea,
+    ].where((e) => e != null && e.isNotEmpty).join(", ");
   }
 
   stepTwo() {
@@ -1001,6 +1007,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
                     labelStyle: TextStyle(
                         color: PaintColor.textColor),
                     border: InputBorder.none,
+                  contentPadding: EdgeInsets.fromLTRB(12, 6, 12, 6),
                  
                     errorText: isAddressError ? SELECT_ADDRESS_FROM_MAP : null,
                   ),
@@ -1195,7 +1202,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
 
     return InkWell(
       onTap: () async {
-        bool x = await Navigator.push(
+        bool x = true == await Navigator.push(
             context,
             MaterialPageRoute(
               builder: (context) => StepThreeDetailsScreen(i.toString(),
@@ -1285,7 +1292,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
                   ],
                 ),
               ),
-              Icon(Icons.arrow_back),
+              Icon(Icons.arrow_forward),
               SizedBox(
                 width: 5,
               )
@@ -1349,6 +1356,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
               s1,
               style: GoogleFonts.comfortaa(
                 fontWeight: FontWeight.bold,
+                color: Colors.white,
               ),
             ),
             content: Column(
@@ -1491,7 +1499,9 @@ class _DoctorProfileState extends State<DoctorProfile> {
       });
 
       if (response.statusCode == 200) {
-        final jsonResponse = jsonDecode(response.data);
+        final jsonResponse = response.data is String
+            ? jsonDecode(response.data)
+            : response.data;
         print(jsonResponse['success']);
         print(response.data);
         if (jsonResponse['success'].toString() == "1") {
@@ -1502,7 +1512,7 @@ class _DoctorProfileState extends State<DoctorProfile> {
           });
         } else {
           Navigator.pop(context);
-          messageDialog(ERROR, response.data['register']);
+          messageDialog(ERROR, jsonResponse['register']);
         }
       }
     }

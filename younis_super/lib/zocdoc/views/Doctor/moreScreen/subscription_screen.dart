@@ -88,7 +88,14 @@ backgroundColor: PaintColor.bgColor,
                   child: CircularProgressIndicator(
                   color: Colors.blue,
                 ))
-              : ListView.builder(
+              : info.isEmpty
+                  ? Center(
+                      child: Text(
+                        'No plan needed: your profile is free.',
+                        style: TextStyle(color: PaintColor.textColor),
+                      ),
+                    )
+                  : ListView.builder(
                   scrollDirection: Axis.vertical,
                   itemCount: info.length,
                   itemBuilder: (ctx, index) {

@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/ui_color.dart';
 import 'package:assets_audio_player/assets_audio_player.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/constants/app_images.dart';
@@ -160,7 +161,7 @@ class _NewOrderAlertBottomsheetState extends State<NewOrderAlertBottomsheet> {
         .p20()
         .py12()
         .box
-        .white
+        .color(PaintColor.bgColor)
         .topRounded()
         .make()
         .h(context.percentHeight * 85);

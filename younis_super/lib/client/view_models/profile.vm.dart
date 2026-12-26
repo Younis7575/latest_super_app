@@ -217,6 +217,10 @@ class ProfileViewModel extends PaymentViewModel {
       CustomFaqPage(
         title: 'Faqs'.tr(),
         link: Api.baseUrl + Api.faqs,
+        appBarColor: PaintColor.appBarColor,
+        appBarTitleColor: Colors.white,
+        backgroundColor: PaintColor.bgColor,
+        textColor: Colors.white,
       ),
     );
   }

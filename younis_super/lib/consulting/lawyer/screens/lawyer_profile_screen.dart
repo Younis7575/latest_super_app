@@ -20,6 +20,8 @@ import '../../config/app_text_styles.dart';
 import '../controllers/edit_profile_controller.dart';
 import 'package:fuodz/consulting/user/controllers/general_controller.dart';
 import '../repositories/edit_user_profile_repo.dart';
+import '../repositories/logged_in_user_repo.dart';
+import '../../api_services/get_service.dart';
 
 import '../../widgets/appbar_widget.dart';
 import '../../widgets/button_widget.dart';
@@ -41,7 +43,16 @@ class LawyerProfileScreenState extends State<LawyerProfileScreen> {
   @override
   void initState() {
     super.initState();
-    // getMethod(context, getLoggedInUserUrl, null, true, loggedInUserRepo);
+    editProfileLogic.profileImage = null;
+    _fill();
+    // The saved profile, so that the form does not open empty.
+    getMethod(context, getLoggedInUserUrl, null, true, (c, ok, response) {
+      loggedInUserRepo(c, ok, response);
+      if (ok && mounted) setState(_fill);
+    });
+  }
+
+  void _fill() {
     editProfileLogic.userProfileFirstNameController.text =
         generalLogic.currentLawyerModel?.loginInfo?.firstName ?? '';
 
@@ -58,7 +69,7 @@ class LawyerProfileScreenState extends State<LawyerProfileScreen> {
         generalLogic.currentLawyerModel?.loginInfo?.addressLine1 ?? '';
 
     editProfileLogic.userProfileAddressLine2Controller.text =
-        generalLogic.currentLawyerModel?.loginInfo?.addressLine1 ?? '';
+        generalLogic.currentLawyerModel?.loginInfo?.addressLine2 ?? '';
 
     editProfileLogic.userProfileZipCodeController.text =
         generalLogic.currentLawyerModel?.loginInfo?.zipCode ?? '';
@@ -175,7 +186,7 @@ class LawyerProfileScreenState extends State<LawyerProfileScreen> {
                                                 )
                                               : Image.network(
                                                   scale: 4,
-                                                  '$mediaUrl${generalLogic.currentLawyerModel!.loginInfo!.image}',
+                                                  mediaLink(generalLogic.currentLawyerModel!.loginInfo!.image),
                                                   fit: BoxFit.cover,
                                                   height: 110,
                                                   width: 120.w,
@@ -451,7 +462,7 @@ class LawyerProfileScreenState extends State<LawyerProfileScreen> {
                                             title: 'Sorry',
                                             titleColor: AppColor
                                                 .primaryColor,
-                                            descriptions: 'Inside Screen Popup',
+                                            descriptions: 'Please choose a profile picture first.',
                                             text: 'Ok',
                                             functionCall: () {
                                               Navigator.pop(context);

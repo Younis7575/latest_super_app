@@ -5,6 +5,7 @@ import 'package:awesome_drawer_bar/awesome_drawer_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:fuodz/constants/app_upgrade_settings.dart';
+import 'package:fuodz/constants/ui_data/ui_color.dart';
 import 'package:fuodz/driver/views/pages/order/assigned_orders.page.dart';
 import 'package:fuodz/driver/view_models/home.vm.dart';
 import 'package:fuodz/driver/views/pages/shared/widgets/app_menu.dart';
@@ -62,6 +63,7 @@ class _DriverHomePageState extends State<DriverHomePage> {
         },
         builder: (context, vm, child) {
           return Scaffold(
+            backgroundColor: PaintColor.bgColor,
             body: UpgradeAlert(
               showIgnore: !AppUpgradeSettings.forceUpgrade(),
               shouldPopScope: () => !AppUpgradeSettings.forceUpgrade(),

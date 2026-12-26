@@ -1,5 +1,6 @@
 import 'package:cool_alert/cool_alert.dart';
 import 'package:country_picker/country_picker.dart';
+import 'package:fuodz/constants/ui_data/dark_forms.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/constants/app_strings.dart';
 import 'package:fuodz/driver/requests/auth.request.dart';
@@ -35,6 +36,7 @@ class ForgotPasswordViewModel extends MyBaseViewModel {
 //
   showCountryDialPicker() {
     showCountryPicker(
+      countryListTheme: darkCountryList(),
       context: viewContext,
       showPhoneCode: true,
       onSelect: countryCodeSelected,

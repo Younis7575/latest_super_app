@@ -75,7 +75,7 @@ class _HomeFeaturedLawyersListWidgetState
                                         null
                                     ? Image(
                                         image: NetworkImage(
-                                            "$mediaUrl${allFeaturedLawyersController.getAllFeaturedLawyersModel.data![index].image}"),
+                                            mediaLink(allFeaturedLawyersController.getAllFeaturedLawyersModel.data![index].image)),
                                       )
                                     : const Image(
                                         image: AssetImage(

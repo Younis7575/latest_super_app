@@ -223,7 +223,6 @@ class _DoctorDashboardState extends State<DoctorDashboard> {
                   doctorProfileWithRating == null) {
                 return Container(
                     height: 100,
-                    color: Colors.redAccent,
                     child: Center(
                         child: CircularProgressIndicator(
                       strokeWidth: 2,
@@ -442,7 +441,7 @@ class _DoctorDashboardState extends State<DoctorDashboard> {
     return InkWell(
       onTap: () async {
         bool x = false;
-        x = await Navigator.push(
+        x = true == await Navigator.push(
           context,
           MaterialPageRoute(
             builder: (context) =>

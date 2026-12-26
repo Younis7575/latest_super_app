@@ -7,7 +7,7 @@ import 'package:fuodz/vendor/widgets/base.page.dart';
 import 'package:fuodz/vendor/widgets/buttons/custom_button.dart';
 import 'package:fuodz/vendor/widgets/cards/multiple_image_selector.dart';
 import 'package:fuodz/vendor/widgets/html_text_view.dart';
-import 'package:fuodz/vendor/widgets/states/loading_indicator.view.dart';
+import 'package:fuodz/widgets/states/loading_indicator.dart';
 import 'package:stacked/stacked.dart';
 import 'package:velocity_x/velocity_x.dart';
 import 'package:localize_and_translate/localize_and_translate.dart';
@@ -35,7 +35,7 @@ class NewServicePage extends StatelessWidget {
                   child: VStack(
                     [
                       "Category".tr().text.make(),
-                      FormBuilderDropdown<int>(
+                      FormBuilderDropdown<int>( dropdownColor: const Color(0xFF212122), style: const TextStyle(color: Colors.white),
                         name: "category_id",
                         items: vm.categories
                             .map(
@@ -59,7 +59,7 @@ class NewServicePage extends StatelessWidget {
                   child: VStack(
                     [
                       "Sub Category".tr().text.make(),
-                      FormBuilderDropdown<int>(
+                      FormBuilderDropdown<int>( dropdownColor: const Color(0xFF212122), style: const TextStyle(color: Colors.white),
                         name: "subcategory_id",
                         decoration: InputDecoration(
                           hintText: "",
@@ -105,7 +105,7 @@ class NewServicePage extends StatelessWidget {
                               vm.description == null ? "Add".tr() : "Edit".tr(),
                           onPressed: vm.handleDescriptionEdit,
                           icon: vm.description == null ? Icons.add : Icons.edit,
-                        ).h(30),
+                        ).wh(92, 34),
                       ],
                     ),
                     UiSpacer.vSpace(10),
@@ -125,7 +125,7 @@ class NewServicePage extends StatelessWidget {
                   child: VStack(
                     [
                       "Duration Type".tr().text.make(),
-                      FormBuilderDropdown<String>(
+                      FormBuilderDropdown<String>( dropdownColor: const Color(0xFF212122), style: const TextStyle(color: Colors.white),
                         name: "duration",
                         validator: CustomFormBuilderValidator.required,
                         decoration: InputDecoration(
@@ -160,8 +160,8 @@ class NewServicePage extends StatelessWidget {
                       ),
                       onChanged: (value) {},
                       validator: (value) => CustomFormBuilderValidator.compose([
-                        CustomFormBuilderValidator.required(value)!,
-                        CustomFormBuilderValidator.numeric(value!)!,
+                        CustomFormBuilderValidator.required(value),
+                        CustomFormBuilderValidator.numeric(value),
                       ]),
                       keyboardType: TextInputType.numberWithOptions(
                         decimal: true,
@@ -178,8 +178,8 @@ class NewServicePage extends StatelessWidget {
                       ),
                       onChanged: (value) {},
                       validator: (value) => CustomFormBuilderValidator.compose([
-                        CustomFormBuilderValidator.required(value)!,
-                        CustomFormBuilderValidator.numeric(value!)!,
+                        CustomFormBuilderValidator.required(value),
+                        CustomFormBuilderValidator.numeric(value),
                       ]),
                       keyboardType: TextInputType.numberWithOptions(
                         decimal: true,

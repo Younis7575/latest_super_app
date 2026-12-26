@@ -50,7 +50,7 @@ class EventDetailScreen extends StatelessWidget {
                               'null'
                           ? Image(
                               image: NetworkImage(
-                                  "$mediaUrl${generalController.selectedEventForView.image}"),
+                                  mediaLink(generalController.selectedEventForView.image)),
                               fit: BoxFit.cover,
                               width: double.infinity,
                               height: 200.h,

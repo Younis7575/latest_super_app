@@ -58,6 +58,8 @@ class CustomButton extends StatelessWidget {
         ),
       ),
         child: GestureDetector( 
+        // The whole button can be pressed, not only the words on it.
+        behavior: HitTestBehavior.opaque,
           onTap: (this.loading || this.onPressed == null)
               ? null
               : () {
@@ -96,11 +98,13 @@ class CustomButton extends StatelessWidget {
                                 )
                               : UiSpacer.emptySpace(),
                           (this.title != null && this.title!.isNotBlank)
-                              ? Text(
+                              ? Center(
+                            // as high as the words, else it fills the whole page
+                            heightFactor: 1,
+                            child: Text(
                                   "${this.title}",
                                   textAlign: TextAlign.center,
-                                  style: TextStyle(color: Theme.of(context).textTheme.bodyMedium!.color)
-                                ).centered()
+                                  style: TextStyle(color: Theme.of(context).textTheme.bodyMedium!.color)))
                               : UiSpacer.emptySpace(),
                         ],
                       ),

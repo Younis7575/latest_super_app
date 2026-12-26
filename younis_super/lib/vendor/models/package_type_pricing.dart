@@ -46,16 +46,16 @@ class PackageTypePricing {
   factory PackageTypePricing.fromJson(Map<String, dynamic> json) {
     return PackageTypePricing(
       id: json["id"] == null ? null : json["id"],
-      vendorId: int.parse(json["vendor_id"].toString()),
+      vendorId: int.tryParse(json["vendor_id"].toString()) ?? 0,
       autoReady:
           (json["auto_assignment"] == null || json["auto_assignment"] == 0)
               ? false
               : true,
       extraFields:
           json["field_required"] == null ? false : json["field_required"],
-      isActive: int.parse(json["is_active"].toString()),
-      packageTypeId: int.parse(json["package_type_id"].toString()),
-      maxBookingDays: int.parse(json["max_booking_days"].toString()),
+      isActive: int.tryParse(json["is_active"].toString()) ?? 1,
+      packageTypeId: int.tryParse(json["package_type_id"].toString()) ?? 0,
+      maxBookingDays: int.tryParse(json["max_booking_days"].toString()) ?? 7,
       sizePrice: double.tryParse(json["size_price"].toString()) ?? 0,
       pricePerKg: double.tryParse(json["price_per_kg"].toString()) ?? 0,
       distancePrice: double.tryParse(json["distance_price"].toString()) ?? 0,

@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/ui_color.dart';
 import 'dart:io';
 
 import 'package:cool_alert/cool_alert.dart';
@@ -183,6 +184,10 @@ class ProfileViewModel extends MyBaseViewModel {
       CustomFaqPage(
         title: 'Faqs'.tr(),
         link: DriverApi.baseUrl + DriverApi.faqs,
+        appBarColor: PaintColor.appBarColor,
+        appBarTitleColor: Colors.white,
+        backgroundColor: PaintColor.bgColor,
+        textColor: Colors.white,
       ),
     );
   }

@@ -204,11 +204,13 @@ class PartnerController extends ApiController
         $need = $id ? 'sometimes|required' : 'required';
         $d = $r->validate([
             'package_type_id' => "{$need}|exists:package_types,id", 'max_booking_days' => 'nullable|integer|min:0|max:365',
-            'size_price' => "{$need}|numeric|min:0", 'price_per_kg' => "{$need}|numeric|min:0", 'distance_price' => "{$need}|numeric|min:0", 'price_per_km' => "{$need}|numeric|min:0",
+            'base_price' => "{$need}|numeric|min:0", 'size_price' => "{$need}|numeric|min:0", 'distance_price' => "{$need}|numeric|min:0",
         ]);
         $d = array_filter($d, fn ($x) => $x !== null);
-        if ($r->has('field_required')) {
-            $d['field_required'] = $this->flag($r->input('field_required'));
+        foreach (['price_per_kg', 'price_per_km', 'field_required', 'is_active', 'auto_assignment'] as $tick) {
+            if ($r->has($tick)) {
+                $d[$tick] = $this->flag($r->input($tick));
+            }
         }
         $p = $id ? PackageTypePricing::where('vendor_id', $v->id)->findOrFail($id) : new PackageTypePricing(['vendor_id' => $v->id]);
         $type = $d['package_type_id'] ?? $p->package_type_id;

@@ -36,7 +36,7 @@ class QuickBuyServicesScreenState extends State<QuickBuyServicesScreen> {
     return GetBuilder<GeneralController>(builder: (generalController) {
       return GetBuilder<AllBlogsController>(builder: (allBlogsPostsController) {
         return Scaffold(
-          backgroundColor: AppColors.white,
+          backgroundColor: AppColors.page,
           appBar: PreferredSize(
             preferredSize: const Size.fromHeight(56),
             child: AppBarWidget(
@@ -98,7 +98,7 @@ class QuickBuyServicesScreenState extends State<QuickBuyServicesScreen> {
                                               'null'
                                           ? Image(
                                               image: NetworkImage(
-                                                  "$mediaUrl${allBlogsPostsController.blogsPostsListForPagination[index].image}"),
+                                                  mediaLink(allBlogsPostsController.blogsPostsListForPagination[index].image)),
                                               fit: BoxFit.cover,
                                               height: 160.h,
                                               width: 160.0,

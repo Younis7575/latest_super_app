@@ -39,7 +39,7 @@ class FillSeeder extends Seeder
     private const SAMPLE = ' (sample review)';
 
     /** @var array<int, User> */
-    private array $people = [];
+    protected array $people = [];
 
     private int $n = 0;
 
@@ -90,7 +90,7 @@ class FillSeeder extends Seeder
     }
 
     /** The same "random" choice every time. */
-    private function pick(array $list): mixed
+    protected function pick(array $list): mixed
     {
         return $list[crc32('fill'.$this->n++) % count($list)];
     }
@@ -223,7 +223,7 @@ class FillSeeder extends Seeder
     }
 
     /** Only the record: no money moves and nobody is told. */
-    private function order(User $u, Models\Vendor $v, array $lines, string $status, Carbon $at, ?int $driver = null): Models\Order
+    protected function order(User $u, Models\Vendor $v, array $lines, string $status, Carbon $at, ?int $driver = null): Models\Order
     {
         $price = fn ($x) => $x->discount_price > 0 ? $x->discount_price : $x->price;
         $lines = $lines[0][0] instanceof Models\Service ? [$lines[0]] : $lines;

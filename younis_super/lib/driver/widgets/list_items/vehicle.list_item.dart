@@ -62,7 +62,7 @@ class _VehicleListItemState extends State<VehicleListItem> {
             .p12()
             .box 
             .make()
-            .material()
+            .material(color: PaintColor.appBarColor)
             .onInkLongPress(() => widget.onLongpress()),
         Visibility(
           visible: widget.vehicle.verified && widget.vehicle.isActive != 1,

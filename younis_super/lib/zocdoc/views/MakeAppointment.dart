@@ -1027,6 +1027,7 @@ class _MakeAppointmentState extends State<MakeAppointment> {
               s1,
               style: GoogleFonts.comfortaa(
                 fontWeight: FontWeight.bold,
+                color: Theme.of(context).textTheme.bodyMedium!.color,
               ),
             ),
             content: Column(

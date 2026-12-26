@@ -37,6 +37,8 @@ class PackagePricingPage extends StatelessWidget {
                 "Package Type Pricing".tr().text.xl2.semiBold.make().p20(),
                 //
                 CustomListView(
+                  // the round button must not cover the last row
+                  padding: EdgeInsets.only(bottom: 90),
                   refreshController: vm.refreshController,
                   canRefresh: true,
                   onRefresh: vm.fetchMyPricings,

@@ -146,6 +146,10 @@ class ProfileViewModel extends MyBaseViewModel {
       CustomFaqPage(
         title: 'Faqs'.tr(),
         link: VendorApi.baseUrl + VendorApi.faqs,
+        appBarColor: PaintColor.appBarColor,
+        appBarTitleColor: Colors.white,
+        backgroundColor: PaintColor.bgColor,
+        textColor: Colors.white,
       ),
     );
   }

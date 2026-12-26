@@ -135,7 +135,9 @@ class _UserEditProfileState extends State<UserEditProfile> {
         });
         var response = await d.post(url, data: formData);
 
-        var jsonResponse = await jsonDecode(response.data);
+        var jsonResponse = response.data is String
+            ? jsonDecode(response.data)
+            : response.data;
         if (jsonResponse['success'] == 0) {
           setState(() {
             Navigator.pop(context);
@@ -563,6 +565,7 @@ class _UserEditProfileState extends State<UserEditProfile> {
               s1,
               style: GoogleFonts.comfortaa(
                 fontWeight: FontWeight.bold,
+                color: Theme.of(context).textTheme.bodyMedium!.color,
               ),
             ),
             content: Column(

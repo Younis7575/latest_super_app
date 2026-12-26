@@ -25,7 +25,7 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
   // @override
   // void initState() {
   //   Get.find<GeneralController>()
-  //               .selectedAppointmentHistoryForView
+  //               .selectedAppointmentHistoryLawyerForView
   //               .appointmentStatusCode ==
   //           2
   //       ? getMethod(
@@ -47,7 +47,7 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
         ),
         inAsyncCall: generalController.appointmentStatusLoaderController,
         child: Scaffold(
-          backgroundColor: AppColors.white,
+          backgroundColor: AppColors.page,
           appBar: PreferredSize(
             preferredSize: const Size.fromHeight(56),
             child: AppBarWidget(
@@ -73,7 +73,7 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                 ),
                 child: Row(
                   children: [
-                    generalController.selectedAppointmentHistoryForView
+                    generalController.selectedAppointmentHistoryLawyerForView
                                 .customerImage ==
                             null
                         ? ClipRRect(
@@ -89,7 +89,7 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                             borderRadius: BorderRadius.circular(8.r),
                             child: Image.network(
                               scale: 4.h,
-                              '$mediaUrl${generalController.selectedAppointmentHistoryForView.customerImage!}',
+                              mediaLink(generalController.selectedAppointmentHistoryLawyerForView.customerImage!),
                               fit: BoxFit.cover,
                               height: 110.h,
                               width: 120.w,
@@ -101,7 +101,7 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                         Text(
                           // "Client Name",
                           generalController
-                              .selectedAppointmentHistoryForView.customerName!,
+                              .selectedAppointmentHistoryLawyerForView.customerName!,
                           style: AppTextStyles.bodyTextStyle5,
                         ),
                         SizedBox(height: 16.h),
@@ -114,17 +114,17 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                           padding: EdgeInsets.fromLTRB(10.w, 3.h, 10.w, 3.h),
                           decoration: BoxDecoration(
                               color: generalController
-                                          .selectedAppointmentHistoryForView
+                                          .selectedAppointmentHistoryLawyerForView
                                           .appointmentStatusCode! ==
                                       1
                                   ? AppColors.primaryColor
                                   : generalController
-                                              .selectedAppointmentHistoryForView
+                                              .selectedAppointmentHistoryLawyerForView
                                               .appointmentStatusCode! ==
                                           5
                                       ? AppColors.green.withOpacity(0.5)
                                       : generalController
-                                                  .selectedAppointmentHistoryForView
+                                                  .selectedAppointmentHistoryLawyerForView
                                                   .appointmentStatusCode! ==
                                               2
                                           ? AppColors.orange.withOpacity(0.5)
@@ -132,7 +132,7 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                               borderRadius: BorderRadius.circular(5)),
                           child: Text(
                             // "Pending",
-                            generalController.selectedAppointmentHistoryForView
+                            generalController.selectedAppointmentHistoryLawyerForView
                                 .appointmentStatusName!,
                             style: AppTextStyles.bodyTextStyle13,
                           ),
@@ -158,7 +158,7 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                     ),
                     SizedBox(height: 6.h),
                     Text(
-                      generalController.selectedAppointmentHistoryForView
+                      generalController.selectedAppointmentHistoryLawyerForView
                           .appointmentTypeName!,
                       style: AppTextStyles.bodyTextStyle11,
                     ),
@@ -169,7 +169,7 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                     ),
                     SizedBox(height: 6.h),
                     Text(
-                      "${generalController.selectedAppointmentHistoryForView.date!} - ${generalController.selectedAppointmentHistoryForView.startTime}",
+                      "${generalController.selectedAppointmentHistoryLawyerForView.date!}${generalController.selectedAppointmentHistoryLawyerForView.startTime?.isNotEmpty != true ? '' : ' - ${generalController.selectedAppointmentHistoryLawyerForView.startTime}'}",
                       style: AppTextStyles.bodyTextStyle11,
                     ),
                     SizedBox(height: 16.h),
@@ -179,7 +179,7 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                     ),
                     SizedBox(height: 6.h),
                     Text(
-                      "${generalController.selectedAppointmentHistoryForView.fee!}",
+                      "${generalController.selectedAppointmentHistoryLawyerForView.fee ?? 0}",
                       style: AppTextStyles.bodyTextStyle11,
                     ),
                     SizedBox(height: 16.h),
@@ -190,17 +190,17 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                     SizedBox(height: 6.h),
                     Text(
                       generalController
-                          .selectedAppointmentHistoryForView.question!,
+                          .selectedAppointmentHistoryLawyerForView.question ?? '',
                       style: AppTextStyles.bodyTextStyle11,
                     ),
                   ],
                 ),
               ),
               const SizedBox(height: 18),
-              generalController.selectedAppointmentHistoryForView
+              generalController.selectedAppointmentHistoryLawyerForView
                           .appointmentStatusCode ==
                       2
-                  ? generalController.selectedAppointmentHistoryForView
+                  ? generalController.selectedAppointmentHistoryLawyerForView
                               .appointmentTypeId ==
                           1
                       ? ButtonWidgetOne(
@@ -210,12 +210,12 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                             Get.snackbar("Consulting", "Video call in the app is not ready yet. Please use the contact details.", colorText: Colors.white, backgroundColor: Colors.black87);
                           },
                           buttonText: generalController
-                              .selectedAppointmentHistoryForView
+                              .selectedAppointmentHistoryLawyerForView
                               .appointmentTypeName!,
                           buttonTextStyle: AppTextStyles.bodyTextStyle8,
                           borderRadius: 10,
                           buttonColor: AppColors.primaryColor)
-                      : generalController.selectedAppointmentHistoryForView
+                      : generalController.selectedAppointmentHistoryLawyerForView
                                   .appointmentTypeId ==
                               2
                           ? ButtonWidgetOne(
@@ -225,12 +225,12 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                                 Get.snackbar("Consulting", "Audio call in the app is not ready yet. Please use the contact details.", colorText: Colors.white, backgroundColor: Colors.black87);
                               },
                               buttonText: generalController
-                                  .selectedAppointmentHistoryForView
+                                  .selectedAppointmentHistoryLawyerForView
                                   .appointmentTypeName!,
                               buttonTextStyle: AppTextStyles.bodyTextStyle8,
                               borderRadius: 10,
                               buttonColor: AppColors.primaryColor)
-                          : generalController.selectedAppointmentHistoryForView
+                          : generalController.selectedAppointmentHistoryLawyerForView
                                       .appointmentTypeId ==
                                   3
                               ? ButtonWidgetOne(
@@ -240,23 +240,28 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                                     Get.snackbar("Consulting", "Chat in the app is not ready yet. Please use the contact details.", colorText: Colors.white, backgroundColor: Colors.black87);
                                   },
                                   buttonText: generalController
-                                      .selectedAppointmentHistoryForView
+                                      .selectedAppointmentHistoryLawyerForView
                                       .appointmentTypeName!,
                                   buttonTextStyle: AppTextStyles.bodyTextStyle8,
                                   borderRadius: 10,
                                   buttonColor: AppColors.primaryColor)
                               : Container()
-                  : Row(
+                  : generalController.selectedAppointmentHistoryLawyerForView
+                              .appointmentStatusCode !=
+                          1
+                      ? const SizedBox()
+                      : Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        ButtonWidgetOne(
+                        Expanded(
+                          child: ButtonWidgetOne(
                             onTap: () {
                               Get.find<GeneralController>()
                                   .updateAppointmentStatusLoaderController(
                                       true);
                               postMethod(
                                   context,
-                                  "$updateAppointmentStatusCodeURL${generalController.selectedAppointmentHistoryForView.id}",
+                                  "$updateAppointmentStatusCodeURL${generalController.selectedAppointmentHistoryLawyerForView.id}",
                                   {"appointment_status_code": 2},
                                   true,
                                   appointmentStatusUpdateRepo);
@@ -264,16 +269,17 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                             buttonText: "Accept",
                             buttonTextStyle: AppTextStyles.bodyTextStyle8,
                             borderRadius: 10,
-                            buttonColor: AppColors.primaryColor),
-                        SizedBox(width: 40.w),
-                        ButtonWidgetOne(
+                            buttonColor: AppColors.primaryColor)),
+                        SizedBox(width: 8.w),
+                        Expanded(
+                          child: ButtonWidgetOne(
                             onTap: () {
                               Get.find<GeneralController>()
                                   .updateAppointmentStatusLoaderController(
                                       true);
                               postMethod(
                                   context,
-                                  "$updateAppointmentStatusCodeURL${generalController.selectedAppointmentHistoryForView.id}",
+                                  "$updateAppointmentStatusCodeURL${generalController.selectedAppointmentHistoryLawyerForView.id}",
                                   {"appointment_status_code": 3},
                                   true,
                                   appointmentStatusUpdateRepo);
@@ -281,7 +287,7 @@ class AppointmentDetailScreenState extends State<AppointmentDetailScreen> {
                             buttonText: "Reject",
                             buttonTextStyle: AppTextStyles.bodyTextStyle8,
                             borderRadius: 10,
-                            buttonColor: AppColors.primaryColor),
+                            buttonColor: AppColors.primaryColor)),
                       ],
                     )
             ]),

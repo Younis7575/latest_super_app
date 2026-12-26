@@ -116,7 +116,7 @@ class _CallAppointmentScreenState extends State<CallAppointmentScreen> {
     return GetBuilder<LawyerAppointmentScheduleController>(
         builder: (lawyerBookAppointmentController) {
       return Scaffold(
-        backgroundColor: AppColors.white,
+        backgroundColor: AppColors.page,
         appBar: PreferredSize(
           preferredSize: const Size.fromHeight(56),
           child: AppBarWidget(
@@ -456,7 +456,7 @@ class _CallAppointmentScreenState extends State<CallAppointmentScreen> {
           ),
           DecoratedBox(
             decoration: BoxDecoration(
-              color: AppColors.white, //background color of dropdown button
+              color: AppColors.offWhite, //background color of dropdown button
               border: Border.all(
                   color: AppColors.primaryColor,
                   width: 1), //border of dropdown button

@@ -70,7 +70,7 @@ class _HomeBuyServicesListWidgetState extends State<HomeBuyServicesListWidget> {
                                             'null'
                                         ? Image(
                                             image: NetworkImage(
-                                                "$mediaUrl${allEventsController.getAllEventsModel.data!.data![index].image}"),
+                                                mediaLink(allEventsController.getAllEventsModel.data!.data![index].image)),
                                             height: 150.h,
                                           )
                                         : Icon(Icons.event),

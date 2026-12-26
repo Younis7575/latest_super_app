@@ -59,7 +59,7 @@ class _IncomeReportState extends State<IncomeReport> {
         return Container(
             height: 295,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: PaintColor.bgColor,
               borderRadius: BorderRadius.only(
                   topRight: Radius.circular(15),
                   topLeft: Radius.circular(15)
@@ -239,7 +239,7 @@ class _IncomeReportState extends State<IncomeReport> {
                                 height: 50,
                                 margin: EdgeInsets.fromLTRB(10, 5, 10, 5),
                                 decoration: BoxDecoration(
-                                    color: Colors.white,
+                                    color: PaintColor.appBarColor,
                                     ),
                                 child: Container(
                                   margin: EdgeInsets.fromLTRB(16, 0, 16, 0),
@@ -347,7 +347,7 @@ class CustomOptionTile extends StatelessWidget {
         ),
         height: 45,
         decoration: BoxDecoration(
-            color: Color(0xFFeeeeee),
+            color: PaintColor.appBarColor,
         ),
         alignment: Alignment.centerLeft,
         child: Text("$text",

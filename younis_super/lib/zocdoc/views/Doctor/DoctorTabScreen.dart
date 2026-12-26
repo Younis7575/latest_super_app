@@ -53,6 +53,7 @@ class _DoctorTabsScreenState extends State<DoctorTabsScreen> {
                 gifpath.home1,
                 height: 30,
                 width: 25,
+                color: index == 0 ? Colors.white : Colors.grey,
               ),
               label: "Home",
             ),
@@ -61,6 +62,7 @@ class _DoctorTabsScreenState extends State<DoctorTabsScreen> {
                 gifpath.appoint,
                 height: 30,
                 width: 25,
+                color: index == 1 ? Colors.white : Colors.grey,
               ),
               label: "Appointment",
             ),
@@ -69,6 +71,7 @@ class _DoctorTabsScreenState extends State<DoctorTabsScreen> {
                 gifpath.edit,
                 height: 30,
                 width: 25,
+                color: index == 2 ? Colors.white : Colors.grey,
               ),
               label: "Edit profile",
             ),
@@ -85,21 +88,22 @@ class _DoctorTabsScreenState extends State<DoctorTabsScreen> {
                 gifpath.more,
                 height: 30,
                 width: 25,
+                color: index == 3 ? Colors.white : Colors.grey,
               ),
               label: "More",
             ),
           ],
           selectedLabelStyle: GoogleFonts.poppins(
-            color: AppColor.primaryColor,
-            fontSize: 8,
+            color: Colors.white,
+            fontSize: 11,
           ),
           type: BottomNavigationBarType.fixed,
           unselectedLabelStyle: GoogleFonts.poppins(
-            color: BLACK,
-            fontSize: 7,
+            color: Colors.grey,
+            fontSize: 11,
           ),
-          unselectedItemColor: LIGHT_GREY_TEXT,
-          selectedItemColor: AppColor.primaryColor,
+          unselectedItemColor: Colors.grey,
+          selectedItemColor: Colors.white,
           onTap: (i) {
             setState(() {
               index = i;
@@ -121,6 +125,7 @@ class _DoctorTabsScreenState extends State<DoctorTabsScreen> {
               s1,
               style: GoogleFonts.comfortaa(
                 fontWeight: FontWeight.bold,
+                color: Theme.of(context).textTheme.bodyMedium!.color,
               ),
             ),
             content: Column(

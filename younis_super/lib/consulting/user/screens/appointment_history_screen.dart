@@ -160,7 +160,7 @@ class _AppointmentHistoryScreenState extends State<AppointmentHistoryScreen> {
                                                                 .circular(8.r),
                                                         child: Image.network(
                                                           scale: 4.h,
-                                                          '$mediaUrl${customerAppointmentHistoryController.customerAllAppointmentHistoryListForPagination[index].lawyerImage!}',
+                                                          mediaLink(customerAppointmentHistoryController.customerAllAppointmentHistoryListForPagination[index].lawyerImage!),
                                                           fit: BoxFit.cover,
                                                           height: 110.h,
                                                           width: 120.0,
@@ -445,7 +445,7 @@ class _AppointmentHistoryScreenState extends State<AppointmentHistoryScreen> {
                                       borderRadius: BorderRadius.circular(8.r),
                                       child: Image.network(
                                         scale: 4.h,
-                                        '$mediaUrl${customerAppointmentHistoryController.customerAllAppointmentHistoryListForPagination[index].lawyerImage!}',
+                                        mediaLink(customerAppointmentHistoryController.customerAllAppointmentHistoryListForPagination[index].lawyerImage!),
                                         fit: BoxFit.cover,
                                         height: 110.h,
                                         width: 120.0,

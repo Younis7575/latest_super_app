@@ -87,7 +87,7 @@ class _LawFirmsScreenState extends State<LawFirmsScreen> {
                                           null
                                       ? Image(
                                           image: NetworkImage(
-                                              "$mediaUrl${allLawFirmsController.lawFirmsListForPagination[index].image}"),
+                                              mediaLink(allLawFirmsController.lawFirmsListForPagination[index].image)),
                                           height: 110.h,
                                         )
                                       : Image(

@@ -22,7 +22,7 @@ class WalletScreenState extends State<WalletScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.page,
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(56),
         child: AppBarWidget(

@@ -386,7 +386,7 @@ import '../controllers/lawyer_book_appointment_controller.dart';
 //           ),
 //           DecoratedBox(
 //             decoration: BoxDecoration(
-//               color: AppColors.white, //background color of dropdown button
+//               color: AppColors.offWhite, //background color of dropdown button
 //               border: Border.all(
 //                   color: AppColors.primaryColor,
 //                   width: 1), //border of dropdown button

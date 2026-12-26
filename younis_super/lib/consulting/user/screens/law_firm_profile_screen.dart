@@ -264,7 +264,7 @@ class _LawFirmProfileScreenState extends State<LawFirmProfileScreen> {
                                                 null
                                             ? Image(
                                                 image: NetworkImage(
-                                                    "$mediaUrl${generalController.selectedLawFirmForView.lawFirmLawyers![index].image}"),
+                                                    mediaLink(generalController.selectedLawFirmForView.lawFirmLawyers![index].image)),
                                                 height: 150.h,
                                               )
                                             : Icon(Icons.event),

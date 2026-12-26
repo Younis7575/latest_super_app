@@ -12,7 +12,11 @@ import '../repositories/content_pages_repo.dart';
 import '../../widgets/appbar_widget.dart';
 
 class LawyerPrivacyPolicyScreen extends StatefulWidget {
-  const LawyerPrivacyPolicyScreen({super.key});
+  const LawyerPrivacyPolicyScreen({super.key, this.page = 'privacy', this.title = 'Privacy Policy'});
+
+  /// Which text of the admin panel (Pages) is shown.
+  final String page;
+  final String title;
 
   @override
   State<LawyerPrivacyPolicyScreen> createState() => _LawyerPrivacyPolicyScreenState();
@@ -23,8 +27,10 @@ class _LawyerPrivacyPolicyScreenState extends State<LawyerPrivacyPolicyScreen> {
   @override
   void initState() {
     super.initState();
+    // Not the text of the page that was open before.
+    logic.getContentPagesLoader = false;
     getMethod(
-        context, "$contentPagesURL/privacy", null, false, getContentPagesRepo);
+        context, "$contentPagesURL/${widget.page}", null, false, getContentPagesRepo);
   }
 
   @override
@@ -41,7 +47,7 @@ class _LawyerPrivacyPolicyScreenState extends State<LawyerPrivacyPolicyScreen> {
               Get.back();
             },
             richTextSpan:   TextSpan(
-              text: 'Privacy Policy',
+              text: widget.title,
               style: TextStyle(color: Theme.of(context).textTheme.bodyMedium!.color,fontSize: 16),
               children: <TextSpan>[],
             ),

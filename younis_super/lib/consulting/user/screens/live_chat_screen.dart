@@ -190,7 +190,7 @@
 //           ),
 //           inAsyncCall: generalController.callLoaderController,
 //           child: Scaffold(
-//             backgroundColor: AppColors.white,
+//             backgroundColor: AppColors.page,
 //             appBar: PreferredSize(
 //               preferredSize: const Size.fromHeight(56),
 //               child: AppBarWidget(

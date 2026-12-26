@@ -8,7 +8,7 @@ import 'package:fuodz/vendor/widgets/base.page.dart';
 import 'package:fuodz/vendor/widgets/buttons/custom_button.dart';
 import 'package:fuodz/vendor/widgets/cards/multiple_image_selector.dart';
 import 'package:fuodz/vendor/widgets/html_text_view.dart';
-import 'package:fuodz/vendor/widgets/states/loading_indicator.view.dart';
+import 'package:fuodz/widgets/states/loading_indicator.dart';
 import 'package:stacked/stacked.dart';
 import 'package:velocity_x/velocity_x.dart';
 import 'package:localize_and_translate/localize_and_translate.dart';
@@ -37,9 +37,12 @@ class EditServicePage extends StatelessWidget {
                   child: VStack(
                     [
                       "Category".tr().text.make(),
-                      FormBuilderDropdown(
+                      FormBuilderDropdown( dropdownColor: const Color(0xFF212122), style: const TextStyle(color: Colors.white),
                         name: "category_id",
-                        initialValue: vm.service.categoryId.toString(),
+                        initialValue: vm.categories
+                                .any((e) => e.id == vm.service.categoryId)
+                            ? '${vm.service.categoryId}'
+                            : null,
                         items: vm.categories
                             .map(
                               (category) => DropdownMenuItem(
@@ -61,7 +64,7 @@ class EditServicePage extends StatelessWidget {
                   child: VStack(
                     [
                       "Sub Category".tr().text.make(),
-                      FormBuilderDropdown<int>(
+                      FormBuilderDropdown<int>( dropdownColor: const Color(0xFF212122), style: const TextStyle(color: Colors.white),
                         name: "subcategory_id",
                         decoration: InputDecoration(
                           hintText: "",
@@ -70,7 +73,8 @@ class EditServicePage extends StatelessWidget {
                           vm.selectedSubCategoryId = value;
                           vm.notifyListeners();
                         },
-                        initialValue: vm.service.subcategoryId != null
+                        initialValue: vm.subcategories
+                                .any((e) => e.id == vm.service.subcategoryId)
                             ? vm.service.subcategoryId
                             : null,
                         items: vm.subcategories
@@ -113,7 +117,7 @@ class EditServicePage extends StatelessWidget {
                           icon: vm.service.description == null
                               ? Icons.add
                               : Icons.edit,
-                        ).h(30),
+                        ).wh(92, 34),
                       ],
                     ),
                     UiSpacer.vSpace(10),
@@ -134,11 +138,14 @@ class EditServicePage extends StatelessWidget {
                   child: VStack(
                     [
                       "Duration Type".tr().text.make(),
-                      FormBuilderDropdown<String>(
+                      FormBuilderDropdown<String>( dropdownColor: const Color(0xFF212122), style: const TextStyle(color: Colors.white),
                         name: "duration",
                         validator: CustomFormBuilderValidator.required,
-                        initialValue:
-                            vm.selectedServiceDuration ?? vm.service.duration,
+                        initialValue: vm.serviceDurations.contains(
+                                vm.selectedServiceDuration ??
+                                    vm.service.duration)
+                            ? vm.selectedServiceDuration ?? vm.service.duration
+                            : null,
                         decoration: InputDecoration(
                           hintText: "",
                         ),
@@ -171,8 +178,8 @@ class EditServicePage extends StatelessWidget {
                       ),
                       onChanged: (value) {},
                       validator: (value) => CustomFormBuilderValidator.compose([
-                        CustomFormBuilderValidator.required(value)!,
-                        CustomFormBuilderValidator.numeric(value!)!,
+                        CustomFormBuilderValidator.required(value),
+                        CustomFormBuilderValidator.numeric(value),
                       ]),
                       keyboardType: TextInputType.numberWithOptions(
                         decimal: true,
@@ -189,8 +196,8 @@ class EditServicePage extends StatelessWidget {
                       ),
                       onChanged: (value) {},
                       validator: (value) => CustomFormBuilderValidator.compose([
-                        CustomFormBuilderValidator.required(value)!,
-                        CustomFormBuilderValidator.numeric(value!)!,
+                        CustomFormBuilderValidator.required(value),
+                        CustomFormBuilderValidator.numeric(value),
                       ]),
                       keyboardType: TextInputType.numberWithOptions(
                         decimal: true,

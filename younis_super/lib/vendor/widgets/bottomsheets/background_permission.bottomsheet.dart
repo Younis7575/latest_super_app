@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/ui_color.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/constants/app_images.dart';
 import 'package:fuodz/vendor/widgets/buttons/custom_button.dart';
@@ -37,6 +38,6 @@ class BackgroundPermissionBottomSheet extends StatelessWidget {
         20.heightBox,
       ],
       spacing: 10,
-    ).p20().py12().box.white.topRounded().make();
+    ).p20().py12().box.color(PaintColor.bgColor).topRounded().make();
   }
 }

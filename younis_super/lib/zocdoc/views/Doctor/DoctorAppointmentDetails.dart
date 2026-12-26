@@ -114,7 +114,6 @@ class _DoctorAppointmentDetailsState extends State<DoctorAppointmentDetails> {
                 return Stack(
                   children: [
                     appointmentListWidget(doctorAppointmentDetailsClass!.data!),
-                    button(),
                   ],
                 );
               }
@@ -137,10 +136,9 @@ class _DoctorAppointmentDetailsState extends State<DoctorAppointmentDetails> {
                 width: 15,
               ),
               InkWell(
-                onTap: () {
-                  Navigator.pop(context);
-                },
-                child: Icon(Icons.arrow_back),
+                // The list behind has to know when the status has changed.
+                onTap: _willPopScope,
+                child: Icon(Icons.arrow_back, color: Colors.white),
               ),
               SizedBox(
                 width: 10,
@@ -174,7 +172,7 @@ class _DoctorAppointmentDetailsState extends State<DoctorAppointmentDetails> {
                       children: [
                         ClipRRect(
                           child: CachedNetworkImage(
-                            imageUrl: Uri.encodeFull(list.userName!),
+                            imageUrl: Uri.encodeFull(list.userImage ?? ''),
                             height: 75,
                             width: 75,
                             fit: BoxFit.cover,
@@ -328,7 +326,7 @@ class _DoctorAppointmentDetailsState extends State<DoctorAppointmentDetails> {
                                       height: 5,
                                     ),
                                     Text(
-                                      list.phone!.toString(),
+                                      (list.phone ?? '').toString(),
                                       style: TextStyle(
                                           color: PaintColor.textColor,),
                                     ),
@@ -336,7 +334,7 @@ class _DoctorAppointmentDetailsState extends State<DoctorAppointmentDetails> {
                                 ),
                                 InkWell(
                                   onTap: () {
-                                    launch("tel:" + list.phone!.toString());
+                                    launch("tel:" + (list.phone ?? '').toString());
                                   },
                                   child: Image.asset(
                                     "assets/images/phone_button.png",
@@ -364,7 +362,7 @@ class _DoctorAppointmentDetailsState extends State<DoctorAppointmentDetails> {
                                       height: 5,
                                     ),
                                     Text(
-                                      list.email!,
+                                      list.email ?? '',
                                       style: TextStyle(
                                           color: PaintColor.textColor,),
                                     ),
@@ -404,7 +402,7 @@ class _DoctorAppointmentDetailsState extends State<DoctorAppointmentDetails> {
                                       height: 5,
                                     ),
                                     Text(
-                                      list.description!,
+                                      list.description ?? '',
                                       style: TextStyle(
                                           color: PaintColor.textColor,),
                                     ),
@@ -459,7 +457,7 @@ class _DoctorAppointmentDetailsState extends State<DoctorAppointmentDetails> {
                             SizedBox(
                               height: 15,
                             ),
-                            list.prescription!.isNotEmpty
+                            (list.prescription ?? '').isNotEmpty
                                 ? Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
@@ -720,7 +718,20 @@ class _DoctorAppointmentDetailsState extends State<DoctorAppointmentDetails> {
           getAppointmentDetails = fetchAppointmentDetails();
           areChangesMade = true;
         });
+        return;
       }
+    }
+    Navigator.pop(context);
+    isCompleteError = true;
+    messageDialog(ERROR, _reason(response.body));
+  }
+
+  String _reason(String body) {
+    try {
+      final j = jsonDecode(body);
+      return '${j['msg'] ?? j['message']}';
+    } catch (_) {
+      return 'Please try again';
     }
   }
 
@@ -751,7 +762,9 @@ class _DoctorAppointmentDetailsState extends State<DoctorAppointmentDetails> {
         });
       }
     } else {
-      messageDialog(ERROR, response.reasonPhrase!);
+      Navigator.pop(context);
+      isCompleteError = true;
+      messageDialog(ERROR, _reason(await response.stream.bytesToString()));
       print(response.reasonPhrase);
     }
   }
@@ -853,7 +866,7 @@ class _DoctorAppointmentDetailsState extends State<DoctorAppointmentDetails> {
               padding: EdgeInsets.all(16),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(15),
-                color: Colors.white,
+                color: PaintColor.bgColor,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -1091,7 +1104,7 @@ class _DoctorAppointmentDetailsState extends State<DoctorAppointmentDetails> {
                                           .textTheme
                                           .bodyLarge!
                                           .apply(
-                                              color: Colors.black,
+                                              color: PaintColor.textColor,
                                               fontSizeDelta: 2)),
                                 )
                               ],
@@ -1121,9 +1134,7 @@ class _DoctorAppointmentDetailsState extends State<DoctorAppointmentDetails> {
                                     .textTheme
                                     .bodyLarge!
                                     .apply(
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .background,
+                                        color: PaintColor.textColor,
                                         fontSizeDelta: 2)),
                           )
                         ],

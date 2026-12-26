@@ -606,6 +606,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
               s1,
               style: GoogleFonts.comfortaa(
                 fontWeight: FontWeight.bold,
+                color: Theme.of(context).textTheme.bodyMedium!.color,
               ),
             ),
             content: Column(

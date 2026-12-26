@@ -13,6 +13,7 @@ use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use UnitEnum;
@@ -38,12 +39,15 @@ class PackageTypePricingResource extends Resource
         return $schema->columns(2)->components([
             Select::make('vendor_id')->label('Vendor')->relationship('vendor', 'name')->searchable()->preload()->required(),
             Select::make('package_type_id')->label('Parcel type')->relationship('packageType', 'name')->searchable()->preload()->required(),
-            TextInput::make('size_price')->numeric()->minValue(0)->required()->label('Package price'),
-            TextInput::make('price_per_kg')->numeric()->minValue(0)->required(),
-            TextInput::make('distance_price')->numeric()->minValue(0)->required()->label('Delivery base price'),
-            TextInput::make('price_per_km')->numeric()->minValue(0)->required(),
+            TextInput::make('base_price')->numeric()->minValue(0)->required(),
+            TextInput::make('size_price')->numeric()->minValue(0)->required(),
+            TextInput::make('distance_price')->numeric()->minValue(0)->required(),
+            Toggle::make('price_per_kg')->label('Size price is per kg')->default(true),
+            Toggle::make('price_per_km')->label('Distance price is per km')->default(true),
             TextInput::make('max_booking_days')->numeric()->minValue(0)->integer()->default(7),
             Toggle::make('field_required')->label('Ask weight and size')->default(true),
+            Toggle::make('auto_assignment')->label('Auto move to ready')->default(false),
+            Toggle::make('is_active')->label('Active')->default(true),
         ]);
     }
 
@@ -53,10 +57,12 @@ class PackageTypePricingResource extends Resource
             ->columns([
                 TextColumn::make('vendor.name')->label('Vendor'),
                 TextColumn::make('packageType.name')->label('Type'),
-                TextColumn::make('size_price')->numeric(2)->sortable()->label('Package'),
-                TextColumn::make('price_per_kg')->numeric(2)->sortable()->label('Per kg'),
-                TextColumn::make('distance_price')->numeric(2)->sortable()->label('Base'),
-                TextColumn::make('price_per_km')->numeric(2)->sortable()->label('Per km'),
+                TextColumn::make('base_price')->numeric(2)->sortable()->label('Base'),
+                TextColumn::make('size_price')->numeric(2)->sortable()->label('Size'),
+                IconColumn::make('price_per_kg')->boolean()->label('Per kg'),
+                TextColumn::make('distance_price')->numeric(2)->sortable()->label('Distance'),
+                IconColumn::make('price_per_km')->boolean()->label('Per km'),
+                IconColumn::make('is_active')->boolean()->label('Active'),
             ])
             ->filters([])
             ->recordActions([EditAction::make(), DeleteAction::make()

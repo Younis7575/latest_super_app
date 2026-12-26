@@ -43,7 +43,7 @@ class _LawyerBlogsListWidgetState extends State<LawyerBlogsListWidget> {
       return GetBuilder<LawyerReviewsController>(
           builder: (lawyerReviewsController) {
         return Scaffold(
-          backgroundColor: AppColors.white,
+          backgroundColor: AppColors.page,
           body: SingleChildScrollView(
             child: !lawyerReviewsController.allLawyerReviewsLoader
                 ? Padding(

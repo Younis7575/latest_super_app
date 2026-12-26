@@ -74,6 +74,11 @@ try {
         $run('db:seed', ['--class' => 'FillSeeder', '--force' => true]);
         touch("$home/private/seeded-2");
     }
+    // Once more: work for the driver, store, doctor and lawyer test accounts.
+    if (! is_file("$home/private/seeded-3")) {
+        $run('db:seed', ['--class' => 'RolesSeeder', '--force' => true]);
+        touch("$home/private/seeded-3");
+    }
     // A table for sessions and cache is in the migrations; settings are read once and kept.
     foreach (['config:cache', 'route:cache', 'view:cache', 'event:cache', 'filament:cache-components'] as $c) {
         $run($c);

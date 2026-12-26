@@ -240,7 +240,22 @@ class AppApiTest extends TestCase
 
         $this->as('vendor.service@superapp.test')->postJson('/api/my/services', ['name' => 'Painting', 'price' => 20, 'category_id' => Models\Category::where('name', 'Repairs')->value('id'), 'duration' => 'hour'])->assertOk();
         $this->getJson('/api/my/services?page=1')->assertJsonPath('data.0.name', 'Painting');
-        $this->as('vendor.parcel@superapp.test')->getJson('/api/vendor/package/pricing')->assertJsonCount(3, 'data');
+        $prices = $this->as('vendor.parcel@superapp.test')->getJson('/api/vendor/package/pricing')->assertJsonCount(3, 'data')->json('data');
+        // The store app reads these on signing in; one of them missing and nobody gets in.
+        $shop = User::where('email', 'vendor.parcel@superapp.test')->value('vendor_id');
+        foreach ([...$prices, ...$this->getJson("/api/vendor/{$shop}/details")->assertOk()->json('vendor.package_types_pricing')] as $row) {
+            foreach (['vendor_id', 'is_active', 'package_type_id', 'max_booking_days', 'base_price', 'size_price', 'price_per_kg', 'distance_price', 'price_per_km'] as $key) {
+                $this->assertIsNumeric($row[$key], $key);
+            }
+            $this->assertNotEmpty($row['package_type']['name']);
+        }
+        // The form of the app: three amounts and ticks.
+        $form = ['package_type_id' => $prices[0]['package_type_id'], 'max_booking_days' => '7', 'base_price' => '5', 'size_price' => '3', 'distance_price' => '2', 'price_per_kg' => false, 'price_per_km' => false, 'auto_assignment' => false, 'field_required' => true, 'is_active' => true];
+        $this->patchJson("/api/vendor/package/pricing/{$prices[0]['id']}", $form)->assertOk()->assertJsonPath('data.price_per_kg', 0)->assertJsonPath('data.base_price', fn ($x) => (float) $x === 5.0);
+        $fee = fn () => app(\App\Services\Pricing::class)->package(Models\Vendor::find($shop), Models\PackageType::find($form['package_type_id']), collect([$here = new Models\DeliveryAddress(['latitude' => 31.52, 'longitude' => 74.35]), $here]), 4, User::find(1), null);
+        $this->assertSame([8.0, 2.0], [$fee()['package_type_fee'], $fee()['delivery_fee']]);
+        $this->patchJson("/api/vendor/package/pricing/{$prices[0]['id']}", ['price_per_kg' => true, 'price_per_km' => true] + $form)->assertOk();
+        $this->assertSame([17.0, 0.0], [$fee()['package_type_fee'], $fee()['delivery_fee']]);
         $this->as('customer@superapp.test')->getJson('/api/my/vendors')->assertStatus(403);
         $this->as('customer@superapp.test')->getJson('/api/products?type=vendor')->assertStatus(403);
     }

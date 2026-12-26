@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:fuodz/constants/app_colors.dart';
 import 'package:fuodz/constants/ui_data/custom_elevated_button.dart';
 import 'package:fuodz/constants/ui_data/custom_super_formfield.dart';
+import 'package:fuodz/constants/ui_data/ui_color.dart';
 import 'package:fuodz/zocdoc/en.dart';
 import 'package:fuodz/zocdoc/modals/holiday_model.dart';
 import 'package:flutter/material.dart';
@@ -63,6 +64,7 @@ class _AddUpdateHolidayState extends State<AddUpdateHoliday> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: PaintColor.bgColor,
       body: SafeArea(
         child: Column(
           children: [
@@ -110,6 +112,25 @@ class _AddUpdateHolidayState extends State<AddUpdateHoliday> {
                           initialSelectedRange: controller.selectedRange,
                           rangeSelectionColor: Colors.amber.withOpacity(0.6),
                           todayHighlightColor: Colors.amber,
+                          backgroundColor: PaintColor.bgColor,
+                          startRangeSelectionColor: Colors.amber,
+                          endRangeSelectionColor: Colors.amber,
+                          rangeTextStyle: TextStyle(color: Colors.white),
+                          headerStyle: DateRangePickerHeaderStyle(
+                            backgroundColor: PaintColor.bgColor,
+                            textStyle: TextStyle(color: Colors.white),
+                          ),
+                          monthViewSettings: DateRangePickerMonthViewSettings(
+                            viewHeaderStyle: DateRangePickerViewHeaderStyle(
+                              textStyle: TextStyle(color: Colors.white70),
+                            ),
+                          ),
+                          monthCellStyle: DateRangePickerMonthCellStyle(
+                            textStyle: TextStyle(color: Colors.white),
+                            todayTextStyle: TextStyle(color: Colors.amber),
+                            disabledDatesTextStyle:
+                                TextStyle(color: Colors.white30),
+                          ),
                         ),
                       ),
                       Padding(
@@ -127,10 +148,11 @@ class _AddUpdateHolidayState extends State<AddUpdateHoliday> {
                             },
                             decoration: InputDecoration(
                               labelText: DESCRIPTION,
-                              labelStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium!.color),
+                              labelStyle: TextStyle(color: Colors.white),
                               border:InputBorder.none,
+                              contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                             ),
-                            style: TextStyle(color: Theme.of(context).textTheme.bodyMedium!.color),
+                            style: TextStyle(color: Colors.white),
                           ),
                         ),
                       ),
@@ -142,13 +164,13 @@ class _AddUpdateHolidayState extends State<AddUpdateHoliday> {
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              removeButton(),
+                              Center(child: removeButton()),
                               SizedBox(
                                 height: 15,
                               ),
                             ],
                           )),
-                      addButton(),
+                      Center(child: addButton()),
                     ],
                   ),
                 ),
@@ -167,22 +189,22 @@ class _AddUpdateHolidayState extends State<AddUpdateHoliday> {
        
         Container(
           height: 60,
-          color: Theme.of(context).appBarTheme.backgroundColor,
+          color: PaintColor.appBarColor,
           child: Row(
             children: [
               SizedBox(
                 width: 15,
               ),
               InkWell(
-                onTap: () {},
-                child: Icon(Icons.arrow_back),
+                onTap: () => Navigator.pop(context),
+                child: Icon(Icons.arrow_back, color: Colors.white),
               ),
               SizedBox(
                 width: 10,
               ),
               Text(
                 ADD_HOLIDAY,
-                style:TextStyle(color: Theme.of(context).textTheme.bodyMedium!.color),
+                style:TextStyle(color: Colors.white),
               )
             ],
           ),
@@ -289,7 +311,7 @@ class _AddUpdateHolidayState extends State<AddUpdateHoliday> {
               s1,
               style: GoogleFonts.comfortaa(
                 fontWeight: FontWeight.bold,
-                color: Theme.of(context).textTheme.bodyMedium!.color,
+                color: Colors.white,
               ),
             ),
             content: Column(
@@ -300,7 +322,7 @@ class _AddUpdateHolidayState extends State<AddUpdateHoliday> {
                   s2,
                   style: GoogleFonts.poppins(
                     fontSize: 14,
-                    color: Theme.of(context).textTheme.bodyMedium!.color,
+                    color: Colors.white,
                   ),
                 )
               ],
@@ -318,7 +340,7 @@ class _AddUpdateHolidayState extends State<AddUpdateHoliday> {
                   OK,
                   style: GoogleFonts.poppins(
                     fontWeight: FontWeight.w500, 
-                    color: Theme.of(context).textTheme.bodyMedium!.color,
+                    color: Colors.white,
                   ),
                 ),
               ),
@@ -334,7 +356,7 @@ class _AddUpdateHolidayState extends State<AddUpdateHoliday> {
           return AlertDialog(
             title: Text(
               PROCESSING,
-              style:TextStyle(color: Theme.of(context).textTheme.bodyMedium!.color,)
+              style:TextStyle(color: Colors.white,)
               
             ),
             content: Container(
@@ -348,7 +370,7 @@ class _AddUpdateHolidayState extends State<AddUpdateHoliday> {
                   Expanded(
                     child: Text(
                       PLEASE_WAIT_WHILE_SAVING_CHANGES,
-                      style:TextStyle(color: Theme.of(context).textTheme.bodyMedium!.color,)
+                      style:TextStyle(color: Colors.white,)
                     ),
                   )
                 ],

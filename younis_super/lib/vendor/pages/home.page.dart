@@ -57,7 +57,8 @@ class _VendorHomePageState extends State<VendorHomePage> {
               child: SafeArea(
                 child: GNav( 
                   gap: 8,
-                  activeColor: AppColor.primaryColor, 
+                  activeColor: Colors.white,
+                  color: Colors.grey.shade600, 
                   iconSize: 24,
                   padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                   duration: Duration(seconds: 2),
@@ -69,22 +70,22 @@ class _VendorHomePageState extends State<VendorHomePage> {
                     GButton(
                       icon: Icons.inbox,
                       text: 'Orders'.tr(),
-                      textColor: PaintColor.PaintBlue,
+                      textColor: Colors.white,
                     ),
                     GButton(
                       icon: Utils.vendorIconIndicator(model.currentVendor),
                       text: Utils.vendorTypeIndicator(model.currentVendor).tr(),
-                      textColor: PaintColor.PaintBlue,
+                      textColor: Colors.white,
                     ),
                     GButton(
                       icon: Icons.cases,
                       text: 'Vendor'.tr(),
-                      textColor: PaintColor.PaintBlue,
+                      textColor: Colors.white,
                     ),
                     GButton(
                       icon: Icons.menu,
                       text: 'More'.tr(),
-                      textColor: PaintColor.PaintBlue,
+                      textColor: Colors.white,
                     ),
                   ],
                   selectedIndex: model.currentIndex,

@@ -57,7 +57,8 @@ class CustomButton extends StatelessWidget {
           fit: BoxFit.cover,  
         ),
       ),
-        child: GestureDetector( 
+        child: GestureDetector(
+        behavior: HitTestBehavior.opaque, // the whole button, not only the words 
           onTap: (this.loading || this.onPressed == null)
               ? null
               : () {

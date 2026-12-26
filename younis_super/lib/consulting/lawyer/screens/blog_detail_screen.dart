@@ -56,7 +56,7 @@ class BlogDetailScreen extends StatelessWidget {
                                     'null'
                                 ? Image(
                                     image: NetworkImage(
-                                        "$mediaUrl${allBlogsPostsController.selectedBlogsPostsForView.image}"),
+                                        mediaLink(allBlogsPostsController.selectedBlogsPostsForView.image)),
                                     fit: BoxFit.cover,
                                     width: double.infinity,
                                     height: 200.h,

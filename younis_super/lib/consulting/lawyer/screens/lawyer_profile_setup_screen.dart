@@ -30,7 +30,7 @@ class LawyerProfileSetupScreenState extends State<LawyerProfileSetupScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.page,
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(56),
         child: AppBarWidget(
@@ -500,7 +500,7 @@ class LawyerProfileSetupScreenState extends State<LawyerProfileSetupScreen> {
         children: [
           DecoratedBox(
             decoration: BoxDecoration(
-              color: AppColors.white, //background color of dropdown button
+              color: AppColors.offWhite, //background color of dropdown button
               border: Border.all(
                   color: AppColors.primaryColor,
                   width: 1), //border of dropdown button

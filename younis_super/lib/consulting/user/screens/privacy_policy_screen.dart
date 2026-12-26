@@ -32,7 +32,7 @@
 //     return GetBuilder<GetContentPagesController>(
 //         builder: (getContentPagesController) {
 //       return Scaffold(
-//         backgroundColor: AppColors.white,
+//         backgroundColor: AppColors.page,
 //         appBar: PreferredSize(
 //           preferredSize: const Size.fromHeight(56),
 //           child: AppBarWidget(

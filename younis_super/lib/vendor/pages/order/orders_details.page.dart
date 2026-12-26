@@ -145,9 +145,7 @@ class VendorOrderDetailsPage extends StatelessWidget {
                             HStack(
                               [
                                 //
-                                Container(
-                                  color: Colors.redAccent,
-                                  child: VStack(
+                                VStack(
                                     [
                                       "Driver".tr().text.gray500.medium.sm.make(),
                                       (vm.order.driver?.name ?? "")
@@ -159,7 +157,6 @@ class VendorOrderDetailsPage extends StatelessWidget {
                                           .pOnly(bottom: Vx.dp20),
                                     ],
                                   ).expand(),
-                                ),
                                 //call
                                 Visibility(
                                   visible: AppUISettings.canCallDriver,

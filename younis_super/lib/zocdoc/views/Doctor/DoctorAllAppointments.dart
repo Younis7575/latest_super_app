@@ -41,7 +41,7 @@ class _DoctorAllAppointmentsState extends State<DoctorAllAppointments> {
     if (response.statusCode == 200) {
       final jsonResponse = jsonDecode(response.body);
       print('response -> ${response.body}');
-      if (jsonResponse['success'] == "1") {
+      if (jsonResponse['success'].toString() == "1") {
         setState(() {
           isAppointmentAvailable = true;
           doctorPastAppointmentsClass =
@@ -60,13 +60,14 @@ class _DoctorAllAppointmentsState extends State<DoctorAllAppointments> {
   }
 
   loadmore() async {
+    list2.clear(); // else the last page was added again at every end of the list
     if (nextUrl != "null") {
       final response = await get(Uri.parse("$nextUrl&doctor_id=$userId"),
         headers: await ownServerAuth("$nextUrl&doctor_id=$userId"));
       print(Uri.parse("$nextUrl&doctor_id=$userId"));
       if (response.statusCode == 200) {
         final jsonResponse = jsonDecode(response.body);
-        if (jsonResponse['success'] == "1") {
+        if (jsonResponse['success'].toString() == "1") {
           setState(() {
             isLoadingMore = false;
             doctorPastAppointmentsClass =
@@ -97,7 +98,7 @@ class _DoctorAllAppointmentsState extends State<DoctorAllAppointments> {
         await loadmore();
         print(list.length);
         print(list2.length);
-        list.addAll(list2);
+        if (mounted) setState(() => list.addAll(list2));
       }
     });
   }
@@ -226,14 +227,20 @@ class _DoctorAllAppointmentsState extends State<DoctorAllAppointments> {
 
   Widget appointmentListWidget(int index, List<dynamic> list) {
     return InkWell(
-      onTap: () {
-        Navigator.push(
+      onTap: () async {
+        final changed = await Navigator.push(
           context,
           MaterialPageRoute(
             builder: (context) =>
                 DoctorAppointmentDetails(list[index].id.toString()),
           ),
         );
+        if (changed == true && mounted) {
+          this.list.clear();
+          setState(() {
+            future = fetchPastAppointments();
+          });
+        }
       },
       child: Padding(
         padding: const EdgeInsets.all(8.0),

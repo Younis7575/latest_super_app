@@ -10,7 +10,9 @@ class AppColors {
   // Regular colors
   static const Color darkGrey = Color(0xff303041);
   static const Color grey = Color(0xFF817B7B);
-  static const Color offWhite = Color(0xFFF9F2E3);
+  // Cards. The app is dark; the former cream made the white words unreadable.
+  static const Color offWhite = Color(0xFF212122);
+  static const Color page = Color(0xFF000000);
   static const Color blue = Color(0xFF4285F4);
   static const Color hintTextGrey = Color(0xFF818181);
   static const Color lightGrey = Color(0xFFC9C9C9);
@@ -44,7 +46,7 @@ class AppColors {
     end: Alignment.centerLeft,
     colors: [
       AppColors.offWhite,
-      AppColors.white,
+      AppColors.secondaryColor,
     ],
   );
 
@@ -53,7 +55,7 @@ class AppColors {
     end: Alignment.centerLeft,
     colors: [
       AppColors.offWhite,
-      AppColors.lightGrey,
+      AppColors.secondaryColor,
     ],
   );
 }

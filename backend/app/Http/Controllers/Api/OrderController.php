@@ -107,7 +107,7 @@ class OrderController extends ApiController
     {
         $d = $r->validate(['vendor_type_id' => 'nullable|integer', 'package_type_id' => 'required|integer', 'locations' => 'nullable|array']);
         $q = Present::vendorQuery(Vendor::active())
-            ->whereHas('packageTypePricings', fn ($p) => $p->where('package_type_id', $d['package_type_id']))
+            ->whereHas('packageTypePricings', fn ($p) => $p->where('package_type_id', $d['package_type_id'])->where('is_active', true))
             ->when($d['vendor_type_id'] ?? null, fn ($q, $id) => $q->where('vendor_type_id', $id));
 
         return ['vendors' => $q->get()->map(fn ($v) => Present::vendor($v, true))];
@@ -131,6 +131,9 @@ class OrderController extends ApiController
         });
         abort_if($orders->isEmpty(), 400, 'Your cart is empty');
         $orders->each(fn ($o) => $this->flow->publish($o));
+        // "Auto move to ready" of the store app: the parcel goes to the drivers without a press.
+        $orders->filter(fn ($o) => $o->type === 'package' && $o->status === 'pending' && $o->vendor->packageTypePricings()->where('package_type_id', $o->package_type_id)->where('auto_assignment', true)->exists())
+            ->each(fn ($o) => $this->flow->move($o, 'ready'));
 
         return $this->ok('Order placed successfully', ['link' => '', 'code' => $orders->first()->code]);
     }

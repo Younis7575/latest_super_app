@@ -19,6 +19,9 @@ getAllLawyerAppointmentHistoryRepo(
     log("${Get.find<LawyerAppointmentHistoryController>().getLawyerAppointmentHistoryModel.data!.data!} Only Data Lawyer Appoinment History");
 
 
+    Get.find<LawyerAppointmentHistoryController>()
+        .lawyerAllAppointmentHistoryListForPagination
+        .clear();
     for (var element in Get.find<LawyerAppointmentHistoryController>()
         .getLawyerAppointmentHistoryModel
         .data!

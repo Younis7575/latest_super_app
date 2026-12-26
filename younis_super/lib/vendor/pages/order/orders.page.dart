@@ -59,6 +59,8 @@ class _OrdersPageState extends State<OrdersPage>
                           color: status == vm.selectedStatus
                               ? AppColor.primaryColor
                               : Colors.grey.shade600,
+                        ).opacity(
+                          value: status == vm.selectedStatus ? 1 : 0.45,
                         ),
                       );
                     },

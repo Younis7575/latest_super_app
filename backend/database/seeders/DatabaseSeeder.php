@@ -26,7 +26,7 @@ class DatabaseSeeder extends Seeder
         }
         $this->call(HubSeeder::class);
         if (! app()->runningUnitTests()) {
-            $this->call(FillSeeder::class);
+            $this->call([FillSeeder::class, RolesSeeder::class]);
         }
     }
 }

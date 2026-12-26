@@ -12,10 +12,13 @@ class PackageTypePricing extends Model
     protected function casts(): array
     {
         return [
+            'base_price' => 'float',
             'size_price' => 'float',
-            'price_per_kg' => 'float',
+            'price_per_kg' => 'boolean',
             'distance_price' => 'float',
-            'price_per_km' => 'float',
+            'price_per_km' => 'boolean',
+            'is_active' => 'boolean',
+            'auto_assignment' => 'boolean',
             'field_required' => 'boolean',
         ];
     }

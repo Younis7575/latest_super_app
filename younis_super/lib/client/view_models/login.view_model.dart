@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:cool_alert/cool_alert.dart';
 import 'package:country_picker/country_picker.dart';
+import 'package:fuodz/constants/ui_data/dark_forms.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/client/views/pages/register_type.dart';
@@ -59,6 +60,7 @@ class LoginViewModel extends MyBaseViewModel with QrcodeScannerTrait {
 
   showCountryDialPicker() {
     showCountryPicker(
+      countryListTheme: darkCountryList(),
       context: viewContext,
       showPhoneCode: true,
       onSelect: countryCodeSelected,

@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:fuodz/social/helper/extension.dart';
 import 'package:intl/intl.dart';
 import 'package:country_picker/country_picker.dart';
+import 'package:fuodz/constants/ui_data/dark_forms.dart';
 import 'package:flutter/material.dart';
 
 import '../components/custom_texts.dart';
@@ -481,6 +482,7 @@ class _RoundedInputMobileNumberFieldState
                       ),
                       onTap: () {
                         showCountryPicker(
+                          countryListTheme: darkCountryList(),
                           context: context,
                           showPhoneCode: true,
                           // optional. Shows phone code before the country name.

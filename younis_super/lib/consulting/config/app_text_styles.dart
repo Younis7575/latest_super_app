@@ -14,7 +14,7 @@ class AppTextStyles {
 
   static const appbarTextStyle2 = TextStyle(
       fontSize: 16.0,
-      color: AppColors.secondaryColor,
+      color: AppColors.white,
       fontWeight: FontWeight.w700,
       fontFamily: AppFont.primaryFontFamily);
 
@@ -26,7 +26,7 @@ class AppTextStyles {
 
   static const headingTextStyle2 = TextStyle(
       fontSize: 16.0,
-      color: AppColors.secondaryColor,
+      color: AppColors.white,
       fontWeight: FontWeight.w700,
       fontFamily: AppFont.primaryFontFamily);
 
@@ -39,12 +39,12 @@ class AppTextStyles {
   static const headingTextStyle4 = TextStyle(
     fontWeight: FontWeight.w700,
     fontSize: 14,
-    color: AppColors.secondaryColor,
+    color: AppColors.white,
     fontFamily: AppFont.primaryFontFamily,
   );
   static const headingTextStyle5 = TextStyle(
       fontSize: 16.0,
-      color: AppColors.black,
+      color: AppColors.white,
       fontWeight: FontWeight.w700,
       fontFamily: AppFont.primaryFontFamily);
 
@@ -53,7 +53,7 @@ class AppTextStyles {
   static const subHeadingTextStyle1 = TextStyle(
     fontWeight: FontWeight.w500,
     fontSize: 14,
-    color: AppColors.secondaryColor,
+    color: AppColors.white,
     fontFamily: AppFont.primaryFontFamily,
   );
 
@@ -74,7 +74,7 @@ class AppTextStyles {
 // Button Text Styles
 
   static const buttonTextStyle1 = TextStyle(
-      color: AppColors.secondaryColor,
+      color: AppColors.white,
       fontFamily: AppFont.primaryFontFamily,
       fontSize: 22,
       fontWeight: FontWeight.w700);
@@ -105,24 +105,24 @@ class AppTextStyles {
 
   static const buttonTextStyle6 = TextStyle(
       fontSize: 10.0,
-      color: AppColors.secondaryColor,
+      color: AppColors.white,
       fontWeight: FontWeight.w700,
       fontFamily: AppFont.primaryFontFamily);
 
   static const buttonTextStyle7 = TextStyle(
-      color: AppColors.secondaryColor,
+      color: AppColors.white,
       fontFamily: AppFont.primaryFontFamily,
       fontSize: 12,
       fontWeight: FontWeight.w700);
 
   static const buttonTextStyle8 = TextStyle(
-      color: AppColors.secondaryColor,
+      color: AppColors.white,
       fontFamily: AppFont.primaryFontFamily,
       fontSize: 18,
       fontWeight: FontWeight.w700);
 
   static const hintTextStyle1 = TextStyle(
-      color: AppColors.hintTextGrey,
+      color: AppColors.lightGrey,
       fontFamily: AppFont.primaryFontFamily,
       fontSize: 12,
       fontWeight: FontWeight.w400);
@@ -130,28 +130,28 @@ class AppTextStyles {
   static const bodyTextStyle1 = TextStyle(
     fontWeight: FontWeight.w500,
     fontSize: 10,
-    color: AppColors.secondaryColor,
+    color: AppColors.white,
     fontFamily: AppFont.primaryFontFamily,
   );
 
   static const bodyTextStyle2 = TextStyle(
     fontWeight: FontWeight.w700,
     fontSize: 12,
-    color: AppColors.secondaryColor,
+    color: AppColors.white,
     fontFamily: AppFont.primaryFontFamily,
   );
 
   static const bodyTextStyle3 = TextStyle(
     fontWeight: FontWeight.w500,
     fontSize: 10,
-    color: AppColors.grey,
+    color: AppColors.lightGrey,
     fontFamily: AppFont.primaryFontFamily,
   );
 
   static const bodyTextStyle4 = TextStyle(
     fontWeight: FontWeight.w400,
     fontSize: 9,
-    color: AppColors.black,
+    color: AppColors.white,
     fontFamily: AppFont.primaryFontFamily,
   );
 
@@ -172,14 +172,14 @@ class AppTextStyles {
   static const bodyTextStyle7 = TextStyle(
     fontWeight: FontWeight.w500,
     fontSize: 12,
-    color: AppColors.grey,
+    color: AppColors.lightGrey,
     fontFamily: AppFont.primaryFontFamily,
   );
 
   static const bodyTextStyle8 = TextStyle(
     fontWeight: FontWeight.w700,
     fontSize: 22,
-    color: AppColors.secondaryColor,
+    color: AppColors.white,
     fontFamily: AppFont.primaryFontFamily,
   );
 
@@ -193,14 +193,14 @@ class AppTextStyles {
   static const bodyTextStyle10 = TextStyle(
     fontWeight: FontWeight.w700,
     fontSize: 14,
-    color: AppColors.secondaryColor,
+    color: AppColors.white,
     fontFamily: AppFont.primaryFontFamily,
   );
 
   static const bodyTextStyle11 = TextStyle(
     fontWeight: FontWeight.w500,
     fontSize: 12,
-    color: AppColors.secondaryColor,
+    color: AppColors.white,
     fontFamily: AppFont.primaryFontFamily,
   );
 
@@ -214,7 +214,7 @@ class AppTextStyles {
   static const bodyTextStyle13 = TextStyle(
     fontWeight: FontWeight.w500,
     fontSize: 10,
-    color: AppColors.black,
+    color: AppColors.white,
     fontFamily: AppFont.primaryFontFamily,
   );
 
@@ -228,7 +228,7 @@ class AppTextStyles {
   static const bodyTextStyle15 = TextStyle(
     fontWeight: FontWeight.w500,
     fontSize: 12,
-    color: AppColors.black,
+    color: AppColors.white,
     fontFamily: AppFont.primaryFontFamily,
   );
 
@@ -237,7 +237,7 @@ class AppTextStyles {
   static const chipsTextStyle1 = TextStyle(
     fontWeight: FontWeight.w500,
     fontSize: 12,
-    color: AppColors.secondaryColor,
+    color: AppColors.white,
     fontFamily: AppFont.primaryFontFamily,
   );
 
@@ -254,7 +254,7 @@ class AppTextStyles {
     decoration: TextDecoration.underline,
     fontWeight: FontWeight.w500,
     fontSize: 14,
-    color: AppColors.secondaryColor,
+    color: AppColors.white,
     fontFamily: AppFont.primaryFontFamily,
   );
 }

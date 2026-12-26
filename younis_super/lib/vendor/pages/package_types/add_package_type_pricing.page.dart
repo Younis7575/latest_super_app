@@ -33,7 +33,7 @@ class NewPackagePricingPage extends StatelessWidget {
                     //package types
                     vm.busy(vm.packageTypes)
                         ? BusyIndicator().centered()
-                        : FormBuilderDropdown(
+                        : FormBuilderDropdown( dropdownColor: const Color(0xFF212122), style: const TextStyle(color: Colors.white),
                             name: 'package_type_id',
                             decoration: InputDecoration(
                               labelText: 'Package Type'.tr(),

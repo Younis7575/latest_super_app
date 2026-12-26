@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/app_routes.dart';
 import 'dart:convert';
 import 'package:fuodz/client/views/pages/splash.page.dart';
 import 'package:fuodz/constants/app_colors.dart';
@@ -172,7 +173,8 @@ class _MoreInfoScreenState extends State<MoreInfoScreen> {
         : FutureBuilder(
             future: future2,
             builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
+              if (snapshot.connectionState != ConnectionState.done ||
+                  doctorProfileWithRating?.data == null) {
                 return Container(
                     height: 100,
                     child: Center(
@@ -190,7 +192,7 @@ class _MoreInfoScreenState extends State<MoreInfoScreen> {
                     children: [
                       ClipRRect(
                         child: CachedNetworkImage(
-                          imageUrl: doctorProfileWithRating!.data!.image!,
+                          imageUrl: doctorProfileWithRating?.data?.image ?? '',
                           height: 85,
                           width: 85,
                           fit: BoxFit.cover,
@@ -295,10 +297,7 @@ class _MoreInfoScreenState extends State<MoreInfoScreen> {
         children: [
           GestureDetector(
             onTap: () {
-              // Navigator.push(
-              //   context,
-              //   MaterialPageRoute(builder: (context) => ChangePassword()),
-              // );
+              Navigator.pushNamed(context, AppRoutes.changePasswordRoute);
             },
             child: CustomOutline(
             // size: const Size(150, 150),

@@ -48,7 +48,7 @@ editUserProfileDataRepo(
             return CustomDialogBox(
               title: "Failed",
               titleColor: AppColors.customDialogErrorColor,
-              descriptions: 'Inside Repo 1 Popup 1',
+              descriptions: '${response["message"] ?? "The profile could not be saved."}',
               text: 'Ok',
               functionCall: () {
                 Navigator.pop(context);
@@ -66,7 +66,7 @@ editUserProfileDataRepo(
           return CustomDialogBox(
             title: "Failed",
             titleColor: AppColors.customDialogErrorColor,
-            descriptions: 'Inside Repo 1 Popup 2',
+            descriptions: '${response["message"] ?? "The profile could not be saved."}',
             text: "Ok",
             functionCall: () {
               Navigator.pop(context);
@@ -164,7 +164,7 @@ editUserProfileImageRepo(
               return CustomDialogBox(
                 title: 'Failed',
                 titleColor: AppColors.customDialogErrorColor,
-                descriptions: 'Inside Repo Popup 1',
+                descriptions: 'The profile could not be saved. Please check the fields and the picture.',
                 text: 'Ok',
                 functionCall: () {
                   Navigator.pop(context);
@@ -183,7 +183,7 @@ editUserProfileImageRepo(
             return CustomDialogBox(
               title: 'Failed',
               titleColor: AppColors.customDialogErrorColor,
-              descriptions: 'Inside Repo Popup 2',
+              descriptions: 'The profile could not be saved. Please check the fields and the picture.',
               text: 'Ok',
               functionCall: () {
                 Navigator.pop(context);
@@ -202,7 +202,7 @@ editUserProfileImageRepo(
           return CustomDialogBox(
             title: 'Failed',
             titleColor: AppColors.customDialogErrorColor,
-            descriptions: 'Inside Repo Popup 3',
+            descriptions: 'The profile could not be saved. Please check the fields and the picture.',
             text: 'Ok',
             functionCall: () {
               Navigator.pop(context);

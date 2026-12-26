@@ -38,7 +38,7 @@ class IncomingCallScreen extends StatelessWidget {
                 ),
                 CircleAvatar(
                   backgroundImage: NetworkImage(
-                      '$mediaUrl${Get.find<GeneralController>().currentUserModel!.photo}'),
+                      mediaLink(Get.find<GeneralController>().currentUserModel!.photo)),
                   radius: 75.h,
                 ),
                 Text(

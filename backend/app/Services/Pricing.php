@@ -124,7 +124,7 @@ class Pricing
     public function package(Vendor $vendor, PackageType $type, Collection $stops, float $weight, User $user, ?string $couponCode): array
     {
         abort_if($stops->count() < 2, 400, 'Pickup and drop-off are required');
-        $p = $vendor->packageTypePricings()->where('package_type_id', $type->id)->first();
+        $p = $vendor->packageTypePricings()->where('package_type_id', $type->id)->where('is_active', true)->first();
         abort_unless($p, 400, 'This vendor does not deliver this package type');
 
         $km = 0.0;
@@ -133,8 +133,8 @@ class Pricing
         }
         abort_if($vendor->delivery_range > 0 && $km > $vendor->delivery_range, 400, 'This route is out of the vendor\'s range');
 
-        $packageFee = round($p->size_price + $p->price_per_kg * max(0, $weight), 2);
-        $delivery = round($p->distance_price + $p->price_per_km * $km, 2);
+        $packageFee = round($p->base_price + $p->size_price * ($p->price_per_kg ? max(0, $weight) : 1), 2);
+        $delivery = round($p->distance_price * ($p->price_per_km ? $km : 1), 2);
         $sub = $packageFee + $delivery;
         $coupon = $this->coupon($couponCode, $user, $vendor->vendor_type_id, $vendor->id, $sub);
         $discount = $this->discount($coupon, $coupon?->for_delivery ? $delivery : $sub);

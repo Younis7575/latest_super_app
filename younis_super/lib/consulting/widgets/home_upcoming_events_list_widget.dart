@@ -43,7 +43,7 @@ class _HomeUpcomingEventsListWidgetState
                           .getAllEventsModel.data!.data!.length,
                       padding: const EdgeInsets.fromLTRB(18, 0, 18, 0),
                       itemBuilder: (context, index) {
-                        log("$mediaUrl${allEventsController.getAllEventsModel.data!.data![index].image}");
+                        log(mediaLink(allEventsController.getAllEventsModel.data!.data![index].image));
                         return GestureDetector(
                           onTap: () {
                             generalController.updateSelectedEventForView(
@@ -60,7 +60,7 @@ class _HomeUpcomingEventsListWidgetState
                                       null
                                   ? Image(
                                       image: NetworkImage(
-                                          "$mediaUrl${allEventsController.getAllEventsModel.data!.data![index].image}"),
+                                          mediaLink(allEventsController.getAllEventsModel.data!.data![index].image)),
                                       height: 150,
                                     )
                                   : Image(

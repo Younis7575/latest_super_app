@@ -102,7 +102,7 @@ class BlogsScreenState extends State<BlogsScreen> {
                                                 'null'
                                             ? Image(
                                                 image: NetworkImage(
-                                                    "$mediaUrl${allBlogsPostsController.blogsPostsListForPagination[index].image}"),
+                                                    mediaLink(allBlogsPostsController.blogsPostsListForPagination[index].image)),
                                                 fit: BoxFit.cover,
                                                 height: 160.h,
                                                 width: 160.w,

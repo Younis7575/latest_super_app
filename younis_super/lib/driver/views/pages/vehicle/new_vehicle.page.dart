@@ -28,6 +28,7 @@ class _NewVehiclePageState extends State<NewVehiclePage> {
     //
     final inputDec = InputDecoration(
       border: OutlineInputBorder(),
+      contentPadding: EdgeInsets.symmetric(horizontal: 18, vertical: 12),
     );
 
     return ViewModelBuilder<NewVehicleViewModel>.reactive(
@@ -96,7 +97,7 @@ class _NewVehiclePageState extends State<NewVehiclePage> {
                   loading: vm.busy(vm.vehicleTypes),
                   child: CustomPaint(
                     painter: CustomSuperForm(),
-                    child: FormBuilderDropdown(
+                    child: FormBuilderDropdown( dropdownColor: const Color(0xFF212122), style: const TextStyle(color: Colors.white),
                       name: 'vehicle_type_id',
                       decoration: inputDec.copyWith(
                         labelText: "Vehicle Type".tr(),
@@ -141,8 +142,8 @@ class _NewVehiclePageState extends State<NewVehiclePage> {
                           color: Theme.of(context).textTheme.bodyLarge!.color),
                     ),
                     textInputAction: TextInputAction.next,
-                  ).py20(),
-                ),
+                  ),
+                ).py20(),
                 CustomPaint(
       painter: CustomSuperForm(),
                   child: FormBuilderTextField(

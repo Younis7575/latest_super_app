@@ -1,3 +1,4 @@
+import 'package:fuodz/constants/ui_data/dark_forms.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:fuodz/constants/app_colors.dart';
@@ -26,7 +27,7 @@ class _NewPaymentAccountBottomSheetState
   @override
   Widget build(BuildContext context) {
     //
-    return Container(
+    return DarkForms(child: Material(
       color: Theme.of(context).cardColor,
       child: VStack(
         [
@@ -116,6 +117,6 @@ class _NewPaymentAccountBottomSheetState
       ).p20().scrollVertical().hThreeForth(context).pOnly(
             bottom: context.mq.viewInsets.bottom,
           ),
-    );
+    ));
   }
 }

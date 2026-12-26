@@ -73,7 +73,7 @@ class _HomeTopRatedLawyersListWidgetState
                                     null
                                 ? Image(
                                     image: NetworkImage(
-                                        "$mediaUrl${allTopRatedLawyersController.getAllTopRatedLawyersModel.data![index].image}"),
+                                        mediaLink(allTopRatedLawyersController.getAllTopRatedLawyersModel.data![index].image)),
                                   )
                                 : const Image(
                                     image: AssetImage(

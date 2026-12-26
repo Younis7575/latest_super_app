@@ -1058,6 +1058,7 @@ class _DoctorChooseYourPlanState extends State<DoctorChooseYourPlan> {
               s1,
               style: GoogleFonts.comfortaa(
                 fontWeight: FontWeight.bold,
+                color: Theme.of(context).textTheme.bodyMedium!.color,
               ),
             ),
             content: Column(
@@ -1160,6 +1161,7 @@ class _DoctorChooseYourPlanState extends State<DoctorChooseYourPlan> {
               s1,
               style: GoogleFonts.comfortaa(
                 fontWeight: FontWeight.bold,
+                color: Theme.of(context).textTheme.bodyMedium!.color,
               ),
             ),
             content: Column(
