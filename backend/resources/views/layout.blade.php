@@ -1,9 +1,7 @@
 @php
     use App\Support\Site;
     $bare ??= false;
-    $customer = $bare ? null : Site::customer();
-    $basket = $bare ? 0 : Site::cartCount();
-    $about = trim($__env->yieldContent('about')) ?: 'Order from shops and restaurants, book services and find every app of '.Site::name().' in one place.';
+    $about = trim($__env->yieldContent('about')) ?: 'An overview of '.Site::name().': one phone app for shopping, food, rides, bookings, doctors, lawyers and much more.';
 @endphp
 <!DOCTYPE html>
 <html lang="en">
@@ -28,14 +26,10 @@
     <div class="wrap">
         <a class="brand" href="{{ url('/') }}"><img src="{{ asset('img/logo.png') }}" alt="" width="36" height="36"><span>{{ Site::name() }}</span></a>
         @unless($bare)
-        <form class="find" action="{{ url('search') }}" role="search">
-            <input type="search" name="q" value="{{ request('q') }}" placeholder="Search shops, food, services" aria-label="Search" maxlength="80">
-        </form>
         <nav aria-label="Main">
+            <a href="{{ url('/#screens') }}">Screens</a>
             <a href="{{ url('/#apps') }}">Apps</a>
-            <a href="{{ url('shops') }}">Shops</a>
-            <a href="{{ url($customer ? 'account' : 'login') }}">{{ $customer ? 'Account' : 'Sign in' }}</a>
-            <a href="{{ url('cart') }}">Basket <b id="basket" @if(! $basket) hidden @endif>{{ $basket }}</b></a>
+            <a href="{{ url('contact') }}">Contact</a>
         </nav>
         @endunless
     </div>
@@ -48,30 +42,21 @@
     <div class="wrap">
         <div>
             <strong>{{ Site::name() }}</strong>
-            <p>One account for the app and the website. Your orders and your wallet are the same in both.</p>
+            <p>This website shows what the app can do. Ordering and booking happen in the app.</p>
         </div>
         <div>
-            <strong>Order</strong>
-            <a href="{{ url('shops') }}">All shops</a>
-            <a href="{{ url('orders') }}">Your orders</a>
-            <a href="{{ url('faq') }}">Questions and answers</a>
+            <strong>Project</strong>
+            <a href="{{ url('about') }}">About us</a>
+            <a href="{{ url('contact') }}">Contact</a>
             <a href="{{ url('support') }}">Support</a>
         </div>
         <div>
-            <strong>Work with us</strong>
-            <a href="{{ url('register#vendor') }}">Open a shop</a>
-            <a href="{{ url('register#driver') }}">Become a driver</a>
-            <a href="{{ url('contact') }}">Contact</a>
-        </div>
-        <div>
-            <strong>Information</strong>
-            <a href="{{ url('about') }}">About us</a>
+            <strong>Legal</strong>
             <a href="{{ url('privacy') }}">Privacy policy</a>
             <a href="{{ url('terms') }}">Terms and conditions</a>
         </div>
     </div>
 </footer>
 @endunless
-<div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

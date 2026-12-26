@@ -13,7 +13,6 @@ use App\Models\VehicleType;
 use App\Models\VendorType;
 use App\Support\Present;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class SettingsController extends ApiController
 {
@@ -162,7 +161,7 @@ class SettingsController extends ApiController
     /** The contact form. The app signs its request; a visitor of the website gives a name and an address. */
     public function contact(Request $r)
     {
-        $u = $this->maybeUser() ?? Auth::guard('site')->user();
+        $u = $this->maybeUser();
         $must = $u ? 'nullable' : 'required';
         $d = $r->validate([
             'message' => 'required|string|min:5|max:5000', 'name' => "{$must}|string|max:255", 'email' => "{$must}|email|max:255",

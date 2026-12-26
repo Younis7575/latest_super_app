@@ -1,14 +1,10 @@
 <?php
 
-use App\Http\Controllers\Api\AccountController;
-use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\SettingsController;
 use App\Http\Controllers\SiteController;
-use App\Http\Controllers\SiteOrderController;
 use App\Models;
 use App\Models\PartnerDocument;
 use App\Support\Present;
-use App\Support\Site;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 
@@ -17,16 +13,10 @@ foreach (glob(__DIR__.'/apps-web-*.php') as $file) {
     require $file;
 }
 
-// ---- the website ----
+// ---- the website: a look at the project. Ordering and signing in happen only in the app. ----
 
 Route::controller(SiteController::class)->group(function () {
     Route::get('/', 'home')->name('home');
-    Route::get('shops', 'shops');
-    Route::get('shops/{id}', 'shop')->whereNumber('id');
-    Route::get('apps/{slug}', 'app')->where('slug', '[a-z0-9_]+');
-    Route::get('products/{id}', 'product')->whereNumber('id');
-    Route::get('search', 'search');
-    Route::get('faq', 'faq');
     foreach (['privacy', 'terms', 'contact', 'support', 'about'] as $slug) {
         Route::get($slug, 'page')->defaults('slug', $slug);
     }
@@ -36,37 +26,6 @@ Route::controller(SiteController::class)->group(function () {
     }
 });
 Route::post('contact', [SettingsController::class, 'contact'])->middleware('throttle:5,1');
-
-Route::controller(SiteOrderController::class)->group(function () {
-    Route::get('services/{id}', 'service')->whereNumber('id');
-    Route::get('cart', 'cart');
-    Route::post('cart', 'add');
-    Route::put('cart', 'change');
-    Route::post('logout', 'logout');
-
-    Route::middleware('guest:site')->group(function () {
-        Route::view('login', 'site.login')->name('login');
-        Route::view('signup', 'site.signup');
-        Route::post('login', 'login')->middleware('throttle:auth');
-        Route::post('signup', 'signUp')->middleware('throttle:auth');
-    });
-
-    Route::middleware(['auth:site', 'active'])->group(function () {
-        Route::get('account', 'account');
-        Route::get('checkout/{shop}', 'checkout')->whereNumber('shop');
-        Route::post('checkout/{shop}/summary', 'summary')->whereNumber('shop');
-        Route::post('checkout/{shop}', 'place')->whereNumber('shop')->name('site.place');
-        Route::post('services/{id}/summary', 'serviceSummary')->whereNumber('id');
-        Route::post('services/{id}', 'book')->whereNumber('id')->name('site.book');
-        Route::get('orders', 'orders');
-        Route::get('orders/{id}', 'showOrder')->whereNumber('id');
-        Route::post('orders/{id}/cancel', 'cancel')->whereNumber('id');
-        // The app's own code, behind the sign-in of the website.
-        Route::put('account', [AuthController::class, 'updateProfile']);
-        Route::post('account/addresses', [AccountController::class, 'saveAddress']);
-        Route::delete('account/addresses/{id}', [AccountController::class, 'deleteAddress'])->whereNumber('id');
-    });
-});
 
 // Driver and vendor sign-up: the app opens /register#driver and /register#vendor. Posts to the API.
 Route::get('register', fn () => view('register', [
@@ -80,10 +39,7 @@ Route::get('preview/share/{type}/{id}', function (string $type, int $id) {
     $item = ['product' => Models\Product::class, 'vendor' => Models\Vendor::class, 'service' => Models\Service::class][$type]::where('is_active', true)->findOrFail($id);
     $photo = $item->logo ?? collect($item->photos ?? [])->first();
 
-    $shop = $type === 'vendor' ? $item : $item->vendor;
-    $link = in_array($shop->vendorType->slug, Site::ORDER_HERE, true) ? url(['product' => 'products', 'vendor' => 'shops', 'service' => 'services'][$type]."/{$id}") : null;
-
-    return view('share', ['link' => $link, 'item' => $item, 'photo' => is_string($photo) ? Present::image($photo) : null]);
+    return view('share', ['item' => $item, 'photo' => is_string($photo) ? Present::image($photo) : null]);
 })->whereIn('type', ['product', 'vendor', 'service'])->whereNumber('id');
 
 // "Pay" on an order opens this. There is no card provider until the owner adds one.
