@@ -1,8 +1,12 @@
-@extends('layout', ['bare' => $bare])
+@extends('layout', ['bare' => $bare, 'wide' => ! $bare])
 @section('title', $page->title)
 @section('body')
-<article class="text">
-    <h1>{{ $page->title }}</h1>
+@if($bare)
+<h1>{{ $page->title }}</h1>
+@else
+<div class="title"><div class="wrap"><h1>{{ $page->title }}</h1></div></div>
+@endif
+<article class="text {{ $bare ? '' : 'sheet' }}">
     @if($page->written() || ! $form){!! $page->text() !!}@endif
     @if($form)
         <h2>Write to us</h2>

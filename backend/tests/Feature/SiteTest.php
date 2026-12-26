@@ -36,8 +36,11 @@ class SiteTest extends TestCase
                 $this->get($link)->assertOk();
             }
         }
-        preg_match_all('~site/(screens/[a-z]+\\.jpg)~', $home->content(), $m);
-        $this->assertCount(7, $m[1]);
+        preg_match_all('~site/((?:screens|apps)/[a-z0-9_]+\\.(?:jpg|webp))~', $home->content(), $m);
+        foreach (Models\VendorType::where('is_active', true)->pluck('slug') as $slug) { // every app has its picture, once
+            $this->assertSame(1, count(array_keys($m[1], "apps/{$slug}.webp")), $slug);
+        }
+        $this->assertStringNotContainsString('New in the app.', $home->content());
         foreach ($m[1] as $file) {
             $this->assertFileExists(public_path("site/{$file}"));
         }

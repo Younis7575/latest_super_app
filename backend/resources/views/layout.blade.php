@@ -1,6 +1,7 @@
 @php
     use App\Support\Site;
     $bare ??= false;
+    $wide ??= false;
     $about = trim($__env->yieldContent('about')) ?: 'An overview of '.Site::name().': one phone app for shopping, food, rides, bookings, doctors, lawyers and much more.';
 @endphp
 <!DOCTYPE html>
@@ -24,29 +25,40 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top">
     <div class="wrap">
-        <a class="brand" href="{{ url('/') }}"><img src="{{ asset('img/logo.png') }}" alt="" width="36" height="36"><span>{{ Site::name() }}</span></a>
+        <a class="brand" href="{{ url('/') }}"><img src="{{ asset('img/logo.png') }}" alt="" width="40" height="40"><span>{{ Site::name() }}</span></a>
         @unless($bare)
-        <nav aria-label="Main">
-            <a href="{{ url('/#screens') }}">Screens</a>
-            <a href="{{ url('/#apps') }}">Apps</a>
-            <a href="{{ url('contact') }}">Contact</a>
+        <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i></button>
+        <nav id="menu" aria-label="Main">
+            @foreach(['/' => 'Home', '/#apps' => 'Apps', '/#how' => 'How it works', '/#people' => 'Who it is for', 'about' => 'About'] as $to => $label)
+            <a href="{{ url($to) }}" @if(! str_contains($to, '#') && request()->is($to)) aria-current="page" @endif>{{ $label }}</a>
+            @endforeach
+            <a class="button" href="{{ url('contact') }}">Contact</a>
         </nav>
         @endunless
     </div>
 </header>
-<main id="main" class="wrap {{ $bare ? 'text' : '' }}">
+<main id="main" class="{{ $wide ? 'wide' : ($bare ? 'wrap text' : 'wrap') }}">
     @yield('body')
 </main>
 @unless($bare)
 <footer>
     <div class="wrap">
         <div>
-            <strong>{{ Site::name() }}</strong>
+            <a class="brand" href="{{ url('/') }}"><img src="{{ asset('img/logo.png') }}" alt="" width="40" height="40" loading="lazy"><span>{{ Site::name() }}</span></a>
             <p>This website shows what the app can do. Ordering and booking happen in the app.</p>
+        </div>
+        <div>
+            <strong>Apps</strong>
+            <a href="{{ url('/#shopping') }}">Shopping and food</a>
+            <a href="{{ url('/#rides') }}">Rides and delivery</a>
+            <a href="{{ url('/#travel') }}">Travel and going out</a>
+            <a href="{{ url('/#health') }}">Health</a>
+            <a href="{{ url('/#apps') }}">All apps</a>
         </div>
         <div>
             <strong>Project</strong>
             <a href="{{ url('about') }}">About us</a>
+            <a href="{{ url('/#how') }}">How it works</a>
             <a href="{{ url('contact') }}">Contact</a>
             <a href="{{ url('support') }}">Support</a>
         </div>
@@ -55,6 +67,7 @@
             <a href="{{ url('privacy') }}">Privacy policy</a>
             <a href="{{ url('terms') }}">Terms and conditions</a>
         </div>
+        <small>&copy; {{ date('Y') }} {{ Site::name() }}</small>
     </div>
 </footer>
 @endunless
