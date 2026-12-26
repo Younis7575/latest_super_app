@@ -113,7 +113,7 @@ class ConsultingController extends ApiController
     {
         $p = Page::where('slug', $slug)->firstOrFail();
 
-        return $this->data(['id' => $p->id, 'name' => $p->title, 'heading' => $p->title, 'description' => (string) str((string) $p->body)->sanitizeHtml(), 'slug' => $p->slug, 'is_active' => 1, 'is_default' => 0, 'is_featured' => 0, 'icon' => null, 'image' => null] + $this->dates($p));
+        return $this->data(['id' => $p->id, 'name' => $p->title, 'heading' => $p->title, 'description' => $p->text(), 'slug' => $p->slug, 'is_active' => 1, 'is_default' => 0, 'is_featured' => 0, 'icon' => null, 'image' => null] + $this->dates($p));
     }
 
     // ---- Booking ----

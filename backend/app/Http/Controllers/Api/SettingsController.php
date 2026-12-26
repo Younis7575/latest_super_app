@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Models\CancellationReason;
 use App\Models\CarMake;
 use App\Models\CarModel;
+use App\Models\ContactMessage;
 use App\Models\Faq;
 use App\Models\Onboarding;
 use App\Models\Setting;
@@ -12,6 +13,7 @@ use App\Models\VehicleType;
 use App\Models\VendorType;
 use App\Support\Present;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class SettingsController extends ApiController
 {
@@ -155,5 +157,25 @@ class SettingsController extends ApiController
     public function cancellationReasons(Request $r)
     {
         return CancellationReason::where('is_active', true)->where('type', $r->query('type') === 'taxi' ? 'taxi' : 'order')->get(['id', 'reason']);
+    }
+
+    /** The contact form. The app signs its request; a visitor of the website gives a name and an address. */
+    public function contact(Request $r)
+    {
+        $u = $this->maybeUser() ?? Auth::guard('site')->user();
+        $must = $u ? 'nullable' : 'required';
+        $d = $r->validate([
+            'message' => 'required|string|min:5|max:5000', 'name' => "{$must}|string|max:255", 'email' => "{$must}|email|max:255",
+            'phone' => 'nullable|string|max:30', 'source' => 'nullable|in:website,app,lawyer',
+        ]);
+        // Nobody sees this field; only programs that fill in every field write into it.
+        if (! $r->filled('homepage')) {
+            ContactMessage::create([
+                'user_id' => $u?->id, 'name' => $u?->name ?? $d['name'], 'email' => $u?->email ?? $d['email'], 'phone' => $u?->phone ?? $d['phone'] ?? null,
+                'message' => $d['message'], 'source' => $d['source'] ?? 'website',
+            ]);
+        }
+
+        return $this->ok('Thank you. We have received your message.', ['success' => true]);
     }
 }

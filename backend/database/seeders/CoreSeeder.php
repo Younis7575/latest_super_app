@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models;
+use App\Support\PageDrafts;
 use Illuminate\Database\Seeder;
 
 /** What the app cannot run without. Safe to run again: existing rows are left as they are. */
@@ -127,9 +128,11 @@ class CoreSeeder extends Seeder
                 Models\Onboarding::firstOrCreate(compact('title', 'type'), ['description' => $description, 'photo' => 'demo/'.Art::name($photo), 'sort' => $n]);
             }
         }
+        $drafts = PageDrafts::all(Models\Setting::get('app_name', 'Super App'));
         foreach (['privacy' => 'Privacy policy', 'terms' => 'Terms and conditions', 'contact' => 'Contact us', 'support' => 'Support'] as $slug => $title) {
-            Models\Page::firstOrCreate(['slug' => $slug], ['title' => $title, 'body' => '<p>Write this page in the admin panel.</p>']);
+            Models\Page::firstOrCreate(['slug' => $slug], ['title' => $title, 'body' => PageDrafts::EMPTY, 'draft' => $drafts[$slug]]);
         }
+        Models\Page::firstOrCreate(['slug' => 'about'], ['title' => 'About us', 'body' => '<p>One app for shops, food, rides, doctors, lawyers and many more services.</p>']);
         foreach ([['Mini', 'mini', 2, 0.6, 0.10, 3, 'veh-mini'], ['Sedan', 'sedan', 3, 0.9, 0.15, 5, 'veh-sedan'], ['Bike', 'bike', 1, 0.3, 0.05, 1.5, 'veh-bike']] as [$name, $slug, $base, $km, $min, $least, $photo]) {
             Models\VehicleType::firstOrCreate(['slug' => $slug], ['name' => $name, 'base_fare' => $base, 'distance_fare' => $km, 'time_fare' => $min, 'min_fare' => $least, 'photo' => 'demo/'.Art::name($photo)]);
         }

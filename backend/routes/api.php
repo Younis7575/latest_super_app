@@ -24,6 +24,8 @@ Route::get('vehicle/types', [Settings::class, 'vehicleTypes']);
 Route::get('partner/vehicle/types', [Settings::class, 'vehicleTypes']);
 Route::get('partner/car/makes', [Settings::class, 'carMakes']);
 Route::get('partner/car/models', [Settings::class, 'carModels']);
+// "Contact Us" of the lawyer's screens and of the website. Signed in or not.
+Route::post('contactus', [Settings::class, 'contact'])->middleware('throttle:5,1');
 Route::get('cancellation/reasons', [Settings::class, 'cancellationReasons']);
 
 Route::middleware('throttle:auth')->group(function () {

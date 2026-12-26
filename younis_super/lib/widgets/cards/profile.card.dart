@@ -12,7 +12,6 @@ import 'package:fuodz/widgets/menu_item.dart';
 import 'package:fuodz/widgets/states/empty.state.dart';
 import 'package:localize_and_translate/localize_and_translate.dart';
 import 'package:velocity_x/velocity_x.dart';
-import 'package:fuodz/client/views/pages/profile/gifpath.dart';
 
 class ProfileCard extends StatelessWidget {
   const ProfileCard(this.model, {Key? key}) : super(key: key);
@@ -75,91 +74,74 @@ class ProfileCard extends StatelessWidget {
                   MenuItem(
                     title: "Edit Profile".tr(),
                     onPressed: model.openEditProfile,
-                    //icon: Icons.edit,
-                    img: gifpath.edit,
+                    icon: Icons.edit_outlined,
                   ),
                   //change password
-                  SizedBox(height: 20),
+                  SizedBox(height: 16),
                   MenuItem(
                     title: "Change Password".tr(),
                     onPressed: model.openChangePassword,
-                    //icon: Icons.password,
-                    img: gifpath.pass,
+                    icon: Icons.lock_outline,
                   ),
                   //referral
-                  SizedBox(height: 20),
+                  if (AppStrings.enableReferSystem) SizedBox(height: 16),
                   CustomVisibilty(
                     visible: AppStrings.enableReferSystem,
                     child: MenuItem(
                       title: "Refer & Earn".tr(),
                       onPressed: model.openRefer,
-                      //icon: Icons.shape_line_rounded,
-                      img: gifpath.earn,
+                      icon: Icons.card_giftcard,
                     ),
                   ),
                   //loyalty point
-
+                  if (AppFinanceSettings.enableLoyalty) SizedBox(height: 16),
                   CustomVisibilty(
                     visible: AppFinanceSettings.enableLoyalty,
                     child: MenuItem(
                       title: "Loyalty Points".tr(),
                       onPressed: model.openLoyaltyPoint,
-                     //icon: Icons.point_of_sale,
+                      icon: Icons.stars_outlined,
                     ),
                   ),
                   //Wallet
-                  SizedBox(height: 20),
+                  if (AppUISettings.allowWallet) SizedBox(height: 16),
                   CustomVisibilty(
                     visible: AppUISettings.allowWallet,
                     child: MenuItem(
                       title: "Wallet".tr(),
                       onPressed: model.openWallet,
-                     //icon: Icons.wallet,
-                      img: gifpath.wallet,
+                      icon: Icons.account_balance_wallet_outlined,
                     ),
                   ),
                   //addresses
-                  SizedBox(height: 20),
+                  SizedBox(height: 16),
                   MenuItem(
                     title: "Delivery Addresses".tr(),
                     onPressed: model.openDeliveryAddresses,
-                    //icon: Icons.location_city,
-                    img: gifpath.route,
+                    icon: Icons.location_on_outlined,
                   ),
                   //favourites
-                  SizedBox(height: 20),
+                  SizedBox(height: 16),
                   MenuItem(
                     title: "Favourites".tr(),
                     onPressed: model.openFavourites,
-                    //icon: Icons.favorite,
-                    img: gifpath.fav,
+                    icon: Icons.favorite_border,
                   ),
                   //
-                  SizedBox(height: 20),
+                  SizedBox(height: 16),
                   MenuItem(
-                    //icon: Icons.logout_sharp,
+                    icon: Icons.logout,
                     child: "Logout".tr().text.red500.make(),
                     onPressed: model.logoutPressed,
-                    suffix: Icon(
-                      Icons.logout,
-                      size: 16,
-                    ),
                   ),
-                  SizedBox(height: 20),
+                  SizedBox(height: 16),
                   MenuItem(
-                   // icon: Icons.delete_forever_outlined,
+                    icon: Icons.delete_outline,
                     child: "Delete Account".tr().text.red500.make(),
                     onPressed: model.deleteAccount,
-                    suffix: Icon(
-                      Icons.delete,
-                      size: 16,
-                      color: Vx.red400,
-                    ),
                   ),
-                  //
-                  UiSpacer.vSpace(15),
                 ],
-              ).p12(),
+              ).py12(),
             ],
           )
             .wFull(context)

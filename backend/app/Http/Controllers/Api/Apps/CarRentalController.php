@@ -172,7 +172,7 @@ class CarRentalController extends ApiController
 
     public function pages()
     {
-        return $this->yes('Pages', ['pagelist' => Page::orderBy('id')->get()->map(fn ($p) => ['title' => $p->title, 'description' => (string) $p->body])]);
+        return $this->yes('Pages', ['pagelist' => Page::orderBy('id')->get()->map(fn ($p) => ['title' => $p->title, 'description' => $p->text()])]);
     }
 
     public function faqs()

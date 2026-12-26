@@ -42,6 +42,12 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        // Customers on the website. Apart from "web", so that signing in there never touches the admin panel.
+        'site' => [
+            'driver' => 'session',
+            'provider' => 'users',
+        ],
     ],
 
     /*

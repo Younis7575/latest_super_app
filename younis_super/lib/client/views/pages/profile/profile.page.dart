@@ -1,7 +1,6 @@
 import 'package:adaptive_theme/adaptive_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:fuodz/client/view_models/profile.vm.dart';
-import 'package:fuodz/client/views/pages/profile/gifpath.dart';
 import 'package:fuodz/constants/ui_data/ui_bg.dart';
 import 'package:fuodz/constants/ui_data/ui_color.dart';
 import 'package:fuodz/widgets/base.page.dart';
@@ -77,75 +76,67 @@ class _ProfilePageState extends State<ProfilePage>
                                   updateAppTheme();
                                 }),
                           ),
-                          //icon: Icons.track_changes_outlined,
-                          img: gifpath.theme,
+                          icon: Icons.brightness_6_outlined,
                         ),
-                        SizedBox(height: 20,),
+                        SizedBox(height: 16),
                         MenuItem(
                           title: "Notifications".tr(),
                           onPressed: model.openNotification,
-                          //icon: Icons.ring_volume,
-                          img: gifpath.notifi,
+                          icon: Icons.notifications_none,
                     
                         ),
-                        SizedBox(height: 20,),
+                        SizedBox(height: 16),
                         MenuItem(
                           title: "Rate & Review".tr(),
                           onPressed: model.openReviewApp,
-                          img: gifpath.rate,
+                          icon: Icons.star_outline,
                     
                     
                         ),
-                        SizedBox(height: 20,),
+                        SizedBox(height: 16),
                         MenuItem(
                           title: "Faqs".tr(),
                           onPressed: model.openFaqs,
-                          //icon: Icons.query_stats,
-                          img: gifpath.faq,
+                          icon: Icons.quiz_outlined,
                         ),
-                        SizedBox(height: 20,),
+                        SizedBox(height: 16),
                         MenuItem(
                           title: "Privacy Policy".tr(),
                           onPressed: model.openPrivacyPolicy,
-                          //icon: Icons.privacy_tip_sharp,
-                          img: gifpath.privacy2,
+                          icon: Icons.privacy_tip_outlined,
                     
                         ),
-                        SizedBox(height: 20,),
+                        SizedBox(height: 16),
                         MenuItem(
                           title: "Terms & Conditions".tr(),
                           onPressed: model.openTerms,
-                          //icon: Icons.description,
-                          img: gifpath.terms,
+                          icon: Icons.description_outlined,
                         ),
-                        SizedBox(height: 20,),
+                        SizedBox(height: 16),
                         MenuItem(
                           title: "Contact Us".tr(),
                           onPressed: model.openContactUs,
-                          //icon: Icons.phone,
-                          img: gifpath.contact,
+                          icon: Icons.phone_outlined,
                         ),
-                        SizedBox(height: 20,),
+                        SizedBox(height: 16),
                         MenuItem(
                           title: "Live Support".tr(),
                           onPressed: model.openLivesupport,
-                          //icon: Icons.live_help,
-                          img: gifpath.call,
+                          icon: Icons.support_agent,
                         ),
-                        SizedBox(height: 20,),
+                        SizedBox(height: 16),
                         MenuItem(
                           title: "Language".tr(),
                           divider: false,
-                          //icon: Icons.translate,
-                          img: gifpath.language,
+                          icon: Icons.translate,
                           onPressed: model.changeLanguage,
                         ),
-                        SizedBox(height: 20,),
+                        SizedBox(height: 16),
                         // MenuItem(
                         //   title: "Version".tr(),
                         //   suffix: model.appVersionInfo.text.make(),
                         // ),
-                        SizedBox(height: 20,),
+                        SizedBox(height: 16),
                       ],
                     ),
                   ),

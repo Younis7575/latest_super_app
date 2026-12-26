@@ -29,7 +29,7 @@ class RolesSeeder extends FillSeeder
             return;
         }
         DB::transaction(function () use ($customer) {
-            Models\Page::firstOrCreate(['slug' => 'about'], ['title' => 'About us', 'body' => '<p>One app for shops, food, rides, doctors, lawyers and many more services.</p><p>Write your own text in the admin panel under Pages.</p>']);
+            Models\Page::firstOrCreate(['slug' => 'about'], ['title' => 'About us', 'body' => '<p>One app for shops, food, rides, doctors, lawyers and many more services.</p>']);
             foreach ([
                 ['driver', 'How do I get orders?', 'Press GO on the first page. While you are online, new orders near you are offered to you with a sound.'],
                 ['driver', 'How do I finish an order?', 'Open the order and hold the button at the bottom: once to start the way, once more when it is handed over.'],

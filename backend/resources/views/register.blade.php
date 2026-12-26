@@ -1,4 +1,4 @@
-@extends('layout')
+@extends('layout', ['bare' => true])
 @section('title', 'Join us')
 @section('body')
 <h1>Join us</h1>

@@ -109,7 +109,7 @@ class DoctorController extends ApiController
 
     public function about()
     {
-        return ['status' => 1, 'data' => ['about' => (string) str((string) Page::where('slug', 'terms')->value('body'))->sanitizeHtml()]];
+        return ['status' => 1, 'data' => ['about' => Page::where('slug', 'terms')->first()?->text() ?? '']];
     }
 
     /** Public pictures at the addresses the app builds itself. Only the file name counts. */

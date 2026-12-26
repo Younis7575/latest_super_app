@@ -1,4 +1,4 @@
-@extends('layout')
+@extends('layout', ['bare' => true])
 @section('title', 'Payment')
 @section('body')
 <h1>Payment</h1>
